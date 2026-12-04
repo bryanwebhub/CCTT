@@ -2705,7 +2705,7 @@ fieldset.bal-week-terms legend{font-size:12px;font-weight:800;color:var(--muted)
 #ccttLoginGate .cctt-login-btn{color:white!important}
 #ccttProfileMenu .cctt-profile-menu-title{color:var(--cctt-theme-text,#182a40)}
 body.cctt-authenticated :is(.page,dialog) :is(input,textarea,select)::placeholder{color:var(--cctt-theme-muted,#536478);opacity:1}
-</style><script src="https://cdn.auth0.com/js/auth0-spa-js/2.0/auth0-spa-js.production.js"></script><style>html.cctt-cloud-home #homeKpis{display:none!important}</style>
+</style><script src="https://cdn.auth0.com/js/auth0-spa-js/2.0/auth0-spa-js.production.js"></script>
 <style id="ccttLoginLegibility20261203">
 /* NUEVO 2026-12-04 (r11): texto del acceso legible en claro y oscuro (igual que la r10). La tarjeta es clara en ambos modos, pero los campos no tenían color de texto explícito: en modo oscuro el navegador pintaba lo tecleado de blanco (color-scheme oscuro) sobre el fondo claro del campo. Se fijan color y fondo con !important para que ganen al CSS del sitio. */
 #ccttLoginGate .cctt-login-card{color:#152238!important;color-scheme:light!important}
@@ -6801,10 +6801,18 @@ window.addEventListener('DOMContentLoaded',()=>{initGlobalEnhancements();ccttEna
   const callback = origin + '/';
   const form = document.getElementById('ccttLoginForm');
   const status = document.getElementById('ccttAuthMsg');
-  /* NUEVO 2026-12-04 (r13): en modo Cloudflare el acceso vuelve a mostrar los campos de correo y contraseña, como el acceso original. La contraseña se escribe en la pantalla segura de Auth0 (ver nota bajo el botón); el correo se pasa como login_hint para que Auth0 ya lo lleve rellenado. */
   const submit = form.querySelector('[type=submit]');
-  /* NUEVO 2026-12-04 (r13): ya no hay botón de cierre en la cabecera: «Cerrar sesión» vive en el menú de perfil (ensureUserControls) y llama a window.ccttCloudCloseSession. El icono SVG de puerta/flecha se reutiliza allí. */
-  if (!document.getElementById('ccttCloudLoginNote')) { const note=document.createElement('p'); note.id='ccttCloudLoginNote'; note.className='cctt-cloud-login-note'; note.textContent='Escribe tu correo y pulsa «Iniciar sesión». La contraseña se escribe en la pantalla segura de Auth0, con tu correo ya rellenado.'; submit.after(note); }
+  form.querySelectorAll('.field').forEach(field => field.remove());
+  submit.type = 'button';
+  submit.hidden = true;
+  submit.style.display = 'none';
+  function offerRetry(message) {
+    showGate();
+    status.textContent = message;
+    submit.hidden = false;
+    submit.style.removeProperty('display');
+    submit.disabled = false;
+  }
   let client, timer;
   const closeSession = async () => {
     clearTimeout(timer);
@@ -6814,6 +6822,7 @@ window.addEventListener('DOMContentLoaded',()=>{initGlobalEnhancements();ccttEna
     delete window.ccttCloudGetToken;
     delete window.ccttCloudCloseSession;
     showGate();
+    try { sessionStorage.setItem('cctt-explicit-logout','1'); } catch {}
     try { await client.logout({logoutParams:{returnTo:callback}}); }
     catch { status.textContent='Cierre de sesión incompleto. Recarga e inténtalo de nuevo.'; }
   };
@@ -6851,24 +6860,24 @@ window.addEventListener('DOMContentLoaded',()=>{initGlobalEnhancements();ccttEna
       status.textContent='';
       timer = setTimeout(closeSession,180*60000);
     } else {
-      /* NUEVO 2026-12-04 (r13): sin sesión no hay entrada directa: se quita el estado de comprobación y se muestra el acceso con el formulario de correo y contraseña. */
-      document.getElementById('ccttLoginGate')?.classList.remove('cctt-cloud-checking');
-      status.textContent='';
-      showGate();
+      let signedOut = false;
+      try {
+        signedOut = sessionStorage.getItem('cctt-explicit-logout') === '1';
+        sessionStorage.removeItem('cctt-explicit-logout');
+      } catch {}
+      if (signedOut) offerRetry('Sesión cerrada.');
+      else await redirect();
     }
   }
-  form.onsubmit = async event => {
-    event.preventDefault();
-    if (!client) { status.textContent='Recarga la página para conectar con Auth0.'; return; }
-    submit.disabled=true;
-    /* NUEVO 2026-12-04 (r13): el correo se pasa como login_hint para que Auth0 ya lo lleve rellenado. La contraseña NO se envía desde aquí: el inicio en esta pantalla con contraseña exige el grant «Password» en la aplicación Auth0 (ver VERIFICACION_20261202_r13.md); por eso la contraseña se escribe en la pantalla segura de Auth0. */
-    const loginParams={};
-    const loginEmail=document.getElementById('ccttLoginEmail')?.value.trim()||'';
-    if (loginEmail) loginParams.login_hint=loginEmail;
-    try { await client.loginWithRedirect({authorizationParams:loginParams}); } catch { status.textContent='No se pudo abrir Auth0.'; submit.disabled=false; }
-  };
-  submit.disabled=true;
-  start().catch(error => { document.getElementById('ccttLoginGate')?.classList.remove('cctt-cloud-checking'); status.textContent=error.message; if(!document.documentElement.classList.contains('cctt-access-ready')) showGate(); }).finally(()=>{submit.disabled=false;});
+  async function redirect() {
+    submit.disabled = true;
+    status.textContent = 'Abriendo el acceso seguro…';
+    await client.loginWithRedirect();
+  }
+  form.onsubmit = event => event.preventDefault();
+  submit.onclick = () => location.reload();
+  start().catch(error => offerRetry(error.message || 'No se pudo abrir el acceso.'));
+
 })();
 
   }
@@ -7255,7 +7264,7 @@ const $=id=>document.getElementById(id);
 const escapeHtml=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const notify=(msg,error=false)=>{const el=$('ccttAdminMsg');if(el){el.textContent=msg;el.style.color=error?'#aa1b3e':'#205f48'}else ccttSiteNotice(msg)};
 /* MODIFICADO: los permisos pendientes nunca equivalen a acceso general. */let cloudModules=null;
-function hasAccess(id){/* NUEVO 2026-12-04 (r14): en modo Cloudflare adminUsuarios ya no se excluye: solo la cuenta admin lo tiene en sus módulos de D1 y el Worker cctt-admin valida el rol en servidor. */if(cloudModules)return id==='inicio'||cloudModules.has(id==='ccttTotp'?'autenticadorAutorizado':id);if(!session)return false;/* NUEVO: el rol creador tiene acceso solo al nuevo módulo, sin habilitar administración general. */if(id==='traficoTerrestre'&&['creator','creador'].includes(String(session.user?.app_metadata?.role||'').toLowerCase()))return true;if(id==='adminUsuarios')return admin;/* NUEVO: galería global accesible a cuentas verificadas. */if(id==='recuerdo')return true;/* MODIFICADO: relacionar la página TOTP con el permiso administrativo existente. */if(id==='ccttTotp')return admin || (Array.isArray(permissions) && permissions.includes('autenticadorAutorizado'));return admin || (Array.isArray(permissions) && (id==='inicio' || permissions.includes(id)))}
+function hasAccess(id){/* NUEVO 2026-12-04 (r14): en modo Cloudflare adminUsuarios ya no se excluye: solo la cuenta admin lo tiene en sus módulos de D1 y el Worker cctt-admin valida el rol en servidor. */if(cloudModules)return id==='inicio'||(cloudModules.has(id)||(id==='ccttTotp'&&cloudModules.has('autenticadorAutorizado')));if(!session)return false;/* NUEVO: el rol creador tiene acceso solo al nuevo módulo, sin habilitar administración general. */if(id==='traficoTerrestre'&&['creator','creador'].includes(String(session.user?.app_metadata?.role||'').toLowerCase()))return true;if(id==='adminUsuarios')return admin;/* NUEVO: galería global accesible a cuentas verificadas. */if(id==='recuerdo')return true;/* MODIFICADO: relacionar la página TOTP con el permiso administrativo existente. */if(id==='ccttTotp')return admin || (Array.isArray(permissions) && permissions.includes('autenticadorAutorizado'));return admin || (Array.isArray(permissions) && (id==='inicio' || permissions.includes(id)))}
 /* NUEVO: protección de la navegación por tarjetas y llamadas directas. */window.ccttCanAccess=id=>hasAccess(id);
 function applyAccess(){
  document.querySelectorAll('.sidebar [data-page]').forEach(b=>{b.hidden=!hasAccess(b.dataset.page);b.style.display=hasAccess(b.dataset.page)?'':'none'});
@@ -7372,7 +7381,12 @@ window.addEventListener('cctt:cloud-account',event=>{
  document.body.classList.add('cctt-authenticated');
  /* NUEVO 2026-12-04 (r13): el menú de perfil existe también en modo Cloudflare: se crea con la cuenta Auth0 (correo del perfil Auth0) y se restaura su foto guardada en el navegador, igual que en el acceso original. El cierre desde ese menú usa el closeSession de Auth0, no el signOut de Supabase. */
  try{const cloudSession={user:{id:event.detail.subject,email:event.detail.email||'',app_metadata:{role:''},user_metadata:{}}};window.ccttEnsureUserControls(cloudSession);ccttRestorePhoto(cloudSession);}catch{console.warn('No se pudo preparar el menú de perfil.')}
- go('inicio');
+ let destination = 'inicio';
+ try {
+   const last = sessionStorage.getItem('cctt_last_page_' + event.detail.subject);
+   if (last && hasAccess(last) && document.getElementById('page-' + last)) destination = last;
+ } catch {}
+ go(destination);
  applyAccess();
  /* NUEVO 2026-12-04 (r14): en modo Cloudflare no hay cctt:session; los formatos compartidos se cargan al entrar la cuenta cloud, como en el acceso normal. */
  void showSharedFormats();
