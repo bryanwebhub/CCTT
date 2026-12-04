@@ -6775,10 +6775,22 @@ window.addEventListener('DOMContentLoaded',()=>{initGlobalEnhancements();ccttEna
   form.querySelectorAll('.field').forEach(field => field.remove());
   const submit = form.querySelector('[type=submit]');
   const panel = document.createElement('dialog');
-  panel.style.cssText = 'width:min(96vw,1180px);max-height:92vh;border:0;border-radius:14px;padding:20px;color:#142740;background:white';
-  panel.innerHTML = '<h2>Centro de Control de Tráfico Terrestre</h2><p role="status"></p><button class="btn" type="button" hidden>Generador de correos</button> <button class="btn" type="button">Cerrar sesión</button>';
+  panel.id='ccttAuth0Home';
+  const layout=document.createElement('style');
+  layout.textContent=`
+    html:has(#ccttAuth0Home[open]) #ccttLoginGate{display:none!important}
+    #ccttAuth0Home[open]{position:fixed;inset:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;box-sizing:border-box;border:0;padding:0;background:var(--bg,#faf7f4);color:var(--text,#172338);overflow:auto}
+    #ccttAuth0Home::backdrop{background:#fff}
+    #ccttAuth0Home header{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:16px 4vw;background:#193756;color:white}
+    #ccttAuth0Home h2{margin:0} #ccttAuth0Home main{padding:16px 4vw}
+    #ccttAuth0Home ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;list-style:none;padding:0}
+    #ccttAuth0Home li{background:var(--card,#fff);border:1px solid var(--line,#ddd);border-radius:8px;padding:12px}
+    #ccttAuth0Home [hidden]{display:none!important}
+  `;
+  document.head.append(layout);
+  panel.innerHTML='<header><h2>Centro de Control de Tráfico Terrestre</h2><button class="btn" type="button" data-logout>Cerrar sesión</button></header><main><p role="status"></p><button class="btn" type="button" data-mail hidden>Generador de correos</button><details hidden><summary>Módulos asignados pendientes de integración</summary><ul></ul></details></main>';
   document.body.append(panel);
-  const [openModule, logout] = panel.querySelectorAll('button');
+  const openModule=panel.querySelector('[data-mail]'), logout=panel.querySelector('[data-logout]');
   const message = panel.querySelector('p');
   let client, timer, frame;
   panel.addEventListener('cancel', event => event.preventDefault());
@@ -6835,6 +6847,13 @@ window.addEventListener('DOMContentLoaded',()=>{initGlobalEnhancements();ccttEna
       const data = await account();
       message.textContent = data.nombre + ' · ' + data.modulos.length + ' módulos asignados';
       openModule.hidden = !data.modulos.includes('generadorCorreos');
+      const names = {"directorioSitios": "Directorio de sitios y áreas", "traficoTerrestre": "Tráfico terrestre en tiempo real", "generadorCorreos": "Generador de correos", "mensajesPersonajes": "Mensajes con personajes", "aprendizajeModulos": "Aprendizaje de módulos", "diagramasMentales": "Diagramas y mapas mentales", "recordatorioCumpleanos": "Recordatorio de cumpleaños", "ruletaDecisiones": "Ruleta de decisiones", "simuladorTransito": "Simulador de tránsito", "verificacionCitas": "Verificación de citas", "conteos": "Conteos", "controlTerminales": "Control terminales", "fallos": "Seguimiento de fallos", "documentacion": "Documentación", "bibliotecaOperativa": "Biblioteca operativa", "mapaUbicaciones": "Mapa de ubicaciones", "mapasCroquis": "Mapas y croquis", "buquesManzanillo": "Buques activos · Manzanillo", "climaManzanillo": "Clima y alertas · Manzanillo", "inicio": "Inicio", "perfil": "Perfil y logo", "pis": "Bitácoras PIS", "accidentes": "Accidentes CCTT", "comparador": "Comparación terminales", "reporte": "Generador de estatus terminales", "balance": "Balance de citas", "cumplimientoCitas": "Cumplimiento de citas", "comunicadosPdf": "Registro comunicados", "mensajes": "Generador de textos", "avisosRecurrentes": "Avisos recurrentes", "consignas": "Consignas", "controlCitas": "Control citas portuarias", "turnos": "Turnos", "inc35macro": "Generador de incidentes", "inc35copoma": "Generador de Comunicados", "inc35vial": "Reporte de vialidades", "editorImagenes": "Editor de imágenes", "sobrevueloDron": "Sobrevuelo de dron", "atencionAmbulancia": "Atención por ambulancia", "inc35bolet": "Boletinados", "inc35redes": "Reporte de redes sociales", "inc35pisrep": "PIS-REP", "autenticadorAutorizado": "Autenticador autorizado", "diccionarioProcesos": "Diccionario de procesos", "sesionesSeguridad": "Sesiones y seguridad"};
+      const items=panel.querySelector('ul');
+      items.replaceChildren();
+      for(const id of data.modulos.filter(id=>id!=='generadorCorreos')){
+        const li=document.createElement('li'); li.textContent=names[id]||id;items.append(li);
+      }
+      panel.querySelector('details').hidden=!items.childElementCount;
       timer = setTimeout(closeSession,180*60000);
     }
   }
