@@ -2703,7 +2703,7 @@ fieldset.bal-week-terms legend{font-size:12px;font-weight:800;color:var(--muted)
 #ccttLoginGate .cctt-login-btn{color:white!important}
 #ccttProfileMenu .cctt-profile-menu-title{color:var(--cctt-theme-text,#182a40)}
 body.cctt-authenticated :is(.page,dialog) :is(input,textarea,select)::placeholder{color:var(--cctt-theme-muted,#536478);opacity:1}
-</style></head>
+</style><script src="https://cdn.auth0.com/js/auth0-spa-js/2.0/auth0-spa-js.production.js"></script></head>
 <body>
 <div class="app">
 <aside class="sidebar">
@@ -6765,6 +6765,89 @@ window.addEventListener('DOMContentLoaded',()=>{initGlobalEnhancements();ccttEna
         msg.textContent=loginFailure(error);
       }finally{clearTimeout(slow);button.disabled=false;}
     };
+(() => {
+  const origin = 'https://cctt.bryanwebhub.workers.dev';
+  if (location.origin !== origin) return;
+  const api = 'https://cctt-api-ensayo.bryanwebhub.workers.dev';
+  const callback = origin + '/';
+  const form = document.getElementById('ccttLoginForm');
+  const status = document.getElementById('ccttAuthMsg');
+  form.querySelectorAll('.field').forEach(field => field.remove());
+  const submit = form.querySelector('[type=submit]');
+  const panel = document.createElement('dialog');
+  panel.style.cssText = 'width:min(96vw,1180px);max-height:92vh;border:0;border-radius:14px;padding:20px;color:#142740;background:white';
+  panel.innerHTML = '<h2>Centro de Control de Tráfico Terrestre</h2><p role="status"></p><button class="btn" type="button" hidden>Generador de correos</button> <button class="btn" type="button">Cerrar sesión</button>';
+  document.body.append(panel);
+  const [openModule, logout] = panel.querySelectorAll('button');
+  const message = panel.querySelector('p');
+  let client, timer, frame;
+  panel.addEventListener('cancel', event => event.preventDefault());
+  const clear = () => {
+    clearTimeout(timer);
+    frame?.remove();
+    frame = null;
+    openModule.hidden = true;
+    if (panel.open) panel.close();
+  };
+  const closeSession = async () => {
+    clear();
+    status.textContent = 'Cerrando sesión…';
+    try { await client.logout({logoutParams:{returnTo:callback}}); }
+    catch { status.textContent = 'Cierre de sesión incompleto. Vuelve a intentarlo.'; }
+  };
+  logout.onclick = closeSession;
+  async function account() {
+    const token = await client.getTokenSilently();
+    const response = await fetch(api + '/mi-cuenta', {headers:{Authorization:'Bearer ' + token},cache:'no-store'});
+    const data = await response.json();
+    if (!response.ok || !Array.isArray(data.modulos)) throw Error(data.error || 'No se pudo consultar tu cuenta en D1.');
+    return data;
+  }
+  openModule.onclick = async () => {
+    openModule.disabled = true;
+    try {
+      const data = await account();
+      if (!data.modulos.includes('generadorCorreos')) throw Error('Tu cuenta carece de acceso al Generador de correos.');
+      const user = await client.getUser();
+      if (!user?.sub) throw Error('Vuelve a iniciar sesión.');
+      frame?.remove();
+      frame = document.createElement('iframe');
+      frame.title = 'Generador de correos';
+      frame.style.cssText = 'display:block;width:100%;height:68vh;border:0;margin-top:12px';
+      const source = document.getElementById('ccttCorreoDrafts').textContent;
+      const style = Array.from(document.querySelectorAll('style')).flatMap(el => el.textContent.split('\n')).filter(line => line.startsWith('#page-generadorCorreos') || line.startsWith('@media(max-width:800px){#page-generadorCorreos')).filter(line => line.includes('}')).join('\n');
+      frame.onload = () => frame.contentWindow.dispatchEvent(new frame.contentWindow.CustomEvent('cctt:session',{detail:{session:{user:{id:user.sub}}}}));
+      frame.srcdoc = '<!doctype html><meta charset="utf-8"><style>body{font:15px system-ui;margin:0}input,textarea,select{width:100%;box-sizing:border-box}button{cursor:pointer}.sidebar{display:none}</style><style>'+style+'</style><div class="sidebar"></div><main><div id="page-documentacion"></div></main><script>window.ccttCanAccess=id=>id==="generadorCorreos";window.ccttSiteConfirm=message=>confirm(message);<\/script><script>'+source+'<\/script>';
+      panel.append(frame);
+    } catch(error) { frame?.remove(); message.textContent = error.message; }
+    finally { openModule.disabled = false; }
+  };
+  async function start() {
+    if (!window.auth0) throw Error('No se pudo cargar Auth0. Recarga la página.');
+    client = new auth0.Auth0Client({domain:'dev-wd7fiqv6lmiq7o0b.us.auth0.com', clientId:'TssaAg14mU3XXrlNhwjTFPtFS3IiOpmj',authorizationParams:{redirect_uri:callback,audience:api,connection:'CCTT-Usuarios-Ensayo'}});
+    const params = new URLSearchParams(location.search);
+    if (params.has('state') && (params.has('code') || params.has('error'))) {
+      try { await client.handleRedirectCallback(); } finally { history.replaceState(null,'',callback); }
+    } else await client.checkSession();
+    if (await client.isAuthenticated()) {
+      panel.showModal();
+      message.textContent = 'Consultando tus permisos…';
+      const data = await account();
+      message.textContent = data.nombre + ' · ' + data.modulos.length + ' módulos asignados';
+      openModule.hidden = !data.modulos.includes('generadorCorreos');
+      timer = setTimeout(closeSession,180*60000);
+    }
+  }
+  form.onsubmit = async event => {
+    event.preventDefault();
+    if (!client) { status.textContent='Recarga la página para conectar con Auth0.'; return; }
+    submit.disabled=true;
+    try { await client.loginWithRedirect(); } catch { status.textContent='No se pudo abrir Auth0.'; submit.disabled=false; }
+  };
+  submit.disabled=true;
+  start().catch(error => { (panel.open ? message : status).textContent=error.message; }).finally(()=>{submit.disabled=false;});
+})();
+
   }
 /* MODIFICADO 0.5.2: el sitio principal usa Auth nativo. Solo los marcos de
    extensión usan el almacén compartido; publicar una sesión nunca bloquea el ingreso. */
@@ -6874,7 +6957,7 @@ const ccttSharedAuth=(()=>{
     window.dispatchEvent(new CustomEvent('cctt:session',{detail:{session}}));
   }
   async function bootAuth(){
-    buildGate();initSupabase();
+    buildGate();if(location.origin==='https://cctt.bryanwebhub.workers.dev'){showGate();return;}initSupabase();
     if(!sb){showGate();const msg=document.getElementById('ccttAuthMsg');if(msg)msg.textContent='El servicio de acceso no está disponible. Contacta a administración.';return}
     sb.auth.onAuthStateChange((event,session)=>{
       const revision=++authRevision;
