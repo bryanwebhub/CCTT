@@ -1,2 +1,4 @@
-/*
+/modulos-extension/*
+  Cross-Origin-Embedder-Policy: require-corp
   Cross-Origin-Resource-Policy: cross-origin
+  Content-Security-Policy: frame-ancestors https://web.whatsapp.com chrome-extension: 'self'
