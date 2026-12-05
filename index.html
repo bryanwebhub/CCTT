@@ -1,6 +1,10 @@
 <!doctype html>
 <html lang="es-MX">
-<head><script>if(location.origin==='https://cctt.bryanwebhub.workers.dev')document.documentElement.classList.add('cloud-boot')
+<head><style>
+html.cloud-boot:not(.cctt-access-ready):not(.cloud-retry)::after{content:'Comprobando acceso al CCTT…';position:fixed;inset:0;display:grid;place-items:center;background:#f7f0e8;color:#462338;font:16px system-ui;z-index:1000000;pointer-events:none}
+#ccttBootRecovery{position:fixed;top:calc(50% + 36px);left:50%;transform:translateX(-50%);z-index:1000001;color:#462338;background:#fff;padding:12px;border-radius:8px;font:15px system-ui}
+html.cctt-access-ready #ccttBootRecovery,html.cloud-retry #ccttBootRecovery{display:none}
+</style><script>if(location.origin==='https://cctt.bryanwebhub.workers.dev')document.documentElement.classList.add('cloud-boot')
 if(document.documentElement.classList.contains('cloud-boot')){
  setTimeout(()=>{
    const root=document.documentElement;
@@ -9,7 +13,7 @@ if(document.documentElement.classList.contains('cloud-boot')){
    box.id='ccttBootRecovery';box.setAttribute('role','status');
    box.textContent='La comprobación de acceso está tardando. ';
    const retry=document.createElement('button');retry.type='button';retry.textContent='Reintentar';
-   retry.onclick=()=>location.reload();box.append(retry);document.documentElement.append(box);
+   retry.textContent='Abrir acceso de recuperación';retry.onclick=()=>location.assign('/acceso.html');box.append(retry);document.documentElement.append(box);
  },25000);
 }
 </script><style>html.cloud-boot:not(.cloud-retry) #ccttLoginGate#ccttLoginGate{display:none!important}html.cloud-boot:not(.cctt-access-ready):not(.cloud-retry) body{visibility:hidden!important}</style>
@@ -806,9 +810,9 @@ document.readyState==='loading'?document.addEventListener('DOMContentLoaded',mou
 </style>
 <!-- NUEVO: control IP exclusivo de Administración de accesos; colores de ambos temas. -->
 <style id="ccttIpPolicyStyles">#page-adminUsuarios .cctt-ip-policy{margin:16px 0;border-color:var(--cctt-theme-line,var(--line));background:var(--cctt-theme-card,var(--card));color:var(--cctt-theme-text,var(--text))}#page-adminUsuarios .cctt-ip-policy h3,#page-adminUsuarios .cctt-ip-policy label{color:var(--cctt-theme-text,var(--text))}#page-adminUsuarios .cctt-ip-policy p.muted{color:var(--cctt-theme-muted,var(--muted))}#page-adminUsuarios .cctt-ip-policy .field{margin:12px 0}#page-adminUsuarios .cctt-ip-policy textarea{width:100%;min-height:112px;background:var(--cctt-theme-input,var(--card));color:var(--cctt-theme-inputtext,var(--text));border:1px solid var(--cctt-theme-line,var(--line));border-radius:10px;padding:10px}#page-adminUsuarios .cctt-ip-toggle{display:flex;align-items:flex-start;gap:8px}#page-adminUsuarios .cctt-ip-toggle input{margin-top:5px}#page-adminUsuarios #ccttIpMessage{color:var(--cctt-theme-text,var(--text));overflow-wrap:anywhere;margin-top:12px}#page-adminUsuarios #ccttIpMessage[data-error="true"]{border-left:4px solid var(--bad);padding-left:10px}#page-adminUsuarios .cctt-ip-policy :focus-visible{outline:3px solid var(--cctt-theme-accent,var(--blue));outline-offset:2px}</style>
-<script src="https://cdn.jsdelivr.net/npm/mammoth@1.8.0/mammoth.browser.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/mammoth@1.8.0/mammoth.browser.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js"></script>
 
 <style>
 .icon{width:18px;height:18px;display:inline-flex;align-items:center;justify-content:center;flex:0 0 18px}.icon svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}.navbtn .ico{width:22px;height:22px;display:inline-flex;align-items:center;justify-content:center}.navbtn .ico svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
@@ -817,11 +821,11 @@ document.readyState==='loading'?document.addEventListener('DOMContentLoaded',mou
 </style>
 
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/docx-preview@0.3.6/dist/docx-preview.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/pizzip/3.1.7/pizzip.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/docxtemplater/3.52.0/docxtemplater.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/docx-preview@0.3.6/dist/docx-preview.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/pizzip/3.1.7/pizzip.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/docxtemplater/3.52.0/docxtemplater.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2264%22%20height%3D%2264%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%23620024%22/%3E%3Ctext%20x%3D%2232%22%20y%3D%2240%22%20text-anchor%3D%22middle%22%20font-size%3D%2222%22%20font-weight%3D%22900%22%20font-family%3D%22Arial%2Csans-serif%22%20fill%3D%22white%22%3ECCTT%3C/text%3E%3C/svg%3E"/>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -2735,10 +2739,6 @@ body.cctt-authenticated :is(.page,dialog) :is(input,textarea,select)::placeholde
 .topbar .profile-mini .cctt-auth0-logout:hover{border-color:var(--cctt-theme-accent,#5a001f)}
 .topbar .profile-mini .cctt-auth0-logout svg{flex:none;width:18px;height:18px}
 .topbar .profile-mini .cctt-auth0-logout:disabled{opacity:.6;cursor:wait}
-</style><style>
-html.cloud-boot:not(.cctt-access-ready):not(.cloud-retry)::after{content:'Comprobando acceso al CCTT…';position:fixed;inset:0;display:grid;place-items:center;background:#f7f0e8;color:#462338;font:16px system-ui;z-index:1000000;pointer-events:none}
-#ccttBootRecovery{position:fixed;top:calc(50% + 36px);left:50%;transform:translateX(-50%);z-index:1000001;color:#462338;background:#fff;padding:12px;border-radius:8px;font:15px system-ui}
-html.cctt-access-ready #ccttBootRecovery,html.cloud-retry #ccttBootRecovery{display:none}
 </style></head>
 <body>
 <div class="app">
@@ -6828,7 +6828,7 @@ window.addEventListener('DOMContentLoaded',()=>{initGlobalEnhancements();ccttEna
   function retry(message){
     document.documentElement.classList.add('cloud-retry');
     showGate();
-    submit.textContent='Reintentar';
+    submit.textContent='Abrir acceso de recuperación';
     status.textContent=message;
     submit.disabled=false;
   }
@@ -6847,10 +6847,12 @@ window.addEventListener('DOMContentLoaded',()=>{initGlobalEnhancements();ccttEna
   };
   /* NUEVO 2026-12-04 (r13): el menú de perfil llama a este mismo cierre. */
   window.ccttCloudCloseSession = closeSession;
+  let fromRecovery=false;
   async function account() {
     const token = await client.getTokenSilently();
     const response = await fetch(api + '/mi-cuenta', {headers:{Authorization:'Bearer ' + token},cache:'no-store',signal:AbortSignal.timeout(15000)});
     const data = await response.json();
+    if(response.status===401)throw Object.assign(Error("La sesión guardada caducó."),{error:"login_required"});
     if (!response.ok || !Array.isArray(data.modulos)) throw Error(data.error || 'No se pudo consultar tu cuenta en D1.');
     return data;
   }
@@ -6862,18 +6864,28 @@ window.addEventListener('DOMContentLoaded',()=>{initGlobalEnhancements();ccttEna
     window.ccttCloudGetToken=()=>client.getTokenSilently();
     const params = new URLSearchParams(location.search);
     if (params.has('state') && (params.has('code') || params.has('error'))) {
-      try { await client.handleRedirectCallback(); } finally { history.replaceState(null,'',callback); }
+      try { const result=await client.handleRedirectCallback();fromRecovery=result.appState?.startAtHome===true; } finally { history.replaceState(null,'',callback); }
     } else if (!(await client.isAuthenticated())) {
       /* NUEVO 2026-12-04 (r13): solo si no hay token guardado se intenta la renovación silenciosa con la sesión de Auth0; con sesión guardada se entra directo, sin depender del iframe de terceros. */
       try { await client.checkSession(); } catch { /* sin sesión silenciosa: se muestra el acceso */ }
     }
     if (await client.isAuthenticated()) {
       status.textContent = 'Consultando tus permisos…';
-      const data = await account();
+      let data;
+      try { data=await account(); } catch(error){
+        const expired=['login_required','interaction_required','missing_refresh_token','invalid_grant'].includes(error.error);
+        if(expired && !params.has('state') && !sessionStorage.getItem('cctt-renew-attempt')){
+          sessionStorage.setItem('cctt-renew-attempt','1');
+          await client.loginWithRedirect({appState:{startAtHome:true},authorizationParams:{prompt:'login'}});
+          return;
+        }
+        throw error;
+      }
+      sessionStorage.removeItem('cctt-renew-attempt');
       const user = await client.getUser();
       if (!user?.sub) throw Error('No se pudo identificar la cuenta.');
       if (document.readyState==='loading') await new Promise(resolve=>document.addEventListener('DOMContentLoaded',resolve,{once:true}));
-      window.dispatchEvent(new CustomEvent('cctt:cloud-account',{detail:{modules:data.modulos,subject:user.sub,email:user.email||''}}));
+      window.dispatchEvent(new CustomEvent('cctt:cloud-account',{detail:{modules:data.modulos,startAtHome:fromRecovery,subject:user.sub,email:user.email||''}}));
       if (!document.documentElement.classList.contains('cctt-access-ready')) throw Error('No se pudo abrir Inicio.');
       document.getElementById('ccttLoginGate')?.classList.remove('cctt-cloud-checking');
       status.textContent='';
@@ -6884,7 +6896,7 @@ window.addEventListener('DOMContentLoaded',()=>{initGlobalEnhancements();ccttEna
       }else await client.loginWithRedirect();
     }
   }
-  form.onsubmit=event=>{event.preventDefault();location.reload()};
+  form.onsubmit=event=>{event.preventDefault();location.assign('/acceso.html')};
   start().catch(error=>retry(error.name==='TimeoutError'?'El servicio de permisos tardó demasiado. Pulsa Reintentar.':error.message||'No se pudo abrir el acceso.'));
 
 })();
@@ -7438,7 +7450,7 @@ window.addEventListener('cctt:cloud-account',event=>{
  /* NUEVO 2026-12-04 (r13): el menú de perfil existe también en modo Cloudflare: se crea con la cuenta Auth0 (correo del perfil Auth0) y se restaura su foto guardada en el navegador, igual que en el acceso original. El cierre desde ese menú usa el closeSession de Auth0, no el signOut de Supabase. */
  try{const cloudSession={user:{id:event.detail.subject,email:event.detail.email||'',app_metadata:{role:''},user_metadata:{}}};window.ccttEnsureUserControls(cloudSession);ccttRestorePhoto(cloudSession);}catch{console.warn('No se pudo preparar el menú de perfil.')}
  let destination='inicio';
- try{const last=sessionStorage.getItem('cctt_last_page_'+event.detail.subject);if(last&&hasAccess(last)&&document.getElementById('page-'+last))destination=last;}catch{}
+ try{const last=sessionStorage.getItem('cctt_last_page_'+event.detail.subject);if(!event.detail.startAtHome&&last&&hasAccess(last)&&document.getElementById('page-'+last))destination=last;}catch{}
  go(destination);
  applyAccess();
  /* NUEVO 2026-12-04 (r14): en modo Cloudflare no hay cctt:session; los formatos compartidos se cargan al entrar la cuenta cloud, como en el acceso normal. */
