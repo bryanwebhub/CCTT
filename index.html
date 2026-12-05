@@ -7250,13 +7250,39 @@ const $=id=>document.getElementById(id);
 const escapeHtml=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const notify=(msg,error=false)=>{const el=$('ccttAdminMsg');if(el){el.textContent=msg;el.style.color=error?'#aa1b3e':'#205f48'}else ccttSiteNotice(msg)};
 /* MODIFICADO: los permisos pendientes nunca equivalen a acceso general. */let cloudModules=null;
-function hasAccess(id){/* NUEVO 2026-12-04 (r14): en modo Cloudflare adminUsuarios ya no se excluye: solo la cuenta admin lo tiene en sus módulos de D1 y el Worker cctt-admin valida el rol en servidor. */if(cloudModules)return id==='inicio'||(cloudModules.has(id)||(id==='ccttTotp'&&cloudModules.has('autenticadorAutorizado')));if(!session)return false;/* NUEVO: el rol creador tiene acceso solo al nuevo módulo, sin habilitar administración general. */if(id==='traficoTerrestre'&&['creator','creador'].includes(String(session.user?.app_metadata?.role||'').toLowerCase()))return true;if(id==='adminUsuarios')return admin;/* NUEVO: galería global accesible a cuentas verificadas. */if(id==='recuerdo')return true;/* MODIFICADO: relacionar la página TOTP con el permiso administrativo existente. */if(id==='ccttTotp')return admin || (Array.isArray(permissions) && permissions.includes('autenticadorAutorizado'));return admin || (Array.isArray(permissions) && (id==='inicio' || permissions.includes(id)))}
+function hasAccess(id){/* NUEVO 2026-12-04 (r14): en modo Cloudflare adminUsuarios ya no se excluye: solo la cuenta admin lo tiene en sus módulos de D1 y el Worker cctt-admin valida el rol en servidor. */if(cloudModules){
+ const permission=id==='ccttTotp'?'autenticadorAutorizado':id;
+ const catalogAdmin=cloudModules.has('adminUsuarios') &&
+   (moduleIds.includes(permission)||id==='recuerdo');
+ return id==='inicio'||catalogAdmin||cloudModules.has(id)||cloudModules.has(permission);
+}if(!session)return false;/* NUEVO: el rol creador tiene acceso solo al nuevo módulo, sin habilitar administración general. */if(id==='traficoTerrestre'&&['creator','creador'].includes(String(session.user?.app_metadata?.role||'').toLowerCase()))return true;if(id==='adminUsuarios')return admin;/* NUEVO: galería global accesible a cuentas verificadas. */if(id==='recuerdo')return true;/* MODIFICADO: relacionar la página TOTP con el permiso administrativo existente. */if(id==='ccttTotp')return admin || (Array.isArray(permissions) && permissions.includes('autenticadorAutorizado'));return admin || (Array.isArray(permissions) && (id==='inicio' || permissions.includes(id)))}
 /* NUEVO: protección de la navegación por tarjetas y llamadas directas. */window.ccttCanAccess=id=>hasAccess(id);
 function applyAccess(){
+ // Incluye en Inicio las pantallas del catálogo que tienen navegación pero carecen de tarjeta.
+ if(cloudModules?.has('adminUsuarios')){
+   const cards=$('moduleCards');
+   if(cards){
+     const present=new Set(Array.from(cards.querySelectorAll('[data-page]'),item=>item.dataset.page));
+     for(const nav of document.querySelectorAll('.sidebar .navbtn[data-page]')){
+       const id=nav.dataset.page;
+       if(present.has(id)||['inicio','perfil','adminUsuarios'].includes(id)||!hasAccess(id)||!$('page-'+id))continue;
+       const card=document.createElement('div');
+       card.className='card';card.dataset.page=id;
+       const title=document.createElement('h3');
+       title.textContent=nav.querySelector('.lbl')?.textContent||modules.find(([key])=>key===id)?.[1]||id;
+       const open=document.createElement('button');
+       open.type='button';open.className='btn';open.textContent='Abrir módulo';
+       open.onclick=()=>go(id);
+       card.append(title,open);cards.append(card);present.add(id);
+     }
+   }
+ }
+
  document.querySelectorAll('.sidebar [data-page]').forEach(b=>{b.hidden=!hasAccess(b.dataset.page);b.style.display=hasAccess(b.dataset.page)?'':'none'});
  /* MODIFICADO: las tarjetas del inicio también se filtran. */document.querySelectorAll('#moduleCards [data-page]').forEach(b=>{b.hidden=!hasAccess(b.dataset.page);b.style.display=hasAccess(b.dataset.page)?'':'none'});
  document.querySelectorAll('.page').forEach(p=>{if(p.id==='page-adminUsuarios'){/* MODIFICADO: conservar la consulta de seguridad delegada sin habilitar controles administrativos. */if(!admin&&!($('page-sesionesSeguridad')?.classList.contains('active')&&hasAccess('sesionesSeguridad'))){p.classList.remove('active');p.style.removeProperty('display')}return;}if(!hasAccess(p.id.replace(/^page-/,''))){p.classList.remove('active');p.style.display='none'}else p.style.removeProperty('display')});
  /* MODIFICADO: validar el permiso del submódulo activo. */const active=document.querySelector('#page-sesionesSeguridad.active')||document.querySelector('.page.active');if(!active||!hasAccess(active.id.replace('page-',''))){document.querySelector('.sidebar [data-page="inicio"]')?.click()}
+ if(cloudModules)window.ccttRenderIconHome?.();
  /* NUEVO: notificar cambios de permisos al catálogo de aprendizaje sin nuevas consultas. */window.dispatchEvent(new CustomEvent('cctt:access-updated'));
 }
 async function invoke(action,data={},password=''){
