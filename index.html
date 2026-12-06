@@ -3067,7 +3067,7 @@ A continuación se anexa el estado de los cesionarios:</textarea></div><div clas
   <div class="row"><a class="btn primary" href="https://www.marinetraffic.com/en/ais/home/centerx:-104.294/centery:19.070/zoom:14" target="_blank" rel="noopener noreferrer">Abrir mapa de buques en MarineTraffic</a><button class="btn" type="button" id="ccttMarineReload">Actualizar vista integrada</button></div>
   <p class="muted" id="ccttMarineStatus" role="status">Si el proveedor impide mostrar su sitio dentro de CCTT, utiliza el enlace superior.</p>
   <!-- NUEVO: alternativa y estados de carga del proveedor externo. --><div id="ccttMarineLoading" role="status" aria-live="polite">Solicitando vista marítima…</div><div id="ccttMarineFallback" hidden role="alert"><p>No se pudo confirmar la carga del mapa de MarineTraffic. Es posible que el proveedor impida su incrustación.</p><a class="btn primary" href="https://www.marinetraffic.com/en/ais/home/centerx:-104.294/centery:19.070/zoom:14" target="_blank" rel="noopener noreferrer">Abrir mapa en otra pestaña</a></div><label class="muted"><input id="ccttMarineAuto" type="checkbox"> Actualizar automáticamente cada 5 minutos</label>
-  <iframe id="ccttMarineFrame" title="MarineTraffic — Puerto de Manzanillo" src="https://www.marinetraffic.com/en/ais/embed/zoom:14/centery:19.070/centerx:-104.294/maptype:4/shownames:false/mmsi:0/shipid:0/fleet:/fleet_id:/vtypes:/showmenu:/remember:false" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+  <iframe credentialless id="ccttMarineFrame" title="MarineTraffic — Puerto de Manzanillo" src="https://www.marinetraffic.com/en/ais/embed/zoom:14/centery:19.070/centerx:-104.294/maptype:4/shownames:false/mmsi:0/shipid:0/fleet:/fleet_id:/vtypes:/showmenu:/remember:false" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
  </div>
 <!-- NUEVO: representación de tramos KML independiente del mapa MarineTraffic, que permanece intacto. -->
 <div class="card cctt-tramos-panel" id="ccttTramosPanel"><div class="row"><h2>Ocupación por tramo · Manzanillo</h2><span id="ccttTramosBadge" class="pill warn">Fuente AIS no configurada</span></div><p class="muted">Tramos 2–21 trazados aproximadamente en el KML adjunto. Sin un proveedor AIS estructurado no es posible comprobar si un muelle está libre u ocupado. Los datos del mapa de MarineTraffic no son accesibles desde este panel.</p><div class="row cctt-tramos-toolbar"><label><input type="checkbox" id="ccttTramosOccupied"> Mostrar solo tramos ocupados</label><label>Distancia máxima <input id="ccttTramosThreshold" type="number" min="5" max="500" step="5" value="60" aria-label="Umbral de distancia en metros"> m</label><label><input type="checkbox" id="ccttTramosCalibration"> Calibración de trazos</label><button type="button" class="btn" id="ccttTramosExport">Exportar CSV</button></div><p class="muted" id="ccttTramosUpdated" role="status" aria-live="polite">Última actualización AIS: no disponible</p><div id="ccttTramosMap" hidden aria-label="Mapa de calibración de los tramos"></div><div id="ccttTramosCards" class="cctt-tramos-grid" aria-label="Tramos de muelle"></div>
@@ -3089,7 +3089,7 @@ A continuación se anexa el estado de los cesionarios:</textarea></div><div clas
 </section>
 <section class="page" id="page-mensajes">
  <div class="section-title"><h2>Generador de textos</h2><!-- NUEVO --><span class="cctt-msg-product-tag">CCTT Sistema Central</span></div>
- <div class="grid g2"><div class="card"><h3><svg class="cctt-msg-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-6M17 3l4 4-9 9-4 1 1-4z"/></svg> Designar y registrar comunicado</h3><!-- NUEVO --><span class="cctt-msg-operative">ID Operativo: #CCTT-2026</span><div class="grid g2"><div class="field"><label>Entidad</label><input id="msgEntity" value="COPOMA"><div class="cctt-gt-chips"><button type="button" data-cctt-msg-entity="COPOMA">COPOMA</button><button type="button" data-cctt-msg-entity="CRT_CONTROL">CRT_CONTROL</button><button type="button" data-cctt-msg-entity="PORTUARIA">PORTUARIA</button></div></div><div class="field"><label>Fecha</label><div class="cctt-gt-date-row"><input id="msgDate" type="date"><button type="button" class="btn" id="ccttMsgToday"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18"/></svg>Fecha actual</button></div></div><div class="field"><label>Usuario</label><input id="msgUser"></div><div class="field"><label>Etiqueta</label><input id="msgTag" value="REPORTE_GENERAL"></div></div><div class="field" style="margin-top:10px"><label>Texto</label><textarea id="msgText" placeholder="Ingresar leyenda / comunicado"></textarea><span class="cctt-gt-count" id="ccttMsgCharCount">0 caracteres</span></div><!-- NUEVO: generación corta y larga con el mismo servicio IA utilizado por COPOMA. -->
+ <div class="grid g2"><div class="card"><h3><svg class="cctt-msg-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-6M17 3l4 4-9 9-4 1 1-4z"/></svg> Designar y registrar comunicado</h3><!-- NUEVO --><span class="cctt-msg-operative">ID Operativo: #CCTT-2026</span><div class="grid g2"><div class="field"><label>Entidad</label><input id="msgEntity" value="COPOMA"><div class="cctt-gt-chips"><button type="button" data-cctt-msg-entity="COPOMA">COPOMA</button><button type="button" data-cctt-msg-entity="CRT_CONTROL">CRT_CONTROL</button><button type="button" data-cctt-msg-entity="PORTUARIA">PORTUARIA</button></div></div><div class="field"><label>Fecha</label><div class="cctt-gt-date-row"><input id="msgDate" type="date" data-cctt-current-time-control="1"><button type="button" class="btn" id="ccttMsgToday"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18"/></svg>Fecha actual</button></div></div><div class="field"><label>Usuario</label><input id="msgUser"></div><div class="field"><label>Etiqueta</label><input id="msgTag" value="REPORTE_GENERAL"></div></div><div class="field" style="margin-top:10px"><label>Texto</label><textarea id="msgText" placeholder="Ingresar leyenda / comunicado"></textarea><span class="cctt-gt-count" id="ccttMsgCharCount">0 caracteres</span></div><!-- NUEVO: generación corta y larga con el mismo servicio IA utilizado por COPOMA. -->
 <div class="cctt-msg-versions" id="ccttMsgVersions">
  <div class="row"><button type="button" class="btn primary cctt-gt-generate" id="ccttMsgGenerate">Generar versión corta y larga (CCTT)</button><span id="ccttMsgAIStatus" class="muted" role="status" aria-live="polite"></span></div>
  <div class="field"><label for="ccttMsgShort">Versión corta</label><span class="cctt-gt-count" id="ccttMsgShortWords">0 palabras</span><textarea id="ccttMsgShort" readonly aria-label="Versión corta de comunicado"></textarea><button type="button" class="btn" id="ccttMsgCopyShort">Copiar versión corta</button></div>
@@ -4599,7 +4599,7 @@ function ccttCompletePhoto(){window.__ccttPhotoPending=false;const av=document.g
 function renderProfile(){let p=state.profile||baseState.profile;for(const [id,v] of [['profName',p.name],['profRole',p.role],['profEntity',p.entity]])document.getElementById(id).value=v||'';document.getElementById('miniName').textContent=p.name||'Operador CCTT';document.getElementById('miniRole').textContent=p.role||'Control operativo';let av=document.getElementById('miniAvatar');/* MODIFICADO: no sustituir una foto válida por el avatar temporal. */let photo=p.photo||(window.__ccttPhotoPending?window.__ccttPhotoCached:'');if(p.photo&&window.__ccttPhotoUser){window.__ccttPhotoCached=p.photo;try{sessionStorage.setItem('cctt_profile_photo_'+window.__ccttPhotoUser,p.photo)}catch(_e){}}if(!window.__ccttPhotoPending&&window.__ccttPhotoUser&&!p.photo){window.__ccttPhotoCached='';try{sessionStorage.removeItem('cctt_profile_photo_'+window.__ccttPhotoUser)}catch(_e){}}if(photo){const img=av.querySelector('img');if(!img||img.getAttribute('src')!==photo){av.replaceChildren();const next=document.createElement('img');next.src=photo;next.alt='Fotografía de perfil';next.onload=()=>{if(window.__ccttPhotoCached===photo)delete av.dataset.ccttPhotoPending};av.appendChild(next)}if(!window.__ccttPhotoPending)delete av.dataset.ccttPhotoPending;}else if(window.__ccttPhotoPending){av.dataset.ccttPhotoPending='true';av.replaceChildren()}else{delete av.dataset.ccttPhotoPending;av.textContent=esc((p.name||'CC').split(/\s+/).map(x=>x[0]).join('').slice(0,2).toUpperCase())}let pp=document.getElementById('profilePreview');pp.src=p.photo||'data:image/svg+xml;charset=utf8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100"><rect width="100" height="100" rx="50" fill="#dce8f5"/><text x="50" y="58" text-anchor="middle" font-size="28">CCTT</text></svg>');let lp=document.getElementById('logoPreview');lp.src=window.CCTT_SHARED_LOGO||'data:image/svg+xml;charset=utf8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120"><rect width="120" height="120" rx="16" fill="#10233f"/><text x="60" y="70" fill="white" text-anchor="middle" font-size="26" font-family="Arial" font-weight="700">CCTT</text></svg>');let sl=document.getElementById('sideLogo');sl.innerHTML=window.CCTT_SHARED_LOGO?`<img src="${window.CCTT_SHARED_LOGO}" alt="Logo CCTT">`:'<span data-brand-icon="traffic"></span>';decorateNavIcons()}
 function readImg(input,cb){let f=input.files[0];if(!f)return;let r=new FileReader();r.onload=()=>cb(r.result);r.readAsDataURL(f)}
 function renderHome(){const pisTotal=Object.values(state.pis).reduce((a,b)=>a+b.length,0);const cmp=state.cmp?.length||0;const msgs=state.messages?.length||0;document.getElementById('homeKpis').innerHTML=kpi('Registros PIS',pisTotal)+kpi('Accidentes',state.accidents?.length||0)+kpi('Citas procesadas',cmp)+kpi('Comunicados',msgs+(state.pdfHistory?.length||0));const mods=[/* NUEVO: tarjeta del Recordatorio de cumpleaños. */['recordatorioCumpleanos','Recordatorio de cumpleaños','Calendario mensual y anual con cumpleaños y edades calculadas.'],/* NUEVO: tarjeta de Ruleta de decisiones. */['ruletaDecisiones','Ruleta de decisiones','Sorteo aleatorio de nombres, números y opciones mediante ruleta animada.'],/* NUEVO: tarjeta exclusiva del Simulador de tránsito. */['simuladorTransito','Simulador de tránsito','Movimientos ilustrativos de peatones, ligeros y pesados sobre croquis y mapas.'],/* NUEVO: tarjeta de Verificación de citas. */['verificacionCitas','Verificación de citas','Lectura DEC, revisión visual y consulta del sitio PIS.'],/* NUEVO: tarjeta Conteos */['conteos','Conteos','Captura diaria, gráficas, cierres de carriles y consolidado histórico.'],['bibliotecaOperativa','Biblioteca operativa','Catálogos institucionales, claves y referencias operativas.'],['mapaUbicaciones','Mapa de ubicaciones','Consulta de trazos, polígonos, puntos y grupos geográficos.'],/* NUEVO: tarjeta de croquis. */['mapasCroquis','Mapas y croquis','Editor profesional de rutas, flechas, símbolos, polígonos y leyendas.'],/* NUEVO: tarjeta de acceso marítimo. */['buquesManzanillo','Buques activos · Manzanillo','Visualizar el mapa AIS del puerto de Manzanillo en MarineTraffic.'],/* NUEVO: tarjeta climatológica */['climaManzanillo','Clima y alertas · Manzanillo','Avisos oficiales y pronóstico meteorológico para Manzanillo.'],['pis','Bitácoras PIS','Carga DEI/DEV/DEC/DEO/DEA/DEP, consolidación y exportación.'],['accidentes','Accidentes CCTT','Registro con ID y turno automáticos; estadísticas mensual/anual.'],['comparador','Comparación terminales','Procesamiento de consultas Impo/Expo y estadísticas diaria/horaria.'],['reporte','Generador de estatus terminales','Estatus operativo por terminal y zona, con leyenda y reporte imprimible/PDF.'],['balance','Balance de citas','Comparación antes/después del incremento por terminal y día.'],/* NUEVO */['cumplimientoCitas','Cumplimiento de citas','Programación semanal y seguimiento horario por terminal.'],['comunicadosPdf','Registro comunicados','Registro de PDF o múltiples imágenes y generación de PDF.'],['mensajes','Generador de textos','Guardar, buscar por palabra/ID/etiqueta y deshacer.'],/* MODIFICADO: tarjeta Expedientes retirada. *//* NUEVO: tarjeta del diccionario */['diccionarioProcesos','Diccionario de procesos','Folios operativos y procedimientos autorizados paso a paso.'],['consignas','Consignas','Seguimiento de consignas relacionadas y vencimientos.'],['turnos','Turnos','Calendario de grupos A–D con exportación anual.'],['controlCitas','Control citas portuarias','Resumen, No Show, cumplidas/no cumplidas y tipo de operación.'],['inc35macro','Generador de incidentes','Replica la hoja MACRO: plantillas, normalización de datos y salida lista para comunicación.'],['inc35copoma','Generador de Comunicados','Editor de comunicados con fecha/hora y formato institucional.'],['inc35vial','Reporte de vialidades','Estatus de vialidades internas/externas y texto listo para WhatsApp.'],/* NUEVO: tarjeta de módulo */['editorImagenes','Editor de imágenes','Anota fotografías con rutas, flechas, rótulos y etiquetas; exporta PNG, JPEG, WebP y PDF.'],/* NUEVO: tarjeta de módulo */['sobrevueloDron','Sobrevuelo de dron','Captura y copia de información de sobrevuelos.'],/* NUEVO: tarjeta Atención por ambulancia */['atencionAmbulancia','Atención por ambulancia','Reporte para solicitar atención médica y copiar a WhatsApp.'],['inc35bolet','Boletinados','Registro de conductas e incidencias con formato automático.'],['inc35redes','Reporte de redes sociales','Composición de imágenes, logo, texto y exportación PNG.'],['inc35pisrep','PIS-REP','Catálogo de códigos, prioridad, tiempo de respuesta e historial.']];document.getElementById('moduleCards').innerHTML=mods.map(([id,t,d])=>`<!-- MODIFICADO: tarjeta identificable para aplicar permisos. --><div class="card" data-page="${id}"><h3>${t}</h3><p class="muted">${d}</p><!-- MODIFICADO: el acceso conserva su chevrón y no repite el documento genérico. --><button class="btn" data-iconized="1" onclick="go('${id}')">Abrir módulo</button></div>`).join('');window.ccttCompleteAdminCatalog?.();if(window.ccttRenderIconHome)window.ccttRenderIconHome()}
-/* MODIFICADO: acceso a páginas limitado al rol verificado. */function go(id){if(id==='controlTerminales'&&window.ccttCanAccess?.(id)&&window.ccttCanAccess?.('conteos')){go('conteos');document.getElementById('ccttCountsTerminals')?.click();return;}if(window.ccttCanAccess&&!window.ccttCanAccess(id))return;if(document.documentElement.classList.contains('cctt-cloud-home')){/* NUEVO 2026-12-04 (r14): Administrar accesos y Sesiones y seguridad ya no están bloqueados en modo Cloudflare: sus acciones viven en el Worker cctt-admin y los permisos se honran desde /mi-cuenta en hasAccess. */if(!document.getElementById('page-'+id)){ccttSiteNotice('La pantalla de este módulo todavía no está disponible.');return;}}document.querySelectorAll('.page.active').forEach(x=>{x.classList.remove('active');if(x.id==='page-adminUsuarios')x.style.removeProperty('display')});document.getElementById('page-'+id).classList.add('active');/* NUEVO: recordar únicamente la navegación de la cuenta verificada. */if(window.ccttCurrentNavUser){try{sessionStorage.setItem('cctt_last_page_'+window.ccttCurrentNavUser,id)}catch(_e){}}document.querySelectorAll('.navbtn').forEach(x=>x.classList.toggle('active',x.dataset.page===id));const n=document.querySelector(`.navbtn[data-page="${id}"] .lbl`)?.textContent||'Centro de Control de Tráfico Terrestre';document.getElementById('pageTitle').textContent=n;/* MODIFICADO: la verificación DEC se abre en la cabecera, sin conservar desplazamiento anterior. */window.scrollTo({top:0,behavior:id==='verificacionCitas'?'instant':'smooth'});/* MODIFICADO: mantener la navegación del submódulo de seguridad dentro de Administrar accesos. */window.ccttAccessLayout?.route(id);renderModule(id)}
+/* MODIFICADO: acceso a páginas limitado al rol verificado. */function go(id){const route=id;if(window.ccttCanAccess&&!window.ccttCanAccess(id))return;if(route==='controlTerminales')id='conteos';if(document.documentElement.classList.contains('cctt-cloud-home')){/* NUEVO 2026-12-04 (r14): Administrar accesos y Sesiones y seguridad ya no están bloqueados en modo Cloudflare: sus acciones viven en el Worker cctt-admin y los permisos se honran desde /mi-cuenta en hasAccess. */if(!document.getElementById('page-'+id)){ccttSiteNotice('La pantalla de este módulo todavía no está disponible.');return;}}document.querySelectorAll('.page.active').forEach(x=>{x.classList.remove('active');if(x.id==='page-adminUsuarios')x.style.removeProperty('display')});document.getElementById('page-'+id).classList.add('active');/* NUEVO: recordar únicamente la navegación de la cuenta verificada. */if(window.ccttCurrentNavUser){try{sessionStorage.setItem('cctt_last_page_'+window.ccttCurrentNavUser,route)}catch(_e){}}document.querySelectorAll('.navbtn').forEach(x=>x.classList.toggle('active',x.dataset.page===route));const n=document.querySelector(`.navbtn[data-page="${route}"] .lbl`)?.textContent||'Centro de Control de Tráfico Terrestre';document.getElementById('pageTitle').textContent=n;/* MODIFICADO: la verificación DEC se abre en la cabecera, sin conservar desplazamiento anterior. */window.scrollTo({top:0,behavior:id==='verificacionCitas'?'instant':'smooth'});/* MODIFICADO: mantener la navegación del submódulo de seguridad dentro de Administrar accesos. */window.ccttAccessLayout?.route(id);renderModule(id);if(id==="conteos")window.ccttOpenCounts?.(route)}
 function renderModule(id){
  const update={inicio:renderHome,perfil:renderProfile,pis:renderPIS,accidentes:renderAcc,comparador:renderCmp,reporte:()=>{ensureReport();renderReport()},balance:renderBal,comunicadosPdf:renderPdfHist,mensajes:renderMsgs,controlCitas:renderControl};
  if(update[id])update[id]();
@@ -6892,9 +6892,60 @@ window.addEventListener('DOMContentLoaded',()=>{initGlobalEnhancements();ccttEna
     status.textContent=message;
     submit.disabled=false;
   }
-  let client, timer;
+  function watchInactivity(subject, freshLogin, onExpire) {
+    const limit = 180 * 60 * 1000;
+    const key = 'cctt:cloud-last-activity:' + subject;
+    const listeners = new AbortController();
+    let timer, stopped = false, saved = 0;
+    function read() {
+      try {
+        const stamp = Number(localStorage.getItem(key));
+        return stamp > 0 && stamp <= Date.now() ? stamp : 0;
+      } catch { return 0; }
+    }
+    let last = freshLogin ? Date.now() : read() || Date.now();
+    function persist() {
+      saved = last;
+      try { localStorage.setItem(key, String(last)); } catch {}
+    }
+    function stop() {
+      stopped = true;
+      clearTimeout(timer);
+      listeners.abort();
+    }
+    function check() {
+      if (stopped) return false;
+      last = Math.max(last, read());
+      const remaining = last + limit - Date.now();
+      clearTimeout(timer);
+      if (remaining <= 0) {
+        stop();
+        onExpire();
+        return false;
+      }
+      timer = setTimeout(check, remaining);
+      return true;
+    }
+    function activity(event) {
+      if (!event.isTrusted || stopped) return;
+      if (Date.now() - last >= limit && !check()) return;
+      last = Date.now();
+      if (last - saved >= 1000) persist();
+    }
+    if (freshLogin || !read()) persist();
+    if (!check()) return null;
+    const options = {capture:true, passive:true, signal:listeners.signal};
+    for (const type of ['pointerdown','pointermove','keydown','input','change','wheel','scroll','touchstart','touchmove']) {
+      window.addEventListener(type, activity, options);
+    }
+    window.addEventListener('pagehide', () => { if(last > read()) persist(); }, options);
+    window.addEventListener('pageshow', check, options);
+    document.addEventListener('visibilitychange', check, options);
+    return stop;
+  }
+  let client, stopIdle;
   const closeSession = async () => {
-    clearTimeout(timer);
+    stopIdle?.();
     document.documentElement.classList.remove('cctt-access-ready');
     window.dispatchEvent(new Event('cctt:logout'));
     /* NUEVO 2026-12-04 (r12): el acceso al token Auth0 no sobrevive al cierre de sesión. */
@@ -6950,11 +7001,15 @@ window.addEventListener('DOMContentLoaded',()=>{initGlobalEnhancements();ccttEna
       const user = await client.getUser();
       if (!user?.sub) throw Error('No se pudo identificar la cuenta.');
       if (document.readyState==='loading') await new Promise(resolve=>document.addEventListener('DOMContentLoaded',resolve,{once:true}));
+      if (!data.modulos.includes('adminUsuarios')) {
+        stopIdle = watchInactivity(user.sub, params.has('code') && params.has('state'), closeSession);
+        if (!stopIdle) return;
+      }
       window.dispatchEvent(new CustomEvent('cctt:cloud-account',{detail:{modules:data.modulos,startAtHome:fromRecovery,subject:user.sub,email:user.email||''}}));
       if (!document.documentElement.classList.contains('cctt-access-ready')) throw Error('No se pudo abrir Inicio.');
       document.getElementById('ccttLoginGate')?.classList.remove('cctt-cloud-checking');
       status.textContent='';
-      timer = setTimeout(closeSession,180*60000);
+
     } else {
       if(sessionStorage.getItem('cctt-signed-out')){
         sessionStorage.removeItem('cctt-signed-out');retry('Sesión cerrada.');
@@ -7744,7 +7799,7 @@ function getDialog(){let overlay=document.getElementById('ccttCatalogOverlay');i
 function addCatalog(key,value){const v=String(value||'').trim();if(!v)return;const map=catalogs();const list=map[key]||[];if(!list.some(x=>x.toLocaleLowerCase('es-MX')===v.toLocaleLowerCase('es-MX'))){map[key]=[...list,v];save()}refreshCatalogs()}
 function renderDialog(){const box=getDialog().querySelector('#ccttCatList');const list=catalogs()[selectedCatalog]||[];box.innerHTML=list.length?list.map((v,i)=>'<div class="cctt-catalog-entry"><span>'+escTxt(v)+'</span><button class="btn bad" type="button" data-idx="'+i+'">Eliminar</button></div>').join(''):'<p class="muted">Aún no hay sugerencias. Guarda la primera cuando la necesites.</p>';box.querySelectorAll('[data-idx]').forEach(b=>b.onclick=()=>{catalogs()[selectedCatalog].splice(Number(b.dataset.idx),1);save();refreshCatalogs();renderDialog()})}
 function refreshCatalogs(){document.querySelectorAll('[data-cctt-cat]').forEach(el=>{const key=el.dataset.ccttCat,dl=document.getElementById('cctt-list-'+key);if(dl)dl.innerHTML=(catalogs()[key]||[]).map(v=>'<option value="'+escTxt(v)+'"></option>').join('')})}
-function initCatalogFields(){if(!document.getElementById('ccttCatalogOverlay'))getDialog();document.querySelectorAll('.page .field').forEach(f=>{const label=f.querySelector('label'),el=f.querySelector('input');if(!label||!el||el.dataset.ccttCat||!['text','search'].includes(el.type))return;const txt=label.textContent.trim();/* MODIFICADO: vialidades conserva sus propios controles de sugerencias. */if(!catalogLabels.test(txt)||exclude.test(txt)||el.closest('#page-adminUsuarios')||el.closest('#vialFields')||f.querySelector('.location-tools,[data-vial-save],[data-vial-manage]'))return;const key=catalogKey(txt);el.dataset.ccttCat=key;el.autocomplete='off';el.removeAttribute('list');let dl=document.getElementById('cctt-list-'+key);if(!dl){dl=document.createElement('datalist');dl.id='cctt-list-'+key;document.body.append(dl)}el.setAttribute('list',dl.id);const actions=document.createElement('div');actions.className='cctt-catalog-actions';actions.innerHTML='<button type="button" class="mini-btn">+ Guardar sugerencia</button><button type="button" class="mini-btn">Administrar sugerencias</button>';f.append(actions);actions.children[0].onclick=()=>{if(!el.value.trim())return ccttSiteNotice('Escribe primero el dato que deseas guardar.');addCatalog(key,el.value)};actions.children[1].onclick=()=>{selectedCatalog=key;selectedInput=el;const dialog=getDialog();dialog.querySelector('#ccttCatTitle').textContent='Sugerencias: '+txt;renderDialog();dialog.classList.add('open')};});refreshCatalogs()}
+function initCatalogFields(){if(!document.getElementById('ccttCatalogOverlay'))getDialog();document.querySelectorAll('.page .field').forEach(f=>{const label=f.querySelector('label'),el=f.querySelector('input');if(!label||!el||el.dataset.ccttCat||!['text','search'].includes(el.type))return;const txt=label.textContent.trim();/* MODIFICADO: vialidades conserva sus propios controles de sugerencias. */if(!catalogLabels.test(txt)||exclude.test(txt)||el.closest('#page-adminUsuarios')||el.closest('#vialFields')||f.querySelector('.location-tools,[data-vial-save],[data-vial-manage]'))return;const key=catalogKey(txt);el.dataset.ccttCat=key;el.autocomplete='off';el.removeAttribute('list');let dl=document.getElementById('cctt-list-'+key);if(!dl){dl=document.createElement('datalist');dl.id='cctt-list-'+key;document.body.append(dl)}el.setAttribute('list',dl.id);const actions=document.createElement('div');actions.className='cctt-catalog-actions';actions.innerHTML='<button type="button" class="mini-btn">+ Guardar sugerencia</button><button type="button" class="mini-btn">Administrar sugerencias</button>';if(el.closest('#page-mensajes')){actions.children[0].innerHTML='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg> Guardar sugerencia';actions.children[1].innerHTML='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18M8 3v6M16 9v6M10 15v6"/></svg> Administrar sugerencias';}f.append(actions);actions.children[0].onclick=()=>{if(!el.value.trim())return ccttSiteNotice('Escribe primero el dato que deseas guardar.');addCatalog(key,el.value)};actions.children[1].onclick=()=>{selectedCatalog=key;selectedInput=el;const dialog=getDialog();dialog.querySelector('#ccttCatTitle').textContent='Sugerencias: '+txt;renderDialog();dialog.classList.add('open')};});refreshCatalogs()}
 // Un formato oficial no se anuncia mediante tarjeta de descarga; se usa directamente.
 /* NUEVO: preparación oficial por módulo; caché solo en memoria de la sesión. */
 let officialEpoch=0,officialUser=null,officialList=null,officialListAt=0,officialListFlight=null;
@@ -10582,7 +10637,7 @@ async function ccttRefreshSharedCounts(module,force=false){
   revisions[module]=nextRevs;cacheSnapshot(module,next,nextRevs);
   const boot=btoa(unescape(encodeURIComponent(JSON.stringify(next))));
   item.frame.srcdoc=rawSource(item.source).replace('__BOOTSTRAP__',boot);
-  item.frame.style.display='block';setTheme(module);
+  item.frame.style.display=active===module?'block':'none';setTheme(module);
   show(pending.length?'Configuración de Supabase mostrada. Borrador local en conflicto conservado.':'Configuración y jornadas compartidas actualizadas.');return true
  }catch(err){show('No se pudo actualizar la vista compartida; se conserva la información actual.');console.warn('Actualización de Conteos:',err);return false}
 }
@@ -10655,7 +10710,7 @@ for(const draft of pendingFor(module)){
  init[draft.key]=draft.value;
 }
 const boot=btoa(unescape(encodeURIComponent(JSON.stringify(init))));const original=rawSource(item.source);
-item.frame.srcdoc=original.replace('__BOOTSTRAP__',boot);item.frame.style.display='block';loaded[module]=true;
+item.frame.srcdoc=original.replace('__BOOTSTRAP__',boot);item.frame.style.display=active===module?'block':'none';loaded[module]=true;
 /* NUEVO: permisos del usuario autenticado, no del perfil editable. */
 item.frame.addEventListener('load',async()=>{try{/* NUEVO 2026-12-05 (r23): en modo Cloudflare el rol no se lee de sb.auth (inexistente): canEdit viene de la respuesta counts/list del Worker (rol admin/creador en D1, ver r23-contratos.md). */let canEdit=false;if(isCloudCounts()){canEdit=!!cloudCanEditByModule[module]}else{const {data,error}=await sb.auth.getUser();if(error)throw error;const role=String(data?.user?.app_metadata?.role||'').toLowerCase();canEdit=role==='admin'||role==='creator'||role==='creador'}item.frame.contentWindow?.postMessage({scope:'cctt-counts-auth-role',module,canEdit},location.origin)}catch(e){console.warn('No se validó el rol para editar umbrales',e)}},{once:true});show(offline?'Modo sin conexión: utiliza la última jornada disponible; los cambios se enviarán al recuperar internet.':pendingFor(module).length?'Cambios locales pendientes de sincronización.':'Información de la jornada disponible.');void syncPending(module);
 }catch(e){item.frame.style.display='none';show('No se pudo cargar la información: '+(e?.message||'error')+'. Comprueba que ejecutaste el SQL y los permisos.');console.error('Conteos:',e)}}
@@ -10686,7 +10741,8 @@ syncButton.addEventListener('click',async()=>{
   if(ok)show('Sincronización manual completada desde Supabase. La configuración compartida se ha vuelto a cargar.');
  }finally{syncButton.disabled=false}
 });
-for(const [id,item]of Object.entries(definitions))item.button.addEventListener('click',()=>open(id));
+window.ccttOpenCounts=id=>{if(definitions[id]&&window.ccttCanAccess?.(id))return open(id)};
+for(const [id,item]of Object.entries(definitions))item.button.addEventListener('click',()=>go(id));
 /* MODIFICADO: descargas desde el documento principal y escritura local antes de guardar en red. */
 window.addEventListener('message',event=>{if(event.origin!==location.origin)return;const msg=event.data;if(!msg||msg.scope!=='cctt-counts-state')return;
 const module=msg.module,item=definitions[module];if(!item||event.source!==item.frame.contentWindow||!loaded[module])return;
@@ -14934,7 +14990,7 @@ html[data-cctt-scheme=dark] #page-traficoTerrestre{--tr-float-bg:color-mix(in sr
  <section class="tr-google-embed" aria-labelledby="trGoogleTitle">
   <div class="tr-google-heading"><h3 id="trGoogleTitle">Google Maps · Manzanillo</h3><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Manzanillo%2C%20Colima" target="_blank" rel="noopener noreferrer" data-iconized="1" data-cctt-icon-fixed="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3h7v7m0-7L10 14M10 4H4v16h16v-6"/></svg><span>Abrir Google Maps</span></a></div>
   <p class="tr-help" id="trGoogleHelp">Consulta complementaria. Si el mapa no muestra colores de tráfico, abre Google Maps y activa Capas → Tráfico. La ausencia de colores no confirma circulación fluida.</p>
-  <iframe id="trGoogleMap" title="Google Maps de Manzanillo, Colima" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d30165.05564323889!2d-104.30303953766622!3d19.07991283323929!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8424d43417bb3e19%3A0xddb3e9aae7750d4b!2sManzanillo%2C%20Col.!5e0!3m2!1ses-419!2smx!4v1795030918095!5m2!1ses-419!2smx" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" aria-describedby="trGoogleHelp"></iframe>
+  <iframe credentialless id="trGoogleMap" title="Google Maps de Manzanillo, Colima" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d30165.05564323889!2d-104.30303953766622!3d19.07991283323929!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8424d43417bb3e19%3A0xddb3e9aae7750d4b!2sManzanillo%2C%20Col.!5e0!3m2!1ses-419!2smx!4v1795030918095!5m2!1ses-419!2smx" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" aria-describedby="trGoogleHelp"></iframe>
  </section>
  <!-- MODIFICADO: el acceso se asigna desde Administrar accesos. -->
  `;
@@ -16192,7 +16248,7 @@ page.innerHTML=`
   <!-- NUEVO: barra flotante de búsqueda, capa y acciones sobre el mapa. -->
   <div class="ds-floatbar" role="group" aria-label="Buscar y acciones del mapa">
    <label class="ds-search-field" for="dsSearch"><span class="ds-sr">Buscar sitio, área o piso</span>${icon('search')}<input id="dsSearch" type="search" placeholder="Buscar sitio, piso o área…"></label>
-   <label class="ds-layer-field" for="dsBase"><span class="ds-sr">Capa del mapa</span><select id="dsBase"><option value="auto">CARTO automático según tema</option><option value="voyager">CARTO Voyager</option><option value="light_all">CARTO Positron</option><option value="dark_all">CARTO Dark Matter</option><option value="osm">OpenStreetMap</option><option value="satellite">Satélite Esri</option></select></label>
+   <label class="ds-layer-field" for="dsBase"><span class="ds-sr">Capa del mapa</span><select id="dsBase"><option value="auto">Mapa automático</option><option value="voyager">CARTO Voyager</option><option value="light_all">CARTO Positron</option><option value="dark_all">CARTO Dark Matter</option><option value="osm">OpenStreetMap</option><option value="satellite">Satélite Esri</option></select></label>
    <div class="ds-actions">${btn('dsRefresh','Actualizar sitios','refresh')}${btn('dsFit','Ver todos los sitios','focus')}${btn('dsNew','Nuevo sitio / colocar pin','pin')}</div>
   </div>
   <section id="dsSelectedCard" class="ds-selected-card" aria-label="Ficha del sitio seleccionado" hidden></section>
@@ -16204,8 +16260,15 @@ document.querySelector('.content')?.append(page);
 const nav=el('button');nav.type='button';nav.className='navbtn';nav.dataset.page=ID;nav.dataset.ccttIconFixed='true';nav.innerHTML='<span class="ico">'+icon('nav')+'</span><span class="lbl">'+title+'</span>';nav.hidden=true;document.querySelector('.sidebar')?.append(nav);
 const status=t=>$('dsStatus').textContent=t;
 async function api(task,data={},administrative=false){
- if(!sb())throw Error('Servicio no disponible.');
  if(administrative)return window.ccttDirectoryAdminInvoke('directory-'+task,data);
+ if(document.documentElement.classList.contains('cctt-cloud-home')){
+   const token=await window.ccttCloudGetToken();
+   const response=await fetch('https://cctt-admin.bryanwebhub.workers.dev/',{method:'POST',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify({...data,action:'directory-'+task})});
+   const result=await response.json().catch(()=>null);
+   if(!response.ok||!result||result.error||result.ok===false)throw Error(result?.error||'Directorio no disponible en el servidor (HTTP '+response.status+').');
+   return result;
+ }
+ if(!sb())throw Error('Servicio no disponible.');
  const r=await sb().functions.invoke('cctt-admin',{body:{action:'directory-'+task,...data}});
  if(r.error){let d;try{d=await r.error.context?.json()}catch{}throw Error(d?.error||r.error.message);}
  if(r.data?.error)throw Error(r.data.error);return r.data;
@@ -16302,9 +16365,12 @@ async function remove(s){if(busy||!rights.delete||!confirm('¿Eliminar el sitio 
 async function setBase(){
  if(!map||!allowed())return;const ticket=++baseEpoch;let url,attribution;const choice=$('dsBase').value;
  try{
-  if(choice==='osm'){url='https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png';attribution='© OpenStreetMap contributors';}
+  if(choice==='osm'||(choice==='auto'&&document.documentElement.classList.contains('cctt-cloud-home'))){url='https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png';attribution='© OpenStreetMap contributors';}
   else if(choice==='satellite'){url='https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}';attribution='Tiles © Esri, Maxar, Earthstar Geographics and contributors';}
-  else{const style=choice==='auto'?(document.documentElement.dataset.ccttScheme==='dark'?'dark_all':'voyager'):choice;const r=await sb().functions.invoke('cctt-carto-tiles',{body:{action:'config'}});if(r.error||r.data?.error)throw Error(r.data?.error||r.error.message);const path=r.data?.styles?.[style]?style+'/{z}/{x}/{y}.png':r.data?.ready?'{z}/{x}/{y}.png':null;if(!path)throw Error('CARTO no está configurado. Selecciona otra capa o consulta al administrador.');url=sb().supabaseUrl.replace(/\/$/,'')+'/functions/v1/cctt-carto-tiles/tiles/'+path;attribution='© OpenStreetMap contributors · © CARTO';}
+  else if(document.documentElement.classList.contains('cctt-cloud-home')&&['voyager','light_all','dark_all'].includes(choice)){
+    const layer=choice==='voyager'?'rastertiles/voyager':choice;
+    url='https://{s}.basemaps.cartocdn.com/'+layer+'/{z}/{x}/{y}.png';attribution='© OpenStreetMap contributors · © CARTO';
+  }else{const style=choice==='auto'?(document.documentElement.dataset.ccttScheme==='dark'?'dark_all':'voyager'):choice;const r=await sb().functions.invoke('cctt-carto-tiles',{body:{action:'config'}});if(r.error||r.data?.error)throw Error(r.data?.error||r.error.message);const path=r.data?.styles?.[style]?style+'/{z}/{x}/{y}.png':r.data?.ready?'{z}/{x}/{y}.png':null;if(!path)throw Error('CARTO no está configurado. Selecciona otra capa o consulta al administrador.');url=sb().supabaseUrl.replace(/\/$/,'')+'/functions/v1/cctt-carto-tiles/tiles/'+path;attribution='© OpenStreetMap contributors · © CARTO';}
   if(ticket!==baseEpoch||!map)return;const next=L.tileLayer(url,{maxZoom:19,attribution,keepBuffer:1,updateWhenIdle:true});next.on('tileerror',()=>{if(base!==next)return;$('dsMapStatus').textContent='No se pudieron cargar algunos mosaicos. Comprueba la conexión o selecciona otra capa.';/* NUEVO: reintento acotado de los mosaicos fallidos. */if(!dsBaseRetry){dsBaseRetry=setTimeout(()=>{dsBaseRetry=null;if(base===next&&!document.hidden)next.redraw();},1500);}});if(base)map.removeLayer(base);base=next;next.addTo(map);$('dsMapStatus').textContent='Capa: '+$('dsBase').selectedOptions[0].textContent;
  }catch(e){if(ticket===baseEpoch)$('dsMapStatus').textContent=e.message;}
 }
@@ -19739,4 +19805,9 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
 #page-inicio #moduleCards button.card{text-align:left}
 #page-inicio #moduleCards button.card>svg{width:28px!important;height:28px!important}
 </style>
-</body></html>
+<style>
+#page-mensajes .grid>*{min-width:0}
+#page-mensajes .cctt-gt-date-row,#page-mensajes .cctt-catalog-actions{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+#page-mensajes #msgDate{flex:1 1 9rem;min-width:min(9rem,100%);max-width:100%;box-sizing:border-box}
+#page-mensajes .mini-btn{display:inline-flex;align-items:center;gap:.4rem;max-width:100%;white-space:normal}
+</style></body></html>
