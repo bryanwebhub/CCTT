@@ -2922,7 +2922,7 @@ SOFTWARE. */
 <!-- NUEVO: acceso exclusivo al editor cartográfico. -->
 <button class="navbtn" data-page="mapasCroquis"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19 8 5l5 5 7-7 1 16-8 2-5-4-5 2Z"/><path d="m9 13 4-3 2 4-3 4"/></svg></span><span class="lbl">Mapas y croquis</span></button>
 <!-- NUEVO: permiso y navegación del módulo Conteos. -->
-<button class="navbtn" data-page="matrizEspacios"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16M15 10v10"/></svg></span><span class="lbl">Matriz de espacios por cesionario</span></button><button class="navbtn" data-page="conteos"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 9v12M15 9v12"/></svg></span><span class="lbl">Conteos</span></button>
+<button class="navbtn" data-page="permisosMatriz" hidden style="display:none"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16M15 10v10"/></svg></span><span class="lbl">Administrar accesos</span></button><button class="navbtn" data-page="matrizEspacios"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16M15 10v10"/></svg></span><span class="lbl">Matriz de espacios por cesionario</span></button><button class="navbtn" data-page="conteos"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 9v12M15 9v12"/></svg></span><span class="lbl">Conteos</span></button>
 <!-- NUEVO: navegación independiente del conversor de documentos. -->
 <button class="navbtn" data-page="documentacion"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="13" height="18" rx="2"/><path d="M8 8h5m-5 4h5m3 2 4 3-4 3m4-3h-8"/></svg></span><span class="lbl">Documentación</span></button>
 </aside>
@@ -2931,6 +2931,7 @@ SOFTWARE. */
 <div class="content">
 
 <!-- NUEVO: módulo Conteos integrado; herramienta original aislada y navegación propia superior. -->
+<section class="page" id="page-permisosMatriz"><h2>Administrar accesos</h2><div class="card"><h3>Usuarios y permisos</h3><form id="matrixManagerUnlock"><label>Contraseña administrativa adicional <input type="password" autocomplete="off" required></label> <button class="btn">Desbloquear</button></form><div id="matrixManagerUsers" hidden><label>Usuario configurado <select></select></label><label><input type="checkbox"> Matriz de espacios por cesionario</label><div class="row"><button class="btn primary" type="button">Guardar permisos</button><button class="btn" type="button">Bloquear</button></div></div><p role="status"></p></div></section>
 <section class="page" id="page-matrizEspacios"><div class="card"><h2>Matriz de espacios por cesionario</h2>
 <div class="row"><label>Cesionario en PIS <input id="mxTerminal" list="mxTerms" placeholder="Selecciona o escribe el nombre"><datalist id="mxTerms"><option>SSA</option><option>TIMSA</option><option>OCUPA</option><option>MULTIMODAL</option><option>FRIMAN</option><option>CONTECON</option><option>HAZESA</option><option>CEMEX</option></datalist></label>
 <label>Zona <select id="mxZone"><option value="sur">Sur</option><option value="norte">Norte</option></select></label><label>Documento <input id="mxFile" type="file" accept=".xls,.xlsx,.pdf,image/*"></label><select aria-label="Hoja o página" id="mxSheet" hidden></select></div>
@@ -2938,8 +2939,8 @@ SOFTWARE. */
 <div class="row"><button class="btn" id="mxRow">Añadir fila</button><button class="btn" id="mxCol">Añadir columna</button><button class="btn" id="mxDelRow">Quitar fila</button><button class="btn" id="mxDelCol">Quitar columna</button></div>
 <div class="mx-scroll"><table id="mxGrid" aria-label="Matriz editable de espacios"></table></div>
 <div class="row"><button class="btn" id="mxValidate">Validar matriz</button><button class="btn primary" id="mxSend" disabled>Enviar a la extensión</button></div><details><summary>Original y totales del documento</summary><img hidden id="mxOriginal" alt="Matriz original" style="max-width:100%"><label>14 totales de lunes a domingo, IMPO y EXPO, separados por espacios <input id="mxTotals" style="width:100%"></label></details><pre id="mxSummary"></pre><p id="mxStatus" role="status"></p>
-<details id="mxAdmin" hidden><summary>Asignar acceso al módulo</summary><label>UUID de la cuenta <input id="mxUser"></label><label>Contraseña administrativa <input id="mxPass" type="password" autocomplete="off"></label><select id="mxRight"><option value="yes">Habilitar</option><option value="no">Revocar</option></select><button class="btn" id="mxGrant">Guardar permiso</button></details></div></section>
-<style>#page-matrizEspacios .mx-scroll{overflow:auto;max-height:55vh;margin:12px 0}#mxGrid{border-collapse:separate;border-spacing:0;width:max-content}#mxGrid td{min-width:85px;height:30px;border:1px solid var(--line);padding:4px 8px;user-select:none}#mxGrid tr:first-child td,#mxGrid td:first-child{background:var(--cctt-theme-card,var(--card));position:sticky;z-index:1}#mxGrid td:first-child{left:0}#mxGrid tr:first-child td{top:0}#mxGrid td.sel{outline:2px solid var(--cctt-theme-accent,var(--blue));outline-offset:-2px}#mxGrid td[contenteditable=true]{user-select:text}#mxAdmin[hidden]{display:none!important}</style>
+</div></section>
+<style>#page-matrizEspacios .mx-scroll{overflow:auto;max-height:55vh;margin:12px 0}#mxGrid{border-collapse:separate;border-spacing:0;width:max-content}#mxGrid td{min-width:85px;height:30px;border:1px solid var(--line);padding:4px 8px;user-select:none}#mxGrid tr:first-child td,#mxGrid td:first-child{background:var(--cctt-theme-card,var(--card));position:sticky;z-index:1}#mxGrid td:first-child{left:0}#mxGrid tr:first-child td{top:0}#mxGrid td.sel{outline:2px solid var(--cctt-theme-accent,var(--blue));outline-offset:-2px}#mxGrid td[contenteditable=true]{user-select:text}</style>
 <section class="page" id="page-conteos"><div class="section-title"><h2>Conteos</h2><span class="module-tag">Control y estadística de carriles</span></div><!-- MODIFICADO: área de submódulos de Conteos; no se agrega otra entrada a la barra lateral. -->
 <div id="ccttCountsChoose" style="display:flex;gap:10px;flex-wrap:wrap;margin:10px 0 15px">
 <!-- MODIFICADO: SVG de carriles distinto del icono genérico. --><button class="btn" type="button" data-cctt-icon-fixed="true" id="ccttCountsLanes"><!-- MODIFICADO: nombre breve y SVG representativo conservado. --><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:1.8"><path d="M4 3v18M12 3v18M20 3v18M8 5l-1 3m1 4-1 3m10-10-1 3m1 4-1 3"/></svg> Carriles</button>
@@ -7078,8 +7079,8 @@ window.addEventListener('DOMContentLoaded',()=>{initGlobalEnhancements();ccttEna
     if(response.status===401)throw Object.assign(Error("La sesión guardada caducó."),{error:"login_required"});
     if (!response.ok || !Array.isArray(data.modulos)) throw Error(data.error || 'No se pudo consultar tu cuenta en D1.');
     await verifyCloudAdmission(token);
-    if(!data.modulos.includes('matrizEspacios') && !data.modulos.includes('adminUsuarios')){
-      try{const r=await fetch('https://cctt-admin.bryanwebhub.workers.dev/',{method:'POST',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify({action:'spaces-access'}),signal:AbortSignal.timeout(2500)});if(r.ok&&(await r.json()).ok)data.modulos.push('matrizEspacios')}catch{}
+    if(!data.modulos.includes('adminUsuarios')){
+      try{const r=await fetch('https://cctt-admin.bryanwebhub.workers.dev/',{method:'POST',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify({action:'spaces-access'}),signal:AbortSignal.timeout(2500)});if(r.ok){const rights=await r.json();data.matrixManager=rights.canAssign===true;if(rights.ok&&!data.modulos.includes('matrizEspacios'))data.modulos.push('matrizEspacios')}}catch{}
     }
     return data;
   }
@@ -7112,7 +7113,7 @@ window.addEventListener('DOMContentLoaded',()=>{initGlobalEnhancements();ccttEna
         stopIdle = watchInactivity(user.sub, params.has('code') && params.has('state'), closeSession);
         if (!stopIdle) return;
       }
-      window.dispatchEvent(new CustomEvent('cctt:cloud-account',{detail:{modules:data.modulos,startAtHome:fromRecovery,subject:user.sub,email:user.email||''}}));
+      window.dispatchEvent(new CustomEvent('cctt:cloud-account',{detail:{matrixManager:data.matrixManager===true,modules:data.modulos,startAtHome:fromRecovery,subject:user.sub,email:user.email||''}}));
       if (!document.documentElement.classList.contains('cctt-access-ready')) throw Error('No se pudo abrir Inicio.');
       document.getElementById('ccttLoginGate')?.classList.remove('cctt-cloud-checking');
       status.textContent='';
@@ -7525,8 +7526,8 @@ let session=null,admin=false,secret='',permissions=null,adminReady=false;
 const $=id=>document.getElementById(id);
 const escapeHtml=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const notify=(msg,error=false)=>{const el=$('ccttAdminMsg');if(el){el.textContent=msg;el.style.color=error?'#aa1b3e':'#205f48'}else ccttSiteNotice(msg)};
-/* MODIFICADO: los permisos pendientes nunca equivalen a acceso general. */let cloudModules=null;
-function hasAccess(id){/* NUEVO 2026-12-04 (r14): en modo Cloudflare adminUsuarios ya no se excluye: solo la cuenta admin lo tiene en sus módulos de D1 y el Worker cctt-admin valida el rol en servidor. */if(cloudModules){
+/* MODIFICADO: los permisos pendientes nunca equivalen a acceso general. */let matrixManager=false,cloudModules=null;
+function hasAccess(id){if(id==='permisosMatriz')return !!window.ccttCurrentNavUser&&matrixManager;/* NUEVO 2026-12-04 (r14): en modo Cloudflare adminUsuarios ya no se excluye: solo la cuenta admin lo tiene en sus módulos de D1 y el Worker cctt-admin valida el rol en servidor. */if(cloudModules){
  const permission=id==='ccttTotp'?'autenticadorAutorizado':id;
  return cloudModules.has('adminUsuarios')||id==='inicio'||cloudModules.has(id)||cloudModules.has(permission);
 }if(!session)return false;/* NUEVO: el rol creador tiene acceso solo al nuevo módulo, sin habilitar administración general. */if(id==='traficoTerrestre'&&['creator','creador'].includes(String(session.user?.app_metadata?.role||'').toLowerCase()))return true;if(id==='adminUsuarios')return admin;/* NUEVO: galería global accesible a cuentas verificadas. */if(id==='recuerdo')return true;/* MODIFICADO: relacionar la página TOTP con el permiso administrativo existente. */if(id==='ccttTotp')return admin || (Array.isArray(permissions) && permissions.includes('autenticadorAutorizado'));return admin || (Array.isArray(permissions) && (id==='inicio' || permissions.includes(id)))}
@@ -7554,7 +7555,7 @@ function completeAdminCatalog(){
      }
      for(const [id,label] of routes){
        /* NUEVO 2026-12-05 (r23): 'perfil' esta asignado a los 7 usuarios en D1 y su pagina sigue abriendose desde el boton del menu de la foto (go('perfil'), hasAccess intacto); aqui solo se oculta al construir la barra y las tarjetas de Inicio, como en modo Supabase, donde este catalogo no se ejecuta y la barra no lo muestra. No se toca la lista modules ni las listas de usuario. */
-       if(!id||id==='inicio'||id==='perfil'||id==='controlTerminales')continue;
+       if(!id||id==='inicio'||id==='perfil'||id==='controlTerminales'||id==='permisosMatriz')continue;
        if(side&&!navs.has(id)){
          const nav=document.createElement('button');
          nav.type='button';nav.className='navbtn';nav.dataset.page=id;
@@ -7688,6 +7689,7 @@ async function showSharedFormats(){
 }
 window.addEventListener('cctt:cloud-account',event=>{
  if(location.origin!=='https://cctt.bryanwebhub.workers.dev')return;
+ matrixManager=event.detail.matrixManager===true&&!event.detail.modules.includes('adminUsuarios');
  cloudModules=new Set(event.detail.modules);
  /* NUEVO 2026-12-04 (r14): en modo Cloudflare el rol admin es tener adminUsuarios en los módulos de D1 (solo la cuenta admin lo tiene, 35 módulos). Sin esto applyAccess() desactivaba la página, el botón del menú no hacía nada y los puentes admin rechazaban; y sin la clase el CSS ocultaba la página y el botón (body:not(.cctt-v16-admin)). */
  admin=cloudModules.has('adminUsuarios');
@@ -19982,4 +19984,26 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
 }</style><style>
 #page-inicio #moduleCards .card button.btn{display:flex!important;width:100%;min-height:40px;justify-content:space-between!important;align-items:center!important;margin-top:auto!important;padding:8px 12px!important;border:1px solid var(--cctt-theme-line,var(--line))!important;border-radius:8px!important;text-align:left}
 #page-inicio #moduleCards .card button.btn svg,#page-inicio #moduleCards .card button.btn::before{display:none!important}
-</style><script src="espacios.js"></script></body></html>
+</style><script src="espacios.js"></script><script>
+(()=>{
+ const page=document.getElementById('page-permisosMatriz'),form=page.querySelector('form'),password=form.querySelector('input'),users=page.querySelector('#matrixManagerUsers'),select=users.querySelector('select'),checkbox=users.querySelector('input'),[save,lock]=users.querySelectorAll('button'),status=page.querySelector('[role=status]');
+ let secret='',generation=0;
+ function reset(){generation++;secret='';password.value='';form.hidden=false;users.hidden=true;select.replaceChildren();status.textContent='';save.disabled=false}
+ async function request(action,values){
+  const token=await window.ccttCloudGetToken();
+  const r=await fetch('https://cctt-admin.bryanwebhub.workers.dev/',{method:'POST',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify({action,...values}),cache:'no-store'});
+  const data=await r.json();if(!r.ok||data.error)throw Error(data.error||'No se completó la operación.');return data;
+ }
+ form.onsubmit=async e=>{e.preventDefault();const version=++generation,pwd=password.value;try{
+  const data=await request('spaces-grant-users',{secondaryPassword:pwd});if(version!==generation)return;
+  select.replaceChildren(new Option('Selecciona un usuario',''));for(const u of data.users){const option=new Option(u.name?u.name+' · '+u.id:u.id,u.id);option.dataset.enabled=String(u.enabled);select.add(option)}
+  secret=pwd;password.value='';form.hidden=true;users.hidden=false;select.onchange();status.textContent='Acceso verificado.';
+ }catch(e){if(version===generation)status.textContent=e.message}};
+ select.onchange=()=>{checkbox.disabled=save.disabled=!select.value;checkbox.checked=select.selectedOptions[0]?.dataset.enabled==='true'};
+ save.onclick=async()=>{const option=select.selectedOptions[0],enabled=checkbox.checked,v=generation;if(!option?.value)return;save.disabled=select.disabled=checkbox.disabled=true;try{
+  await request('spaces-grant-save',{userId:option.value,enabled,secondaryPassword:secret});if(v===generation){option.dataset.enabled=String(enabled);status.textContent='Permisos guardados.'}
+ }catch(e){if(v===generation)status.textContent=e.message}finally{if(v===generation){select.disabled=false;select.onchange()}}};
+ lock.onclick=reset;window.addEventListener('cctt:logout',reset);window.addEventListener('cctt:cloud-account',reset);
+ new MutationObserver(()=>{if(!page.classList.contains('active')){reset();select.disabled=false}}).observe(page,{attributes:true,attributeFilter:['class']});
+})();
+</script></body></html>
