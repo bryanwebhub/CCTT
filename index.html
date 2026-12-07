@@ -7047,11 +7047,6 @@ window.addEventListener('DOMContentLoaded',()=>{initGlobalEnhancements();ccttEna
     /* NUEVO 2026-12-04 (r12): el módulo Autenticador autorizado reutiliza este mismo cliente Auth0 para pedir el token al Worker cctt-totp-acceso; no se crea otro cliente ni cambia el inicio de sesión. */
     window.ccttCloudGetToken=()=>client.getTokenSilently();
     const params = new URLSearchParams(location.search);
-    if(params.get('recuperar')==='1'&&!params.has('state')){
-      history.replaceState(null,'',callback);
-      await client.loginWithRedirect({appState:{startAtHome:true},authorizationParams:{prompt:'login'}});
-      return;
-    }
     if (params.has('state') && (params.has('code') || params.has('error'))) {
       try { const result=await client.handleRedirectCallback();fromRecovery=result.appState?.startAtHome===true; } finally { history.replaceState(null,'',callback); }
     } else if (!(await client.isAuthenticated())) {
@@ -7063,11 +7058,7 @@ window.addEventListener('DOMContentLoaded',()=>{initGlobalEnhancements();ccttEna
       let data;
       try { data=await account(); } catch(error){
         const expired=['login_required','interaction_required','missing_refresh_token','invalid_grant'].includes(error.error);
-        if(expired && !params.has('state') && !sessionStorage.getItem('cctt-renew-attempt')){
-          sessionStorage.setItem('cctt-renew-attempt','1');
-          await client.loginWithRedirect({appState:{startAtHome:true},authorizationParams:{prompt:'login'}});
-          return;
-        }
+        if(expired){offerLogin();return;}
         throw error;
       }
       sessionStorage.removeItem('cctt-renew-attempt');
@@ -7084,10 +7075,24 @@ window.addEventListener('DOMContentLoaded',()=>{initGlobalEnhancements();ccttEna
       status.textContent='';
 
     } else {
-      if(sessionStorage.getItem('cctt-signed-out')){
-        sessionStorage.removeItem('cctt-signed-out');await client.loginWithRedirect();
-      }else await client.loginWithRedirect();
+      sessionStorage.removeItem('cctt-signed-out');
+      offerLogin();
     }
+  }
+  function offerLogin(){
+    retry('');
+    submit.textContent='Iniciar sesión';
+    form.onsubmit=async event=>{
+      event.preventDefault();
+      if(submit.disabled)return;
+      submit.disabled=true;
+      try {
+        await client.loginWithRedirect();
+      } catch {
+        offerLogin();
+        status.textContent='No se pudo abrir el acceso. Intenta de nuevo.';
+      }
+    };
   }
   form.onsubmit=event=>{event.preventDefault();location.reload()};
   start().catch(error=>retry(error.name==='TimeoutError'?'El servicio de permisos tardó demasiado. Pulsa Reintentar.':error.message||'No se pudo abrir el acceso.'));
@@ -19834,4 +19839,80 @@ function init() {
   adj('eiContrast', 'eiContrastOut', 'contrast');
   adj('eiSaturation', 'eiSaturationOut', 'saturate');
   adj('eiSharpness', 'eiSharpnessOut', 'sharpness');
-  $('eiRotateLeft').onclick = () => { commitHistory
+  $('eiRotateLeft').onclick = () => { commitHistory('giro'); bakeRotation(-90); };
+  $('eiRotateRight').onclick = () => { commitHistory('giro'); bakeRotation(90); };
+  $('eiFlipH').onclick = () => { commitHistory('volteo'); state.adjust.flipH = !state.adjust.flipH; fitView(); };
+  $('eiFlipV').onclick = () => { commitHistory('volteo'); state.adjust.flipV = !state.adjust.flipV; fitView(); };
+  $('eiResetAdjust').onclick = () => { commitHistory('ajustes'); state.adjust = { brightness: 100, contrast: 100, saturate: 100, sharpness: 0, rotate: 0, flipH: false, flipV: false, crop: null }; syncAdjustUI(); fitView(); setStatus('Ajustes restablecidos.'); };
+  $('eiExportSize').onchange = e => { $('eiExportWidth').disabled = e.target.value !== 'custom'; };
+  $('eiJpegQuality').oninput = e => { $('eiJpegQualityOut').textContent = e.target.value + ' %'; };
+  $('eiAddBatch').onclick = addToBatch;
+  $('eiExportBatchPdf').onclick = () => {
+    if (!state.batch.length) { setStatus('El lote está vacío. Añade primero la imagen actual.'); return; }
+    exportPdf(state.batch.map(b => ({ canvas: b.canvas, name: b.name })));
+  };
+  $('eiClearBatch').onclick = () => { state.batch = []; renderBatch(); setStatus('Lote vaciado.'); };
+  $('eiVrpRefresh').onclick = refreshVrpList;
+  $('eiVrpLoad').onclick = loadFromVrp;
+  $('eiVrpGo').onclick = () => { if (typeof go === 'function') go('inc35vial'); };
+  /* Arrastrar y soltar + pegar desde el portapapeles. */
+  stage.addEventListener('dragover', e => { e.preventDefault(); stage.classList.add('drag-over'); });
+  stage.addEventListener('dragleave', () => stage.classList.remove('drag-over'));
+  stage.addEventListener('drop', e => {
+    e.preventDefault(); stage.classList.remove('drag-over');
+    const f = [...(e.dataTransfer.files || [])].find(x => /^image\//.test(x.type));
+    if (f) loadImageFile(f); else setStatus('Suelta un archivo de imagen (JPG, PNG, WebP o GIF).');
+  });
+  document.addEventListener('paste', e => {
+    if (!page.classList.contains('active')) return;
+    const f = [...(e.clipboardData?.files || [])].find(x => /^image\//.test(x.type));
+    if (f) { e.preventDefault(); loadImageFile(f); }
+  });
+  new ResizeObserver(() => resizeCanvas()).observe(stage);
+  window.addEventListener('resize', resizeCanvas);
+  initProps(); initKeyboard(); renderPalette(); renderTemplates(); renderIcons(); renderLayers(); renderBatch(); syncProps(); syncOverlayUI();
+  /* Botón del ejemplo de aceptación (rutas CCTT) junto a las plantillas. */
+  const ex = document.createElement('button');
+  ex.type = 'button'; ex.className = 'btn primary'; ex.textContent = 'Cargar ejemplo (rutas CCTT)';
+  ex.title = 'Traza las rutas verde, roja, naranja y morada con sus rótulos y cuadros sobre la foto cargada';
+  ex.onclick = loadExampleRoutes;
+  $('eiTemplates')?.append(ex);
+  /* Guía del módulo de Aprendizaje (no inventa controles: solo describe el flujo). */
+  if (window.ccttLearning?.register) {
+    try {
+      window.ccttLearning.register('editorImagenes', {
+        version: '1',
+        purpose: 'Anotar fotografías con rutas, flechas, rótulos sobre trazo y cuadros de etiqueta; exportar PNG, JPEG, WebP, PDF y SVG.',
+        steps: [
+          { title: 'Cargar la foto', body: 'Pulsa «Cargar imagen», arrastra el archivo al lienzo o pégalo con Ctrl+V. También puedes traer una foto de Reporte de vialidades con «Desde Reporte de vialidades».' },
+          { title: 'Trazar una ruta', body: 'Elige «Curva suave» o «Flecha» en la barra lateral, haz clic por los puntos del recorrido y termina con doble clic o Enter. Un solo clic con «Flecha» coloca una flecha de 240 px en la dirección elegida en «Orientación al colocar por clic» (Propiedades: derecha, abajo, izquierda o arriba); mantener pulsado y arrastrar la dibuja a medida. Para nivelar la ruta, arrastra los nodos (círculos blancos) o pulsa el tirador verde «+» del medio de un segmento para añadir un punto y moverlo. La herramienta sigue activa para trazar la siguiente; pulsa Esc para volver a «Seleccionar».' },
+          { title: 'Flechas consecutivas y tren', body: 'En Propiedades, «Flechas consecutivas» repite la punta a lo largo del trazo hacia adelante, hacia atrás o en ambos sentidos, como en Mapas y croquis. La herramienta «Tren» dibuja una línea con traviesas como vía férrea. Con una línea o flecha seleccionada, «Tipo de trazo» la convierte a otro tipo (Línea, Flecha, Tren…) sin mover sus puntos.' },
+          { title: 'Limpiar lienzo y quitar imagen', body: '«Limpiar lienzo» quita todas las anotaciones (se puede deshacer) y conserva la imagen; «Quitar imagen» quita la foto de fondo y conserva las anotaciones.' },
+          { title: 'Girar y redimensionar', body: 'Selecciona un texto, etiqueta, rectángulo, elipse o icono y arrastra el tirador «↻» que aparece sobre la caja para girarlo (con Mayús, en pasos de 15°), o arrastra sus esquinas y bordes para cambiar su tamaño; en texto y etiqueta, el tamaño de letra crece con la caja. También puedes escribir el ángulo exacto en «Rotación (°)» en Propiedades.' },
+          { title: 'Rotular', body: 'Activa «Texto siguiendo el trazo» en Propiedades para escribir el nombre de la calle sobre la ruta, o usa «Etiqueta» para un cuadro de color con texto blanco.' },
+          { title: 'Exportar y enviar', body: 'Descarga PNG, JPEG, WebP, PDF o SVG desde la barra superior, o envía la imagen terminada a Reporte de vialidades o a WhatsApp con los botones «Enviar».' }
+        ]
+      });
+    } catch (err) { /* La guía es opcional: el módulo funciona sin ella. */ }
+  }
+  window.ccttEditorImagenes = { loadExampleRoutes, exportImage, saveProject, state };
+  restoreAutosave();
+  resizeCanvas();
+  setTool('select');
+}
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, { once: true }); else init();
+})();
+
+</script>
+<style id="ccttHomeIconsFix">
+/* NUEVO (0.5.3): iconos de Inicio con tamaño fijo. */
+#page-inicio #moduleCards .card button svg{width:16px!important;height:16px!important;flex:0 0 16px}
+#page-inicio #moduleCards button.card{text-align:left}
+#page-inicio #moduleCards button.card>svg{width:28px!important;height:28px!important}
+</style>
+<style>
+#page-mensajes .grid>*{min-width:0}
+#page-mensajes .cctt-gt-date-row,#page-mensajes .cctt-catalog-actions{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+#page-mensajes #msgDate{flex:1 1 9rem;min-width:min(9rem,100%);max-width:100%;box-sizing:border-box}
+#page-mensajes .mini-btn{display:inline-flex;align-items:center;gap:.4rem;max-width:100%;white-space:normal}
+</style></body></html>
