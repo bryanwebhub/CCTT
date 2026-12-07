@@ -1,0 +1,181 @@
+(() => {
+'use strict';
+const ID='matrizEspacios', page=document.getElementById('page-'+ID), q=id=>page.querySelector('#mx'+id);
+const days=['Lunes','Martes','Miércoles','Jueves','Viernes','Sábado','Domingo'];
+const ops=['Impo','Expo'], hour=h=>String(h).padStart(2,'0')+':00';
+const header=['Hora',...days.flatMap(d=>ops.map(o=>d+' '+o))];
+const blank=()=>[header.slice(),...Array.from({length:24},(_,h)=>[hour(h),...Array(14).fill('')])];
+const norm=x=>String(x??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toUpperCase();
+const mondayFriday=s=>/LUN.*VIER/.test(norm(s));
+function operation(s){return /\bIMP(?:O|ORTACION)?\b/.test(norm(s))?'Impo':/\bEXP(?:O|ORTACION)?\b/.test(norm(s))?'Expo':null}
+function hourIndex(value){
+ const m=String(value??'').trim().match(/^(\d{1,2})(?::00)?(?:\s*[-–]\s*\d{1,2}:00)?$/);
+ return m&&+m[1]<24?+m[1]:-1;
+}
+function normalizeRows(rows){
+ const i=rows.findIndex(row=>row.filter(v=>operation(v)).length>=2);
+ if(i<0)throw Error('No se reconocieron las columnas IMP/EXP. Puedes pegar la matriz en la hoja y corregir los encabezados.');
+ const columns=[], seen=new Set();let group=[];
+ rows[i].forEach((v,c)=>{
+  const op=operation(v);if(!op)return;
+  const label=[rows[i-1]?.[c],v].filter(Boolean).join(' ');
+  const matches=days.filter(d=>norm(label).includes(norm(d)));
+  if(matches.length)group=mondayFriday(label)?days.slice(0,5):matches;
+  if(!group.length)throw Error('Falta identificar el día del encabezado '+(c+1)+'.');
+  for(const d of group){const target=header.indexOf(d+' '+op);if(seen.has(target))throw Error('Se repite '+d+' '+op+'.');columns.push([c,target]);seen.add(target)}
+ });
+ const out=blank(),hours=new Set();
+ for(const row of rows.slice(i+1)){
+  const h=hourIndex(row[0]);if(h<0)continue;
+  if(hours.has(h))throw Error('La fuente contiene más de una matriz u hora repetida. Selecciona una sola tabla.');
+  hours.add(h);for(const [c,t] of columns)out[h+1][t]=String(row[c]??'').trim();
+ }
+ if(!hours.size)throw Error('No se reconocieron los horarios.');
+ return out;
+}
+let sourceTotals=null;
+let data=blank(),anchor=[0,0],end=[0,0],revision=0,batch=null,sourceFile=null,sourceName='',book=null,pdf=null;
+const say=t=>q('Status').textContent=t;
+function changed(){revision++;batch=null;q('Send').disabled=true;q('Summary').textContent=''}
+function bounds(){return [Math.min(anchor[0],end[0]),Math.min(anchor[1],end[1]),Math.max(anchor[0],end[0]),Math.max(anchor[1],end[1])]}
+function mark(){const [a,b,c,d]=bounds();for(const cell of q('Grid').querySelectorAll('td')){const r=cell.parentNode.rowIndex,k=cell.cellIndex;cell.classList.toggle('sel',a<=r&&r<=c&&b<=k&&k<=d)}}
+function render(){const body=document.createElement('tbody');for(const row of data){const tr=body.insertRow();for(const value of row){const td=tr.insertCell();td.textContent=value;td.tabIndex=-1}}q('Grid').replaceChildren(body);mark()}
+function move(r,c,extend=false){end=[Math.max(0,Math.min(data.length-1,r)),Math.max(0,Math.min(data[0].length-1,c))];if(!extend)anchor=end.slice();mark();q('Grid').rows[end[0]].cells[end[1]].focus()}
+function edit(cell,initial){cell.contentEditable='true';cell.focus();if(initial!==undefined)cell.textContent=initial;const range=document.createRange();range.selectNodeContents(cell);if(initial!==undefined)range.collapse(false);getSelection().removeAllRanges();getSelection().addRange(range)}
+const grid=q('Grid');let dragging=false;
+grid.onpointerdown=e=>{const t=e.target.closest('td');if(!t||t.isContentEditable)return;move(t.parentNode.rowIndex,t.cellIndex,e.shiftKey);dragging=true};
+grid.onpointerover=e=>{const t=e.target.closest('td');if(dragging&&e.buttons&&t)move(t.parentNode.rowIndex,t.cellIndex,true)};
+window.addEventListener('pointerup',()=>dragging=false);
+grid.ondblclick=e=>{if(e.target.matches('td'))edit(e.target)};
+grid.onfocusout=e=>{const t=e.target;if(t.isContentEditable){t.contentEditable='false';data[t.parentNode.rowIndex][t.cellIndex]=t.textContent.trim();changed()}};
+function wipe(){const [a,b,c,d]=bounds();for(let r=a;r<=c;r++)for(let k=b;k<=d;k++)data[r][k]='';changed();render()}
+grid.onkeydown=e=>{const t=e.target;if(t.isContentEditable){if(e.key==='Enter'||e.key==='Tab'){e.preventDefault();t.blur();move(end[0]+(e.key==='Enter'?1:0),end[1]+(e.key==='Tab'?1:0))}return}
+ const delta={ArrowDown:[1,0],ArrowUp:[-1,0],ArrowLeft:[0,-1],ArrowRight:[0,1],Tab:[0,e.shiftKey?-1:1],Enter:[1,0]}[e.key];
+ if(delta){e.preventDefault();move(end[0]+delta[0],end[1]+delta[1],e.shiftKey&&e.key!=='Tab')}
+ else if(['Backspace','Delete'].includes(e.key)){e.preventDefault();wipe();move(...end)}
+ else if(e.key==='F2'||(e.key.length===1&&!e.ctrlKey&&!e.metaKey&&!e.altKey)){e.preventDefault();edit(t,e.key==='F2'?undefined:e.key)}
+};
+for(const kind of ['copy','cut'])grid.addEventListener(kind,e=>{if(e.target.isContentEditable)return;const [a,b,c,d]=bounds();e.clipboardData.setData('text/plain',data.slice(a,c+1).map(row=>row.slice(b,d+1).join('\t')).join('\n'));e.preventDefault();if(kind==='cut'){wipe();move(a,b)}});
+grid.onpaste=e=>{if(e.target.isContentEditable)return;e.preventDefault();const rows=e.clipboardData.getData('text/plain').replace(/\r/g,'').replace(/\n$/,'').split('\n').map(s=>s.split('\t'));const [a,b]=bounds(),width=Math.max(data[0].length,b+Math.max(...rows.map(r=>r.length)));if(a+rows.length>300||width>80){say('La hoja admite 300 filas y 80 columnas.');return}while(data.length<a+rows.length)data.push([]);for(const row of data)while(row.length<width)row.push('');rows.forEach((row,i)=>row.forEach((v,j)=>data[a+i][b+j]=v.trim()));changed();render();move(a,b)};
+for(const id of ['Row','Col','DelRow','DelCol'])q(id).onclick=()=>{const [r,c]=end;if(id==='Row'&&data.length<300)data.splice(r+1,0,Array(data[0].length).fill(''));if(id==='Col'&&data[0].length<80)data.forEach(row=>row.splice(c+1,0,''));if(id==='DelRow'&&data.length>1)data.splice(r,1);if(id==='DelCol'&&data[0].length>1)data.forEach(row=>row.splice(c,1));changed();anchor=end=[0,0];render()};
+const deps={};function lib(key,url){if(window[key])return Promise.resolve(window[key]);return deps[key]??=new Promise((resolve,reject)=>{const s=document.createElement('script');s.src=url;s.onload=()=>resolve(window[key]);s.onerror=()=>{delete deps[key];reject(Error('No se pudo cargar el lector. Revisa la conexión o pega los datos desde Excel.'))};document.head.append(s)})}
+function asRows(words){
+ // Use horizontal header positions to preserve empty cells in sparse OCR results.
+ const lines=[];for(const w of words.sort((a,b)=>a.y-b.y||a.x-b.x)){let line=lines.find(l=>Math.abs(l.y-w.y)<Math.max(3,w.h*.58));if(!line){line={y:w.y,words:[]};lines.push(line)}line.words.push(w)}
+ for(const l of lines)l.words.sort((a,b)=>a.x-b.x);
+ const idx=lines.findIndex(l=>l.words.filter(w=>operation(w.t)).length>=4);
+ if(idx<1)throw Error('No se reconocieron los encabezados. Revisa la resolución de la imagen o pega desde Excel.');
+ const centers=lines[idx].words.filter(w=>operation(w.t));const heads=lines.slice(0,idx).reverse().find(l=>l.words.some(w=>days.some(d=>norm(w.t).includes(norm(d)))));
+ if(!heads)throw Error('No se reconocieron los días.');
+ const dayRow=['Hora'],opRow=['Hora'];for(let i=0;i<centers.length;i++){
+ const left=i===0?-Infinity:(centers[i-1].x+centers[i].x)/2;
+ const right=i+2>=centers.length?Infinity:(centers[i+1].x+centers[i+2].x)/2;
+ dayRow.push(i%2?'':heads.words.filter(w=>w.x>left&&w.x<right).map(w=>w.t).join(' '));opRow.push(centers[i].t)}
+ const rows=[dayRow,opRow],edge=centers[0].x-(centers[1].x-centers[0].x)/2;
+ for(const l of lines.slice(idx+1)){const label=l.words.filter(w=>w.x<edge).map(w=>w.t).join('');if(hourIndex(label)<0)continue;
+ const row=[label,...centers.map((w,i)=>{const left=i?(centers[i-1].x+w.x)/2:edge;const right=i+1<centers.length?(w.x+centers[i+1].x)/2:w.x+(w.x-centers[i-1].x)/2;return l.words.filter(x=>x.x>=left&&x.x<right).map(x=>x.t).join(' ' )})];rows.push(row)}
+ return normalizeRows(rows)
+}
+function detectGrid(p,w,h){
+ const counts=[new Uint32Array(w),new Uint32Array(h)];
+ const diff=(a,b)=>Math.max(Math.abs(p[a]-p[b]),Math.abs(p[a+1]-p[b+1]),Math.abs(p[a+2]-p[b+2]))>26;
+ for(let y=1;y<h;y++)for(let x=1;x<w;x++){const i=(y*w+x)*4;if(diff(i,i-4))counts[0][x]++;if(diff(i,i-4*w))counts[1][y]++}
+ const axes=counts.map((arr,axis)=>{const groups=[];for(let i=0;i<arr.length;i++)if(arr[i]>(axis?w:h)*.32){const last=groups.at(-1);if(last&&i-last[1]<=3)last[1]=i;else groups.push([i,i])}return groups.filter(([a,b])=>b-a<=4).map(([a,b])=>Math.floor((a+b)/2))});
+ function sequences(lines,n){const found=[];for(const x of lines)for(const last of lines){const step=(last-x)/n;if(step<12)continue;const seq=[x];for(let i=1;i<n;i++){const target=x+step*i;const point=lines.find(v=>Math.abs(v-target)<=Math.min(2.5,step*.09));if(point===undefined)break;seq.push(point)}if(seq.length===n)found.push([...seq,last])}return found}
+ const xs=sequences(axes[0],14)[0]||sequences(axes[0],6)[0];
+ const ys=sequences(axes[1],25).at(-1);
+ if(!xs||!ys)return null;return {xs,ys};
+}
+// Exact binary glyphs from the three reference formats; unmatched print goes to OCR.
+const digitTemplates={"10:11:07ff803fcfe03fcfe0fe03fcfe007cfe007cf8007cf8007ff8007ff8007cfe007cfe007cfe03fc3fcfe03fcfe007ff80":"0","27:10:f9f0f8f9f0f8fbfdfe3bddee3bddee3b8fce3f8fcf3f8fcf3f8fcf3f8fcf3b8fce3bddee3bddee3bfdfe39f0f839f0f8":"100","26:10:fdf87cfdf87cfffcfe3fdeef3fdeef3f9fcf3f8fc73f8fc73f8fc73f8fc73f9fcf3fdeef3fdeef3ffcfe3df87c3df87c":"100","9:11:07ffe01fe7f81fe7f8ff00fff800fff800fff8001ff8001ff8001ff8001ff800fff800ffff00ff1fe7f81fe7f807ffe0":"0","20:10:3fe3fc3fe3fc7ff7fe7df7df7df7df7dff9f7fef8f7fef8f7fff8f7fff8ff9ff9ff9f7dff9f7df7ff7fe3fe3fc3fe3fc":"80","11:10:0fff800fff803ffffc3fe7fc3fe7fc3f81fcff81ffff81ffff81ffff81ff3f81fc3fe7fc3fe7fc3ffffc0fff800fff80":"0","19:10:fffbf8fffbf8fffffefbff1ffbff1ff3ff1f07df1f07df1f07df1f07df1f0f9f1f0f9f1f0f9f1f0f07fe1f03f81f03f8":"70","19:10:03c3ff03c3ff07c3ff0f83c00f83c01f03fe7ce3ff7ce3ff7ce01f7ce01ffffc0fffff1fffff1f00e7ff00e7fe00e7fe":"45","19:10:7fc3f87fc3f8ffe7fefbe7dffbe7dffbff1f7fff0f7fff0fffff0fffff0ff8ff1ff8ffdff8ffdfffe7fe7fc3f87fc3f8":"80","20:10:7fc7f07fc7f0ffeffefbefbefbefbefbef1e7fff1f7fff1fffff1fffff1ff9ff1ef9ffbef9ffbeffeffe7fc7f07fc7f0":"80","19:10:1fc7fe1fc7fe7fe7fef8ffc0f8ffc0f8fff8fffffefffffe7ff83f7ff83f00f81f13e71f13e71f7fe7fe7fc7f87fc7f8":"95","21:10:0383f80383f80787fe1f07be1f07be3e071e7ddf1f7ddf1f7ddf1f7ddf1fffff1effffbeffffbe01c7fe01c3f801c3f8":"40","19:10:7fe3f87fe3f87fe7fe781f1f781f1f7fdf1f7fff1f7fff1f03ff1f03ff1f00ff1f73ff1f73ff1fffe7feffc3f8ffc3f8":"50","19:10:ffe3f8ffe3f8ffe7fe07df1f07df1f0f9f1f1fdf1f1fdf1f1fff1f1fff1f03ff1ff3ff1ff3ff1fffe7feffc3f8ffc3f8":"30","19:10:ffe3f8ffe3f8ffe7fef3ff1ff3ff1ff7df1f07df1f07df1f079f1f079f1f0f9f1f0f9f1f0f9f1f1f07fe1f03f81f03f8":"70","18:10:7fe7ff7fe7fffff7ff79f78079f78000f7fe01f7ff01f7ff07e01f07e01f0f800f1f071f1f071f7fffff7ffffe7ffffe":"25","15:10:3fe3ff3fe3fffffffffcfc3ffcfc3ffcfc3fffff3fffff3f3ffc3f3ffc3f00fc3f23fc3f23fc3ffff83fffe03fffe03f":"91","16:10:ff8ff8ff8ff8ffbffc1fbf3f1fbf3f1ffe3f1ffe1f1ffe1f1ffe1f1ffe1f1ffe3f1fbf3f1fbf3f1fbffc1f8ff81f8ff8":"10","19:10:ffe3f8ffe3f8ffe7fe07df3e07df3e0f9f1f1fdf1f1fdf1f1fff1f1fff1f03ff1ff3ff3ef3ff3effe7feffc3f8ffc3f8":"30","19:10:7f83f87f83f8ffe7fefbe7dffbe7dffbff1fffff0fffff0f7fff0f7fff0f03ff1f67e7df67e7dfffc7feff83f8ff83f8":"90","19:10:1fe3fe1fe3fe7fe3fe78ffc078ffc07cfff87fe7fe7fe7fe7ff83f7ff83ff8f81ff8ff1ff8ff1f7ffffe1fe7f81fe7f8":"85","25:10:fcf9fefcf9fefdfdfe3fcfe03fcfe03fcffc3fcffe3fcffe3fce1f3fce1f3fce0f3fcfcf3fcfcf3dfdfe3cf9fc3cf9fc":"105","34:12:f0fffff0fffff0ffff7039f07071fe7079ff7079ff7079c7701dc3779df7779df777f9ff77f9fe060000060000060000":"1315","39:12:f0679ef0c7bef0c7be70ce3671cfb371ffb371ffb373f1f373f9f37ffdf67ffdf67c7fbe7c7f9e0c00000c00000c0000":"1450","25:10:3ffcfe3ffcfe7ffdfef81dcff81dcfff1defff9dfeff9dfeffddffffddfff3dfcff3dfcff3dfcf7f9dff3f1cfe3f1cfe":"618","39:12:f06fbcf0cfbef0cfbe71ce3671cfb271fff371fff373f1f373f9f27ffdf67ffdf67c7fbe7c7fbc0c00000c00000c0000":"1450","38:12:f1e79ef3fffef3fffe73bdf773b9f773f9f773f9f771f9b7703f377d77377d77377dfffe7defde0c00000c00000c0000":"1920","9:10:1ffff81ffff81ffff81fe0001fe0001fffe01ffff81ffff80007ff0007ff0007ffff07ffff07fffffff8ffffe0ffffe0":"5","18:10:fff1f8fff1f8ffe7fe07ef9f07ef9f0f8f8f1fef0f1fef0f0fff0f0fff0f01ff8f71ff9f71ff9fffe7feffe1f8ffe1f8":"30","9:10:1ffff81ffff8fffff8ffe000ffe000ffffe0fffff8fffff8001fff001fff0007ffff07f8ff07f8fffff8ffffe0ffffe0":"5","18:10:ffe7f8ffe7f8ffeffe07ef9f07ef9f0f9f1f1fff1f1fff1f1fff1f1fff1f01ff1ff1ff9ff1ff9fffeffeff87f8ff87f8":"30","18:10:ffe1f8ffe1f8ffe7fe07ef9f07ef9f0f8f8f1fef0f1fef0f1fef0f1fef0f01ff8ff1ff9ff1ff9fffe7feff81f8ff81f8":"30","9:10:fffff8fffff8fffff8ffe000ffe000ffffe0fffff8fffff8001ff8001ff80007ffff1ff8ff1ff8fffff8ffffe0ffffe0":"5","18:10:ffe7f8ffe7f8ffeffe0f8f9e0f8f9e1f1f1f1f9f1f1f9f1f1fff1f1fff1f01ff1fe1ef9ee1ef9effeffeff87f8ff87f8":"30","19:10:7fe3f87fe3f87fe7fe07df3e07df3e0f9f1e0fdf1f0fdf1f0fff1f0fff1f00ff1e73ff3e73ff3effe7fe7fc3f87fc3f8":"30","9:11:07ffe01fe7f81fe7f81f00ffff001fff001fff001fff001fff001fff001fff001fff001f1f00ff1fe7f81fe7f807ffe0":"0","19:10:7fe3f87fe3f87fe7fe07c7de07c7de0f9f1f0fdf1f0fdf1f0fff1f0fff1f00ff1f73e7de73e7deffe7fe7fc3f87fc3f8":"30","9:10:07ffe007ffe01ffff8ffe7ffffe7ffffe0ffff00ffff00ffff00ffff00ffffe0ffffe7ffffe7ff1ffff807ffe007ffe0":"0","10:10:07ffe007ffe03ffffc3ff3ff3ff3ffffc3ffffc3ffffc3ffffc3ffffc3ffffc3ff3ff3ff3ff3ff3ffffc07ffe007ffe0":"0","10:10:07ffe007ffe03ffffc3ff3fc3ff3fcffc3ffffc3ffffc3ffffc3ffffc3ffffc3ff3ff3fc3ff3fc3ffffc07ffe007ffe0":"0","10:10:07ffe007ffe03ffffcffcffcffcffcffc3fcffc3ffffc3ffffc3ffffc3ffffc3fcffcffcffcffc3ffffc07ffe007ffe0":"0","18:10:7f81f87f81f8ffe7fe71ff9f71ff9f01ff8f07ef0f07ef0f0fef0f0fef0f1f8f8f7f0f9f7f0f9ffff7fefff1f8fff1f8":"20","16:10:ff8ff8ff8ff8ffbffc1fbf3c1fbf3c1ffe3f1ffe3f1ffe3f1ffe3f1ffe3f1ffe3f1fbf3c1fbf3c1fbffc1f8ff81f8ff8":"10","18:10:7f87f87f87f8ffeffe71ff9f71ff9f01ff1f07ff1f07ff1f0fff1f0fff1f1f9f1f7e0f9f7e0f9ffffffefff7f8fff7f8":"20","16:10:ff8ff8ff8ff8ffbffc1ffefc1ffefc1ffe3c1ffe3f1ffe3f1ffe3f1ffe3f1ffe3c1ffefc1ffefc1fbffc1f8ff81f8ff8":"10","18:10:7f87f87f87f8ffeffe71ff9f71ff9f01ff1f07ff1f07ff1f0fff1f0fff1f1f9f1f7f0f9f7f0f9ffffffefff7f8fff7f8":"20","19:10:1fc3f81fc3f8ffe7fe7be7de7be7de00ff1f03ff1f03ff1f07df1f07df1f0f9f1f1f07de1f07de7ffffe7ffbf87ffbf8":"20","15:10:ff07f8ff07f8ff1ffc1f3f3f1f3f3f1f3f1f1f3c1f1f3c1f1f3c1f1f3c1f1f3f1f1f3f3f1f3f3f1f1ffc1f07f81f07f8":"10","15:10:ffdffcffdffcfffffc1fff001fff001ffff81ffffc1ffffc1fc0ff1fc0ff1fc03f1ffc3c1ffc3c1ffffc1ffff81ffff8":"15","15:10:ff3ffcff3ffcff3ffc1f3f001f3f001f3ff81f3ffc1f3ffc1f00fc1f00fc1f003f1f3cfc1f3cfc1f3ffc1f3ff81f3ff8":"15","15:10:ffdfffffdfffffdfff1fdf001fdf001fdffc1fdfff1fdfff1fc03f1fc03f1fc03f1fdc3f1fdc3f1fffff1fdffc1fdffc":"15","18:10:fffffefffffeffeffe07ef8007ef800f8ff81feffe1feffe0ff07e0ff07e01f01f71ff7e71ff7efffffeffeff8ffeff8":"35","9:10:1fffff1fffff1fffff1fe0001fe0001ffff81fffff1fffff0007ff0007ff0007ff1f07ff1f07ffffffff1ffff81ffff8":"5","17:10:ffe7feffe7feffe7fe03e78003e7800fc7f81fe7fe1fe7fe1fe03f1fe03f01f83ff1ff3ff1ff3ffffffeffdff8ffdff8":"35","17:10:ffe7feffe7fefffffe0fdf800fdf801f1ff81fdffe1fdffe1fe07f1fe07f01e03fe1ff3ee1ff3efffffeffdff8ffdff8":"35","18:10:7ff7fe7ff7fe7ffffe07ef8007ef800f8ff80feffe0feffe0ff07f0ff07f00f01f71ff1e71ff1efffffe7feff87feff8":"35","17:10:ffe7feffe7feffe7fe0fc7800fc7801f07f81fc7fe1fc7fe1fe03f1fe03f01e03fe1ff3fe1ff3ffffffeffdff8ffdff8":"35","10:11:07ffe03fc3fc3fc3fc3e007c3e007c3e007cfe007ffe007ffe007ffe007f3e007c3e007c3e007c3fc3fc3fc3fc07ffe0":"0","18:10:1fe7fe1fe7fefff7fe79f78079f78000f7f801f7fe01f7fe07e01f07e01f0f801f1f0f1f1f0f1f7ffffe7ffff87ffff8":"25","18:10:7fe7fe7fe7fefffffe79ff8079ff8001fff801fffe01fffe07e07f07e07f0f801f1f0f1e1f0f1e7ffffe7ffff87ffff8":"25","9:11:07ffe01fe7f81fe7f8ff00ffff00ffff00fff8001ff8001ff8001ff8001fff00ffff00ffff00ff1fe7f81fe7f807ffe0":"0","10:11:07ffe007c3fc07c3fc3fc07c3e007f3e007f3e007ffe007ffe007f3e007f3e007f3e007f3fc07c07c3fc07c3fc07ffe0":"0","29:10:1e7c7c1e7c7c1efe7e3cefee3cefee38efe636ffe736ffe7767fe7767fe7ff8fe6ffceeeffceee0efe7e0efc7c0efc7c":"490","28:10:7f1e7c7f1e7c7f3cfe6038f76038f77e79e77f7fe77f7fe70fefe70fefe70fffe76ffff76ffff7ff0efe7e0e7c7e0e7c":"540","27:10:0e7c7e0e7c7e1cfe7e38ff7038ff7030ff7c7fff7e7fff7eff7f0fff7f0fff8f0fffefefffefef0f7efe0f7cfc0f7cfc":"495","28:10:7e1e7c7e1e7c7e3cfe6078f66078f67c71e77e7fe77e7fe70fefe70fefe70fffe7effff6effff6fe0efefc0e7cfc0e7c":"540","28:10:7f1e7c7f1e7c7f3cfe6078f76078f77e71e77f7fe77f7fe70fefe70fefe70fffe76ffff76ffff7ff0efe7e0e7c7e0e7c":"540","27:10:0e7e7e0e7e7e1c7f7e38ff7038ff7030ff7c7ffffe7ffffeff7f8fff7f8fff870fffafefffafef0f7efe0f7cfc0f7cfc":"495","28:10:7f1e7c7f1e7c7f3cfe6078f66078f67e71e77f7fe77f7fe70fefe70fefe70fffe76ffff66ffff6ff0efe7e0e7c7e0e7c":"540","28:10:1e7e7e1e7e7e1e7efe1c77f01c77f03877fc377ffe377ffe777f0f777f0fff8707ffe7e6ffe7e60f7efe0f7efc0f7efc":"495","28:10:7e3c7c7e3c7c7e3cfe6078f66078f67c71e77e6fe77e6fe70fefe70fefe70fffe7effff6effff6fe1efefc1e7cfc1e7c":"540","23:10:7ffeff7ffefffffeff77bee077bee007befe07beff07beff0f3e0f0f3e0f1e3e0f3c3ecf3c3ecf7fbfff7fbefe7fbefe":"215","27:10:7e3f7c7e3f7c7e7efe70f0ff70f0ff7cffef7effef7effef0fffef0fffef0ff7efefffffeffffffe7ffefc3e7cfc3e7c":"560","15:10:ffdffcffdffcffdffc1fdf001fdf001fdff81fdffc1fdffc1fc03f1fc03f1fc03f1ffc3f1ffc3f1ffffc1ffff81ffff8":"15","27:10:ff7c7cff7c7cfffefeff6fffff6fffef0fef0e0fef0e0fef0e1fef0e1fef1c3def1c70ff1c70ff18fffe38ff7c38ff7c":"720","6:10:0ffff00ffff00f00ffff00ffff00ffff00ffff00ffff00ffff00ffff00ffff00ffff00ffff00ff0f00ff0ffff00ffff0":"0","19:10:181c0e181c0ef87c3ef87c3ef87c3e181c0e181c0e181c0e181c0e181c0e181c0e181c0e181c0e181c0efc7e3ffc7e3f":"111","19:10:187c3e187c3ef8c637f8c6e7f8c6e71806e71806e71806e7181ce7181ce71838e71860e71860e718c037fcfe3efcfe3e":"120","19:10:187c3e187c3ef8c637f8c6e7f8c6e71806e7183ce7183ce71806e71806e71802e718c2e718c2e718c637fc7c3efc7c3e":"130","6:10:0ffff00ffff0ff00ffff00ffff00ff0000ff00fff000fff00000ff0000ff00000fff000fff000fff00ff0ffff00ffff0":"3","13:10:ffe1fcffe1fc01e18f01e78f01e78f01878f03878f03878f03878f03878f02078f0e078f0e078f0e018f3c01fc3c01fc":"70","13:10:3f81fc3f81fcfde1cff0078ff0078ff0078fffe78fffe78ff1e78ff1e78ff0678ff0678ff0678ffde1cf3f81fc3f81fc":"60","13:10:3f81fc3f81fcf1e18ff1e78ff1e78ff0678ff1e78ff1e78f3fe78f3fe78f00678f01e78f01e78ff1e18f3f81fc3f81fc":"90","12:10:0c03fc0c03fc3c030ffc0f0ffc0f0f0c0f0f0c0f030c0f030c0f030c0f030c0f0f0c0f0f0c0f0f0c030fffc3fcffc3fc":"10","13:10:3f81fc3f81fcf1e18ff1e78ff1e78ff0678ff1ff8ff1ff8f3fe78f3fe78f00678f01e78f01e78ff1e18f3f81fc3f81fc":"90","19:10:107c3e107c3e704627f0c6e7f0c6e71006e7103ce1103ce11006e11006e11002e710c2e710c2e710c627fc7c3efc7c3e":"130","13:10:3f81fc3f81fcf1e18ff1e78ff1e78f01e78f0f878f0f878f01e78f01e78f00678ff0678ff0678ff1e18f3f81fc3f81fc":"30","19:10:107c3e107c3ef0c627f0c6e7f0c6e71006e7103ce7103ce71006e71006e71002e710c2e710c2e710c627fc7c3efc7c3e":"130","13:10:3f81fc3f81fcf1e18ff0078ff0078ff0078fff878fff878ff1e78ff1e78ff0678ff0678ff0678ff1e18f3f81fc3f81fc":"60","6:10:ffffffffffff00000f0000ff0000ff0000f0000ff0000ff0000ff0000ff0000f0000ff0000ff0000ff0000f00000f000":"7","6:10:ffffffffffff0000ff0000ff0000ff0000f0000ff0000ff0000ff0000ff0000f0000ff0000ff0000ff000ff0000ff000":"7","13:10:3fe1fc3fe1fc30018f30078f30078f3f878ff1e78ff1e78f01e78f01e78f01e78ff1e78ff1e78ff1e18f3f81fc3f81fc":"50","13:10:3f81fc3f81fc31e18ff0078ff0078ff0078fff8783ff8783f1e783f1e783f0678ff0678ff0678f31e18f3f81fc3f81fc":"60","13:10:3f81fc3f81fc31e18ff0678ff0678f31e78f3f87833f8783f1e783f1e783f0678ff0678ff0678ff1e18f3f81fc3f81fc":"80","13:10:0e00700e00703f81fcf1e18cf1e18cf0078fff878fff878fffe78fffe78ff1e78ff1e18cf1e18c3f81fc0e00700e0070":"60","6:10:0fffff0fffff0f00000f00000f00000ffff0ff00ffff00ff0000ff0000ff0000ffff00ffff00ffff00ff0ffff00ffff0":"5","13:10:3f81fc3f81fcf1e1cff1e78ff1e78ff0678ff1ff8ff1ff8f3fe78f3fe78f00678f01e78f01e78ff1e1cf3f81fc3f81fc":"90","19:10:181c3f181c3ff87c20f87c20f87c20181c3e181ce7181ce7181c07181c07181c07181ce7181ce7181ce7fc7e3efc7e3e":"115","19:10:187c3f187c3ff8c620f8c620f8c62018063e183ce7183ce718060718060718020718c2e718c2e718c6e7fc7c3efc7c3e":"135","6:10:0ffff00ffff0ff00ffff00ffff00ff0000ff0000ff0000ff000ff0000ff000ff000ff0000ff000ff0000ffffffffffff":"2","13:10:3f81fc3f81fcf1e18ff1e78ff1e78f01e78f01e78f01e78f03878f03878f0e078f3c078f3c078ff0018fffe1fcffe1fc":"20","13:10:ffe070ffe070c1e1fc01818c01818c01878f03878f03878f02078f02078f0e078f0e018c0e018c0c01fc3c00703c0070":"70","30:12:2033cee033dfe033dfe0325b6073db6073df6073df60f34f60fa4360fa5b60fa5bf233dffa33ce020000020000000000":"1489","30:12:207bcee073cfe073cfe0425f60705b6078db6078db6018db6019db60db9f60db9ff2fbcffa73ce020000020000000000":"1520","20:10:7c3c3e7c3c3efe3f3fc6e763c6e763c6073ffe0f3efe0f3e7e0c737e0c73061c63c63863c63863feff7f7cff3e7cff3e":"928","30:12:2073cfe07bcee07bcee0db4c60c20e60f3cf60f3cf60fbc360da4360da5b60da5bf27bdffa73ce020000020000000000":"1665","13:10:3f81fc3f81fcffe1fff1e78ff1e78ff1e00fffe03fffe03f3fe03c3fe03c01e07cf1e1f0f1e1f0ffe7ff3f87ff3f87ff":"92","31:12:7011ce7871ef7871efd8727f18307b3830fb3830fb3030db1831dbd8319fd8319ffb7bef737fee010000010000020000":"3120"};
+function knownDigits(pixels,w,h){
+ let left=w,right=-1,top=h,bottom=-1;
+ for(let y=0;y<h;y++)for(let x=0;x<w;x++)if(pixels[(y*w+x)*4]===0){left=Math.min(left,x);right=Math.max(right,x);top=Math.min(top,y);bottom=Math.max(bottom,y)}
+ if(right<left)return null;const width=right-left+1,height=bottom-top+1;let key=width+':'+height+':';
+ for(let j=0;j<16;j++){let bits=0;for(let k=0;k<24;k++){const y=top+Math.floor((j+.5)*height/16),x=left+Math.floor((k+.5)*width/24);bits=bits*2+Number(pixels[(y*w+x)*4]===0)}key+=bits.toString(16).padStart(6,'0')}
+ return digitTemplates[key]??null;
+}
+async function gridRead(getWorker,canvas){
+ const ctx=canvas.getContext('2d'),w=canvas.width,h=canvas.height,src=ctx.getImageData(0,0,w,h);
+ const found=detectGrid(src.data,w,h);if(!found)return null;
+ const {xs,ys}=found,n=xs.length-1,cw=112,ch=46;
+ const known=Array.from({length:25},()=>Array(n).fill(null));
+ const sheet=document.createElement('canvas');sheet.width=cw*n;sheet.height=ch*25;const out=sheet.getContext('2d');out.fillStyle='white';out.fillRect(0,0,sheet.width,sheet.height);
+ for(let r=0;r<25;r++)for(let c=0;c<n;c++){
+  const x=xs[c]+3,y=ys[r]+2,width=xs[c+1]-x-2,height=ys[r+1]-y-2;if(width<4||height<4)return null;
+  const block=ctx.getImageData(x,y,width,height),pixels=block.data,hist=new Uint32Array(256);
+  for(let i=0;i<pixels.length;i+=4)hist[Math.round((pixels[i]*3+pixels[i+1]*6+pixels[i+2])/10)]++;
+  const bg=hist.indexOf(Math.max(...hist));for(let i=0;i<pixels.length;i+=4){const gray=(pixels[i]*3+pixels[i+1]*6+pixels[i+2])/10;pixels[i]=pixels[i+1]=pixels[i+2]=Math.abs(bg-gray)>50?0:255}
+  known[r][c]=knownDigits(pixels,width,height);
+  const tile=document.createElement('canvas');tile.width=width;tile.height=height;tile.getContext('2d').putImageData(block,0,0);
+  const scale=Math.min(2,(cw-12)/width,(ch-8)/height);out.drawImage(tile,c*cw+(cw-width*scale)/2,r*ch+(ch-height*scale)/2,width*scale,height*scale);
+ }
+ const cells=known.map(row=>row.map(v=>v??''));
+ if(known.some(row=>row.includes(null))){
+ const worker=await getWorker();await worker.setParameters({tessedit_pageseg_mode:'6',tessedit_char_whitelist:'0123456789,'});
+ const {data:result}=await worker.recognize(sheet);
+ for(const word of result.words){const {x0,x1,y0,y1}=word.bbox,c=Math.floor((x0+x1)/(2*cw)),r=Math.floor((y0+y1)/(2*ch));if(r>=25||c>=n||known[r][c]!==null||word.confidence<65)continue;cells[r][c]+=word.text.trim()}
+ }
+ const columns=n===6?[0,1,0,1,0,1,0,1,0,1,2,3,4,5]:Array.from({length:14},(_,i)=>i);
+ const table=blank();for(let r=0;r<24;r++)columns.forEach((c,i)=>table[r+1][i+1]=cells[r][c]);
+ const totals=columns.map(c=>cells[24][c].replace(/,/g,''));
+ return {table,totals};
+}
+
+function cleanPixels(p,w,h){
+ // Tables may switch from white-on-black to black-on-blue in the same file.
+ const gray=new Uint8Array(w*h),mask=new Uint8Array(w*h);
+ for(let i=0;i<gray.length;i++)gray[i]=(p[i*4]*3+p[i*4+1]*6+p[i*4+2])/10;
+ for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+  const samples=[];for(const dy of [-5,0,5])for(const dx of [-8,-4,0,4,8])samples.push(gray[Math.max(0,Math.min(h-1,y+dy))*w+Math.max(0,Math.min(w-1,x+dx))]);
+  samples.sort((a,b)=>a-b);const bg=samples[7],i=y*w+x;mask[i]=Math.abs(gray[i]-bg)>55?1:0;
+ }
+ for(let y=0;y<h;y++){let start=0;for(let x=0;x<=w;x++){if(x<w&&mask[y*w+x])continue;if(x-start>28)mask.fill(0,y*w+start,y*w+x);start=x+1}}
+ for(let x=0;x<w;x++){let start=0;for(let y=0;y<=h;y++){if(y<h&&mask[y*w+x])continue;if(y-start>19)for(let z=start;z<y;z++)mask[z*w+x]=0;start=y+1}}
+ for(let i=0;i<gray.length;i++)p[i*4]=p[i*4+1]=p[i*4+2]=mask[i]?0:255;
+}
+async function cleanImage(image){
+ const bitmap=image instanceof Blob?await createImageBitmap(image):image;
+ const w=bitmap.width,h=bitmap.height;if(w*h>16000000)throw Error('Recorta la imagen a la tabla antes de importarla.');
+ const canvas=document.createElement('canvas');canvas.width=w;canvas.height=h;const ctx=canvas.getContext('2d');
+ ctx.fillStyle='white';ctx.fillRect(0,0,w,h);ctx.drawImage(bitmap,0,0);bitmap.close?.();
+ const pixels=ctx.getImageData(0,0,w,h);cleanPixels(pixels.data,w,h);ctx.putImageData(pixels,0,0);
+ const scale=Math.min(2,3200/Math.max(w,h));const large=document.createElement('canvas');large.width=Math.round(w*scale);large.height=Math.round(h*scale);large.getContext('2d').drawImage(canvas,0,0,large.width,large.height);return large;
+}
+
+async function ocr(image){let worker;async function getWorker(){if(worker)return worker;const T=await lib('Tesseract','https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js');worker=await T.createWorker('eng');return worker}try{const bitmap=image instanceof Blob?await createImageBitmap(image):image;
+ const original=document.createElement('canvas');original.width=bitmap.width;original.height=bitmap.height;original.getContext('2d').drawImage(bitmap,0,0);if(image instanceof Blob)bitmap.close();
+ q('Original').src=original.toDataURL();q('Original').hidden=false;
+ const gridResult=await gridRead(getWorker,original);
+ if(gridResult){sourceTotals=gridResult.totals;return gridResult.table}
+ await getWorker();await worker.setParameters({tessedit_pageseg_mode:'6',tessedit_char_whitelist:''});const {data:r}=await worker.recognize(await cleanImage(image));return asRows(r.words.map(w=>({t:w.text,x:(w.bbox.x0+w.bbox.x1)/2,y:(w.bbox.y0+w.bbox.y1)/2,h:w.bbox.y1-w.bbox.y0})))}finally{await worker?.terminate()}}
+async function extract(){
+ if(book){const X=window.XLSX,raw=X.utils.sheet_to_json(book.Sheets[q('Sheet').value],{header:1,raw:false,defval:''});
+ const total=raw.find(row=>norm(row[0])==='TOTAL');
+ if(total){const index=raw.findIndex(row=>row.filter(v=>operation(v)).length>=2);if(index>=0){const mapped=normalizeRows([...raw.slice(0,index+1),[0,...total.slice(1)]]);sourceTotals=mapped[1].slice(1).map(v=>v.replace(/,/g,''))}}
+ return normalizeRows(raw)}
+ if(pdf){const p=await pdf.getPage(Number(q('Sheet').value)),vp=p.getViewport({scale:2}),txt=await p.getTextContent();try{return asRows(txt.items.filter(x=>x.str?.trim()).map(x=>{const [a,b]=vp.convertToViewportPoint(x.transform[4],x.transform[5]);return {t:x.str,x:a+x.width,y:b-x.height,h:x.height*2}}))}catch{}const cv=document.createElement('canvas');cv.width=vp.width;cv.height=vp.height;await p.render({canvasContext:cv.getContext('2d'),viewport:vp}).promise;return ocr(cv)}
+ return ocr(sourceFile)
+}
+function options(items){q('Sheet').replaceChildren(...items.map(([label,val])=>new Option(label,val)));q('Sheet').hidden=items.length<2}
+async function read(newFile){if(q('File').disabled)return;const previousTotals=sourceTotals,previousImage=q('Original').getAttribute('src'),previousHidden=q('Original').hidden;const owner=window.ccttCurrentNavUser;q('File').disabled=q('Sheet').disabled=true;q('Validate').disabled=true;changed();sourceTotals=null;q('Original').hidden=true;say('Leyendo la matriz…');try{
+ if(newFile){sourceFile=q('File').files[0];if(!sourceFile)return;book=pdf=null;options([]);
+ if(/\.xlsx?$/i.test(sourceFile.name)){const X=await lib('XLSX','https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js');book=X.read(await sourceFile.arrayBuffer(),{type:'array'});options(book.SheetNames.map(n=>[n,n]))}
+ else if(/\.pdf$/i.test(sourceFile.name)){if(!window.pdfjsLib)throw Error('El lector PDF no está disponible.');pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';pdf=await pdfjsLib.getDocument({data:await sourceFile.arrayBuffer()}).promise;options(Array.from({length:pdf.numPages},(_,i)=>['Página '+(i+1),i+1]))}}
+ const result=await extract();if(owner!==window.ccttCurrentNavUser)return;data=result;sourceName=sourceFile.name;q('Totals').value=sourceTotals?.join('\t')||'';anchor=end=[0,0];render();say('Matriz importada. Contrasta los horarios, cantidades y totales con el documento original.');
+ }catch(e){sourceTotals=previousTotals;if(previousImage)q('Original').src=previousImage;q('Original').hidden=previousHidden;say('No se importó el archivo. La hoja anterior se conserva. '+e.message)}finally{q('File').disabled=q('Sheet').disabled=q('Validate').disabled=false}}
+q('File').onchange=()=>read(true);q('Sheet').onchange=()=>read(false);
+function validated(){const terminal=norm(q('Terminal').value);if(!terminal||terminal.length>80)throw Error('Selecciona o escribe el nombre exacto del cesionario en PIS.');
+ const rows=normalizeRows(data),records=[],totals=Array(14).fill(0);for(let h=0;h<24;h++)for(let c=0;c<14;c++){const v=rows[h+1][c+1];if(!/^\d{1,6}$/.test(v))throw Error('Revisa '+header[c+1]+' a las '+hour(h)+'. Se requiere una cantidad entera, incluido el cero.');records.push({day:Math.floor(c/2),hour:hour(h),terminal,op:ops[c%2],value:String(Number(v))});totals[c]+=Number(v)}
+ if(sourceTotals){for(let i=0;i<14;i++){if(/^\d+$/.test(sourceTotals[i]) && totals[i]!==Number(sourceTotals[i]))throw Error(header[i+1]+': suma '+totals[i]+', total leído '+sourceTotals[i]+'. Verifica ambos contra el original. Si el total leído es incorrecto, corrígelo en «Totales del documento».')}}
+ return {terminal,zone:q('Zone').value,records,totals,name:sourceName||'Captura manual'}}
+q('Totals').oninput=()=>{sourceTotals=q('Totals').value.trim()?q('Totals').value.split(/[,;\s]+/):null;changed()};
+q('Validate').onclick=()=>{try{if(sourceTotals && sourceTotals.length!==14)throw Error('Indica 14 totales en orden IMPO/EXPO o vacía el campo para revisar manualmente.');batch=validated();q('Summary').textContent=days.map((d,i)=>d+' · IMPO '+batch.totals[i*2]+' / EXPO '+batch.totals[i*2+1]).join('\n');q('Send').disabled=false;say('336 cantidades válidas. Compara los totales por día antes de enviar.')}catch(e){changed();say(e.message)}};
+q('Terminal').oninput=()=>{const t=norm(q('Terminal').value);q('Zone').value=['HAZESA','CONTECON'].includes(t)?'norte':'sur';changed()};q('Zone').onchange=changed;
+async function api(action,body={}){const token=await window.ccttCloudGetToken();const r=await fetch('https://cctt-admin.bryanwebhub.workers.dev/',{method:'POST',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify({action,...body})});const d=await r.json();if(!r.ok)throw Error(d.error||'Solicitud rechazada');return d}
+q('Send').onclick=async()=>{if(!batch)return;const rev=revision;try{await api('spaces-access');if(rev!==revision)return;const nonce=crypto.randomUUID(),result=new Promise((resolve,reject)=>{const done=e=>{if(e.source!==window||e.origin!==location.origin||e.data?.type!=='cctt-matrix-result'||e.data.nonce!==nonce)return;clearTimeout(timer);window.removeEventListener('message',done);e.data.error?reject(Error(e.data.error)):resolve()};const timer=setTimeout(()=>{window.removeEventListener('message',done);reject(Error('La extensión no confirmó la recepción. Comprueba que esté actualizada y recarga la página.'))},4000);window.addEventListener('message',done)});window.postMessage({type:'cctt-matrix-send',nonce,batch},location.origin);await result;say('Matriz recibida. En Replicar espacios selecciona «Usar matriz validada» y compara con el destino.')}catch(e){say(e.message)}};
+q('Grant').onclick=async()=>{try{await api('spaces-grant-save',{userId:q('User').value.trim(),secondaryPassword:q('Pass').value,enabled:q('Right').value==='yes'});say('Permiso actualizado. El usuario puede volver a iniciar sesión.')}catch(e){say(e.message)}finally{q('Pass').value=''}};
+const watch=new MutationObserver(async()=>{if(!page.classList.contains('active'))return;try{q('Admin').hidden=!(await api('spaces-access')).canAssign}catch(e){q('Admin').hidden=true;say(e.message)}});watch.observe(page,{attributes:true,attributeFilter:['class']});
+function reset(){q('Original').removeAttribute('src');q('Original').hidden=true;q('Totals').value='';sourceTotals=null;data=blank();sourceName='';sourceFile=pdf=book=null;anchor=end=[0,0];q('File').value=q('Terminal').value=q('Pass').value=q('User').value='';q('Admin').hidden=true;options([]);changed();render();say('')}
+window.addEventListener('cctt:logout',reset);render();
+})();
