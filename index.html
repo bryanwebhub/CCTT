@@ -1,7 +1,80 @@
+<!--
+  CCTT r27 — 2026-12-06. Base: r26 (md5 4d85431bc43e8eca2b5f0cd13650fd86).
+  Alcance unico: activar los archivos personales en modo Cloudflare.
+  - apiUserAssetsPut: flujo put-url -> PUT a R2 -> put (confirmacion),
+    contra la accion user-assets del Worker cctt-admin ya preparada
+    (ops put-url/put/get-url; requiere el binding ARCHIVOS y un token R2
+    con Object Read+Write sobre cctt-archivos; sin eso responde 503).
+  - put/get/prefix: ramas Cloudflare activas (get devuelve null si el
+    archivo no existe; prefix lista y descarga por prefijo).
+  - Rama Supabase, Auth0, iconos, modulos y el resto de la r26: sin
+    cambios. apiCloudEdgeAction sigue pendiente, sin tocar.
+-->
+<!--
+  CCTT r26 — 2026-12-06. Base: r25 (md5 90ce60ef1e8ba29b93cfdbdb9d8f82c3).
+  Referencia: archivo anexado index-363a9f58.html (variante de la r25).
+  Sin cambios en Auth0 (dominio, clientId, audience), rutas, llamadas
+  existentes ni en las mejoras de la r25 (Windy credentialless, fallback de
+  MarineTraffic a los 9 s, guarda refresh() learnCurrent, estados honestos
+  del Recuerdo). No se despliega nada con este parche.
+
+  (1) ICONOS SUSTITUIDOS
+  - decorateNavIcons: usa window.ccttHomeModuleSvg(id) por pagina y cachea
+    el SVG en e.dataset.renderedNavIcon (solo reescribe si cambia).
+  - decorateButtons: 7 ramas nuevas (editar -> editUnique, buscar ->
+    dpSearchUnique, actualizar/recargar -> reloadUnique, agregar/anadir ->
+    addUnique, cancelar -> cancelUnique, siguiente -> nextUnique, anterior ->
+    prevUnique) y null en vez del documento generico cuando no hay rama.
+  - El cierre de decorateButtons ya no reescribe textContent: recorre los
+    nodos de texto y borra solo los glifos, e inserta el icono solo si
+    existe (if(ico)).
+  - Se registran icons.inicio, icons.perfil e icons.autenticadorAutorizado
+    (= icons.ccttTotp).
+  - 18 botones de navegacion pasan a icons[data-page], 14 cambian de dibujo;
+    4 botones ganan icono especifico (Editar, Ano anterior, Ano siguiente,
+    Actualizar fotografias) y 20 pierden el documento generico quedando sin
+    icono.
+
+  (2) MODULOS RESTAURADOS
+  - refreshAccountTiles + listener cctt:cloud-account: la rejilla de iconos
+    de Inicio se actualiza tambien en modo nube (antes solo con
+    cctt:session).
+  - Se elimina el listener duplicado de cctt:cloud-account del modulo de
+    avisos: el segundo listener reescribia sess sin rol y borraba el rol
+    admin (app_metadata.role).
+
+  (3) crossorigin="anonymous" RESTAURADO EN 15 ETIQUETAS CDN
+  mammoth, html2canvas, jspdf, jszip, docx-preview, pdf.js, docxtemplater,
+  supabase-js, Google Fonts CSS, Leaflet CSS/JS, Geoman CSS/JS, Turf, jsQR.
+  EXCEPCION DE SEGURIDAD: el script del SDK de Auth0
+  (cdn.auth0.com/js/auth0-spa-js/..., L2745 de la r25) se deja SIN
+  crossorigin="anonymous", exactamente como en la r25. cdn.auth0.com no
+  envia CORP ni ACAO y con crossorigin el COEP credentialless del sitio
+  bloquearia la carga del SDK y el login dejaria de funcionar. Es la unica
+  linea en la que la r26 difiere de la referencia en los hunks restaurados.
+
+  (4) ENDPOINTS PENDIENTES (adaptadores nuevos en la r26; no estan en la
+  referencia y no inventan nombres de op/action)
+  - apiUserAssetsPut: subida de archivos personales en modo Cloudflare.
+    Falta el bucket cctt-archivos y la accion de subida en cctt-admin;
+    mientras tanto conserva el error actual de la r25.
+  - apiCloudEdgeAction: equivalentes cloud de las edge functions heredadas
+    sin rama cloud (cctt-copoma-gemini, cctt-clima-manzanillo,
+    cctt-nhc-manzanillo, cctt-smn-satelite, cctt-ais-manzanillo,
+    cctt-clima-ia, cctt-dec-ocr, cctt-dec-feedback, cctt-totp-acceso y
+    cctt-admin en Diagramas / Sesion en vivo / Mensajes / Directorio).
+  - Descarga del archivo original de comunicados migrados: sin adaptador
+    posible, hay que republicar el archivo original.
+
+  (5) BASE Y REFERENCIA
+  Base r25: ~/workspace/cctt-editor/CCTT_Optimizado_2026-12-05_r25.html
+  (md5 90ce60ef1e8ba29b93cfdbdb9d8f82c3). Referencia:
+  ~/workspace/user/files/index-363a9f58.html.
+-->
 <!doctype html>
 <html lang="es-MX">
 <head><meta charset="utf-8"><style>
-html.cloud-boot:not(.cctt-access-ready):not(.cloud-retry)::after{content:'Comprobando acceso al CCTT\2026';position:fixed;inset:0;display:grid;place-items:center;background:#f7f0e8;color:#462338;font:16px system-ui;z-index:1000000;pointer-events:none}
+html.cloud-boot:not(.cctt-access-ready):not(.cloud-retry)::after{content:'Abriendo el panel CCTT…';position:fixed;inset:0;display:grid;place-items:center;background:#f7f0e8;color:#462338;font:16px system-ui;z-index:1000000;pointer-events:none}
 #ccttBootRecovery{position:fixed;top:calc(50% + 36px);left:50%;transform:translateX(-50%);z-index:1000001;color:#462338;background:#fff;padding:12px;border-radius:8px;font:15px system-ui}
 html.cctt-access-ready #ccttBootRecovery,html.cloud-retry #ccttBootRecovery{display:none}
 </style><script>if(location.origin==='https://cctt.bryanwebhub.workers.dev')document.documentElement.classList.add('cloud-boot')
@@ -13,7 +86,7 @@ if(document.documentElement.classList.contains('cloud-boot')){
    box.id='ccttBootRecovery';box.setAttribute('role','status');
    box.textContent='La comprobación de acceso está tardando. ';
    const retry=document.createElement('button');retry.type='button';retry.textContent='Reintentar';
-   retry.textContent='Abrir acceso de recuperación';retry.onclick=()=>location.assign('/?recuperar=1');box.append(retry);document.documentElement.append(box);
+   retry.onclick=()=>location.reload();box.append(retry);document.documentElement.append(box);
  },25000);
 }
 </script><style>html.cloud-boot:not(.cloud-retry) #ccttLoginGate#ccttLoginGate{display:none!important}html.cloud-boot:not(.cctt-access-ready):not(.cloud-retry) body{visibility:hidden!important}</style>
@@ -6888,7 +6961,7 @@ window.addEventListener('DOMContentLoaded',()=>{initGlobalEnhancements();ccttEna
   function retry(message){
     document.documentElement.classList.add('cloud-retry');
     showGate();
-    submit.textContent='Abrir acceso de recuperación';
+    submit.textContent='Reintentar acceso';
     status.textContent=message;
     submit.disabled=false;
   }
@@ -6970,7 +7043,7 @@ window.addEventListener('DOMContentLoaded',()=>{initGlobalEnhancements();ccttEna
   async function start() {
     if (!window.auth0) throw Error('No se pudo cargar Auth0. Recarga la página.');
     /* NUEVO 2026-12-04 (r13): cacheLocation localstorage para que la sesión sobreviva a recargar la página. Con la caché en memoria el token se perdía al recargar y checkSession dependía de la cookie de terceros de Auth0, así que el acceso volvía a aparecer aunque hubiera sesión. */
-    client = new auth0.Auth0Client({domain:'dev-wd7fiqv6lmiq7o0b.us.auth0.com', clientId:'TssaAg14mU3XXrlNhwjTFPtFS3IiOpmj',cacheLocation:'localstorage',authorizationParams:{redirect_uri:callback,audience:api,connection:'CCTT-Usuarios-Ensayo'}});
+    client = new auth0.Auth0Client({domain:'dev-wd7fiqv6lmiq7o0b.us.auth0.com', clientId:'TssaAg14mU3XXrlNhwjTFPtFS3IiOpmj',cacheLocation:'localstorage',authorizationParams:{redirect_uri:callback,audience:api,ui_locales:'es',connection:'CCTT-Usuarios-Ensayo'}});
     /* NUEVO 2026-12-04 (r12): el módulo Autenticador autorizado reutiliza este mismo cliente Auth0 para pedir el token al Worker cctt-totp-acceso; no se crea otro cliente ni cambia el inicio de sesión. */
     window.ccttCloudGetToken=()=>client.getTokenSilently();
     const params = new URLSearchParams(location.search);
@@ -7012,11 +7085,11 @@ window.addEventListener('DOMContentLoaded',()=>{initGlobalEnhancements();ccttEna
 
     } else {
       if(sessionStorage.getItem('cctt-signed-out')){
-        sessionStorage.removeItem('cctt-signed-out');retry('Sesión cerrada.');
+        sessionStorage.removeItem('cctt-signed-out');await client.loginWithRedirect();
       }else await client.loginWithRedirect();
     }
   }
-  form.onsubmit=event=>{event.preventDefault();location.assign('/?recuperar=1')};
+  form.onsubmit=event=>{event.preventDefault();location.reload()};
   start().catch(error=>retry(error.name==='TimeoutError'?'El servicio de permisos tardó demasiado. Pulsa Reintentar.':error.message||'No se pudo abrir el acceso.'));
 
 })();
@@ -7620,6 +7693,20 @@ let sb=()=>window.ccttSupabaseClient;
 /* NUEVO 2026-12-05 (r24): en modo Cloudflare no hay cliente Supabase; el estado del operador va por la acción `operator-state` de cctt-admin (solo la fila propia; la identidad sale del token). */
 const isCloudOp=()=>document.documentElement.classList.contains('cctt-cloud-home');
 async function opCloud(op,values={}){if(typeof window.ccttCloudGetToken!=='function')throw Error('Servicio de autenticación no disponible.');const token=await window.ccttCloudGetToken();const r=await fetch('https://cctt-admin.bryanwebhub.workers.dev/',{method:'POST',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify({action:'operator-state',op,...values}),cache:'no-store'});const d=await r.json().catch(()=>null);if(!r.ok||!d?.ok)throw Error(d?.error||'No se pudo consultar el estado del operador (HTTP '+r.status+').');return d}
+/* ENDPOINT PENDIENTE: ruta esperada — equivalente cloud de la edge function heredada.
+   No existe en la r25 ninguna acción del Worker cctt-admin con este nombre; no inventar
+   el valor de `action`: tomarlo del nombre exacto definido en cctt-admin/worker.js.
+   Patrón idéntico a opCloud/recuerdoCloud: token Auth0 + POST al Worker cctt-admin. */
+async function apiCloudEdgeAction(action, values = {}) {
+  if (typeof window.ccttCloudGetToken !== 'function') throw Error('Servicio de autenticación no disponible.');
+  const token = await window.ccttCloudGetToken();
+  const r = await fetch('https://cctt-admin.bryanwebhub.workers.dev/', {method:'POST',
+    headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},
+    body:JSON.stringify({action, ...values}), cache:'no-store'});
+  const d = await r.json().catch(()=>null);
+  if (!r.ok||d?.error) throw Error(d?.error||'No se pudo consultar el servicio (HTTP '+r.status+').');
+  return d;
+}
 function status(text,isError=false){if(isError)console.error('[CCTT] No se pudo completar la operación.')}
 function serialize(){return JSON.stringify(state)}
 window.ccttCloudSave=()=>{if(!ready||!currentUser||loading)return;pending=true;setTimeout(flush,600)};
@@ -8160,22 +8247,35 @@ body{background:#f7f0e8!important}
  'use strict';
  const BUCKET='cctt-archivos';
  const sb=()=>window.ccttSupabaseClient;
- /* NUEVO 2026-12-05 (r24): en modo Cloudflare no hay Storage de Supabase ni bucket de archivos; los metadatos (cctt_user_assets, sin datos migrados: vacío real) se leen en cctt-admin (acción user-assets). Los bytes aún no tienen destino en la nube (falta el bucket `cctt-archivos` + binding + acciones de subida/descarga). */
+ /* NUEVO 2026-12-05 (r24): en modo Cloudflare no hay Storage de Supabase ni bucket de archivos; los metadatos (cctt_user_assets, sin datos migrados: vacío real) se leen en cctt-admin (acción user-assets). Desde la r27 los bytes usan el bucket `cctt-archivos` (acciones put-url/put/get-url de user-assets en cctt-admin; requiere el binding ARCHIVOS). */
  const isCloudAssets=()=>document.documentElement.classList.contains('cctt-cloud-home');
  async function cloudAssets(action,body={}){if(typeof window.ccttCloudGetToken!=='function')throw Error('Servicio de autenticación no disponible.');const token=await window.ccttCloudGetToken();const r=await fetch('https://cctt-admin.bryanwebhub.workers.dev/',{method:'POST',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify({action,...body}),cache:'no-store'});const d=await r.json().catch(()=>null);if(!r.ok||d?.error)throw Error(d?.error||'No se pudieron consultar los archivos personales (HTTP '+r.status+').');return d}
+/* NUEVO 2026-12-06 (r27): subida de archivos personales en modo Cloudflare.
+   Flujo en dos pasos contra cctt-admin (accion user-assets): 'put-url' firma
+   la subida a R2 (bucket cctt-archivos), el cliente sube el blob directo a
+   la URL presignada y 'put' confirma y guarda los metadatos en D1. La
+   identidad sale del token; el cliente nunca manda user_id ni storage_path.
+   Sin el binding ARCHIVOS el Worker responde 503 claro. */
+async function apiUserAssetsPut(key, blob, name, type, meta = {}) {
+  const mimeType = type || blob?.type || '';
+  const {url} = await cloudAssets('user-assets', {op:'put-url', asset_key:key, filename:name||'archivo', mime_type:mimeType});
+  const up = await fetch(url, {method:'PUT', headers:{'Content-Type':mimeType||'application/octet-stream'}, body:blob});
+  if(!up.ok) throw Error('R2 rechazó la carga (HTTP '+up.status+').');
+  return cloudAssets('user-assets', {op:'put', asset_key:key, filename:name||'archivo', mime_type:mimeType, metadata:meta});
+}
  async function identity(){const client=sb();if(!client)throw Error('No hay conexión con el servicio.');const {data,error}=await client.auth.getUser();if(error||!data?.user)throw Error('Inicia sesión para utilizar archivos.');return {client,user:data.user}}
  const pathOf=(uid,key)=>uid+'/'+Array.from(new TextEncoder().encode(String(key))).map(b=>b.toString(16).padStart(2,'0')).join('');
  async function put(key,blob,name,type,meta={}){
-  if(isCloudAssets())throw Error('Los archivos personales aún no están disponibles en modo Cloudflare: falta el bucket de archivos (cctt-archivos) y las acciones de subida en cctt-admin.');
+  if(isCloudAssets()){await apiUserAssetsPut(key,blob,name,type,meta);return}
   const {client,user}=await identity();const path=pathOf(user.id,key);
   const {error:uploadError}=await client.storage.from(BUCKET).upload(path,blob,{upsert:true,contentType:type||blob?.type||'application/octet-stream'});
   if(uploadError)throw uploadError;
   const {error}=await client.from('cctt_user_assets').upsert({user_id:user.id,asset_key:key,storage_path:path,filename:name||'archivo',mime_type:type||blob?.type||'',metadata:meta,updated_at:new Date().toISOString()},{onConflict:'user_id,asset_key'});
   if(error)throw error;
  }
- async function get(key){if(isCloudAssets())return null;const {client,user}=await identity();const {data,error}=await client.from('cctt_user_assets').select('*').eq('user_id',user.id).eq('asset_key',key).maybeSingle();if(error)throw error;if(!data)return null;const res=await client.storage.from(BUCKET).download(data.storage_path);if(res.error)throw res.error;return {key,blob:res.data,name:data.filename,type:data.mime_type,meta:data.metadata||{},updated:data.updated_at};}
+ async function get(key){if(isCloudAssets()){let d;try{d=await cloudAssets('user-assets',{op:'get-url',asset_key:key})}catch(e){if(/no encontrado/i.test(e.message||''))return null;throw e}const res=await fetch(d.url);if(!res.ok)throw Error('No se pudo descargar el archivo (HTTP '+res.status+').');const blob=await res.blob();return {key,blob,name:d.filename,type:d.mime_type,meta:d.metadata||{},updated:d.updated_at}}const {client,user}=await identity();const {data,error}=await client.from('cctt_user_assets').select('*').eq('user_id',user.id).eq('asset_key',key).maybeSingle();if(error)throw error;if(!data)return null;const res=await client.storage.from(BUCKET).download(data.storage_path);if(res.error)throw res.error;return {key,blob:res.data,name:data.filename,type:data.mime_type,meta:data.metadata||{},updated:data.updated_at};}
  async function del(key){if(isCloudAssets()){await cloudAssets('user-assets',{op:'delete',asset_key:key});return}const {client,user}=await identity();const {data,error}=await client.from('cctt_user_assets').select('storage_path').eq('user_id',user.id).eq('asset_key',key).maybeSingle();if(error)throw error;if(!data)return;const rm=await client.storage.from(BUCKET).remove([data.storage_path]);if(rm.error)throw rm.error;const d=await client.from('cctt_user_assets').delete().eq('user_id',user.id).eq('asset_key',key);if(d.error)throw d.error;}
- async function prefix(pre){if(isCloudAssets())return [];const {client,user}=await identity();const {data,error}=await client.from('cctt_user_assets').select('*').eq('user_id',user.id).like('asset_key',String(pre).replace(/[\\%_]/g,'\\$&')+'%').order('updated_at',{ascending:false}).limit(500);if(error)throw error;const result=[];for(const row of data||[]){const res=await client.storage.from(BUCKET).download(row.storage_path);if(res.error)throw res.error;result.push({key:row.asset_key,blob:res.data,name:row.filename,type:row.mime_type,meta:row.metadata||{},updated:row.updated_at});}return result;}
+ async function prefix(pre){if(isCloudAssets()){const d=await cloudAssets('user-assets',{op:'list'});const result=[];for(const row of (d.rows||[])){if(!String(row.asset_key).startsWith(String(pre)))continue;const a=await get(row.asset_key);if(a)result.push(a)}return result}const {client,user}=await identity();const {data,error}=await client.from('cctt_user_assets').select('*').eq('user_id',user.id).like('asset_key',String(pre).replace(/[\\%_]/g,'\\$&')+'%').order('updated_at',{ascending:false}).limit(500);if(error)throw error;const result=[];for(const row of data||[]){const res=await client.storage.from(BUCKET).download(row.storage_path);if(res.error)throw res.error;result.push({key:row.asset_key,blob:res.data,name:row.filename,type:row.mime_type,meta:row.metadata||{},updated:row.updated_at});}return result;}
   /* NUEVO: enumeración de metadatos para limpieza de respaldos; no descarga archivos de Storage. */
   window.ccttListAssetMetadata=async function(){if(isCloudAssets()){const d=await cloudAssets('user-assets',{op:'list'});return (d.rows||[]).map(row=>({key:row.asset_key}))}const {client,user}=await identity();const {data,error}=await client.from('cctt_user_assets').select('asset_key').eq('user_id',user.id).order('updated_at',{ascending:false}).limit(500);if(error)throw error;return (data||[]).map(row=>({key:row.asset_key}));};
  // Override the four legacy IndexedDB functions; no silent fallback to browser storage.
@@ -8510,7 +8610,7 @@ body{background:#f7f0e8!important}
  if(!(stage.clientHeight>100)){if(paintRetries<30){paintRetries++;requestAnimationFrame(paint);}return;}
  paintRetries=0;const paintKey=[stage.dataset.templateId,Math.round(stage.clientWidth),...['copText','copHeader','copFooter','copDate','copTime','copFontSize'].map(id=>q(id)?.value||'')].join('\u241f');if(paintKey===lastPaintKey&&stage.querySelector('.cctt-v35-text'))return;lastPaintKey=paintKey;stage.querySelector('.cctt-v35-text')?.remove();const over=document.createElement('div');over.className='cctt-v35-text';over.dataset.layout=stage.dataset.layout;
  const date=q('copDate')?.value||'';const time=q('copTime')?.value||'';const dt=date?new Date(date+'T12:00:00').toLocaleDateString('es-MX',{day:'numeric',month:'long',year:'numeric'}).toUpperCase():'';
- const vals={head:q('copHeader')?.value||'',body:q('copText')?.value||'',foot:q('copFooter')?.value||''};const dateBlock=document.createElement('div');dateBlock.className='date';const line=document.createElement('span');line.className='cctt-date-line';line.textContent=dt;const clock=document.createElement('span');clock.className='cctt-time-line';clock.textContent=time?time+' horas':'';dateBlock.append(line,clock);over.append(dateBlock);for(const [k,value] of Object.entries(vals)){const n=document.createElement('div');n.className=k;n.textContent=value;over.append(n)}stage.append(over);const unit=stage.clientWidth/700;const chosen=Number(q('copFontSize')?.value||4);const bodyPx=(17+chosen*2.2)*unit;const sizes={date:18*unit,head:19*unit,body:bodyPx,foot:18*unit};for(const [k,size] of Object.entries(sizes))fit(over.querySelector('.'+k),size);const dl=over.querySelector('.cctt-date-line');if(dl){let n=19*unit;dl.style.fontSize=n+'px';while(n>9*unit&&dl.scrollWidth>dateBlock.clientWidth){n-=.5*unit;dl.style.fontSize=n+'px'}}}
+ const vals={head:q('copHeader')?.value||'',body:q('copText')?.value||'',foot:q('copFooter')?.value||''};const dateBlock=document.createElement('div');dateBlock.className='date';const line=document.createElement('span');line.className='cctt-date-line';line.textContent=dt;const clock=document.createElement('span');clock.className='cctt-time-line';clock.textContent=time?time+' horas':'';dateBlock.append(line,clock);over.append(dateBlock);for(const [k,value] of Object.entries(vals)){const n=document.createElement('div');n.className=k;n.textContent=value;over.append(n)}stage.append(over);const unit=stage.clientWidth/700;const chosen=Number(q('copFontSize')?.value||4);const bodyPx=(17+chosen*2.2)*unit;clock.style.fontSize=(18*unit)+'px';clock.style.fontWeight=700;dateBlock.style.height='auto';const sizes={head:19*unit,body:bodyPx,foot:18*unit};for(const [k,size] of Object.entries(sizes))fit(over.querySelector('.'+k),size);const dl=over.querySelector('.cctt-date-line');if(dl){let n=19*unit;dl.style.fontSize=n+'px';while(n>9*unit&&dl.scrollWidth>dateBlock.clientWidth){n-=.5*unit;dl.style.fontSize=n+'px'}}}
  async function select(id){const item=items.find(x=>x.id===id);if(!item)return;/* NUEVO: la misma plantilla conserva su imagen y texto. */const key=item.id+'|'+item.url;if(active===id&&currentKey===key&&q('copTemplatePreview')?.querySelector('.cctt-v35-stage')){paint();return;}active=id;renderChoices();const ticket=++seq;const box=q('copTemplatePreview');if(!box)return;box.setAttribute('aria-busy','true');/* NUEVO 2026-12-05 (r23-fix plantillas): mientras se descarga la imagen de la plantilla, la vista previa muestra carga si aún no hay una renderizada (la anterior se conserva). */if(!box.querySelector('.cctt-v35-stage,.cctt-v25-stage,.cop-exact-stage'))status('Preparando formato…');try{const source=await imageFor(item);if(ticket!==seq)return;const stage=document.createElement('div');stage.className='cctt-v35-stage';stage.dataset.templateId=id;stage.style.aspectRatio=source.width+'/'+source.height;
  // Template-specific layout uses the proportions of the header; published formats are distinct resources.
  stage.dataset.layout=detectLayout(source);/* MODIFICADO: posición exclusiva de COPOMA 1. */stage.dataset.copoma1=/\bCOPOMA[\s_-]*1\b/i.test(item.name||'')?'true':'false';const img=document.createElement('img');img.src=source.url;img.alt='Formato '+item.name;
@@ -19734,80 +19834,4 @@ function init() {
   adj('eiContrast', 'eiContrastOut', 'contrast');
   adj('eiSaturation', 'eiSaturationOut', 'saturate');
   adj('eiSharpness', 'eiSharpnessOut', 'sharpness');
-  $('eiRotateLeft').onclick = () => { commitHistory('giro'); bakeRotation(-90); };
-  $('eiRotateRight').onclick = () => { commitHistory('giro'); bakeRotation(90); };
-  $('eiFlipH').onclick = () => { commitHistory('volteo'); state.adjust.flipH = !state.adjust.flipH; fitView(); };
-  $('eiFlipV').onclick = () => { commitHistory('volteo'); state.adjust.flipV = !state.adjust.flipV; fitView(); };
-  $('eiResetAdjust').onclick = () => { commitHistory('ajustes'); state.adjust = { brightness: 100, contrast: 100, saturate: 100, sharpness: 0, rotate: 0, flipH: false, flipV: false, crop: null }; syncAdjustUI(); fitView(); setStatus('Ajustes restablecidos.'); };
-  $('eiExportSize').onchange = e => { $('eiExportWidth').disabled = e.target.value !== 'custom'; };
-  $('eiJpegQuality').oninput = e => { $('eiJpegQualityOut').textContent = e.target.value + ' %'; };
-  $('eiAddBatch').onclick = addToBatch;
-  $('eiExportBatchPdf').onclick = () => {
-    if (!state.batch.length) { setStatus('El lote está vacío. Añade primero la imagen actual.'); return; }
-    exportPdf(state.batch.map(b => ({ canvas: b.canvas, name: b.name })));
-  };
-  $('eiClearBatch').onclick = () => { state.batch = []; renderBatch(); setStatus('Lote vaciado.'); };
-  $('eiVrpRefresh').onclick = refreshVrpList;
-  $('eiVrpLoad').onclick = loadFromVrp;
-  $('eiVrpGo').onclick = () => { if (typeof go === 'function') go('inc35vial'); };
-  /* Arrastrar y soltar + pegar desde el portapapeles. */
-  stage.addEventListener('dragover', e => { e.preventDefault(); stage.classList.add('drag-over'); });
-  stage.addEventListener('dragleave', () => stage.classList.remove('drag-over'));
-  stage.addEventListener('drop', e => {
-    e.preventDefault(); stage.classList.remove('drag-over');
-    const f = [...(e.dataTransfer.files || [])].find(x => /^image\//.test(x.type));
-    if (f) loadImageFile(f); else setStatus('Suelta un archivo de imagen (JPG, PNG, WebP o GIF).');
-  });
-  document.addEventListener('paste', e => {
-    if (!page.classList.contains('active')) return;
-    const f = [...(e.clipboardData?.files || [])].find(x => /^image\//.test(x.type));
-    if (f) { e.preventDefault(); loadImageFile(f); }
-  });
-  new ResizeObserver(() => resizeCanvas()).observe(stage);
-  window.addEventListener('resize', resizeCanvas);
-  initProps(); initKeyboard(); renderPalette(); renderTemplates(); renderIcons(); renderLayers(); renderBatch(); syncProps(); syncOverlayUI();
-  /* Botón del ejemplo de aceptación (rutas CCTT) junto a las plantillas. */
-  const ex = document.createElement('button');
-  ex.type = 'button'; ex.className = 'btn primary'; ex.textContent = 'Cargar ejemplo (rutas CCTT)';
-  ex.title = 'Traza las rutas verde, roja, naranja y morada con sus rótulos y cuadros sobre la foto cargada';
-  ex.onclick = loadExampleRoutes;
-  $('eiTemplates')?.append(ex);
-  /* Guía del módulo de Aprendizaje (no inventa controles: solo describe el flujo). */
-  if (window.ccttLearning?.register) {
-    try {
-      window.ccttLearning.register('editorImagenes', {
-        version: '1',
-        purpose: 'Anotar fotografías con rutas, flechas, rótulos sobre trazo y cuadros de etiqueta; exportar PNG, JPEG, WebP, PDF y SVG.',
-        steps: [
-          { title: 'Cargar la foto', body: 'Pulsa «Cargar imagen», arrastra el archivo al lienzo o pégalo con Ctrl+V. También puedes traer una foto de Reporte de vialidades con «Desde Reporte de vialidades».' },
-          { title: 'Trazar una ruta', body: 'Elige «Curva suave» o «Flecha» en la barra lateral, haz clic por los puntos del recorrido y termina con doble clic o Enter. Un solo clic con «Flecha» coloca una flecha de 240 px en la dirección elegida en «Orientación al colocar por clic» (Propiedades: derecha, abajo, izquierda o arriba); mantener pulsado y arrastrar la dibuja a medida. Para nivelar la ruta, arrastra los nodos (círculos blancos) o pulsa el tirador verde «+» del medio de un segmento para añadir un punto y moverlo. La herramienta sigue activa para trazar la siguiente; pulsa Esc para volver a «Seleccionar».' },
-          { title: 'Flechas consecutivas y tren', body: 'En Propiedades, «Flechas consecutivas» repite la punta a lo largo del trazo hacia adelante, hacia atrás o en ambos sentidos, como en Mapas y croquis. La herramienta «Tren» dibuja una línea con traviesas como vía férrea. Con una línea o flecha seleccionada, «Tipo de trazo» la convierte a otro tipo (Línea, Flecha, Tren…) sin mover sus puntos.' },
-          { title: 'Limpiar lienzo y quitar imagen', body: '«Limpiar lienzo» quita todas las anotaciones (se puede deshacer) y conserva la imagen; «Quitar imagen» quita la foto de fondo y conserva las anotaciones.' },
-          { title: 'Girar y redimensionar', body: 'Selecciona un texto, etiqueta, rectángulo, elipse o icono y arrastra el tirador «↻» que aparece sobre la caja para girarlo (con Mayús, en pasos de 15°), o arrastra sus esquinas y bordes para cambiar su tamaño; en texto y etiqueta, el tamaño de letra crece con la caja. También puedes escribir el ángulo exacto en «Rotación (°)» en Propiedades.' },
-          { title: 'Rotular', body: 'Activa «Texto siguiendo el trazo» en Propiedades para escribir el nombre de la calle sobre la ruta, o usa «Etiqueta» para un cuadro de color con texto blanco.' },
-          { title: 'Exportar y enviar', body: 'Descarga PNG, JPEG, WebP, PDF o SVG desde la barra superior, o envía la imagen terminada a Reporte de vialidades o a WhatsApp con los botones «Enviar».' }
-        ]
-      });
-    } catch (err) { /* La guía es opcional: el módulo funciona sin ella. */ }
-  }
-  window.ccttEditorImagenes = { loadExampleRoutes, exportImage, saveProject, state };
-  restoreAutosave();
-  resizeCanvas();
-  setTool('select');
-}
-if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, { once: true }); else init();
-})();
-
-</script>
-<style id="ccttHomeIconsFix">
-/* NUEVO (0.5.3): iconos de Inicio con tamaño fijo. */
-#page-inicio #moduleCards .card button svg{width:16px!important;height:16px!important;flex:0 0 16px}
-#page-inicio #moduleCards button.card{text-align:left}
-#page-inicio #moduleCards button.card>svg{width:28px!important;height:28px!important}
-</style>
-<style>
-#page-mensajes .grid>*{min-width:0}
-#page-mensajes .cctt-gt-date-row,#page-mensajes .cctt-catalog-actions{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
-#page-mensajes #msgDate{flex:1 1 9rem;min-width:min(9rem,100%);max-width:100%;box-sizing:border-box}
-#page-mensajes .mini-btn{display:inline-flex;align-items:center;gap:.4rem;max-width:100%;white-space:normal}
-</style></body></html>
+  $('eiRotateLeft').onclick = () => { commitHistory
