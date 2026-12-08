@@ -149,20 +149,225 @@ async function ocr(image){let worker;async function getWorker(){if(worker)return
  const gridResult=await gridRead(getWorker,original);
  if(gridResult){sourceTotals=gridResult.totals;return gridResult.table}
  await getWorker();await worker.setParameters({tessedit_pageseg_mode:'6',tessedit_char_whitelist:''});const {data:r}=await worker.recognize(await cleanImage(image));return asRows(r.words.map(w=>({t:w.text,x:(w.bbox.x0+w.bbox.x1)/2,y:(w.bbox.y0+w.bbox.y1)/2,h:w.bbox.y1-w.bbox.y0})))}finally{await worker?.terminate()}}
+// Excel-only adapter: preserve the canonical matrix and leave PDF/image flows unchanged.
+function excelMatrix(input, sheet){
+ const present=v=>v!==null&&v!==undefined&&String(v).trim()!=='';
+ const rows=input.filter(row=>row.some(present));
+ if(!rows.length)throw Error('La hoja está vacía.');
+ const left=Math.min(...rows.map(row=>row.findIndex(present)));
+ const cells=rows.map(row=>row.slice(left)),out=blank(),used=new Set(),totals=Array(14).fill('');
+ const daily=v=>{const found=days.filter(d=>new RegExp('\\b'+norm(d)+'\\b').test(norm(v)));return mondayFriday(v)?days.slice(0,5):found};
+ function put(day,op,h,value){
+  const c=header.indexOf(day+' '+op),key=h+'|'+c;
+  if(used.has(key))throw Error('Hay dos asignaciones para '+day+' '+hour(h)+' '+op+'. Separa las programaciones antes de importarlas.');
+  used.add(key);out[h+1][c]=String(value??'').trim();
+ }
+ const dailyHeaders=[];
+ cells.forEach((row,i)=>{const filled=row.filter(present);if(filled.length===1&&daily(filled[0]).length)dailyHeaders.push([i,daily(filled[0])])});
+ if(!dailyHeaders.length&&daily(sheet).length)dailyHeaders.push([-1,daily(sheet)]);
+ // Separate daily blocks may have one shared time column or one per operation.
+ if(dailyHeaders.length){
+ for(let b=0;b<dailyHeaders.length;b++){
+  const [start,group]=dailyHeaders[b],block=cells.slice(start+1,dailyHeaders[b+1]?.[0]??cells.length);
+  let layout=[],lastCols=[];
+  for(let i=0;i<block.length;i++){
+   const row=block[i],opsAt=row.map((v,c)=>({op:operation(v),c})).filter(x=>x.op);
+   if(opsAt.length){
+    lastCols=opsAt;layout=[];continue;
+   }
+   if(!lastCols.length)continue;
+   const hourCols=row.flatMap((v,c)=>/^HOR(?:A|ARIO)S?$/.test(norm(v))?[c]:[]);
+   if(hourCols.length){layout=[];continue}
+   if(!layout.length){
+    const hints=block.slice(0,i).reverse().find(r=>r.some(v=>/^HOR(?:A|ARIO)S?$/.test(norm(v))));
+    const timeCols=row.flatMap((v,c)=>hourIndex(v)>=0&&(/:/.test(String(v))||/^HOR(?:A|ARIO)S?$/.test(norm(hints?.[c])))?[c]:[]);
+    if(!timeCols.length)continue;
+    layout=lastCols.map(({op,c},j)=>{
+     const end=lastCols[j+1]?.c??row.length;
+     const own=timeCols.find(k=>k>=c&&k<end);
+     const h=own??(timeCols.length===1?timeCols[0]:undefined);
+     if(h===undefined)throw Error('No se identificó el horario de '+op+'.');
+     let valueCol=c;
+     if(h===c||own!==undefined){
+      const values=[];for(let k=c;k<end;k++){if(k===h)continue;const populated=block.slice(i).some(r=>hourIndex(r[h])>=0&&present(r[k]));if(populated)values.push(k);else if(values.length)break}
+      if(values.length!==1)throw Error('Hay varias columnas posibles para '+op+'. Revisa los encabezados de la hoja.');
+      valueCol=values[0];
+     }
+     return {op,h,valueCol}
+    });
+   }
+   for(const {op,h,valueCol} of layout){
+    if(/^TOTAL(?:ES)?$/.test(norm(row[h]))){for(const d of group)totals[header.indexOf(d+' '+op)-1]=String(row[valueCol]??'').replace(/,/g,'');continue}
+    const hourRow=hourIndex(row[h]);if(hourRow>=0)for(const d of group)put(d,op,hourRow,row[valueCol]);
+   }
+  }
+ }
+ if(used.size)return {table:out,totals:totals.some(present)?totals:null};
+ }
+ // A record per line, with day, hour, operation and quantity in named columns.
+ for(let i=0;i<cells.length;i++){
+  const labels=cells[i].map(norm),d=labels.findIndex(x=>/^DIA$/.test(x)),h=labels.findIndex(x=>/^(HORA|HORARIO)$/.test(x)),op=labels.findIndex(x=>/^(TIPO DE )?OPERACION$/.test(x)),v=labels.findIndex(x=>/^(ESPACIOS|CANTIDAD|CUPO|CITAS)$/.test(x));
+  if(Math.min(d,h,op,v)<0)continue;
+  for(const row of cells.slice(i+1)){if(/^TOTAL/.test(norm(row[0])))continue;const group=daily(row[d]),o=operation(row[op]),hh=hourIndex(row[h]);if(!group.length||!o||hh<0)throw Error('Hay un registro con día, operación u horario sin identificar.');for(const day of group)put(day,o,hh,row[v])}
+  return {table:out,totals:null}
+ }
+ const table=normalizeRows(cells),total=cells.find(row=>norm(row[0])==='TOTAL');
+ if(!total)return {table,totals:null};
+ const i=cells.findIndex(row=>row.filter(operation).length>=2);
+ return {table,totals:normalizeRows([...cells.slice(0,i+1),[0,...total.slice(1)]] )[1].slice(1).map(v=>v.replace(/,/g,''))};
+}
+
+// Read standard XLSX packages using JSZip already bundled with the CCTT site.
+async function localWorkbook(file){
+ const zip=await window.JSZip.loadAsync(await file.arrayBuffer());
+ const elements=(node,name)=>Array.from(node.getElementsByTagNameNS('*',name));
+ async function xml(path){const entry=zip.file(path);if(!entry)throw Error('Falta '+path+' en el libro.');const doc=new DOMParser().parseFromString(await entry.async('string'),'application/xml');if(elements(doc,'parsererror').length)throw Error('El archivo contiene XML inválido.');return doc}
+ const [wb,rels]=await Promise.all([xml('xl/workbook.xml'),xml('xl/_rels/workbook.xml.rels')]);
+ const links=elements(rels,'Relationship').filter(x=>x.getAttribute('TargetMode')!=='External');
+ const path=x=>new URL(x.getAttribute('Target'),'https://xlsx.invalid/xl/workbook.xml').pathname.slice(1);
+ const paths=new Map(links.map(x=>[x.getAttribute('Id'),path(x)]));
+ const sheets=new Map(elements(wb,'sheet').map(s=>[s.getAttribute('name'),paths.get(s.getAttribute('r:id'))]).filter(([,v])=>v));
+ const stringsRel=links.find(x=>x.getAttribute('Type').endsWith('/sharedStrings'));
+ const text=node=>elements(node,'t').filter(t=>!t.closest('rPh')).map(t=>t.textContent).join('');
+ const strings=stringsRel?elements(await xml(path(stringsRel)),'si').map(text):[];
+ const stylesRel=links.find(x=>x.getAttribute('Type').endsWith('/styles'));
+ const styles=stylesRel?await xml(path(stylesRel)):null;
+ const codes=styles?new Map(elements(styles,'numFmt').map(x=>[x.getAttribute('numFmtId'),x.getAttribute('formatCode')])):new Map();
+ const formats=styles?elements(elements(styles,'cellXfs')[0]||styles,'xf').map(x=>x.getAttribute('numFmtId')):[];
+ async function readRows(name){
+  const doc=await xml(sheets.get(name)),rows=[];
+  for(const row of elements(doc,'row')){
+   const values=[];
+   for(const cell of elements(row,'c')){
+    const t=cell.getAttribute('t'),ref=cell.getAttribute('r')||'',letters=/^[A-Z]+/.exec(ref)?.[0];if(!letters)continue;
+    const raw=elements(cell,'v')[0]?.textContent;let v=t==='inlineStr'?text(cell):t==='s'?strings[Number(raw)]:raw;
+    if(v===undefined||v==='')continue;
+    const fmt=formats[Number(cell.getAttribute('s')||0)],code=codes.get(fmt)||'';
+    if((t===null||t==='n')&&(+v>=0&&+v<1)&&([18,19,20,21,45,46,47].includes(+fmt)||/h.*m/i.test(code))){
+     const minutes=Math.round(Number(v)*1440);v=String(Math.floor(minutes/60)).padStart(2,'0')+':'+String(minutes%60).padStart(2,'0')
+    }
+    let c=0;for(const letter of letters)c=c*26+letter.charCodeAt(0)-64;values[c-1]=v;
+   }
+   if(values.length){const r=Number(row.getAttribute('r'));if(r>6001||values.length>151)throw Error('Hoja demasiado extensa para una matriz.');rows[r-1]=Array.from(values,v=>v??'')}
+  }
+  const point=address=>{const m=/^([A-Z]+)([0-9]+)$/.exec(address);let c=0;for(const a of m[1])c=c*26+a.charCodeAt(0)-64;return {r:Number(m[2])-1,c:c-1}};
+  const merges=elements(doc,'mergeCell').map(node=>{const [a,b]=node.getAttribute('ref').split(':');return {s:point(a),e:point(b||a)}});
+  return {rows:Array.from(rows,v=>v||[]),merges};
+ }
+ return {SheetNames:[...sheets.keys()],readRows};
+}
+
+function matchWorksheet(rows,merges=[],sheetName=''){
+ const label=(r,c)=>{
+  const v=rows[r]?.[c];if(v!==undefined&&v!=='')return v;
+  const m=merges.find(m=>r>=m.s.r&&r<=m.e.r&&c>=m.s.c&&c<=m.e.c);
+  return m?rows[m.s.r]?.[m.s.c]:'';
+ };
+ const aliases=['LUN(?:ES)?','MAR(?:TES)?','MIE(?:R(?:COLES)?)?','JUE(?:VES)?','VIE(?:R(?:NES)?)?','SAB(?:ADO)?','DOM(?:INGO)?'];
+ const dayList=v=>{const s=norm(v);if(/\bLUN(?:ES)?\b\s*(?:A|AL|[-–—])\s*VIE(?:R(?:NES)?)?\b/.test(s))return [0,1,2,3,4];return aliases.flatMap((a,i)=>new RegExp('\\b'+a+'\\b').test(s)?[i]:[])};
+ const opOf=v=>{const s=norm(v);return /\b(?:IMP|IMPO|IMPORTACION|IMPORTACIONES)\b/.test(s)?0:/\b(?:EXP|EXPO|EXPORTACION|EXPORTACIONES)\b/.test(s)?1:-1};
+ const time=(v,r,c)=>{
+  if(typeof v==='number'){
+   return Number.isInteger(v)&&v>=0&&v<24?v:-1;
+  }
+  const m=String(v).trim().match(/^(\d{1,2})(?::00(?::00)?)?(?:\s*(?:[-–—]|A)\s*\d{1,2}:00(?::00)?)?(?:\s*(?:H|HRS?)\.?)?$/i);
+  return m&&+m[1]<24?+m[1]:-1;
+ };
+ const indices=(row,fn)=>row.flatMap((v,c)=>fn(v)?[c]:[]);
+ const totals=Array(14).fill(''),out=blank(),mapped=new Set(),written=new Set();
+ const cellText=v=>String(v??'').trim();
+ const save=(h,t,v)=>{const k=h+':'+t;if(written.has(k))throw Error('Se repite '+header[t+1]+' a las '+hour(h)+'. Selecciona una hoja con una sola programación.');written.add(k);out[h+1][t+1]=cellText(v)};
+ const snapshot=()=>{
+  const sums=Array(14).fill(0);
+  for(const row of out.slice(1))row.slice(1).forEach((v,c)=>{if(/^\d+$/.test(v))sums[c]+=Number(v)});
+  return {table:out,totals:totals.some(v=>v!=='')?totals:null,sums};
+ };
+ const singleHeadings=rows.flatMap((row,r)=>{
+  const nonempty=row.filter(v=>cellText(v)!=='');
+  return nonempty.length===1&&dayList(nonempty[0]).length===1&&opOf(nonempty[0])<0?[{r,d:dayList(nonempty[0])[0]}]:[];
+ });
+ const split=singleHeadings.flatMap(({r,d},j)=>{
+  const end=singleHeadings[j+1]?.r??rows.length;
+  for(let opRow=r+1;opRow<Math.min(end,r+9);opRow++){
+   const opCols=indices(rows[opRow],v=>opOf(v)>=0);
+   if(!opCols.length)continue;
+   for(let hrRow=opRow+1;hrRow<Math.min(end,opRow+7);hrRow++){
+    const hs=indices(rows[hrRow],v=>/^(HORA(?:RIO|S)?|BLOQUE|INTERVALO)$/.test(norm(v)));
+    if(!hs.length)continue;
+    const cols=opCols.flatMap((c,i)=>{
+     const edge=opCols[i+1]??rows[hrRow].length,hc=hs.filter(h=>h>=c&&h<edge);
+     if(hc.length!==1)return [];
+     const h=hc[0], explicit=indices(rows[hrRow],v=>/^(CANTIDAD|ESPACIOS|CITAS|CUPO)(?:\s|$)/.test(norm(v))).filter(k=>k>h&&k<edge);
+     if(explicit.length>1||h+1>=edge)throw Error('Hay más de una columna posible para '+days[d]+' '+ops[opOf(rows[opRow][c])]+'.');
+     return [{h,c:explicit[0]??h+1,t:d*2+opOf(rows[opRow][c])}];
+    });
+    if(cols.length===opCols.length)return [{cols,start:hrRow+1,end}];
+   }
+  }
+  return [];
+ });
+ if(split.length){
+  if(split.length!==singleHeadings.length)throw Error('No se pudieron interpretar todos los bloques diarios. Revisa la hoja de origen.');
+  for(const block of split)for(const {h,c,t} of block.cols){
+   if(mapped.has(t))throw Error('Hay dos bloques para '+header[t+1]+'. Selecciona una hoja con una sola programación.');
+   mapped.add(t);let count=0;
+   for(let i=block.start;i<block.end;i++){
+    const row=rows[i];if(/^TOTAL(?:ES)?\b/.test(norm(row[h]))){totals[t]=cellText(row[c]).replace(/,/g,'');break;}
+    const n=time(row[h],i,h);if(n>=0){save(n,t,row[c]);count++;}
+   }
+   if(!count)throw Error('No se reconocieron los horarios de '+header[t+1]+'.');
+  }
+  return snapshot();
+ }
+ // Side-by-side days/operations; merged labels and abbreviated headings are accepted.
+ for(let r=0;r<rows.length;r++){
+  const opCols=indices(rows[r],v=>opOf(v)>=0);
+  if(opCols.length<2)continue;
+  const cols=[];let group=[];
+  for(const c of opCols){
+   let ds=dayList(rows[r][c]);
+   for(let dr=1;!ds.length&&dr<=3&&r-dr>=0;dr++)ds=dayList(label(r-dr,c));
+   if(ds.length)group=ds;
+   if(!group.length)break;
+   for(const d of group)cols.push([c,d*2+opOf(rows[r][c])]);
+  }
+  if(!cols.length||new Set(cols.map(x=>x[0])).size!==opCols.length)continue;
+  const first=opCols[0];
+  const hc=Array.from({length:first},(_,i)=>i).filter(c=>rows.slice(Math.max(0,r-3),r+2).some(row=>/^(HORA(?:RIO|S)?|BLOQUE|INTERVALO)$/.test(norm(row[c]))));
+  if(!hc.length){
+   for(let c=0;c<first;c++)if(rows.slice(r+1,r+35).filter((row,i)=>time(row[c],r+1+i,c)>=0).length>=2)hc.push(c);
+  }
+  if(hc.length!==1)throw Error('No se pudo identificar una sola columna de horarios.');
+  if(new Set(cols.map(x=>x[1])).size!==cols.length)throw Error('Hay columnas de día y operación duplicadas. Revisa el encabezado.');
+  for(let i=r+1;i<rows.length;i++){
+   const row=rows[i],h=time(row[hc[0]],i,hc[0]);
+   if(/^TOTAL(?:ES)?\b/.test(norm(row[hc[0]])))for(const [c,t] of cols)totals[t]=cellText(row[c]).replace(/,/g,'');
+   if(h>=0)for(const [c,t] of cols)save(h,t,row[c]);
+  }
+  if(written.size)return snapshot();
+ }
+ const alternative=excelMatrix(rows,sheetName);
+ const sums=header.slice(1).map((_,c)=>alternative.table.slice(1).reduce((n,row)=>n+(/^\d+$/.test(row[c+1])?Number(row[c+1]):0),0));
+ return {...alternative,sums};
+}
+let excelPreview=null;
 async function extract(){
- if(book){const X=window.XLSX,raw=X.utils.sheet_to_json(book.Sheets[q('Sheet').value],{header:1,raw:false,defval:''});
- const total=raw.find(row=>norm(row[0])==='TOTAL');
- if(total){const index=raw.findIndex(row=>row.filter(v=>operation(v)).length>=2);if(index>=0){const mapped=normalizeRows([...raw.slice(0,index+1),[0,...total.slice(1)]]);sourceTotals=mapped[1].slice(1).map(v=>v.replace(/,/g,''))}}
- return normalizeRows(raw)}
+ if(book){
+  const name=q('Sheet').value;let rows,merges;
+  if(book.readRows){({rows,merges}=await book.readRows(name))}
+  else{const X=window.XLSX,ws=book.Sheets[name];rows=X.utils.sheet_to_json(ws,{header:1,range:0,raw:false,defval:''});merges=ws['!merges']||[]}
+  const result=matchWorksheet(rows,merges,name);sourceTotals=result.totals;excelPreview=result;return result.table
+ }
  if(pdf){const p=await pdf.getPage(Number(q('Sheet').value)),vp=p.getViewport({scale:2}),txt=await p.getTextContent();try{return asRows(txt.items.filter(x=>x.str?.trim()).map(x=>{const [a,b]=vp.convertToViewportPoint(x.transform[4],x.transform[5]);return {t:x.str,x:a+x.width,y:b-x.height,h:x.height*2}}))}catch{}const cv=document.createElement('canvas');cv.width=vp.width;cv.height=vp.height;await p.render({canvasContext:cv.getContext('2d'),viewport:vp}).promise;return ocr(cv)}
  return ocr(sourceFile)
 }
 function options(items){q('Sheet').replaceChildren(...items.map(([label,val])=>new Option(label,val)));q('Sheet').hidden=items.length<2}
 async function read(newFile){if(q('File').disabled)return;const previousTotals=sourceTotals,previousImage=q('Original').getAttribute('src'),previousHidden=q('Original').hidden;const owner=window.ccttCurrentNavUser;q('File').disabled=q('Sheet').disabled=true;q('Validate').disabled=true;changed();sourceTotals=null;q('Original').hidden=true;say('Leyendo la matriz…');try{
  if(newFile){sourceFile=q('File').files[0];if(!sourceFile)return;book=pdf=null;options([]);
- if(/\.xlsx?$/i.test(sourceFile.name)){const X=await lib('XLSX','https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js');book=X.read(await sourceFile.arrayBuffer(),{type:'array'});options(book.SheetNames.map(n=>[n,n]))}
+ if(/\.xlsx?$/i.test(sourceFile.name)){if(/\.xlsx$/i.test(sourceFile.name)&&window.JSZip){book=await localWorkbook(sourceFile)}else{const X=await lib('XLSX','https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js');book=X.read(await sourceFile.arrayBuffer(),{type:'array'})}options(book.SheetNames.map(n=>[n,n]))}
  else if(/\.pdf$/i.test(sourceFile.name)){if(!window.pdfjsLib)throw Error('El lector PDF no está disponible.');pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';pdf=await pdfjsLib.getDocument({data:await sourceFile.arrayBuffer()}).promise;options(Array.from({length:pdf.numPages},(_,i)=>['Página '+(i+1),i+1]))}}
- const result=await extract();if(owner!==window.ccttCurrentNavUser)return;data=result;sourceName=sourceFile.name;q('Totals').value=sourceTotals?.join('\t')||'';anchor=end=[0,0];render();say('Matriz importada. Contrasta los horarios, cantidades y totales con el documento original.');
+ excelPreview=null;const result=await extract();if(owner!==window.ccttCurrentNavUser)return;data=result;sourceName=sourceFile.name;q('Totals').value=sourceTotals?.join('\t')||'';anchor=end=[0,0];render();say('Matriz importada. Contrasta los horarios, cantidades y totales con el documento original.');
+ if(excelPreview){const {sums,totals}=excelPreview; const notes=days.map((d,i)=>d+' · IMPO '+sums[2*i]+' / EXPO '+sums[2*i+1]);const gaps=data.slice(1).flatMap(row=>row.slice(1)).filter(x=>x==='').length;if(gaps)notes.push('Celdas vacías pendientes de revisión: '+gaps+'.');const diff=totals?.flatMap((v,i)=>/^\d+$/.test(v)&&Number(v)!==sums[i]?[header[i+1]+': '+sums[i]+' calculado / '+v+' en Excel']:[])??[];if(diff.length)notes.push('Diferencias con los totales del Excel: '+diff.join('; '));q('Summary').textContent=notes.join('\n');}
  }catch(e){sourceTotals=previousTotals;if(previousImage)q('Original').src=previousImage;q('Original').hidden=previousHidden;say('No se importó el archivo. La hoja anterior se conserva. '+e.message)}finally{q('File').disabled=q('Sheet').disabled=q('Validate').disabled=false}}
 q('File').onchange=()=>read(true);q('Sheet').onchange=()=>read(false);
 function validated(){const terminal=norm(q('Terminal').value);if(!terminal||terminal.length>80)throw Error('Selecciona o escribe el nombre exacto del cesionario en PIS.');
