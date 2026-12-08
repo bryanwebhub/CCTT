@@ -295,7 +295,8 @@ function matchWorksheet(rows,merges=[],sheetName=''){
     const hs=indices(rows[hrRow],v=>/^(HORA(?:RIO|S)?|BLOQUE|INTERVALO)$/.test(norm(v)));
     if(!hs.length)continue;
     const cols=opCols.flatMap((c,i)=>{
-     const edge=opCols[i+1]??rows[hrRow].length,hc=hs.filter(h=>h>=c&&h<edge);
+     const merged=merges.find(m=>m.s.r<=opRow&&opRow<=m.e.r&&m.s.c===c&&m.e.c>c);
+     const edge=opCols[i+1]??(merged?merged.e.c+1:Math.max(...rows.slice(hrRow,end).map(row=>row.length))),hc=hs.filter(h=>h>=c&&h<edge);
      if(hc.length!==1)return [];
      const h=hc[0], explicit=indices(rows[hrRow],v=>/^(CANTIDAD|ESPACIOS|CITAS|CUPO)(?:\s|$)/.test(norm(v))).filter(k=>k>h&&k<edge);
      if(explicit.length>1||h+1>=edge)throw Error('Hay más de una columna posible para '+days[d]+' '+ops[opOf(rows[opRow][c])]+'.');
@@ -380,5 +381,14 @@ q('Terminal').oninput=()=>{const t=norm(q('Terminal').value);q('Zone').value=['H
 async function api(action,body={}){const token=await window.ccttCloudGetToken();const r=await fetch('https://cctt-admin.bryanwebhub.workers.dev/',{method:'POST',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify({action,...body})});const d=await r.json();if(!r.ok)throw Error(d.error||'Solicitud rechazada');return d}
 q('Send').onclick=async()=>{if(!batch)return;const rev=revision;try{await api('spaces-access');if(rev!==revision)return;const nonce=crypto.randomUUID(),result=new Promise((resolve,reject)=>{const done=e=>{if(e.source!==window||e.origin!==location.origin||e.data?.type!=='cctt-matrix-result'||e.data.nonce!==nonce)return;clearTimeout(timer);window.removeEventListener('message',done);e.data.error?reject(Error(e.data.error)):resolve()};const timer=setTimeout(()=>{window.removeEventListener('message',done);reject(Error('La extensión no confirmó la recepción. Comprueba que esté actualizada y recarga la página.'))},4000);window.addEventListener('message',done)});window.postMessage({type:'cctt-matrix-send',nonce,batch},location.origin);await result;say('Matriz recibida. En Replicar espacios selecciona «Usar matriz validada» y compara con el destino.')}catch(e){say(e.message)}};
 function reset(){q('Original').removeAttribute('src');q('Original').hidden=true;q('Totals').value='';sourceTotals=null;data=blank();sourceName='';sourceFile=pdf=book=null;anchor=end=[0,0];q('File').value=q('Terminal').value='';options([]);changed();render();say('')}
+const clearButton=document.createElement('button');
+clearButton.type='button';clearButton.className='btn';clearButton.textContent='Limpiar tabla';
+q('DelCol').after(clearButton);
+clearButton.onclick=()=>{
+ if(q('File').disabled){say('Espera a que termine la lectura del documento.');return}
+ const terminal=q('Terminal').value;
+ reset();q('Terminal').value=terminal;excelPreview=null;
+ say('Tabla limpia. Puedes volver a seleccionar el mismo archivo o importar otra programación.');
+};
 window.addEventListener('cctt:logout',reset);render();
 })();
