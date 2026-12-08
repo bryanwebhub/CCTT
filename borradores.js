@@ -53,7 +53,7 @@
   if(el.type==='radio')for(const radio of page.querySelectorAll('input[type=radio]'))if(radio.name===el.name&&radio!==el)save(page,fieldKey(radio,page),radio.checked);
  }
  for(const name of ['input','change'])document.addEventListener(name,e=>{if(e.isTrusted)capture(e.target)},true);
- // Track actual changes made by buttons, including confirmed clears and generated text.
+  
  function beforeAction(){
   const page=document.querySelector('.page.active');if(!context(page))return;
   const id=owner,was=snapshot(page);
@@ -83,7 +83,7 @@
  window.addEventListener('cctt:cloud-account',signIn);window.addEventListener('cctt:access-updated',signIn);
  window.addEventListener('cctt:session',()=>queueMicrotask(signIn));
  window.addEventListener('cctt:logout',()=>{
-  // Clear locally restored/edited values before the next account can see the form.
+   
   for(const page of document.querySelectorAll('.page')){if(!owner||excluded.has(page.id.slice(5)))continue;
    for(const [el,k] of controls(page))if(read(page,k)!==undefined){
     if(el.tagName==='SELECT'){for(const o of el.options)o.selected=o.defaultSelected;if(el.selectedIndex<0&&!el.multiple)el.selectedIndex=0}
