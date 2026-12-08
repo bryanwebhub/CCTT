@@ -36,7 +36,7 @@ function normalizeRows(rows){
 let sourceTotals=null;
 let data=blank(),anchor=[0,0],end=[0,0],revision=0,batch=null,sourceFile=null,sourceName='',book=null,pdf=null;
 const say=t=>q('Status').textContent=t;
-function changed(){revision++;batch=null;q('Send').disabled=true;q('Summary').textContent=''}
+function changed(){scheduleMatrixDraft();revision++;batch=null;q('Send').disabled=true;q('Summary').textContent=''}
 function bounds(){return [Math.min(anchor[0],end[0]),Math.min(anchor[1],end[1]),Math.max(anchor[0],end[0]),Math.max(anchor[1],end[1])]}
 function mark(){const [a,b,c,d]=bounds();for(const cell of q('Grid').querySelectorAll('td')){const r=cell.parentNode.rowIndex,k=cell.cellIndex;cell.classList.toggle('sel',a<=r&&r<=c&&b<=k&&k<=d)}}
 function render(){const body=document.createElement('tbody');for(const row of data){const tr=body.insertRow();for(const value of row){const td=tr.insertCell();td.textContent=value;td.tabIndex=-1}}q('Grid').replaceChildren(body);mark()}
@@ -395,7 +395,7 @@ async function read(newFile){if(q('File').disabled)return;const previousTotals=s
  excelPreview=null;const result=await extract();if(owner!==window.ccttCurrentNavUser)return;data=result;pisOnly=excelPreview?.metric==='PIS Necesarios';opLabel.hidden=!pisOnly;opSelect.value='';sourceName=sourceFile.name+(pisOnly?' · '+q('Sheet').value:'');q('Totals').value=sourceTotals?.join('\t')||'';anchor=end=[0,0];render();say('Matriz importada. Contrasta los horarios, cantidades y totales con el documento original.');
  if(pisOnly){q('Summary').textContent=days.map((d,i)=>d+' · '+excelPreview.sums[i]).join('\n');say('PIS Necesarios importado. Verifica las cantidades y elige la operación de destino antes de enviar.')}
  else if(excelPreview){const {sums,totals}=excelPreview; const notes=days.map((d,i)=>d+' · IMPO '+sums[2*i]+' / EXPO '+sums[2*i+1]);const gaps=data.slice(1).flatMap(row=>row.slice(1)).filter(x=>x==='').length;if(gaps)notes.push('Celdas vacías pendientes de revisión: '+gaps+'.');const diff=totals?.flatMap((v,i)=>/^\d+$/.test(v)&&Number(v)!==sums[i]?[header[i+1]+': '+sums[i]+' calculado / '+v+' en Excel']:[])??[];if(diff.length)notes.push('Diferencias con los totales del Excel: '+diff.join('; '));q('Summary').textContent=notes.join('\n');}
- }catch(e){sourceTotals=previousTotals;if(previousImage)q('Original').src=previousImage;q('Original').hidden=previousHidden;say('No se importó el archivo. La hoja anterior se conserva. '+e.message)}finally{q('File').disabled=q('Sheet').disabled=q('Validate').disabled=false}}
+ }catch(e){sourceTotals=previousTotals;if(previousImage)q('Original').src=previousImage;q('Original').hidden=previousHidden;say('No se importó el archivo. La hoja anterior se conserva. '+e.message)}finally{q('File').disabled=q('Sheet').disabled=q('Validate').disabled=false;if(owner===window.ccttCurrentNavUser)scheduleMatrixDraft()}}
 q('File').onchange=()=>read(true);q('Sheet').onchange=()=>read(false);
 function validated(){const terminal=norm(q('Terminal').value);if(!terminal||terminal.length>80)throw Error('Selecciona o escribe el nombre exacto del cesionario en PIS.');
  if(pisOnly){
@@ -430,5 +430,29 @@ clearButton.onclick=()=>{
  reset();q('Terminal').value=terminal;excelPreview=null;
  say('Tabla limpia. Puedes volver a seleccionar el mismo archivo o importar otra programación.');
 };
-window.addEventListener('cctt:logout',reset);render();
+let draftOwner='',queued=false,restoring=false;
+function matrixKey(){return 'cctt:matriz:borrador:1:'+encodeURIComponent(draftOwner)}
+function canDraft(){return draftOwner&&draftOwner===window.ccttCurrentNavUser&&window.ccttCanAccess?.(ID)}
+function saveMatrixDraft(){
+ if(!canDraft()||restoring||q('File').disabled)return;
+ try{localStorage.setItem(matrixKey(),JSON.stringify({data,sourceName,sourceTotals,pisOnly,operation:opSelect.value,terminal:q('Terminal').value,zone:q('Zone').value,totalsText:q('Totals').value}))}
+ catch{say('No se pudo guardar el borrador en este navegador.')}
+}
+function scheduleMatrixDraft(){
+ if(queued||!canDraft()||restoring)return;queued=true;const user=draftOwner;
+ queueMicrotask(()=>{queued=false;if(user===draftOwner)saveMatrixDraft()})
+}
+function restoreMatrixDraft(){
+ const user=window.ccttCurrentNavUser;if(!user||user===draftOwner||!window.ccttCanAccess?.(ID))return;
+ restoring=true;draftOwner=user;
+ try{reset();const raw=localStorage.getItem(matrixKey());if(!raw)return;
+ const d=JSON.parse(raw);if(!Array.isArray(d.data)||!d.data.length||!d.data.every(r=>Array.isArray(r)&&r.length===d.data[0].length))return;
+ data=d.data;sourceName=d.sourceName||'';sourceTotals=d.sourceTotals??null;pisOnly=d.pisOnly===true;opLabel.hidden=!pisOnly;opSelect.value=d.operation||'';q('Terminal').value=d.terminal||'';q('Zone').value=d.zone==='norte'?'norte':'sur';q('Totals').value=d.totalsText||'';render();say('Borrador recuperado'+(sourceName?' · '+sourceName:'')+'. Valida la matriz antes de enviarla.');
+ }catch{say('No se pudo recuperar el borrador de matriz.')}finally{restoring=false}
+}
+grid.addEventListener('input',e=>{const t=e.target;if(t.isContentEditable&&t.matches('td')){data[t.parentNode.rowIndex][t.cellIndex]=t.textContent;scheduleMatrixDraft()}});
+window.addEventListener('pagehide',saveMatrixDraft);
+for(const event of ['cctt:cloud-account','cctt:access-updated','cctt:draft-page'])window.addEventListener(event,restoreMatrixDraft);
+window.addEventListener('cctt:logout',()=>{draftOwner='';reset()});
+render();restoreMatrixDraft();
 })();
