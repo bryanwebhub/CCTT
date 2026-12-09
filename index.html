@@ -837,6 +837,7 @@ document.readyState==='loading'?document.addEventListener('DOMContentLoaded',mou
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link crossorigin="anonymous" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700;800&family=Noto+Serif:wght@400;600;700&family=Source+Sans+3:wght@400;600;700;800&family=Roboto:wght@400;500;700&family=Open+Sans:wght@400;600;700&family=Montserrat:wght@400;600;700&family=Lato:wght@400;700&family=Merriweather:wght@400;700&family=Libre+Baskerville:wght@400;700&family=IBM+Plex+Sans:wght@400;600;700&family=IBM+Plex+Serif:wght@400;600;700&family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link crossorigin="anonymous" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Red+Hat+Display:wght@600;700&family=Red+Hat+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style id="ccttAuthPrivacy">html:not(.cctt-access-ready) .app{visibility:hidden!important;pointer-events:none!important}html:not(.cctt-access-ready) #ccttLoginGate{visibility:visible!important}</style>
 
 <style id="ccttAuthLoadingStatus"> html:not(.cctt-access-ready) body::after{display:none!important}html.cctt-access-ready body::after{display:none}</style>
@@ -3765,254 +3766,208 @@ A continuación se anexa el estado de los cesionarios:</textarea></div><div clas
 </section>
 
 <section class="page" id="page-inc35redes">
-  <div class="section-title">
-    <h2>Reporte de redes sociales</h2>
+  <div class="sr-module-head">
+    <div class="sr-module-head-left">
+      <span class="sr-module-ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="3"/><circle cx="12" cy="7" r="1.5" fill="#EF4444" stroke="none"/><circle cx="12" cy="12" r="1.5" fill="#F59E0B" stroke="none"/><circle cx="12" cy="17" r="1.5" fill="#10B981" stroke="none"/></svg></span>
+      <div class="sr-module-titles">
+        <h2>Compositor Vial CCTT</h2>
+        <span class="sr-module-sub">ASIPONA · Módulo de Composición Visual &amp; Difusión Operativa</span>
+      </div>
+    </div>
     <span id="srStatusPill" class="sr-status-pill"><span class="sr-status-dot" aria-hidden="true"></span>Canal Oficial Listo</span>
-    <span class="module-tag">Módulo de Composición Visual &amp; Difusión Operativa</span>
   </div>
 
-  
   <div class="sr-subbar">
     <div class="sr-subbar-group">
       <div class="sr-chip-box">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
-        <span id="srCurrentDateLabel">Hoy</span> <span id="srLiveClock" class="muted small"></span>
+        <span id="srCurrentDateLabel">Hoy</span> <span id="srLiveClock"></span>
       </div>
-
       <div class="sr-chip-box">
         <span class="muted">Hora:</span>
-        <input id="socialTime" type="time" style="min-height:28px;padding:2px 6px;width:105px;font-family:monospace">
-        <button type="button" class="sr-mini-pill-btn sr-pill-brand" id="srSyncTimeSubbar"><svg class="sr-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Usar hora actual</button>
+        <input id="socialTime" type="time">
       </div>
-
       <div class="sr-chip-box">
         <span class="muted">Plantilla Base:</span>
-        <span class="sr-template-pill" id="srTemplateBadge">Plantilla 1: Reporte Vial</span>
+        <select id="socialLayout" aria-label="Plantilla Base">
+          <option value="1">Plantilla 1: Reporte Vial</option>
+          <option value="2">Plantilla 2: Cierre Preventivo</option>
+          <option value="3">Plantilla 3: Restablecimiento</option>
+        </select>
       </div>
     </div>
-
     <div class="sr-subbar-group">
-      <span class="muted small sr-autosave"><svg class="sr-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Autoguardado en sesión</span>
-      <button type="button" class="sr-link-action" id="srQuickReset" style="color:#64748b"><svg class="sr-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v6M14 11v6"/></svg>Limpiar formulario</button>
+      <span class="muted small sr-autosave"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Autoguardado en sesión</span>
+      <button type="button" class="sr-link-action" id="srQuickReset"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v6M14 11v6"/></svg>Limpiar formulario</button>
     </div>
   </div>
 
-  
   <div class="sr-workspace">
-    
-    <div class="sr-panel">
-      <div class="sr-panel-head">
-        <h3>
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
-          Composición Visual &amp; Parámetros Operativos
-        </h3>
-        <span class="muted small">Paso 1 de 2: Captura &amp; Parametrización</span>
-      </div>
-
-      <div class="sr-panel-body">
-        
-        <div>
-          <label class="sr-lbl" for="socialLayout" style="display:block;margin-bottom:5px">Plantilla Gráfica Operativa</label>
-          <select id="socialLayout">
-            <option value="1">Imagen 1 · Reporte Vial - Incidencia de Tránsito</option>
-            <option value="2">Imagen 2 · Comunicado Operativo y Maniobra</option>
-            <option value="3">Imagen 3 · Reenvío Redes / Aviso Preventivo</option>
-          </select>
+    <div class="sr-col">
+      <div class="sr-panel">
+        <div class="sr-card-head">
+          <div>
+            <h3>Captura rápida</h3>
+            <p class="sr-card-sub">Solo los datos esenciales del reporte</p>
+          </div>
+          <span id="srCardTime" class="sr-card-clock"></span>
         </div>
-
-        
         <div class="sr-row-12">
           <div>
             <div class="sr-label-bar">
               <label for="socialEvent">Evento / Afectación</label>
-              <button type="button" class="sr-link-action" id="srReviewEventBtn"><svg class="sr-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg>Revisar redacción</button>
             </div>
-            <input id="socialEvent" placeholder="Ej. Patios Externos generando afectación al flujo vehicular">
-            <div class="sr-hint-strip">
-              <span class="sr-dot-pulse"></span>
-              <span><strong>Sugerencias operativas:</strong> Se normaliza automáticamente en el comunicado.</span>
-            </div>
+            <input id="socialEvent" type="text" placeholder="Ej. Patios Externos generando afectación">
           </div>
-
           <div>
-            <label class="sr-lbl" for="srTimeMirror" style="display:block;margin-bottom:5px">Hora del registro</label>
-            <input id="srTimeMirror" type="text" readonly style="font-family:monospace;text-align:center">
-            <button type="button" class="sr-mini-pill-btn sr-pill-brand" id="srUseTimeFormBtn" style="width:100%;margin-top:6px;justify-content:center"><svg class="sr-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Usar hora actual</button>
+            <label class="sr-lbl" for="srTimeMirror">Hora del registro</label>
+            <div class="sr-time-row">
+              <input id="srTimeMirror" type="text" readonly>
+              <button type="button" class="sr-mini-pill-btn" id="srUseTimeFormBtn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Ahora</button>
+            </div>
           </div>
         </div>
-
-        
         <div>
           <div class="sr-label-bar">
-            <div class="row" style="gap:10px">
-              <label for="socialLoc"><svg class="sr-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Ubicación</label>
-              <button type="button" class="sr-link-action" id="srReviewLocBtn"><svg class="sr-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg>Revisar redacción</button>
-            </div>
-            <div class="row" style="gap:6px">
-              <button type="button" class="sr-mini-pill-btn" id="srSaveLocBtn">+ Guardar sugerencia</button>
-              <button type="button" class="sr-mini-pill-btn" id="srManageLocBtn">Administrar</button>
-            </div>
+            <label for="socialLoc">Ubicación</label>
+            <button type="button" class="sr-link-action" id="srSaveLocBtn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>+ Guardar en catálogo</button>
           </div>
-          <input id="socialLoc" list="srLocationsDatalist" placeholder="Ej. Vialidad Puerto - Jalipa (A la altura de Patio Regulador)">
+          <div class="sr-input-ico-wrap">
+            <svg class="sr-input-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+            <input id="socialLoc" type="text" list="srLocationsDatalist" placeholder="Ej. Vialidad Puerto - Jalipa (Altura Patio Regulador)">
+          </div>
           <datalist id="srLocationsDatalist"></datalist>
-          <div class="sr-hint-strip">
-            <span class="sr-dot-pulse"></span>
-            <span><strong>Accesos frecuentes:</strong> Sincronizados con el catálogo de ubicaciones del CCTT.</span>
+        </div>
+        <div class="sr-drop-target" id="srDropZone" role="button" tabindex="0">
+          <span class="sr-drop-ico-box" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5L5 21"/><path d="M18 3v4M16 5h4"/></svg></span>
+          <span class="sr-drop-texts">
+            <span class="sr-drop-title">Evidencia de monitoreo CCTT</span>
+            <span class="sr-drop-sub">Examinar o arrastrar 1 o 2 capturas (auto-unión)</span>
+          </span>
+          <input type="file" id="socialFiles" accept="image/*,video/*" multiple hidden>
+          <span class="sr-file-badge" id="socialOrientation">Sin archivos</span>
+        </div>
+        <div class="social-crop-panel" id="socialCropPanel" hidden style="margin-top:10px">
+          <div class="row" style="justify-content:space-between">
+            <strong>Recorte de fecha y hora inferior</strong>
+            <button type="button" class="sr-mini-pill-btn" id="srCloseCropPanel">Cerrar</button>
+          </div>
+          <div class="field" style="margin-top:8px">
+            <label for="socialCropPhoto">Fotografía que deseas ajustar</label>
+            <select id="socialCropPhoto"></select>
+          </div>
+          <label style="display:flex;gap:8px;align-items:center;margin:8px 0;font-size:12px;font-weight:700">
+            <input type="checkbox" id="socialCropEnabled"> Recortar franja inferior
+          </label>
+          <div class="field">
+            <label for="socialCropPercent">Altura de la franja: <output id="socialCropValue">8 %</output></label>
+            <input type="range" id="socialCropPercent" min="1" max="25" value="8" step="1" disabled>
           </div>
         </div>
-
-        
-        <details id="srAccRedaccion" class="sr-acc" open>
-          <summary class="sr-acc-summary"><svg class="sr-ico sr-ico-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg><span>Redacción y comunicado</span></summary>
+      </div>
+      <div class="sr-acc-group">
+        <details id="srAccRedaccion" class="sr-acc">
+          <summary class="sr-acc-summary"><svg class="sr-acc-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg><span class="sr-acc-title">Redacción &amp; Comunicado</span><span id="srTextStats" class="sr-acc-count">0 car.</span><svg class="sr-ico sr-ico-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
           <div>
-          <div class="sr-label-bar">
-            <label for="socialText">Texto Independiente / Cuerpo del Comunicado</label>
-            <div class="row" style="gap:4px">
-              <span class="muted small">Insertar:</span>
-              <button type="button" class="sr-mini-pill-btn sr-insert-tag" data-tag="{hora}">{hora}</button>
-              <button type="button" class="sr-mini-pill-btn sr-insert-tag" data-tag="{evento}">{evento}</button>
-              <button type="button" class="sr-mini-pill-btn sr-insert-tag" data-tag="{ubicacion}">{ubicación}</button>
-              <button type="button" class="sr-mini-pill-btn sr-insert-tag" data-tag="#CCTTASIPONA">#hashtag</button>
+            <div class="sr-insert-row">
+              <div class="row" style="gap:4px">
+                <span class="muted small">Insertar:</span>
+                <button type="button" class="sr-mini-pill-btn sr-insert-tag" data-tag="{hora}">{hora}</button>
+                <button type="button" class="sr-mini-pill-btn sr-insert-tag" data-tag="{evento}">{evento}</button>
+                <button type="button" class="sr-mini-pill-btn sr-insert-tag" data-tag="{ubicacion}">{ubicación}</button>
+                <button type="button" class="sr-mini-pill-btn sr-insert-tag" data-tag="#CCTTASIPONA">#hashtag</button>
+              </div>
+              <button type="button" class="sr-link-action" id="srReviewTextBtn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 10 5l5 14"/><path d="M7 14h6"/><path d="m16 19 2 2 4-4"/></svg>Revisar redacción</button>
             </div>
+            <textarea id="socialText" rows="4" placeholder="Escriba o edite el comunicado..."></textarea>
           </div>
-          <textarea id="socialText" rows="5" placeholder="Escriba o edite el comunicado..."></textarea>
-          <div class="row" style="justify-content:space-between;margin-top:5px">
-            <span class="muted small">Sincronización automática con evento, hora y ubicación (editable manualmente).</span>
-            <span class="muted small" id="srTextStats" style="font-family:monospace">0 caracteres · 0 palabras</span>
-          </div>
-        </div></details>
-
-        
-        <details id="srAccEvidencia" class="sr-acc" open>
-          <summary class="sr-acc-summary"><svg class="sr-ico sr-ico-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg><span>Evidencia de monitoreo</span></summary>
-          <div class="sr-dropzone-box">
-          <div class="row" style="justify-content:space-between;margin-bottom:8px">
-            <div class="row" style="gap:8px">
-              <span style="font-size:12px;font-weight:750">Evidencia de Monitoreo CCTT</span>
-              <span class="pill" id="socialOrientation">Sin archivos</span>
-            </div>
-            <span class="muted small" style="font-family:monospace">1 o 2 imágenes/videos</span>
-          </div>
-
-          <div class="sr-drop-target" id="srDropZone" role="button" tabindex="0"><span class="sr-drop-ico"><svg class="sr-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5L5 21"/></svg></span>
-            <input type="file" id="socialFiles" accept="image/*,video/*" multiple hidden>
-            <div style="font-size:12px;font-weight:600">
-              <span style="color:var(--sr-accent);text-decoration:underline">Examinar imagen</span> o arrastrar captura operativa aquí
-            </div>
-            <p class="muted small" style="margin:4px 0 0">Detecta automáticamente orientación horizontal o vertical; dos imágenes se unen lado a lado sin bordes blancos.</p>
-          </div>
-
-          
-          <div class="social-crop-panel" id="socialCropPanel" hidden style="margin-top:10px">
-            <div class="row" style="justify-content:space-between">
-              <strong>Recorte de fecha y hora inferior</strong>
-              <button type="button" class="sr-mini-pill-btn" id="srCloseCropPanel">Cerrar</button>
-            </div>
-            <div class="field" style="margin-top:8px">
-              <label for="socialCropPhoto">Fotografía que deseas ajustar</label>
-              <select id="socialCropPhoto"></select>
-            </div>
-            <label style="display:flex;gap:8px;align-items:center;margin:8px 0;font-size:12px;font-weight:700">
-              <input type="checkbox" id="socialCropEnabled"> Recortar franja inferior
-            </label>
-            <div class="field">
-              <label for="socialCropPercent">Altura de la franja: <output id="socialCropValue">8 %</output></label>
-              <input type="range" id="socialCropPercent" min="1" max="25" value="8" step="1" disabled>
-            </div>
-          </div>
-
-          
-          <details id="srAccEncuadre" class="sr-acc" open>
-            <summary class="sr-acc-summary"><svg class="sr-ico sr-ico-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg><span>Encuadre y marca</span><span id="srEncuadreSummary" class="sr-encuadre-summary"></span></summary>
+        </details>
+        <details id="srAccEncuadre" class="sr-acc">
+          <summary class="sr-acc-summary"><svg class="sr-acc-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2v14a2 2 0 0 0 2 2h14M18 22V8a2 2 0 0 0-2-2H2"/></svg><span class="sr-acc-title">Encuadre &amp; Marca Institucional</span><span id="srEncuadreSummary" class="sr-acc-count"></span><svg class="sr-ico sr-ico-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+          <div>
             <div class="sr-media-controls">
-            <div class="sr-subcard">
-              <span class="sr-lbl" style="font-size:11px">Orientación / Encuadre Flyer:</span>
-              <div class="sr-seg-3" id="srOrientationGroup">
-                <button type="button" data-sr-orient="landscape">Horizontal 16:9</button>
-                <button type="button" data-sr-orient="portrait">Vertical 9:16</button>
-                <button type="button" data-sr-orient="auto" class="active">Auto-detectar</button>
+              <div class="sr-subcard">
+                <span class="sr-lbl">Orientación / Encuadre Flyer:</span>
+                <div class="sr-seg-3" id="srOrientationGroup">
+                  <button type="button" data-sr-orient="landscape">Horizontal 16:9</button>
+                  <button type="button" data-sr-orient="portrait">Vertical 9:16</button>
+                  <button type="button" data-sr-orient="auto" class="active">Auto-detectar</button>
+                </div>
+              </div>
+              <div class="sr-subcard">
+                <div class="sr-brand-row">
+                  <label class="sr-brand-check"><input type="checkbox" id="srWatermarkActive" checked> Marca activa</label>
+                  <select id="srWatermarkPos">
+                    <option value="tl">Esquina Superior Izquierda</option>
+                    <option value="tr">Esquina Superior Derecha</option>
+                    <option value="bl">Franja Inferior Izquierda</option>
+                    <option value="br">Franja Inferior Derecha</option>
+                  </select>
+                  <button type="button" class="sr-mini-pill-btn" id="srPickLogoBtn" title="Cargar logo personalizado">Logo</button>
+                  <input type="file" id="socialBrandIcon" accept="image/*" hidden>
+                </div>
               </div>
             </div>
-
-            <div class="sr-subcard">
-              <div class="row" style="justify-content:space-between;margin-bottom:5px">
-                <span class="sr-lbl" style="font-size:11px">Marca Institucional:</span>
-                <label style="display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;cursor:pointer">
-                  <input type="checkbox" id="srWatermarkActive" checked> Activa
-                </label>
-              </div>
-              <div class="row" style="gap:6px">
-                <select id="srWatermarkPos" style="min-height:30px;padding:3px 7px;font-size:11px;flex:1">
-                  <option value="tl">Esquina Superior Izquierda</option>
-                  <option value="tr">Esquina Superior Derecha</option>
-                  <option value="bl">Franja Inferior Izquierda</option>
-                  <option value="br">Franja Inferior Derecha</option>
-                </select>
-                <button type="button" class="sr-mini-pill-btn" id="srPickLogoBtn" title="Cargar logo personalizado">Logo</button>
-                <input type="file" id="socialBrandIcon" accept="image/*" hidden>
-              </div>
-            </div>
-          </div></details>
-        </div></details>
+          </div>
+        </details>
+        <details id="srAccCatalogo" class="sr-acc">
+          <summary class="sr-acc-summary"><svg class="sr-acc-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8a1 1 0 0 1 1 1v17l-5-4-5 4V4a1 1 0 0 1 1-1Z"/><path d="M15 6h2a1 1 0 0 1 1 1v12l-3-2"/></svg><span class="sr-acc-title">Catálogo de Ubicaciones</span><span id="srCatalogCount" class="sr-acc-count">4 frecuentes</span><svg class="sr-ico sr-ico-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+          <div>
+            <p class="sr-catalog-help">Selecciona una ubicación frecuente sincronizada con CCTT:</p>
+            <div id="srCatalogChips" class="sr-catalog-chips"></div>
+          </div>
+        </details>
       </div>
-
-      <div class="sr-panel-foot">
-        <button class="btn primary" id="socialBuild" type="button"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m4 17 5-5 4 4 2-2 5 5"/></svg>Actualizar imagen</button>
-        <button class="btn bad" id="socialReset" type="button">Restablecer</button>
-      </div>
+      <button class="btn primary" id="socialBuild" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3Z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15Z"/></svg>Actualizar composición</button>
+      <button class="btn bad" id="socialReset" type="button" hidden>Restablecer</button>
     </div>
-
-    
-    <div class="sr-panel">
-      <div class="sr-panel-head">
-        <h3>
-          <span style="width:8px;height:8px;border-radius:50%;background:#10b981;display:inline-block"></span>
-          Vista Previa Institucional &amp; Salida Gráfica
-        </h3>
-        <div class="row" style="gap:6px">
-          <span class="muted small">Lienzo:</span>
-          <div class="sr-canvas-ratio" role="group">
-            <button type="button" id="srRatio169"><svg class="sr-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/></svg>16:9 Panorámico</button>
-            <button type="button" id="srRatio916"><svg class="sr-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/></svg>9:16 Vertical</button>
+    <div class="sr-col">
+      <div class="sr-panel">
+        <div class="sr-card-head">
+          <div>
+            <h3>Vista previa institucional</h3>
+            <p class="sr-card-sub">Salida gráfica lista para difusión</p>
+          </div>
+          <div class="sr-canvas-ratio" role="group" aria-label="Relación de aspecto">
+            <button type="button" id="srRatio169"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/></svg>16:9</button>
+            <button type="button" id="srRatio916"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/></svg>9:16</button>
           </div>
         </div>
-      </div>
-
-      <div class="sr-panel-body">
         <div class="sr-canvas-stage">
+          <span id="srBrandBadge" class="sr-brand-badge sr-badge-tl"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 20 5v6c0 5-3.5 9.3-8 11-4.5-1.7-8-6-8-11V5l8-3Z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>ASIPONA · REPORTE VIAL CCTT</span>
+          <div id="srPreviewEmpty" class="sr-preview-empty">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="15" height="14" rx="2"/><circle cx="7.5" cy="12" r="1.8"/><path d="M4 19l4-4 3 3 3-3 3 3"/><path d="M7 7V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-2"/></svg>
+            <span>Vista previa de composición CCTT · Carga una imagen o video</span>
+          </div>
           <canvas id="socialCanvas" width="1080" height="1080"></canvas>
         </div>
-
-        
         <div class="sr-toolbar-strip">
-          <button type="button" class="sr-tool-btn" id="socialOpenCrop"><svg class="sr-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2v14a2 2 0 0 0 2 2h14M18 22V8a2 2 0 0 0-2-2H2"/></svg>Recortar / Encuadre</button>
-            <button type="button" class="sr-tool-btn" id="srRotateRatio" title="Alterna entre 16:9 panorámico y 9:16 vertical"><svg class="sr-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7L21 8M21 3v5h-5"/></svg>Rotar / Invertir relación</button>
-            <button type="button" class="sr-tool-btn" id="socialApplyCrop" title="Recorta la franja inferior de fecha y hora de la fotografía"><svg class="sr-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 15h18"/></svg>Ajustar franja</button>
-            <button type="button" class="sr-tool-btn sr-tool-primary" id="socialCopy"><svg class="sr-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>Copiar imagen</button>
+          <button type="button" class="sr-tool-btn" id="socialOpenCrop"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2v14a2 2 0 0 0 2 2h14M18 22V8a2 2 0 0 0-2-2H2"/></svg>Recortar</button>
+          <button type="button" class="sr-tool-btn" id="srRotateRatio" title="Alterna entre 16:9 panorámico y 9:16 vertical"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7L21 8M21 3v5h-5"/></svg>Rotar</button>
+          <button type="button" class="sr-tool-btn" id="socialApplyCrop" title="Recorta la franja inferior de fecha y hora de la fotografía"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 15h18"/></svg>Ajustar franja</button>
+          <button type="button" class="sr-tool-btn" id="socialCopy"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>Copiar imagen</button>
         </div>
-
-        
-        <div class="sr-output-box">
-          <div class="row" style="justify-content:space-between;border-bottom:1px solid var(--sr-border);padding-bottom:8px">
-            <div class="row" style="gap:8px">
-              <strong style="font-size:12px">Texto Independiente Formateado</strong>
-              <span class="muted small">Canal de Difusión Oficial</span>
-            </div>
-            <div class="sr-text-fmt" role="group">
-              <button type="button" id="srFmtBold" class="active">Con formato</button>
-              <button type="button" id="srFmtPlain">Texto plano</button>
-            </div>
+      </div>
+      <div class="sr-panel">
+        <div class="sr-card-head">
+          <div>
+            <h3>Comunicado formateado</h3>
+            <p class="sr-card-sub">Canal de difusión oficial</p>
           </div>
-
-          <div id="socialTextPreview"></div>
-
-          <div class="row" style="justify-content:space-between">
+          <div class="sr-text-fmt" role="group" aria-label="Formato del comunicado">
+            <button type="button" id="srFmtBold" class="active">Con formato</button>
+            <button type="button" id="srFmtPlain">Texto plano</button>
+          </div>
+        </div>
+        <div id="socialTextPreview"></div>
+        <div class="sr-output-foot">
+          <div class="sr-output-status">
             <span class="muted small">Listo para pegar en canal oficial o chat operativo</span> <span id="srCopyStatus" class="muted small" role="status"></span>
-            <div class="row" style="gap:8px">
-              <button class="btn" id="socialDownload" type="button"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-4-4 4 4 4-4M4 17v4h16v-4"/></svg>Guardar imagen</button>
-              <button class="btn primary" id="socialCopyTextPreview" type="button"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>Copiar texto</button>
-              <button id="socialCopyText" type="button" hidden></button>
-            </div>
+          </div>
+          <div class="row" style="gap:8px">
+            <button class="btn" id="socialDownload" type="button"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-4-4 4 4 4-4M4 17v4h16v-4"/></svg>Guardar imagen</button>
+            <button class="btn primary" id="socialCopyTextPreview" type="button"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>Copiar texto</button>
+            <button id="socialCopyText" type="button" hidden></button>
           </div>
         </div>
       </div>
@@ -17139,9 +17094,7 @@ html[data-cctt-scheme=dark] #page-inc35vial.vial-design{--vd-bg:color-mix(in srg
   function srUpdateTextStats(txt) {
     const el = document.getElementById('srTextStats');
     if (!el) return;
-    const chars = txt.length;
-    const words = txt.trim() ? txt.trim().split(/\s+/).length : 0;
-    el.textContent = `${chars} caracteres · ${words} palabras`;
+    el.textContent = txt.length + ' car.';
   }
 
   function srApplyTextPreview() {
@@ -17240,24 +17193,15 @@ html[data-cctt-scheme=dark] #page-inc35vial.vial-design{--vd-bg:color-mix(in srg
     await window.socialDrawMark(ctx, window.ccttOfficialBrandData || state.inc35?.social?.brandIcon || null, actualBox);
 
     const orientation = document.getElementById('socialOrientation');
-    if (orientation) {
-      const vertical = first && first.height > first.width;
-      orientation.textContent = isDual
-        ? 'Dos imágenes unidas'
-        : first
-        ? srForceRatio === 'landscape'
-          ? '16:9 Panorámico'
-          : srForceRatio === 'portrait'
-          ? '9:16 Vertical'
-          : vertical
-          ? 'Vertical (Auto)'
-          : 'Horizontal (Auto)'
-        : 'Sin archivos';
-    }
+    if (orientation) orientation.textContent = isDual ? '2 archivos' : first ? '1 archivo' : 'Sin archivos';
+    const emptyEl = document.getElementById('srPreviewEmpty');
+    if (emptyEl) emptyEl.hidden = !!first;
 
     const timeVal = document.getElementById('socialTime')?.value || '';
     const mirror = document.getElementById('srTimeMirror');
     if (mirror) mirror.value = timeVal ? `${timeVal} hrs` : '';
+    const cardTime = document.getElementById('srCardTime');
+    if (cardTime) cardTime.textContent = timeVal ? `${timeVal} hrs` : '';
 
     const ta = document.getElementById('socialText');
     if (ta && !srManualText) {
@@ -17265,6 +17209,30 @@ html[data-cctt-scheme=dark] #page-inc35vial.vial-design{--vd-bg:color-mix(in srg
     }
     srApplyTextPreview();
   };
+
+  const SR_CATALOG_FALLBACK = ['Vialidad Puerto - Jalipa (Patio Regulador)', 'Acceso Norte API', 'Distribuidor Vial Pez Vela', 'Zona de Aduana / Ruta Fiscal'];
+  function srSyncCatalogChips() {
+    const box = document.getElementById('srCatalogChips');
+    if (!box) return;
+    const locs = window.ccttSocialLocations?.list() || [];
+    const items = locs.length ? locs.slice().sort((a, b) => a.localeCompare(b, 'es-MX')) : SR_CATALOG_FALLBACK;
+    const count = document.getElementById('srCatalogCount');
+    if (count) count.textContent = items.length + (items.length === 1 ? ' frecuente' : ' frecuentes');
+    box.replaceChildren(...items.map(value => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'sr-catalog-chip';
+      b.textContent = value;
+      b.addEventListener('click', () => {
+        const loc = document.getElementById('socialLoc');
+        if (loc) {
+          loc.value = value;
+          loc.dispatchEvent(new Event('input', { bubbles: true }));
+        }
+      });
+      return b;
+    }));
+  }
 
   function initRedesTactical() {
     const page = document.getElementById('page-inc35redes');
@@ -17279,6 +17247,8 @@ html[data-cctt-scheme=dark] #page-inc35vial.vial-design{--vd-bg:color-mix(in srg
     setInterval(srTickClock, 1000);
 
     srSyncLocationsDatalist();
+    srSyncCatalogChips();
+    document.getElementById('srAccCatalogo')?.addEventListener('toggle', srSyncCatalogChips);
 
      
     const syncNow = () => {
@@ -17290,15 +17260,14 @@ html[data-cctt-scheme=dark] #page-inc35vial.vial-design{--vd-bg:color-mix(in srg
         toast(`Hora sincronizada: ${t.value} hrs`);
       }
     };
-    document.getElementById('srSyncTimeSubbar')?.addEventListener('click', syncNow);
     document.getElementById('srUseTimeFormBtn')?.addEventListener('click', syncNow);
 
      
     document.getElementById('socialLayout')?.addEventListener('change', e => {
       const names = {
         '1': 'Plantilla 1: Reporte Vial',
-        '2': 'Plantilla 2: Comunicado Operativo',
-        '3': 'Plantilla 3: Reenvío Redes'
+        '2': 'Plantilla 2: Cierre Preventivo',
+        '3': 'Plantilla 3: Restablecimiento'
       };
       const badge = document.getElementById('srTemplateBadge');
       if (badge) badge.textContent = names[e.target.value] || 'Plantilla 1: Reporte Vial';
@@ -17341,12 +17310,8 @@ html[data-cctt-scheme=dark] #page-inc35vial.vial-design{--vd-bg:color-mix(in srg
     });
 
      
-    document.getElementById('srReviewEventBtn')?.addEventListener('click', () => {
-      const el = document.getElementById('socialEvent');
-      if (el && typeof ccttOfferTextReview === 'function') ccttOfferTextReview(el);
-    });
-    document.getElementById('srReviewLocBtn')?.addEventListener('click', () => {
-      const el = document.getElementById('socialLoc');
+    document.getElementById('srReviewTextBtn')?.addEventListener('click', () => {
+      const el = document.getElementById('socialText');
       if (el && typeof ccttOfferTextReview === 'function') ccttOfferTextReview(el);
     });
 
@@ -17357,16 +17322,10 @@ html[data-cctt-scheme=dark] #page-inc35vial.vial-design{--vd-bg:color-mix(in srg
       if (el && window.ccttSocialLocations) {
         window.ccttSocialLocations.add(el);
         srSyncLocationsDatalist();
+        srSyncCatalogChips();
       }
     });
-    document.getElementById('srManageLocBtn')?.addEventListener('click', () => {
-        window.ccttSocialLocations?.open();
-      const mgr = document.getElementById('locationManager');
-      if (mgr && !mgr.dataset.srHook) {
-        mgr.dataset.srHook = '1';
-        mgr.addEventListener('click', () => setTimeout(srSyncLocationsDatalist, 80));
-      }
-    });
+
 
      
     const dropZone = document.getElementById('srDropZone');
@@ -17407,10 +17366,17 @@ html[data-cctt-scheme=dark] #page-inc35vial.vial-design{--vd-bg:color-mix(in srg
      
     function srUpdateEncuadreSummary() {
       const el = document.getElementById('srEncuadreSummary');
-      if (!el) return;
-      const orient = srForceRatio === 'landscape' ? 'Horizontal 16:9' : srForceRatio === 'portrait' ? 'Vertical 9:16' : 'Auto-detectar';
-      const pos = { tl: 'arriba a la izquierda', tr: 'arriba a la derecha', bl: 'abajo a la izquierda', br: 'abajo a la derecha' }[srWatermarkPosition] || '';
-      el.textContent = orient + ' · Marca ' + (srWatermarkEnabled ? pos : 'inactiva');
+      if (el) {
+        const orient = srForceRatio === 'landscape' ? '16:9' : srForceRatio === 'portrait' ? '9:16' : 'Auto';
+        const pos = { tl: 'Sup. Izq.', tr: 'Sup. Der.', bl: 'Inf. Izq.', br: 'Inf. Der.' }[srWatermarkPosition] || '';
+        el.textContent = srWatermarkEnabled ? orient + ' • ' + pos : 'Sin marca';
+      }
+      const badge = document.getElementById('srBrandBadge');
+      if (badge) {
+        badge.hidden = !srWatermarkEnabled;
+        badge.classList.remove('sr-badge-tl', 'sr-badge-tr', 'sr-badge-bl', 'sr-badge-br');
+        badge.classList.add('sr-badge-' + srWatermarkPosition);
+      }
     }
     const setOrientation = mode => {
       srForceRatio = mode;
@@ -17514,6 +17480,120 @@ html[data-cctt-scheme=dark] #page-inc35vial.vial-design{--vd-bg:color-mix(in srg
 #page-verificacionCitas .cctt-dec-ocr-variant{display:grid;gap:6px}
 #page-verificacionCitas .cctt-dec-ocr-variant textarea{width:100%;min-height:64px;resize:vertical}
 #page-verificacionCitas .cctt-dec-ocr-variant label{font-size:12px;font-weight:700}
+</style>
+<style id="ccttRedesR29Styles">
+#page-inc35redes{--sr-card:#1D1A24;--sr-subtle:#221E28;--sr-border:#4A4455;--sr-text:#E8DFEE;--sr-muted:#CCC3D8;--sr-accent:#7C3AED;--sr-onaccent:#EDE0FF;--sr-input:#100D16;--sr-inputtext:#E8DFEE;--sr-lowest:#100D16;--sr-container:#221E28;--sr-high:#2C2833;--sr-highest:#37333E;--sr-outline:#958DA1;--sr-violet:#7C3AED;--sr-onviolet:#EDE0FF;--sr-violet-text:#D2BBFF;--sr-violet-hover:#D2BBFF;--sr-green:#10B981;--sr-font:'Instrument Sans',Inter,system-ui,-apple-system,'Segoe UI',sans-serif;--sr-font-title:'Red Hat Display','Instrument Sans',Inter,sans-serif;--sr-font-mono:'Red Hat Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:#15121B;color-scheme:dark;font-family:var(--sr-font)}
+html:not([data-cctt-scheme="dark"]):not(.dark) #page-inc35redes{--sr-card:#F9F1FF;--sr-subtle:#F3EBFA;--sr-border:#CCC3D8;--sr-text:#1D1A24;--sr-muted:#4A4455;--sr-accent:#7C3AED;--sr-onaccent:#EDE0FF;--sr-input:#FFFFFF;--sr-inputtext:#1D1A24;--sr-lowest:#FFFFFF;--sr-container:#F3EBFA;--sr-high:#EDE5F4;--sr-highest:#E8DFEE;--sr-outline:#7B7487;--sr-violet:#7C3AED;--sr-onviolet:#EDE0FF;--sr-violet-text:#630ED4;--sr-violet-hover:#7C3AED;--sr-green:#10B981;background:#FEF7FF;color-scheme:light}
+#page-inc35redes [hidden]{display:none!important}
+#page-inc35redes .muted{color:var(--sr-muted)}
+#page-inc35redes input[type="text"],#page-inc35redes input[type="time"],#page-inc35redes input:not([type]),#page-inc35redes select,#page-inc35redes textarea{width:100%;background:var(--sr-input);color:var(--sr-inputtext);border:1px solid var(--sr-border);border-radius:8px;padding:7px 10px;font-family:var(--sr-font);font-size:14px!important;min-height:36px;box-sizing:border-box}
+#page-inc35redes input::placeholder,#page-inc35redes textarea::placeholder{color:var(--sr-muted);opacity:1}
+#page-inc35redes input[type="checkbox"]{accent-color:var(--sr-violet);width:16px;height:16px}
+#page-inc35redes .sr-module-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-bottom:12px;border-bottom:1px solid var(--sr-border);margin:4px 0 16px}
+#page-inc35redes .sr-module-head-left{display:flex;align-items:center;gap:12px;min-width:0}
+#page-inc35redes .sr-module-ico{width:36px;height:36px;flex:none;display:grid;place-items:center;background:var(--sr-violet);color:var(--sr-onviolet);border-radius:8px}
+#page-inc35redes .sr-module-titles{min-width:0}
+#page-inc35redes .sr-module-head h2{margin:0;font-family:var(--sr-font-title);font-size:20px;line-height:28px;font-weight:600;color:var(--sr-text)}
+#page-inc35redes .sr-module-sub{display:block;font-size:12px;line-height:16px;color:var(--sr-muted);margin-top:1px}
+#page-inc35redes .sr-status-pill{display:inline-flex;align-items:center;gap:6px;background:var(--sr-container);border:1px solid var(--sr-border);color:var(--sr-text);font-size:12px;font-weight:500;border-radius:999px;padding:4px 12px}
+#page-inc35redes .sr-status-dot{width:8px;height:8px;border-radius:50%;background:#10B981;flex:none}
+#page-inc35redes .sr-subbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;background:var(--sr-card);border:1px solid var(--sr-border);border-radius:12px;padding:8px 16px;margin-bottom:16px;font-size:12px}
+#page-inc35redes .sr-subbar-group{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+#page-inc35redes .sr-subbar-group + .sr-subbar-group{gap:16px}
+#page-inc35redes .sr-chip-box{display:inline-flex;align-items:center;gap:8px;background:var(--sr-container);border:1px solid var(--sr-border);border-radius:8px;padding:4px 12px;font-weight:500;color:var(--sr-text)}
+#page-inc35redes .sr-chip-box svg{color:var(--sr-muted);flex:none}
+#page-inc35redes #srCurrentDateLabel{font-weight:500}
+#page-inc35redes #srLiveClock{font-family:var(--sr-font-mono);font-size:12px;font-weight:500;color:var(--sr-violet-text);font-variant-numeric:tabular-nums}
+#page-inc35redes #socialTime{width:105px;min-height:28px;padding:2px 6px;background:transparent;border:0;border-radius:6px;font-family:var(--sr-font-mono)!important;font-size:12px!important;color:var(--sr-text);font-variant-numeric:tabular-nums}
+#page-inc35redes #socialLayout{width:auto;min-height:0;background:var(--sr-violet);color:var(--sr-onviolet);border:0;border-radius:6px;padding:4px 20px 4px 8px;font-size:12px!important;font-weight:500;cursor:pointer}
+#page-inc35redes .sr-autosave{display:inline-flex;align-items:center;gap:5px;color:var(--sr-green);font-size:12px}
+#page-inc35redes .sr-link-action{font-size:12px;font-weight:500;color:var(--sr-violet-text);padding:2px 4px}
+#page-inc35redes #srQuickReset{color:var(--sr-muted)}
+#page-inc35redes .sr-link-action#srQuickReset:hover{color:var(--sr-text);background:transparent;text-decoration:none;border-radius:6px}
+#page-inc35redes .sr-workspace{gap:24px}
+#page-inc35redes .sr-col{display:flex;flex-direction:column;gap:16px;min-width:0}
+#page-inc35redes .sr-acc-group{display:flex;flex-direction:column;gap:8px}
+#page-inc35redes .sr-panel{background:var(--sr-card);border:1px solid var(--sr-border);border-radius:16px;box-shadow:none;padding:24px;gap:16px}
+#page-inc35redes .sr-col:last-child .sr-panel{gap:12px}
+#page-inc35redes .sr-card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}
+#page-inc35redes .sr-card-head h3{margin:0;font-family:var(--sr-font);font-size:16px;line-height:24px;font-weight:600;color:var(--sr-text)}
+#page-inc35redes .sr-card-sub{margin:2px 0 0;font-size:12px;line-height:16px;color:var(--sr-muted)}
+#page-inc35redes .sr-card-clock{font-family:var(--sr-font-mono);font-size:12px;line-height:16px;font-weight:500;color:var(--sr-violet-text);white-space:nowrap;font-variant-numeric:tabular-nums}
+#page-inc35redes .sr-card-clock:empty{display:none}
+#page-inc35redes .sr-row-12{display:grid;grid-template-columns:7fr 5fr;gap:12px;align-items:end}
+#page-inc35redes .sr-label-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px}
+#page-inc35redes .sr-label-bar label,#page-inc35redes .sr-lbl{font-size:12px;font-weight:500;color:var(--sr-text);margin:0}
+#page-inc35redes .sr-lbl{display:block;margin-bottom:4px}
+#page-inc35redes .sr-time-row{display:flex;gap:8px;align-items:stretch}
+#page-inc35redes .sr-time-row input{flex:1;min-width:0}
+#page-inc35redes #srTimeMirror{font-family:var(--sr-font-mono);font-size:13px;text-align:center}
+#page-inc35redes .sr-mini-pill-btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;background:var(--sr-high);border:1px solid var(--sr-border);color:var(--sr-text);border-radius:8px;padding:8px 12px;font-size:12px;font-weight:500;cursor:pointer;white-space:nowrap}
+#page-inc35redes .sr-mini-pill-btn:hover{background:var(--sr-highest);border-color:var(--sr-violet-text)}
+#page-inc35redes .sr-input-ico-wrap{position:relative}
+#page-inc35redes .sr-input-ico{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:16px;height:16px;color:var(--sr-muted);pointer-events:none}
+#page-inc35redes .sr-input-ico-wrap input{padding-left:36px}
+#page-inc35redes .sr-drop-target{display:flex;align-items:center;gap:16px;background:var(--sr-container);border:1px dashed var(--sr-outline);border-radius:12px;padding:16px;cursor:pointer;text-align:left;transition:border-color 200ms cubic-bezier(0.2,0,0,1)}
+#page-inc35redes .sr-drop-target:hover,#page-inc35redes .sr-drop-target.dragover{border-color:var(--sr-violet-hover);background:var(--sr-container)}
+#page-inc35redes .sr-drop-ico-box{width:40px;height:40px;flex:none;display:grid;place-items:center;background:var(--sr-high);border-radius:8px;color:var(--sr-violet-text)}
+#page-inc35redes .sr-drop-texts{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+#page-inc35redes .sr-drop-title{font-size:14px;line-height:20px;font-weight:600;color:var(--sr-text)}
+#page-inc35redes .sr-drop-sub{font-size:12px;line-height:16px;color:var(--sr-muted)}
+#page-inc35redes .sr-file-badge{flex:none;background:var(--sr-highest);color:var(--sr-muted);border-radius:8px;padding:4px 8px;font-size:12px;font-weight:500;white-space:nowrap}
+#page-inc35redes .sr-acc{border:1px solid var(--sr-border);border-radius:12px;background:var(--sr-container);overflow:hidden}
+#page-inc35redes .sr-acc-summary{display:flex;align-items:center;gap:8px;padding:12px 16px;cursor:pointer;list-style:none;transition:opacity 120ms ease-out}
+#page-inc35redes .sr-acc-summary::-webkit-details-marker{display:none}
+#page-inc35redes .sr-acc-summary:hover{opacity:.85}
+#page-inc35redes .sr-acc-summary .sr-ico-chevron{width:20px;height:20px;flex:none;transition:transform 200ms cubic-bezier(0.2,0,0,1)}
+#page-inc35redes .sr-acc[open] .sr-acc-summary .sr-ico-chevron{transform:rotate(180deg)}
+#page-inc35redes .sr-acc>div{display:flex;flex-direction:column;gap:12px;padding:12px 16px 16px}
+#page-inc35redes .sr-acc-ico{width:16px;height:16px;flex:none;color:var(--sr-violet-text)}
+#page-inc35redes .sr-acc-title{font-size:14px;line-height:20px;font-weight:600;color:var(--sr-text)}
+#page-inc35redes .sr-acc-count{margin-left:auto;font-family:var(--sr-font-mono);font-size:12px;line-height:16px;font-weight:500;color:var(--sr-muted);white-space:nowrap}
+#page-inc35redes .sr-insert-row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+#page-inc35redes .sr-insert-row .muted{font-size:12px}
+#page-inc35redes .sr-insert-tag{font-family:var(--sr-font-mono);font-size:12px;padding:4px 8px;border-radius:6px}
+#page-inc35redes textarea#socialText{font-family:var(--sr-font-mono);font-size:13px!important;line-height:20px;min-height:118px;resize:vertical}
+#page-inc35redes .sr-catalog-help{margin:0;font-size:12px;line-height:16px;color:var(--sr-muted)}
+#page-inc35redes .sr-catalog-chips{display:flex;flex-wrap:wrap;gap:8px}
+#page-inc35redes .sr-catalog-chip{background:var(--sr-high);border:1px solid var(--sr-border);color:var(--sr-text);border-radius:999px;padding:4px 12px;font-family:var(--sr-font);font-size:12px;line-height:16px;cursor:pointer}
+#page-inc35redes .sr-catalog-chip:hover{border-color:var(--sr-violet-text)}
+#page-inc35redes .sr-media-controls{display:flex;flex-direction:column;gap:12px;margin-top:0}
+#page-inc35redes .sr-subcard{background:transparent;border:0;border-radius:0;padding:0}
+#page-inc35redes .sr-seg-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin-top:6px}
+#page-inc35redes .sr-seg-3 button{border:1px solid var(--sr-border);background:var(--sr-high);color:var(--sr-text);border-radius:6px;padding:8px 6px;font-size:12px;font-weight:500;cursor:pointer}
+#page-inc35redes .sr-seg-3 button.active{background:var(--sr-violet);border-color:transparent;color:var(--sr-onviolet);font-weight:600}
+#page-inc35redes .sr-canvas-ratio{display:inline-flex;gap:4px;padding:4px;background:var(--sr-lowest);border:1px solid var(--sr-border);border-radius:8px}
+#page-inc35redes .sr-text-fmt{display:inline-flex;gap:4px;padding:4px;background:var(--sr-lowest);border:1px solid var(--sr-border);border-radius:8px}
+#page-inc35redes .sr-canvas-ratio button,#page-inc35redes .sr-text-fmt button{display:inline-flex;align-items:center;gap:5px;border:1px solid transparent;background:transparent;color:var(--sr-muted);border-radius:6px;padding:4px 12px;font-size:12px;font-weight:500;cursor:pointer}
+#page-inc35redes .sr-canvas-ratio button.active,#page-inc35redes .sr-text-fmt button.active{background:var(--sr-violet);color:var(--sr-onviolet);font-weight:600}
+#page-inc35redes .sr-brand-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#page-inc35redes .sr-brand-check{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:500;color:var(--sr-text);cursor:pointer;white-space:nowrap}
+#page-inc35redes #srWatermarkPos{flex:1;min-width:140px;font-size:12px!important;min-height:36px}
+#page-inc35redes #socialBuild{flex:none;width:100%;display:flex;align-items:center;justify-content:center;gap:8px;background:var(--sr-violet);color:var(--sr-onviolet);border:0;border-radius:8px;padding:12px 16px;font-size:14px;font-weight:600;min-height:44px;box-shadow:none;transition:opacity 120ms ease-out,transform 120ms ease-out}
+#page-inc35redes #socialBuild:hover{opacity:.9}
+#page-inc35redes #socialBuild:active{transform:scale(.99)}
+#page-inc35redes #socialBuild svg{width:16px;height:16px}
+#page-inc35redes .sr-canvas-stage{position:relative;background:var(--sr-lowest);border:1px solid var(--sr-border);border-radius:12px;padding:16px;display:flex;align-items:center;justify-content:center;min-height:270px}
+#page-inc35redes #socialCanvas{max-width:100%;width:auto!important;height:auto!important;border-radius:8px;border:0;background:var(--sr-container);display:block}
+#page-inc35redes .sr-brand-badge{position:absolute;z-index:2;display:inline-flex;align-items:center;gap:6px;background:var(--sr-lowest);border:1px solid var(--sr-border);border-radius:6px;padding:4px 12px;font-size:12px;font-weight:500;color:var(--sr-text);white-space:nowrap}
+#page-inc35redes .sr-brand-badge svg{color:var(--sr-violet-text);flex:none}
+#page-inc35redes .sr-badge-tl{top:12px;left:12px}
+#page-inc35redes .sr-badge-tr{top:12px;right:12px}
+#page-inc35redes .sr-badge-bl{bottom:12px;left:12px}
+#page-inc35redes .sr-badge-br{bottom:12px;right:12px}
+#page-inc35redes .sr-preview-empty{position:absolute;inset:16px;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:var(--sr-container);border-radius:8px;padding:24px;text-align:center;color:var(--sr-muted);font-size:14px;line-height:20px}
+#page-inc35redes .sr-toolbar-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;background:transparent;border:0;padding:0}
+#page-inc35redes .sr-tool-btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;background:var(--sr-high);border:1px solid var(--sr-border);color:var(--sr-text);border-radius:8px;padding:8px 12px;font-size:12px;font-weight:500;cursor:pointer;text-align:center;white-space:normal;line-height:1.15}
+#page-inc35redes .sr-tool-btn:hover{border-color:var(--sr-violet-text)}
+#page-inc35redes #socialCopy{color:var(--sr-violet-text)}
+#page-inc35redes #socialTextPreview{background:var(--sr-lowest);border:1px solid var(--sr-border);border-radius:8px;padding:16px!important;font-family:var(--sr-font-mono);font-size:13px;line-height:20px;white-space:pre-wrap;min-height:112px;max-height:185px;overflow-y:auto;color:var(--sr-text);margin:0}
+#page-inc35redes .sr-output-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;border-top:1px solid var(--sr-border);padding-top:8px}
+#page-inc35redes .sr-output-status{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12px;color:var(--sr-muted)}
+#page-inc35redes #socialDownload{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--sr-high);border:1px solid var(--sr-border);color:var(--sr-text);border-radius:8px;padding:8px 12px;font-size:14px;font-weight:600;min-height:0;box-shadow:none;cursor:pointer}
+#page-inc35redes #socialDownload:hover{background:var(--sr-highest)}
+#page-inc35redes #socialCopyTextPreview{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--sr-violet);border:0;color:var(--sr-onviolet);border-radius:8px;padding:8px 16px;font-size:14px;font-weight:600;min-height:0;box-shadow:none;cursor:pointer;transition:opacity 120ms ease-out,transform 120ms ease-out}
+#page-inc35redes #socialCopyTextPreview:hover{opacity:.9}
+#page-inc35redes #socialCopyTextPreview:active{transform:scale(.99)}
 </style>
 <style id="gcDesignStyles">
  
