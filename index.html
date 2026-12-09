@@ -3934,7 +3934,6 @@ A continuación se anexa el estado de los cesionarios:</textarea></div><div clas
           </div>
         </div>
         <div class="sr-canvas-stage">
-          <span id="srBrandBadge" class="sr-brand-badge sr-badge-tl"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 20 5v6c0 5-3.5 9.3-8 11-4.5-1.7-8-6-8-11V5l8-3Z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>ASIPONA · REPORTE VIAL CCTT</span>
           <div id="srPreviewEmpty" class="sr-preview-empty">
             <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="15" height="14" rx="2"/><circle cx="7.5" cy="12" r="1.8"/><path d="M4 19l4-4 3 3 3-3 3 3"/><path d="M7 7V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-2"/></svg>
             <span>Vista previa de composición CCTT · Carga una imagen o video</span>
@@ -17371,12 +17370,6 @@ html[data-cctt-scheme=dark] #page-inc35vial.vial-design{--vd-bg:color-mix(in srg
         const pos = { tl: 'Sup. Izq.', tr: 'Sup. Der.', bl: 'Inf. Izq.', br: 'Inf. Der.' }[srWatermarkPosition] || '';
         el.textContent = srWatermarkEnabled ? orient + ' • ' + pos : 'Sin marca';
       }
-      const badge = document.getElementById('srBrandBadge');
-      if (badge) {
-        badge.hidden = !srWatermarkEnabled;
-        badge.classList.remove('sr-badge-tl', 'sr-badge-tr', 'sr-badge-bl', 'sr-badge-br');
-        badge.classList.add('sr-badge-' + srWatermarkPosition);
-      }
     }
     const setOrientation = mode => {
       srForceRatio = mode;
@@ -17575,12 +17568,6 @@ html:not([data-cctt-scheme="dark"]):not(.dark) #page-inc35redes{--sr-card:#F9F1F
 #page-inc35redes #socialBuild svg{width:16px;height:16px}
 #page-inc35redes .sr-canvas-stage{position:relative;background:var(--sr-lowest);border:1px solid var(--sr-border);border-radius:12px;padding:16px;display:flex;align-items:center;justify-content:center;min-height:270px}
 #page-inc35redes #socialCanvas{max-width:100%;width:auto!important;height:auto!important;border-radius:8px;border:0;background:var(--sr-container);display:block}
-#page-inc35redes .sr-brand-badge{position:absolute;z-index:2;display:inline-flex;align-items:center;gap:6px;background:var(--sr-lowest);border:1px solid var(--sr-border);border-radius:6px;padding:4px 12px;font-size:12px;font-weight:500;color:var(--sr-text);white-space:nowrap}
-#page-inc35redes .sr-brand-badge svg{color:var(--sr-violet-text);flex:none}
-#page-inc35redes .sr-badge-tl{top:12px;left:12px}
-#page-inc35redes .sr-badge-tr{top:12px;right:12px}
-#page-inc35redes .sr-badge-bl{bottom:12px;left:12px}
-#page-inc35redes .sr-badge-br{bottom:12px;right:12px}
 #page-inc35redes .sr-preview-empty{position:absolute;inset:16px;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:var(--sr-container);border-radius:8px;padding:24px;text-align:center;color:var(--sr-muted);font-size:14px;line-height:20px}
 #page-inc35redes .sr-toolbar-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;background:transparent;border:0;padding:0}
 #page-inc35redes .sr-tool-btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;background:var(--sr-high);border:1px solid var(--sr-border);color:var(--sr-text);border-radius:8px;padding:8px 12px;font-size:12px;font-weight:500;cursor:pointer;text-align:center;white-space:normal;line-height:1.15}
