@@ -147,6 +147,29 @@ async function gridRead(getWorker,canvas){
    cells[r].push({known,dc,pixels,width,height,keep,minx,miny,bw,bh,br,bgc,bb});
   }
  }
+ const inkCells=cells.flat().filter(cell=>cell.dc);
+ if(inkCells.length){
+  const ratios=[...new Set(inkCells.map(cell=>cell.bw/cell.bh))].sort((a,b)=>a-b);
+  const clusters=[];
+  for(const ratio of ratios){
+   const last=clusters.at(-1);
+   if(last&&ratio-last.at(-1)<=.24)last.push(ratio);else clusters.push([ratio]);
+  }
+  const centers=clusters.map(cluster=>{
+   const values=inkCells.map(cell=>cell.bw/cell.bh).filter(ratio=>cluster.includes(ratio)).sort((a,b)=>a-b);
+   return values[Math.floor(values.length/2)];
+  });
+  let count=centers[0]<=1.02?1:centers[0]<=1.72?2:centers[0]<=2.38?3:4;
+  const counts=centers.map((center,i)=>{
+   if(i)count+=Math.max(1,Math.round((center-centers[i-1])/.72));
+   return count;
+  });
+  for(const cell of inkCells){
+   const ratio=cell.bw/cell.bh;
+   const index=clusters.findIndex(cluster=>cluster.includes(ratio));
+   cell.dc=cell.known!==null?cell.known.replace(/,/g,'').length:counts[index];
+  }
+ }
  const columns=n===6?[0,1,0,1,0,1,0,1,0,1,2,3,4,5]:Array.from({length:14},(_,i)=>i);
  function finish(text){
   const table=blank();for(let r=0;r<24;r++)columns.forEach((c,i)=>table[r+1][i+1]=text[r][c]);
@@ -236,6 +259,30 @@ async function gridRead(getWorker,canvas){
    }).every(Boolean);
   if(perfect)break;
  }
+ const needsTotal=cells[24].some((cell,c)=>cell.known===null&&cell.dc&&
+  !passes.some(pass=>/^\d+$/.test(pass.text[24][c].replace(/,/g,''))&&pass.text[24][c].replace(/,/g,'').length===cell.dc));
+ if(needsTotal){
+  const cw=336,ch=138,sheet=document.createElement('canvas');
+  sheet.width=cw*n;sheet.height=ch;
+  const out=sheet.getContext('2d');out.fillStyle='white';out.fillRect(0,0,sheet.width,sheet.height);
+  for(let c=0;c<n;c++){
+   const cell=cells[24][c];if(!cell.dc)continue;
+   const tile=cellCanvas(cell,1,0);
+   const scale=Math.min(64/tile.height,(cw-24)/tile.width);
+   const nw=Math.max(1,Math.round(tile.width*scale)),nh=Math.max(1,Math.round(tile.height*scale));
+   out.drawImage(tile,c*cw+(cw-nw)/2,(ch-nh)/2,nw,nh);
+  }
+  const {data:result}=await worker.recognize(sheet);
+  const text=Array.from({length:25},()=>Array(n).fill(''));
+  const conf=Array.from({length:25},()=>Array(n).fill(0));
+  for(const word of result.words){
+   const {x0,x1}=word.bbox,c=Math.floor((x0+x1)/(2*cw));
+   if(c>=n)continue;
+   text[24][c]+=word.text.trim();
+   conf[24][c]=Math.max(conf[24][c],word.confidence);
+  }
+  passes.push({text,conf});
+ }
  const confuse={'0':[['9',220],['6',300],['8',300],['7',240]],'1':[['7',240]],'2':[['9',110],['7',260]],'3':[['8',260],['9',260],['5',300]],'4':[['9',260]],'5':[['6',260],['9',300],['3',300]],'6':[['8',240],['9',260],['0',300],['5',300]],'7':[['1',240]],'8':[['9',240],['6',260],['0',300]],'9':[['8',260],['3',300]]};
  function tally(r,c){
   const map=new Map();
@@ -247,22 +294,28 @@ async function gridRead(getWorker,canvas){
   }
   return map;
  }
+ const lengthPenalty=(v,dc)=>v.length===dc?0:240+100*Math.abs(v.length-dc);
  function voteWinner(r,c){
   const dc=cells[r][c].dc;
-  const list=[...tally(r,c).entries()].map(([v,t])=>({v,...t}));
-  const ok=list.filter(x=>x.v.length===dc);
-  return (ok.length?ok:list).sort((a,b)=>b.votes-a.votes||b.conf-a.conf)[0]?.v??'';
+  const list=[...tally(r,c).entries()].map(([v,t])=>({v,...t,score:t.votes*100+t.conf-lengthPenalty(v,dc)}));
+  return list.sort((a,b)=>b.score-a.score||b.votes-a.votes||b.conf-a.conf)[0]?.v??'';
  }
  function candidates(r,c){
-  const dc=cells[r][c].dc,map=new Map();
-  const add=(v,cost)=>{if(v.length===dc&&(!map.has(v)||cost<map.get(v)))map.set(v,cost)};
-  for(const [v,t] of tally(r,c)){
+  const dc=cells[r][c].dc,map=new Map(),entries=[...tally(r,c)];
+  const exactVotes=Math.max(0,...entries.filter(([v])=>v.length===dc).map(([,t])=>t.votes));
+  const add=(v,cost)=>{if(v.length>=Math.max(1,dc-1)&&v.length<=dc+1&&(!map.has(v)||cost<map.get(v)))map.set(v,cost)};
+  for(const [v,t] of entries){
    const base=-(t.votes*100+t.conf);
    if(v.length===dc){
     add(v,base);
     for(let i=0;i<v.length;i++)for(const [d,penalty] of confuse[v[i]]||[])
      add(v.slice(0,i)+d+v.slice(i+1),base+penalty);
-   }else if(v.length<dc){
+   }else if(Math.abs(v.length-dc)===1&&(t.votes>=3||(t.votes>=2&&exactVotes<=1))){
+    add(v,base+lengthPenalty(v,dc));
+   }
+   if(v.length===dc+1&&exactVotes===0)for(let i=0;i<v.length;i++)
+    add(v.slice(0,i)+v.slice(i+1),base+430);
+   if(v.length<dc){
     const digits=[...new Set([...v,'1'])];let cur=[v];
     for(let k=v.length;k<dc;k++){
      const next=[];
@@ -285,12 +338,9 @@ async function gridRead(getWorker,canvas){
   let target=null;
   if(totalCell.known!==null)target=Number(totalCell.known);
   else{
-   const votes=new Map();
-   for(const pass of passes){
-    const v=pass.text[24][c].replace(/,/g,'');
-    if(/^\d+$/.test(v)&&v.length===totalCell.dc)votes.set(v,(votes.get(v)||0)+1);
-   }
-   const winner=[...votes.entries()].sort((a,b)=>b[1]-a[1])[0]?.[0];
+   const winner=[...tally(24,c).entries()]
+    .map(([v,t])=>({v,score:t.votes*100+t.conf-lengthPenalty(v,totalCell.dc)}))
+    .sort((a,b)=>b.score-a.score)[0]?.v;
    if(winner!==undefined)target=Number(winner);
   }
   text[24][c]=totalCell.known??voteWinner(24,c);
