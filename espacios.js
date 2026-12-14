@@ -98,28 +98,251 @@ function knownDigits(pixels,w,h){
 async function gridRead(getWorker,canvas){
  const ctx=canvas.getContext('2d'),w=canvas.width,h=canvas.height,src=ctx.getImageData(0,0,w,h);
  const found=detectGrid(src.data,w,h);if(!found)return null;
- const {xs,ys}=found,n=xs.length-1,cw=112,ch=46;
- const known=Array.from({length:25},()=>Array(n).fill(null));
- const sheet=document.createElement('canvas');sheet.width=cw*n;sheet.height=ch*25;const out=sheet.getContext('2d');out.fillStyle='white';out.fillRect(0,0,sheet.width,sheet.height);
- for(let r=0;r<25;r++)for(let c=0;c<n;c++){
-  const x=xs[c]+3,y=ys[r]+2,width=xs[c+1]-x-2,height=ys[r+1]-y-2;if(width<4||height<4)return null;
-  const block=ctx.getImageData(x,y,width,height),pixels=block.data,hist=new Uint32Array(256);
-  for(let i=0;i<pixels.length;i+=4)hist[Math.round((pixels[i]*3+pixels[i+1]*6+pixels[i+2])/10)]++;
-  const bg=hist.indexOf(Math.max(...hist));for(let i=0;i<pixels.length;i+=4){const gray=(pixels[i]*3+pixels[i+1]*6+pixels[i+2])/10;pixels[i]=pixels[i+1]=pixels[i+2]=Math.abs(bg-gray)>50?0:255}
-  known[r][c]=knownDigits(pixels,width,height);
-  const tile=document.createElement('canvas');tile.width=width;tile.height=height;tile.getContext('2d').putImageData(block,0,0);
-  const scale=Math.min(2,(cw-12)/width,(ch-8)/height);out.drawImage(tile,c*cw+(cw-width*scale)/2,r*ch+(ch-height*scale)/2,width*scale,height*scale);
- }
- const cells=known.map(row=>row.map(v=>v??''));
- if(known.some(row=>row.includes(null))){
- const worker=await getWorker();await worker.setParameters({tessedit_pageseg_mode:'6',tessedit_char_whitelist:'0123456789,'});
- const {data:result}=await worker.recognize(sheet);
- for(const word of result.words){const {x0,x1,y0,y1}=word.bbox,c=Math.floor((x0+x1)/(2*cw)),r=Math.floor((y0+y1)/(2*ch));if(r>=25||c>=n||known[r][c]!==null||word.confidence<65)continue;cells[r][c]+=word.text.trim()}
+ const {xs,ys}=found,n=xs.length-1;
+ const cells=[];
+ for(let r=0;r<25;r++){cells.push([]);
+  for(let c=0;c<n;c++){
+   const x=xs[c]+3,y=ys[r]+2,width=xs[c+1]-x-2,height=ys[r+1]-y-2;
+   if(width<4||height<4)return null;
+   const block=ctx.getImageData(x,y,width,height),pixels=block.data,hist=new Uint32Array(256),colors=new Map();
+   for(let i=0;i<pixels.length;i+=4){
+    hist[Math.round((pixels[i]*3+pixels[i+1]*6+pixels[i+2])/10)]++;
+    const key=(pixels[i]<<16)|(pixels[i+1]<<8)|pixels[i+2];colors.set(key,(colors.get(key)||0)+1);
+   }
+   const bg=hist.indexOf(Math.max(...hist));
+   const knownPixels=new Uint8ClampedArray(pixels);
+   for(let i=0;i<knownPixels.length;i+=4){const gray=(knownPixels[i]*3+knownPixels[i+1]*6+knownPixels[i+2])/10;knownPixels[i]=knownPixels[i+1]=knownPixels[i+2]=Math.abs(bg-gray)>50?0:255}
+   const known=knownDigits(knownPixels,width,height);
+   let bgColor=0,bgCount=-1;
+   for(const [key,count] of colors)if(count>bgCount){bgCount=count;bgColor=key}
+   const br=bgColor>>16&255,bgc=bgColor>>8&255,bb=bgColor&255;
+   const ink=new Uint8Array(width*height);
+   for(let i=0;i<width*height;i++)
+    ink[i]=Math.max(Math.abs(pixels[i*4]-br),Math.abs(pixels[i*4+1]-bgc),Math.abs(pixels[i*4+2]-bb))>90?1:0;
+   const seen=new Uint8Array(width*height),keep=new Uint8Array(width*height);
+   for(let i=0;i<width*height;i++){
+    if(!ink[i]||seen[i])continue;
+    const stack=[i],pts=[];seen[i]=1;
+    let minx=width,maxx=0,miny=height,maxy=0;
+    while(stack.length){
+     const p=stack.pop(),px=p%width,py=(p/width)|0;pts.push(p);
+     minx=Math.min(minx,px);maxx=Math.max(maxx,px);miny=Math.min(miny,py);maxy=Math.max(maxy,py);
+     for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){
+      const nx=px+dx,ny=py+dy;
+      if(nx<0||ny<0||nx>=width||ny>=height)continue;
+      const q=ny*width+nx;
+      if(ink[q]&&!seen[q]){seen[q]=1;stack.push(q)}
+     }
+    }
+    const cw=maxx-minx+1,ch=maxy-miny+1;
+    if(ch>=4&&pts.length>=5&&!(ch<=3&&cw>12))for(const p of pts)keep[p]=1;
+   }
+   let minx=width,maxx=-1,miny=height,maxy=-1;
+   for(let j=0;j<height;j++)for(let i=0;i<width;i++)if(keep[j*width+i]){
+    minx=Math.min(minx,i);maxx=Math.max(maxx,i);miny=Math.min(miny,j);maxy=Math.max(maxy,j);
+   }
+   if(maxx<0){cells[r].push({known,dc:0});continue}
+   const bw=maxx-minx+1,bh=maxy-miny+1;
+   const dc=Math.max(1,Math.round((bw+2)/(9*bh/12)));
+   cells[r].push({known,dc,pixels,width,height,keep,minx,miny,bw,bh,br,bgc,bb});
+  }
  }
  const columns=n===6?[0,1,0,1,0,1,0,1,0,1,2,3,4,5]:Array.from({length:14},(_,i)=>i);
- const table=blank();for(let r=0;r<24;r++)columns.forEach((c,i)=>table[r+1][i+1]=cells[r][c]);
- const totals=columns.map(c=>cells[24][c].replace(/,/g,''));
- return {table,totals};
+ function finish(text){
+  const table=blank();for(let r=0;r<24;r++)columns.forEach((c,i)=>table[r+1][i+1]=text[r][c]);
+  const totals=columns.map(c=>text[24][c].replace(/,/g,''));
+  return {table,totals};
+ }
+ if(cells.every(row=>row.every(cell=>cell.known!==null)))
+  return finish(cells.map(row=>row.map(cell=>cell.known)));
+ function cellCanvas(cell,contrast,gap){
+  const {pixels,width,keep,minx,miny,bw,bh,br,bgc,bb}=cell;
+  const base=document.createElement('canvas');base.width=bw+4;base.height=bh+4;
+  const bctx=base.getContext('2d'),image=bctx.createImageData(bw+4,bh+4);
+  image.data.fill(255);
+  for(let j=0;j<bh;j++)for(let i=0;i<bw;i++){
+   const s=((miny+j)*width+minx+i)*4,d=((j+2)*(bw+4)+i+2)*4;
+   const dist=Math.max(Math.abs(pixels[s]-br),Math.abs(pixels[s+1]-bgc),Math.abs(pixels[s+2]-bb));
+   const gray=Math.max(0,255-Math.round(dist*contrast));
+   image.data[d]=image.data[d+1]=image.data[d+2]=gray;image.data[d+3]=255;
+  }
+  bctx.putImageData(image,0,0);
+  if(!gap||cell.dc<2)return base;
+  const proj=new Array(bw).fill(0);
+  for(let i=0;i<bw;i++)for(let j=0;j<bh-2;j++)if(keep[(miny+j)*width+minx+i])proj[i]++;
+  const bounds=[0];
+  for(let i=1;i<cell.dc;i++){
+   const target=Math.round(i*bw/cell.dc);let best=target,bestScore=Infinity;
+   for(let x=Math.max(bounds.at(-1)+3,target-3);x<=Math.min(bw-3,target+3);x++){
+    const score=proj[x]+Math.abs(x-target)*.6;
+    if(score<bestScore){bestScore=score;best=x}
+   }
+   bounds.push(best);
+  }
+  bounds.push(bw);
+  const out=document.createElement('canvas');
+  out.width=bw+gap*(cell.dc-1)+4;out.height=bh+4;
+  const octx=out.getContext('2d');octx.fillStyle='white';octx.fillRect(0,0,out.width,out.height);
+  let ox=2;
+  for(let i=0;i<cell.dc;i++){
+   const sw=bounds[i+1]-bounds[i];
+   octx.drawImage(base,bounds[i]+2,2,sw,bh,ox,2,sw,bh);
+   ox+=sw+gap;
+  }
+  return out;
+ }
+ const worker=await getWorker();
+ await worker.setParameters({tessedit_pageseg_mode:'6',tessedit_char_whitelist:'0123456789,'});
+ const configs=[
+  {cw:448,ch:184,digitH:80,contrast:1.6,gap:0},
+  {cw:336,ch:138,digitH:64,contrast:2.5,gap:0},
+  {cw:336,ch:138,digitH:48,contrast:1.6,gap:0},
+  {cw:224,ch:92,digitH:36,contrast:1.6,gap:0},
+  {cw:336,ch:138,digitH:64,contrast:1.6,gap:5}
+ ];
+ const passes=[];
+ for(const config of configs){
+  const {cw,ch,digitH,contrast,gap}=config;
+  const sheet=document.createElement('canvas');sheet.width=cw*n;sheet.height=ch*25;
+  const out=sheet.getContext('2d');out.fillStyle='white';out.fillRect(0,0,sheet.width,sheet.height);
+  for(let r=0;r<25;r++)for(let c=0;c<n;c++){
+   const cell=cells[r][c];if(!cell.dc)continue;
+   const tile=cellCanvas(cell,contrast,gap);
+   const scale=Math.min(digitH/tile.height,(cw-24)/tile.width);
+   const nw=Math.max(1,Math.round(tile.width*scale)),nh=Math.max(1,Math.round(tile.height*scale));
+   out.drawImage(tile,c*cw+(cw-nw)/2,r*ch+(ch-nh)/2,nw,nh);
+  }
+  const {data:result}=await worker.recognize(sheet);
+  const text=Array.from({length:25},()=>Array(n).fill(''));
+  const conf=Array.from({length:25},()=>Array(n).fill(0));
+  for(const word of result.words){
+   const {x0,x1,y0,y1}=word.bbox;
+   const c=Math.floor((x0+x1)/(2*cw)),r=Math.floor((y0+y1)/(2*ch));
+   if(r>=25||c>=n)continue;
+   text[r][c]+=word.text.trim();
+   conf[r][c]=Math.max(conf[r][c],word.confidence);
+  }
+  passes.push({text,conf});
+  const perfect=cells.every((row,r)=>row.every((cell,c)=>
+   cell.known!==null||!cell.dc||text[r][c].replace(/,/g,'').length===cell.dc))&&
+   Array.from({length:n},(_,c)=>{
+    const total=cells[24][c].known??text[24][c].replace(/,/g,'');
+    if(!/^\d+$/.test(total))return false;
+    const sum=cells.slice(0,24).reduce((s,row,r)=>{
+     const v=row[c].known??text[r][c].replace(/,/g,'');
+     return s+(/^\d+$/.test(v)?Number(v):0);
+    },0);
+    return sum===Number(total);
+   }).every(Boolean);
+  if(perfect)break;
+ }
+ const confuse={'0':[['9',220],['6',300],['8',300],['7',240]],'1':[['7',240]],'2':[['9',110],['7',260]],'3':[['8',260],['9',260],['5',300]],'4':[['9',260]],'5':[['6',260],['9',300],['3',300]],'6':[['8',240],['9',260],['0',300],['5',300]],'7':[['1',240]],'8':[['9',240],['6',260],['0',300]],'9':[['8',260],['3',300]]};
+ function tally(r,c){
+  const map=new Map();
+  for(const pass of passes){
+   const v=pass.text[r][c].replace(/,/g,'');
+   if(!/^\d+$/.test(v))continue;
+   const t=map.get(v)||{votes:0,conf:0};
+   t.votes++;t.conf+=Math.round(pass.conf[r][c]);map.set(v,t);
+  }
+  return map;
+ }
+ function voteWinner(r,c){
+  const dc=cells[r][c].dc;
+  const list=[...tally(r,c).entries()].map(([v,t])=>({v,...t}));
+  const ok=list.filter(x=>x.v.length===dc);
+  return (ok.length?ok:list).sort((a,b)=>b.votes-a.votes||b.conf-a.conf)[0]?.v??'';
+ }
+ function candidates(r,c){
+  const dc=cells[r][c].dc,map=new Map();
+  const add=(v,cost)=>{if(v.length===dc&&(!map.has(v)||cost<map.get(v)))map.set(v,cost)};
+  for(const [v,t] of tally(r,c)){
+   const base=-(t.votes*100+t.conf);
+   if(v.length===dc){
+    add(v,base);
+    for(let i=0;i<v.length;i++)for(const [d,penalty] of confuse[v[i]]||[])
+     add(v.slice(0,i)+d+v.slice(i+1),base+penalty);
+   }else if(v.length<dc){
+    const digits=[...new Set([...v,'1'])];let cur=[v];
+    for(let k=v.length;k<dc;k++){
+     const next=[];
+     for(const s of cur)for(const d of digits)for(let i=0;i<=s.length;i++)
+      next.push(s.slice(0,i)+d+s.slice(i));
+     cur=[...new Set(next)];
+    }
+    for(const s of cur)add(s,base+190);
+    if(dc===v.length+1){
+     for(const d of [1,7,9])add(d+v,base+250);
+     for(const d of [0,1])add(v+d,base+290);
+    }
+   }
+  }
+  return [...map.entries()].map(([v,cost])=>({v,cost}));
+ }
+ const text=Array.from({length:25},()=>Array(n).fill(''));
+ for(let c=0;c<n;c++){
+  const totalCell=cells[24][c];
+  let target=null;
+  if(totalCell.known!==null)target=Number(totalCell.known);
+  else{
+   const votes=new Map();
+   for(const pass of passes){
+    const v=pass.text[24][c].replace(/,/g,'');
+    if(/^\d+$/.test(v)&&v.length===totalCell.dc)votes.set(v,(votes.get(v)||0)+1);
+   }
+   const winner=[...votes.entries()].sort((a,b)=>b[1]-a[1])[0]?.[0];
+   if(winner!==undefined)target=Number(winner);
+  }
+  text[24][c]=totalCell.known??voteWinner(24,c);
+  const fixed=new Map();let fixedSum=0;
+  for(let r=0;r<24;r++){
+   const cell=cells[r][c];
+   if(cell.known!==null){fixed.set(r,cell.known);fixedSum+=Number(cell.known)}
+   else if(!cell.dc)fixed.set(r,'');
+  }
+  const rows=Array.from({length:24},(_,r)=>r).filter(r=>!fixed.has(r));
+  let solved=null;
+  if(target!==null&&target>=fixedSum){
+   const goal=target-fixedSum,candRows=rows.map(r=>candidates(r,c));
+   if(candRows.every(list=>list.length)){
+    const fwd=[new Map([[0,0]])];
+    for(let i=0;i<rows.length;i++){
+     const next=new Map();
+     for(const [sum,cost] of fwd[i])for(const cand of candRows[i]){
+      const ns=sum+Number(cand.v);if(ns>goal)continue;
+      const nc=cost+cand.cost;
+      if(nc<(next.get(ns)??Infinity))next.set(ns,nc);
+     }
+     fwd.push(next);
+    }
+    const optimum=fwd[rows.length].get(goal);
+    if(optimum!==undefined){
+     const bwd=new Array(rows.length+1);bwd[rows.length]=new Map([[goal,0]]);
+     for(let i=rows.length-1;i>=0;i--){
+      const prev=new Map();
+      for(const [sum,cost] of bwd[i+1])for(const cand of candRows[i]){
+       const ps=sum-Number(cand.v);if(ps<0)continue;
+       const nc=cost+cand.cost;
+       if(nc<(prev.get(ps)??Infinity))prev.set(ps,nc);
+      }
+      bwd[i]=prev;
+     }
+     solved=new Map();
+     rows.forEach((r,i)=>{
+      const opts=candRows[i].filter(cand=>{
+       for(const [sum,cost] of fwd[i])
+        if(cost+cand.cost+(bwd[i+1].get(sum+Number(cand.v))??Infinity)===optimum)return true;
+       return false;
+      });
+      solved.set(r,opts.length===1?opts[0].v:voteWinner(r,c));
+     });
+    }
+   }
+  }
+  for(let r=0;r<24;r++)
+   text[r][c]=fixed.get(r)??solved?.get(r)??voteWinner(r,c);
+ }
+ return finish(text);
 }
 
 function cleanPixels(p,w,h){
