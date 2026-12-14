@@ -219,7 +219,7 @@ async function gridRead(getWorker,canvas){
  const configs=[
   {cw:448,ch:184,digitH:80,contrast:1.6,gap:0},
   {cw:336,ch:138,digitH:64,contrast:2.5,gap:0},
-  {cw:336,ch:138,digitH:48,contrast:1.6,gap:0},
+  {cw:336,ch:138,digitH:64,contrast:1,gap:0},
   {cw:224,ch:92,digitH:36,contrast:1.6,gap:0},
   {cw:336,ch:138,digitH:64,contrast:1.6,gap:5}
  ];
@@ -246,6 +246,25 @@ async function gridRead(getWorker,canvas){
    conf[r][c]=Math.max(conf[r][c],word.confidence);
   }
   passes.push({text,conf});
+  if(passes.length===2){
+   const units=[];
+   for(let r=0;r<25;r++)for(let c=0;c<n;c++){
+    const cell=cells[r][c];if(!cell.dc)continue;
+    if(cell.known!==null){units.push(cell.bw/cell.bh/cell.known.replace(/,/g,'').length);continue}
+    let best='',bestConf=0;
+    for(const pass of passes){
+     const v=pass.text[r][c].replace(/,/g,'').replace(/^0+(?=\d)/,'');
+     if(/^\d+$/.test(v)&&pass.conf[r][c]>bestConf){best=v;bestConf=pass.conf[r][c]}
+    }
+    if(best&&bestConf>=75){const unit=cell.bw/cell.bh/best.length;if(unit>=.35&&unit<=1.1)units.push(unit)}
+   }
+   if(units.length>=20){
+    units.sort((a,b)=>a-b);
+    const unit=units[Math.floor(units.length/2)];
+    if(unit>=.4&&unit<=.95)for(const cell of inkCells)
+     if(cell.known===null)cell.dc=Math.max(1,Math.min(6,Math.round(cell.bw/cell.bh/unit)));
+   }
+  }
   const perfect=cells.every((row,r)=>row.every((cell,c)=>
    cell.known!==null||!cell.dc||text[r][c].replace(/,/g,'').length===cell.dc))&&
    Array.from({length:n},(_,c)=>{
@@ -283,34 +302,120 @@ async function gridRead(getWorker,canvas){
   }
   passes.push({text,conf});
  }
- const confuse={'0':[['9',220],['6',300],['8',300],['7',240]],'1':[['7',240]],'2':[['9',110],['7',260]],'3':[['8',260],['9',260],['5',300]],'4':[['9',260]],'5':[['6',260],['9',300],['3',300]],'6':[['8',240],['9',260],['0',300],['5',300]],'7':[['1',240]],'8':[['9',240],['6',260],['0',300]],'9':[['8',260],['3',300]]};
+ const confuse={'0':[['9',220],['6',300],['8',300],['7',240]],'1':[['7',240]],'2':[['5',170],['9',110],['7',260]],'3':[['8',260],['9',260],['5',300]],'4':[['9',260]],'5':[['2',170],['6',260],['9',300],['3',300]],'6':[['8',240],['9',260],['0',300],['5',300]],'7':[['1',240]],'8':[['9',240],['6',260],['0',300]],'9':[['2',150],['8',260],['3',300]]};
  function tally(r,c){
   const map=new Map();
   for(const pass of passes){
-   const v=pass.text[r][c].replace(/,/g,'');
-   if(!/^\d+$/.test(v))continue;
+   const v=pass.text[r][c].replace(/,/g,'').replace(/^0+(?=\d)/,'');
+   if(!/^\d+$/.test(v)||v.length>cells[r][c].dc+1)continue;
    const t=map.get(v)||{votes:0,conf:0};
    t.votes++;t.conf+=Math.round(pass.conf[r][c]);map.set(v,t);
   }
   return map;
  }
+ {
+  const ambiguous=[];
+  for(let r=0;r<25;r++)for(let c=0;c<n;c++){
+   const cell=cells[r][c];
+   if(cell.known!==null||!cell.dc)continue;
+   const scores=[...tally(r,c)].filter(([v])=>v.length===cell.dc)
+    .map(([,t])=>t.votes*100+t.conf).sort((a,b)=>b-a);
+   if(!scores.length||scores[0]-(scores[1]||0)<170)ambiguous.push([r,c]);
+  }
+  if(ambiguous.length){
+   const cw=336,ch=138,cols=Math.min(14,ambiguous.length),rows=Math.ceil(ambiguous.length/cols);
+   const sheet=document.createElement('canvas');sheet.width=cw*cols;sheet.height=ch*rows;
+   const out=sheet.getContext('2d');out.fillStyle='white';out.fillRect(0,0,sheet.width,sheet.height);
+   ambiguous.forEach(([r,c],i)=>{
+    const tile=cellCanvas(cells[r][c],.75,8);
+    const scale=Math.min(96/tile.height,(cw-24)/tile.width);
+    const nw=Math.max(1,Math.round(tile.width*scale)),nh=Math.max(1,Math.round(tile.height*scale));
+    out.drawImage(tile,(i%cols)*cw+(cw-nw)/2,Math.floor(i/cols)*ch+(ch-nh)/2,nw,nh);
+   });
+   const {data:result}=await worker.recognize(sheet);
+   const text=Array.from({length:25},()=>Array(n).fill(''));
+   const conf=Array.from({length:25},()=>Array(n).fill(0));
+   for(const word of result.words){
+    const {x0,x1,y0,y1}=word.bbox;
+    const i=Math.floor((y0+y1)/(2*ch))*cols+Math.floor((x0+x1)/(2*cw));
+    if(i<0||i>=ambiguous.length)continue;
+    const [r,c]=ambiguous[i];
+    text[r][c]+=word.text.trim();
+    conf[r][c]=Math.max(conf[r][c],word.confidence);
+   }
+   passes.push({text,conf});
+  }
+ }
  const lengthPenalty=(v,dc)=>v.length===dc?0:240+100*Math.abs(v.length-dc);
+ const peerBonus=Array.from({length:25},()=>Array.from({length:n},()=>new Map()));
+ {
+  const pop32=x=>{x-=x>>1&0x55555555;x=(x&0x33333333)+(x>>2&0x33333333);return (x+(x>>4)&0x0f0f0f0f)*0x01010101>>24};
+  const signature=cell=>{
+   const words=new Uint32Array(12);
+   for(let j=0;j<16;j++)for(let i=0;i<24;i++){
+    let sum=0,count=0;
+    const x0=Math.floor(i*cell.bw/24),x1=Math.max(x0+1,Math.floor((i+1)*cell.bw/24));
+    const y0=Math.floor(j*cell.bh/16),y1=Math.max(y0+1,Math.floor((j+1)*cell.bh/16));
+    for(let y=y0;y<y1;y++)for(let x=x0;x<x1;x++){sum+=cell.keep[(cell.miny+y)*cell.width+cell.minx+x];count++}
+    if(sum/count>=.35){const bit=j*24+i;words[bit>>5]|=1<<(bit&31)}
+   }
+   return words;
+  };
+  const items=[];
+  for(let r=0;r<25;r++)for(let c=0;c<n;c++){
+   const cell=cells[r][c];
+   if(cell.dc&&cell.keep)items.push({r,c,dc:cell.dc,sig:signature(cell)});
+  }
+  for(const item of items){
+   const neighbors=[];
+   for(const other of items){
+    if(other===item)continue;
+    let distance=0;
+    for(let i=0;i<12;i++)distance+=pop32(item.sig[i]^other.sig[i]);
+    if(distance<190&&(other.dc===item.dc||distance<130))neighbors.push({other,distance});
+   }
+   neighbors.sort((a,b)=>a.distance-b.distance);
+   const support=new Map();
+   for(const {other,distance} of neighbors.slice(0,10)){
+    const weight=(1-distance/190)**2;
+    const entries=cells[other.r][other.c].known!==null
+     ?[[cells[other.r][other.c].known.replace(/,/g,''),{votes:passes.length,conf:100*passes.length}]]
+     :[...tally(other.r,other.c)].filter(([v])=>Math.abs(v.length-item.dc)<=1);
+    const best=Math.max(0,...entries.map(([,t])=>t.votes*100+t.conf));
+    if(!best)continue;
+    for(const [v,t] of entries)
+     support.set(v,(support.get(v)||0)+weight*(t.votes*100+t.conf)/best);
+   }
+   for(const [v,value] of support)
+    if(value>=.8)peerBonus[item.r][item.c].set(v,Math.min(340,Math.round(value*95)));
+  }
+ }
+ const vocabByDc=new Map();
+ for(let r=0;r<25;r++)for(let c=0;c<n;c++){
+  const cell=cells[r][c];if(!cell.dc)continue;
+  const values=cell.known!==null?[cell.known.replace(/,/g,'')]
+   :[...tally(r,c)].filter(([,t])=>t.votes>=2).map(([v])=>v);
+  for(const v of values){
+   if(!vocabByDc.has(v.length))vocabByDc.set(v.length,new Set());
+   vocabByDc.get(v.length).add(v);
+  }
+ }
  function voteWinner(r,c){
   const dc=cells[r][c].dc;
-  const list=[...tally(r,c).entries()].map(([v,t])=>({v,...t,score:t.votes*100+t.conf-lengthPenalty(v,dc)}));
+  const list=[...tally(r,c).entries()].map(([v,t])=>({v,...t,score:t.votes*100+t.conf-lengthPenalty(v,dc)+(peerBonus[r][c].get(v)||0)}));
   return list.sort((a,b)=>b.score-a.score||b.votes-a.votes||b.conf-a.conf)[0]?.v??'';
  }
  function candidates(r,c){
   const dc=cells[r][c].dc,map=new Map(),entries=[...tally(r,c)];
   const exactVotes=Math.max(0,...entries.filter(([v])=>v.length===dc).map(([,t])=>t.votes));
-  const add=(v,cost)=>{if(v.length>=Math.max(1,dc-1)&&v.length<=dc+1&&(!map.has(v)||cost<map.get(v)))map.set(v,cost)};
+  const add=(raw,cost)=>{const v=raw.replace(/^0+(?=\d)/,'');if(v.length>=Math.max(1,dc-1)&&v.length<=dc+1&&(!map.has(v)||cost<map.get(v)))map.set(v,cost)};
   for(const [v,t] of entries){
    const base=-(t.votes*100+t.conf);
    if(v.length===dc){
     add(v,base);
     for(let i=0;i<v.length;i++)for(const [d,penalty] of confuse[v[i]]||[])
      add(v.slice(0,i)+d+v.slice(i+1),base+penalty);
-   }else if(Math.abs(v.length-dc)===1&&(t.votes>=3||(t.votes>=2&&exactVotes<=1))){
+   }else if(Math.abs(v.length-dc)===1){
     add(v,base+lengthPenalty(v,dc));
    }
    if(v.length===dc+1&&exactVotes===0)for(let i=0;i<v.length;i++)
@@ -330,18 +435,48 @@ async function gridRead(getWorker,canvas){
     }
    }
   }
+  for(const [v,bonus] of peerBonus[r][c]){
+   if(map.has(v))map.set(v,map.get(v)-bonus);
+   else if(bonus>=210)map.set(v,180-bonus);
+  }
+  if(!entries.length){
+   for(const [v,bonus] of peerBonus[r][c])add(v,260-bonus);
+   for(const v of vocabByDc.get(dc)||[])add(v,360);
+   for(const v of vocabByDc.get(dc-1)||[])add(v,650);
+   if(!map.size){
+    add('0',700);
+    if(dc===1)for(let d=1;d<=9;d++)add(String(d),760);
+   }
+  }
   return [...map.entries()].map(([v,cost])=>({v,cost}));
  }
  const text=Array.from({length:25},()=>Array(n).fill(''));
  for(let c=0;c<n;c++){
   const totalCell=cells[24][c];
-  let target=null;
-  if(totalCell.known!==null)target=Number(totalCell.known);
-  else{
-   const winner=[...tally(24,c).entries()]
-    .map(([v,t])=>({v,score:t.votes*100+t.conf-lengthPenalty(v,totalCell.dc)}))
-    .sort((a,b)=>b.score-a.score)[0]?.v;
-   if(winner!==undefined)target=Number(winner);
+  let target=null,targetOptions=new Map();
+  if(totalCell.known!==null){
+   target=Number(totalCell.known.replace(/,/g,''));
+   targetOptions.set(target,0);
+  }else{
+   const addTarget=(v,cost)=>{
+    if(!/^\d+$/.test(v))return;
+    const value=Number(v);
+    if(!targetOptions.has(value)||cost<targetOptions.get(value))targetOptions.set(value,cost);
+   };
+   for(const [v,t] of tally(24,c)){
+    const base=-(t.votes*100+t.conf)+lengthPenalty(v,totalCell.dc)-(peerBonus[24][c].get(v)||0);
+    addTarget(v,base);
+    if(v.length===totalCell.dc)for(let i=0;i<v.length;i++)
+     for(const [d,penalty] of confuse[v[i]]||[])
+      addTarget(v.slice(0,i)+d+v.slice(i+1),base+penalty+260);
+    if(v.length===totalCell.dc-1)for(const d of [1,2,3,4,5,6,7,8,9])
+     addTarget(d+v,base+430);
+    if(v.length===totalCell.dc+1)for(let i=0;i<v.length;i++)
+     addTarget(v.slice(0,i)+v.slice(i+1),base+430);
+   }
+   for(const [v,bonus] of peerBonus[24][c])addTarget(v,180-bonus);
+   const winner=voteWinner(24,c);
+   if(winner!=='')target=Number(winner);
   }
   text[24][c]=totalCell.known??voteWinner(24,c);
   const fixed=new Map();let fixedSum=0;
@@ -352,21 +487,33 @@ async function gridRead(getWorker,canvas){
   }
   const rows=Array.from({length:24},(_,r)=>r).filter(r=>!fixed.has(r));
   let solved=null;
-  if(target!==null&&target>=fixedSum){
-   const goal=target-fixedSum,candRows=rows.map(r=>candidates(r,c));
+  const goals=[...targetOptions.keys()].filter(value=>value>=fixedSum);
+  if(goals.length){
+   const cap=Math.max(...goals)-fixedSum,candRows=rows.map(r=>candidates(r,c));
    if(candRows.every(list=>list.length)){
     const fwd=[new Map([[0,0]])];
     for(let i=0;i<rows.length;i++){
      const next=new Map();
      for(const [sum,cost] of fwd[i])for(const cand of candRows[i]){
-      const ns=sum+Number(cand.v);if(ns>goal)continue;
+      const ns=sum+Number(cand.v);if(ns>cap)continue;
       const nc=cost+cand.cost;
       if(nc<(next.get(ns)??Infinity))next.set(ns,nc);
      }
      fwd.push(next);
     }
-    const optimum=fwd[rows.length].get(goal);
-    if(optimum!==undefined){
+    const scored=goals
+     .filter(value=>fwd[rows.length].has(value-fixedSum))
+     .map(value=>({value,score:fwd[rows.length].get(value-fixedSum)+targetOptions.get(value)}))
+     .sort((a,b)=>a.score-b.score);
+    let chosen=scored[0];
+    if(chosen&&target!==null&&chosen.value!==target){
+     const original=scored.find(item=>item.value===target);
+     if(original&&chosen.score>original.score-120)chosen=original;
+    }
+    if(chosen){
+     target=chosen.value;
+     text[24][c]=String(target);
+     const goal=target-fixedSum,optimum=fwd[rows.length].get(goal);
      const bwd=new Array(rows.length+1);bwd[rows.length]=new Map([[goal,0]]);
      for(let i=rows.length-1;i>=0;i--){
       const prev=new Map();
