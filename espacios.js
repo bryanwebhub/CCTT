@@ -7,6 +7,18 @@ const header=['Hora',...days.flatMap(d=>ops.map(o=>d+' '+o))];
 const blank=()=>[header.slice(),...Array.from({length:24},(_,h)=>[hour(h),...Array(14).fill('')])];
 const norm=x=>String(x??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toUpperCase();
 const mondayFriday=s=>/LUN.*VIER/.test(norm(s));
+const dayAliases=['LUN(?:ES)?','MAR(?:TES)?','MIE(?:R(?:COLES)?)?','JUE(?:VES)?','VIE(?:R(?:NES)?)?','SAB(?:ADO)?','DOM(?:INGO)?'];
+function dayGroup(value){
+ const text=norm(value);
+ const range=text.match(new RegExp('\\b('+dayAliases.join('|')+')\\b\\s*(?:A|AL|[-–—])\\s*\\b('+dayAliases.join('|')+')\\b'));
+ if(range){
+  const from=dayAliases.findIndex(a=>new RegExp('^'+a+'$').test(range[1]));
+  const to=dayAliases.findIndex(a=>new RegExp('^'+a+'$').test(range[2]));
+  if(from>=0&&to>=from)return days.slice(from,to+1);
+ }
+ if(mondayFriday(value))return days.slice(0,5);
+ return dayAliases.flatMap((a,i)=>new RegExp('\\b'+a+'\\b').test(text)?[days[i]]:[]);
+}
 function operation(s){return /\bIMP(?:O|ORTACION)?\b/.test(norm(s))?'Impo':/\bEXP(?:O|ORTACION)?\b/.test(norm(s))?'Expo':null}
 function hourIndex(value){
  const m=String(value??'').trim().match(/^(\d{1,2})(?::00)?(?:\s*[-–]\s*\d{1,2}:00)?$/);
@@ -19,8 +31,8 @@ function normalizeRows(rows){
  rows[i].forEach((v,c)=>{
   const op=operation(v);if(!op)return;
   const label=[rows[i-1]?.[c],v].filter(Boolean).join(' ');
-  const matches=days.filter(d=>norm(label).includes(norm(d)));
-  if(matches.length)group=mondayFriday(label)?days.slice(0,5):matches;
+  const matches=dayGroup(label);
+  if(matches.length)group=matches;
   if(!group.length)throw Error('Falta identificar el día del encabezado '+(c+1)+'.');
   for(const d of group){const target=header.indexOf(d+' '+op);if(seen.has(target))throw Error('Se repite '+d+' '+op+'.');columns.push([c,target]);seen.add(target)}
  });
@@ -36,27 +48,72 @@ function normalizeRows(rows){
 let sourceTotals=null;
 let data=blank(),anchor=[0,0],end=[0,0],revision=0,batch=null,sourceFile=null,sourceName='',book=null,pdf=null;
 const say=t=>q('Status').textContent=t;
-function changed(){scheduleMatrixDraft();revision++;batch=null;q('Send').disabled=true;q('Summary').textContent=''}
+function changed(){scheduleMatrixDraft();revision++;batch=null;q('Send').disabled=true;q('Summary').textContent='';updateSums()}
 function bounds(){return [Math.min(anchor[0],end[0]),Math.min(anchor[1],end[1]),Math.max(anchor[0],end[0]),Math.max(anchor[1],end[1])]}
-function mark(){const [a,b,c,d]=bounds();for(const cell of q('Grid').querySelectorAll('td')){const r=cell.parentNode.rowIndex,k=cell.cellIndex;cell.classList.toggle('sel',a<=r&&r<=c&&b<=k&&k<=d)}}
-function render(){const body=document.createElement('tbody');for(const row of data){const tr=body.insertRow();for(const value of row){const td=tr.insertCell();td.textContent=value;td.tabIndex=-1}}q('Grid').replaceChildren(body);mark()}
+function mark(){const [a,b,c,d]=bounds();for(const cell of q('Grid').querySelectorAll('tbody td')){if(cell.dataset.sum)continue;const r=cell.parentNode.rowIndex,k=cell.cellIndex;cell.classList.toggle('sel',a<=r&&r<=c&&b<=k&&k<=d)}}
+function columnSums(){const cols=data[0]?.length||0,sums=Array(Math.max(0,cols-1)).fill(0);for(const row of data.slice(1))for(let c=1;c<cols;c++){const v=String(row[c]??'').trim().replace(/,/g,'');if(/^\d+$/.test(v))sums[c-1]+=Number(v)}return sums}
+const formatSum=v=>v.toLocaleString('es-MX');
+function sumCell(text,key){const td=document.createElement('td');td.className='mx-sum';td.dataset.sum=key;td.textContent=text;td.style.fontWeight='700';td.style.position='static';td.style.background='var(--cctt-theme-card,var(--card))';return td}
+function updateSums(){
+ const grid=q('Grid');if(!grid.querySelector('[data-sum]'))return;
+ const sums=columnSums(),grand=sums.reduce((a,b)=>a+b,0);
+ const set=(key,value)=>{const cell=grid.querySelector('[data-sum="'+key+'"]');if(cell)cell.textContent=formatSum(value)};
+ sums.forEach((v,i)=>set('col:'+i,v));set('grand',grand);set('grandDay',grand);
+ if(sums.length===14)for(let d=0;d<7;d++)set('day:'+d,sums[d*2]+sums[d*2+1]);
+}
+function render(){
+ const body=document.createElement('tbody');
+ data.forEach((row,r)=>{const tr=body.insertRow();for(const value of row){const td=tr.insertCell();td.textContent=value;td.tabIndex=-1}tr.append(sumCell(r===0?'Total general':'',r===0?'head':'side:'+r))});
+ const sums=columnSums(),grand=sums.reduce((a,b)=>a+b,0),foot=document.createElement('tfoot');
+ const sumRow=foot.insertRow();sumRow.append(sumCell('Suma','label'));
+ sums.forEach((v,i)=>sumRow.append(sumCell(formatSum(v),'col:'+i)));
+ sumRow.append(sumCell(formatSum(grand),'grand'));
+ if(sums.length===14){
+  const dayRow=foot.insertRow();dayRow.append(sumCell('Total por día','labelDay'));
+  for(let d=0;d<7;d++){const td=sumCell(formatSum(sums[d*2]+sums[d*2+1]),'day:'+d);td.colSpan=2;dayRow.append(td)}
+  dayRow.append(sumCell(formatSum(grand),'grandDay'));
+ }
+ q('Grid').replaceChildren(body,foot);mark();
+}
 function move(r,c,extend=false){end=[Math.max(0,Math.min(data.length-1,r)),Math.max(0,Math.min(data[0].length-1,c))];if(!extend)anchor=end.slice();mark();q('Grid').rows[end[0]].cells[end[1]].focus()}
 function edit(cell,initial){cell.contentEditable='true';cell.focus();if(initial!==undefined)cell.textContent=initial;const range=document.createRange();range.selectNodeContents(cell);if(initial!==undefined)range.collapse(false);getSelection().removeAllRanges();getSelection().addRange(range)}
 const grid=q('Grid');let dragging=false;
-grid.onpointerdown=e=>{const t=e.target.closest('td');if(!t||t.isContentEditable)return;move(t.parentNode.rowIndex,t.cellIndex,e.shiftKey);dragging=true};
-grid.onpointerover=e=>{const t=e.target.closest('td');if(dragging&&e.buttons&&t)move(t.parentNode.rowIndex,t.cellIndex,true)};
+grid.onpointerdown=e=>{const t=e.target.closest('td');if(!t||t.isContentEditable||t.dataset.sum)return;move(t.parentNode.rowIndex,t.cellIndex,e.shiftKey);dragging=true};
+grid.onpointerover=e=>{const t=e.target.closest('td');if(dragging&&e.buttons&&t&&!t.dataset.sum)move(t.parentNode.rowIndex,t.cellIndex,true)};
 window.addEventListener('pointerup',()=>dragging=false);
-grid.ondblclick=e=>{if(e.target.matches('td'))edit(e.target)};
+grid.ondblclick=e=>{if(e.target.matches('td')&&!e.target.dataset.sum)edit(e.target)};
 grid.onfocusout=e=>{const t=e.target;if(t.isContentEditable){t.contentEditable='false';data[t.parentNode.rowIndex][t.cellIndex]=t.textContent.trim();changed()}};
-function wipe(){const [a,b,c,d]=bounds();for(let r=a;r<=c;r++)for(let k=b;k<=d;k++)data[r][k]='';changed();render()}
+function restoreSelection(a,b,c,d){anchor=[a,b];end=[c,d];mark();q('Grid').rows[c]?.cells[d]?.focus()}
+function wipe(){const [a,b,c,d]=bounds();for(let r=a;r<=c;r++)for(let k=b;k<=d;k++)data[r][k]='';changed();render();restoreSelection(a,b,c,d)}
 grid.onkeydown=e=>{const t=e.target;if(t.isContentEditable){if(e.key==='Enter'||e.key==='Tab'){e.preventDefault();t.blur();move(end[0]+(e.key==='Enter'?1:0),end[1]+(e.key==='Tab'?1:0))}return}
  const delta={ArrowDown:[1,0],ArrowUp:[-1,0],ArrowLeft:[0,-1],ArrowRight:[0,1],Tab:[0,e.shiftKey?-1:1],Enter:[1,0]}[e.key];
  if(delta){e.preventDefault();move(end[0]+delta[0],end[1]+delta[1],e.shiftKey&&e.key!=='Tab')}
- else if(['Backspace','Delete'].includes(e.key)){e.preventDefault();wipe();move(...end)}
+ else if(['Backspace','Delete'].includes(e.key)){e.preventDefault();wipe()}
+ else if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='a'){e.preventDefault();restoreSelection(0,0,data.length-1,data[0].length-1)}
  else if(e.key==='F2'||(e.key.length===1&&!e.ctrlKey&&!e.metaKey&&!e.altKey)){e.preventDefault();edit(t,e.key==='F2'?undefined:e.key)}
 };
-for(const kind of ['copy','cut'])grid.addEventListener(kind,e=>{if(e.target.isContentEditable)return;const [a,b,c,d]=bounds();e.clipboardData.setData('text/plain',data.slice(a,c+1).map(row=>row.slice(b,d+1).join('\t')).join('\n'));e.preventDefault();if(kind==='cut'){wipe();move(a,b)}});
-grid.onpaste=e=>{if(e.target.isContentEditable)return;e.preventDefault();const rows=e.clipboardData.getData('text/plain').replace(/\r/g,'').replace(/\n$/,'').split('\n').map(s=>s.split('\t'));const [a,b]=bounds(),width=Math.max(data[0].length,b+Math.max(...rows.map(r=>r.length)));if(a+rows.length>300||width>80){say('La hoja admite 300 filas y 80 columnas.');return}while(data.length<a+rows.length)data.push([]);for(const row of data)while(row.length<width)row.push('');rows.forEach((row,i)=>row.forEach((v,j)=>data[a+i][b+j]=v.trim()));changed();render();move(a,b)};
+for(const kind of ['copy','cut'])grid.addEventListener(kind,e=>{if(e.target.isContentEditable||e.target.dataset?.sum)return;const [a,b,c,d]=bounds();e.clipboardData.setData('text/plain',data.slice(a,c+1).map(row=>row.slice(b,d+1).join('\t')).join('\n'));e.preventDefault();if(kind==='cut')wipe()});
+grid.onpaste=e=>{
+ if(e.target.isContentEditable||e.target.dataset?.sum)return;
+ e.preventDefault();
+ const text=e.clipboardData.getData('text/plain').replace(/\r/g,'').replace(/\n+$/,'');
+ if(!text)return;
+ const block=text.split('\n').map(s=>s.split('\t'));
+ const width=Math.max(...block.map(r=>r.length));
+ for(const row of block)while(row.length<width)row.push('');
+ const [a,b,c,d]=bounds();
+ const height=Math.max(block.length,c-a+1),cols=Math.max(width,d-b+1);
+ let clipped=false;
+ for(let i=0;i<height;i++)for(let j=0;j<cols;j++){
+  const r=a+i,k=b+j;
+  if(r>=data.length||k>=data[0].length){clipped=true;continue}
+  const v=block[i%block.length][j%width].trim();
+  data[r][k]=/^\d{1,3}(?:[.,]\d{3})+$/.test(v)?v.replace(/[.,]/g,''):v;
+ }
+ changed();render();
+ restoreSelection(a,b,Math.min(a+height-1,data.length-1),Math.min(b+cols-1,data[0].length-1));
+ if(clipped)say('El bloque pegado se recortó a los límites de la matriz.');
+};
 for(const id of ['Row','Col','DelRow','DelCol'])q(id).onclick=()=>{const [r,c]=end;if(id==='Row'&&data.length<300)data.splice(r+1,0,Array(data[0].length).fill(''));if(id==='Col'&&data[0].length<80)data.forEach(row=>row.splice(c+1,0,''));if(id==='DelRow'&&data.length>1)data.splice(r,1);if(id==='DelCol'&&data[0].length>1)data.forEach(row=>row.splice(c,1));changed();anchor=end=[0,0];render()};
 const deps={};function lib(key,url){if(window[key])return Promise.resolve(window[key]);return deps[key]??=new Promise((resolve,reject)=>{const s=document.createElement('script');s.src=url;s.onload=()=>resolve(window[key]);s.onerror=()=>{delete deps[key];reject(Error('No se pudo cargar el lector. Revisa la conexión o pega los datos desde Excel.'))};document.head.append(s)})}
 function asRows(words){
@@ -82,7 +139,7 @@ function detectGrid(p,w,h){
  for(let y=1;y<h;y++)for(let x=1;x<w;x++){const i=(y*w+x)*4;if(diff(i,i-4))counts[0][x]++;if(diff(i,i-4*w))counts[1][y]++}
  const axes=counts.map((arr,axis)=>{const groups=[];for(let i=0;i<arr.length;i++)if(arr[i]>(axis?w:h)*.32){const last=groups.at(-1);if(last&&i-last[1]<=3)last[1]=i;else groups.push([i,i])}return groups.filter(([a,b])=>b-a<=4).map(([a,b])=>Math.floor((a+b)/2))});
  function sequences(lines,n){const found=[];for(const x of lines)for(const last of lines){const step=(last-x)/n;if(step<12)continue;const seq=[x];for(let i=1;i<n;i++){const target=x+step*i;const point=lines.find(v=>Math.abs(v-target)<=Math.min(2.5,step*.09));if(point===undefined)break;seq.push(point)}if(seq.length===n)found.push([...seq,last])}return found}
- const xs=sequences(axes[0],14)[0]||sequences(axes[0],6)[0];
+ const xs=sequences(axes[0],14)[0]||sequences(axes[0],8)[0]||sequences(axes[0],6)[0];
  const ys=sequences(axes[1],25).at(-1);
  if(!xs||!ys)return null;return {xs,ys};
 }
@@ -170,7 +227,7 @@ async function gridRead(getWorker,canvas){
    cell.dc=cell.known!==null?cell.known.replace(/,/g,'').length:counts[index];
   }
  }
- const columns=n===6?[0,1,0,1,0,1,0,1,0,1,2,3,4,5]:Array.from({length:14},(_,i)=>i);
+ const columns=n===6?[0,1,0,1,0,1,0,1,0,1,2,3,4,5]:n===8?[0,1,0,1,0,1,0,1,2,3,4,5,6,7]:Array.from({length:14},(_,i)=>i);
  function finish(text){
   const table=blank();for(let r=0;r<24;r++)columns.forEach((c,i)=>table[r+1][i+1]=text[r][c]);
   const totals=columns.map(c=>text[24][c].replace(/,/g,''));
@@ -220,6 +277,7 @@ async function gridRead(getWorker,canvas){
   {cw:448,ch:184,digitH:80,contrast:1.6,gap:0},
   {cw:336,ch:138,digitH:64,contrast:2.5,gap:0},
   {cw:336,ch:138,digitH:64,contrast:1,gap:0},
+  {cw:336,ch:138,digitH:64,contrast:.55,gap:0},
   {cw:224,ch:92,digitH:36,contrast:1.6,gap:0},
   {cw:336,ch:138,digitH:64,contrast:1.6,gap:5}
  ];
@@ -346,6 +404,11 @@ async function gridRead(getWorker,canvas){
    passes.push({text,conf});
   }
  }
+ for(let r=0;r<25;r++)for(let c=0;c<n;c++){
+  const cell=cells[r][c];if(cell.known!==null||!cell.dc)continue;
+  const hits=passes.filter(p=>/^\d{1,3}[.,]\d{3}$/.test(p.text[r][c].trim()));
+  if(hits.length>=2)cell.dc=hits[0].text[r][c].replace(/\D/g,'').length;
+ }
  const lengthPenalty=(v,dc)=>v.length===dc?0:240+100*Math.abs(v.length-dc);
  const peerBonus=Array.from({length:25},()=>Array.from({length:n},()=>new Map()));
  {
@@ -416,7 +479,7 @@ async function gridRead(getWorker,canvas){
     for(let i=0;i<v.length;i++)for(const [d,penalty] of confuse[v[i]]||[])
      add(v.slice(0,i)+d+v.slice(i+1),base+penalty);
    }else if(Math.abs(v.length-dc)===1){
-    add(v,base+lengthPenalty(v,dc));
+    add(v,base+lengthPenalty(v,dc)+350);
    }
    if(v.length===dc+1&&exactVotes===0)for(let i=0;i<v.length;i++)
     add(v.slice(0,i)+v.slice(i+1),base+430);
@@ -436,7 +499,7 @@ async function gridRead(getWorker,canvas){
    }
   }
   for(const [v,bonus] of peerBonus[r][c]){
-   if(map.has(v))map.set(v,map.get(v)-bonus);
+   if(map.has(v))map.set(v,map.get(v)-Math.min(bonus,120));
    else if(bonus>=210)map.set(v,180-bonus);
   }
   if(!entries.length){
@@ -576,7 +639,7 @@ function excelMatrix(input, sheet){
  if(!rows.length)throw Error('La hoja está vacía.');
  const left=Math.min(...rows.map(row=>row.findIndex(present)));
  const cells=rows.map(row=>row.slice(left)),out=blank(),used=new Set(),totals=Array(14).fill('');
- const daily=v=>{const found=days.filter(d=>new RegExp('\\b'+norm(d)+'\\b').test(norm(v)));return mondayFriday(v)?days.slice(0,5):found};
+ const daily=v=>dayGroup(v);
  function put(day,op,h,value){
   const c=header.indexOf(day+' '+op),key=h+'|'+c;
   if(used.has(key))throw Error('Hay dos asignaciones para '+day+' '+hour(h)+' '+op+'. Separa las programaciones antes de importarlas.');
@@ -683,8 +746,7 @@ function matchWorksheet(rows,merges=[],sheetName=''){
   const m=merges.find(m=>r>=m.s.r&&r<=m.e.r&&c>=m.s.c&&c<=m.e.c);
   return m?rows[m.s.r]?.[m.s.c]:'';
  };
- const aliases=['LUN(?:ES)?','MAR(?:TES)?','MIE(?:R(?:COLES)?)?','JUE(?:VES)?','VIE(?:R(?:NES)?)?','SAB(?:ADO)?','DOM(?:INGO)?'];
- const dayList=v=>{const s=norm(v);if(/\bLUN(?:ES)?\b\s*(?:A|AL|[-–—])\s*VIE(?:R(?:NES)?)?\b/.test(s))return [0,1,2,3,4];return aliases.flatMap((a,i)=>new RegExp('\\b'+a+'\\b').test(s)?[i]:[])};
+ const dayList=v=>dayGroup(v).map(d=>days.indexOf(d));
  const opOf=v=>{const s=norm(v);return /\b(?:IMP|IMPO|IMPORTACION|IMPORTACIONES)\b/.test(s)?0:/\b(?:EXP|EXPO|EXPORTACION|EXPORTACIONES)\b/.test(s)?1:-1};
  const time=(v,r,c)=>{
   if(typeof v==='number'){
@@ -812,7 +874,7 @@ async function read(newFile){if(q('File').disabled)return;const previousTotals=s
  if(newFile){sourceFile=q('File').files[0];if(!sourceFile)return;book=pdf=null;options([]);
  if(/\.xlsx?$/i.test(sourceFile.name)){if(/\.xlsx$/i.test(sourceFile.name)&&window.JSZip){book=await localWorkbook(sourceFile)}else{const X=await lib('XLSX','https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js');book=X.read(await sourceFile.arrayBuffer(),{type:'array'})}options(book.SheetNames.map(n=>[n,n]))}
  else if(/\.pdf$/i.test(sourceFile.name)){if(!window.pdfjsLib)throw Error('El lector PDF no está disponible.');pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';pdf=await pdfjsLib.getDocument({data:await sourceFile.arrayBuffer()}).promise;options(Array.from({length:pdf.numPages},(_,i)=>['Página '+(i+1),i+1]))}}
- excelPreview=null;const result=await extract();if(owner!==window.ccttCurrentNavUser)return;data=result;pisOnly=excelPreview?.metric==='PIS Necesarios';opLabel.hidden=!pisOnly;opSelect.value='';sourceName=sourceFile.name+(pisOnly?' · '+q('Sheet').value:'');q('Totals').value=sourceTotals?.join('\t')||'';anchor=end=[0,0];render();say('Matriz importada. Contrasta los horarios, cantidades y totales con el documento original.');
+ excelPreview=null;const result=await extract();if(owner!==window.ccttCurrentNavUser)return;data=result;pisOnly=excelPreview?.metric==='PIS Necesarios';opLabel.hidden=!pisOnly;opSelect.value='';sourceName=sourceFile.name+(pisOnly?' · '+q('Sheet').value:'');q('Totals').value=sourceTotals?formatTotals(sourceTotals):'';anchor=end=[0,0];render();say('Matriz importada. Contrasta los horarios, cantidades y totales con el documento original.');
  if(pisOnly){q('Summary').textContent=days.map((d,i)=>d+' · '+excelPreview.sums[i]).join('\n');say('PIS Necesarios importado. Verifica las cantidades y elige la operación de destino antes de enviar.')}
  else if(excelPreview){const {sums,totals}=excelPreview; const notes=days.map((d,i)=>d+' · IMPO '+sums[2*i]+' / EXPO '+sums[2*i+1]);const gaps=data.slice(1).flatMap(row=>row.slice(1)).filter(x=>x==='').length;if(gaps)notes.push('Celdas vacías pendientes de revisión: '+gaps+'.');const diff=totals?.flatMap((v,i)=>/^\d+$/.test(v)&&Number(v)!==sums[i]?[header[i+1]+': '+sums[i]+' calculado / '+v+' en Excel']:[])??[];if(diff.length)notes.push('Diferencias con los totales del Excel: '+diff.join('; '));q('Summary').textContent=notes.join('\n');}
  }catch(e){sourceTotals=previousTotals;if(previousImage)q('Original').src=previousImage;q('Original').hidden=previousHidden;say('No se importó el archivo. La hoja anterior se conserva. '+e.message)}finally{q('File').disabled=q('Sheet').disabled=q('Validate').disabled=false;if(owner===window.ccttCurrentNavUser)scheduleMatrixDraft()}}
@@ -835,7 +897,35 @@ function validated(){const terminal=norm(q('Terminal').value);if(!terminal||term
  const rows=normalizeRows(data),records=[],totals=Array(14).fill(0);for(let h=0;h<24;h++)for(let c=0;c<14;c++){const v=rows[h+1][c+1];if(!/^\d{1,6}$/.test(v))throw Error('Revisa '+header[c+1]+' a las '+hour(h)+'. Se requiere una cantidad entera, incluido el cero.');records.push({day:Math.floor(c/2),hour:hour(h),terminal,op:ops[c%2],value:String(Number(v))});totals[c]+=Number(v)}
  if(sourceTotals){for(let i=0;i<14;i++){if(/^\d+$/.test(sourceTotals[i]) && totals[i]!==Number(sourceTotals[i]))throw Error(header[i+1]+': suma '+totals[i]+', total leído '+sourceTotals[i]+'. Verifica ambos contra el original. Si el total leído es incorrecto, corrígelo en «Totales del documento».')}}
  return {terminal,zone:q('Zone').value,records,totals,name:sourceName||'Captura manual'}}
-q('Totals').oninput=()=>{sourceTotals=q('Totals').value.trim()?q('Totals').value.split(/[,;\s]+/):null;changed()};
+function parseTotals(text){
+ const expected=pisOnly?7:14,raw=String(text??'').trim();
+ if(!raw)return null;
+ const clean=t=>/^\d{1,3}(?:[.,]\d{3})+$/.test(t)?t.replace(/[.,]/g,''):t;
+ const spaced=raw.split(/[\s;]+/).filter(Boolean);
+ if(spaced.length===expected)return spaced.map(clean);
+ const atoms=raw.split(/[\s;,]+/).filter(Boolean);
+ if(atoms.length===expected)return atoms.map(clean);
+ const found=[],dead=new Set();
+ (function walk(i,acc){
+  if(found.length>1||acc.length>expected)return;
+  const need=expected-acc.length,rem=atoms.length-i;
+  if(rem<need||rem>need*3)return;
+  if(i===atoms.length){if(!need)found.push(acc.slice());return}
+  const key=i+':'+acc.length;if(dead.has(key))return;
+  const before=found.length;
+  walk(i+1,[...acc,clean(atoms[i])]);
+  if(/^\d{1,3}$/.test(atoms[i])){
+   let value=atoms[i],j=i;
+   while(j+1<atoms.length&&/^\d{3}$/.test(atoms[j+1])&&Number(value+atoms[j+1])<=99999){j++;value+=atoms[j];walk(j+1,[...acc,value])}
+  }
+  if(found.length===before)dead.add(key);
+ })(0,[]);
+ if(found.length===1)return found[0];
+ return spaced.length>1?spaced.map(clean):atoms.map(clean);
+}
+const formatTotals=list=>list.every(v=>/^\d+$/.test(v))?list.map(v=>Number(v).toLocaleString('es-MX')).join('  '):list.join('\t');
+q('Totals').oninput=()=>{sourceTotals=parseTotals(q('Totals').value);changed()};
+q('Totals').onchange=()=>{const parsed=parseTotals(q('Totals').value);if(parsed&&parsed.length===(pisOnly?7:14)&&parsed.every(v=>/^\d+$/.test(v)))q('Totals').value=formatTotals(parsed)};
 q('Validate').onclick=()=>{try{if(sourceTotals && sourceTotals.length!==(pisOnly?7:14))throw Error('Revisa la cantidad de totales esperados: '+(pisOnly?7:14)+'.');batch=validated();q('Summary').textContent=days.map((d,i)=>pisOnly?d+' · '+batch.operation+' '+batch.totals[i]:d+' · IMPO '+batch.totals[i*2]+' / EXPO '+batch.totals[i*2+1]).join('\n');q('Send').disabled=false;say(batch.records.length+' cantidades válidas. Compara los totales por día antes de enviar.')}catch(e){changed();say(e.message)}};
 q('Terminal').oninput=()=>{const t=norm(q('Terminal').value);q('Zone').value=['HAZESA','CONTECON'].includes(t)?'norte':'sur';changed()};q('Zone').onchange=changed;
 async function api(action,body={}){const token=await window.ccttCloudGetToken();const r=await fetch('https://cctt-admin.bryanwebhub.workers.dev/',{method:'POST',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify({action,...body})});const d=await r.json();if(!r.ok)throw Error(d.error||'Solicitud rechazada');return d}
@@ -867,10 +957,10 @@ function restoreMatrixDraft(){
  restoring=true;draftOwner=user;
  try{reset();const raw=localStorage.getItem(matrixKey());if(!raw)return;
  const d=JSON.parse(raw);if(!Array.isArray(d.data)||!d.data.length||!d.data.every(r=>Array.isArray(r)&&r.length===d.data[0].length))return;
- data=d.data;sourceName=d.sourceName||'';sourceTotals=d.sourceTotals??null;pisOnly=d.pisOnly===true;opLabel.hidden=!pisOnly;opSelect.value=d.operation||'';q('Terminal').value=d.terminal||'';q('Zone').value=d.zone==='norte'?'norte':'sur';q('Totals').value=d.totalsText||'';render();say('Borrador recuperado'+(sourceName?' · '+sourceName:'')+'. Valida la matriz antes de enviarla.');
+ data=d.data;sourceName=d.sourceName||'';sourceTotals=d.sourceTotals??null;pisOnly=d.pisOnly===true;opLabel.hidden=!pisOnly;opSelect.value=d.operation||'';q('Terminal').value=d.terminal||'';q('Zone').value=d.zone==='norte'?'norte':'sur';q('Totals').value=d.totalsText||'';if(sourceTotals&&sourceTotals.length===(pisOnly?7:14)&&sourceTotals.every(v=>/^\d+$/.test(v)))q('Totals').value=formatTotals(sourceTotals);render();say('Borrador recuperado'+(sourceName?' · '+sourceName:'')+'. Valida la matriz antes de enviarla.');
  }catch{say('No se pudo recuperar el borrador de matriz.')}finally{restoring=false}
 }
-grid.addEventListener('input',e=>{const t=e.target;if(t.isContentEditable&&t.matches('td')){data[t.parentNode.rowIndex][t.cellIndex]=t.textContent;scheduleMatrixDraft()}});
+grid.addEventListener('input',e=>{const t=e.target;if(t.isContentEditable&&t.matches('td')){data[t.parentNode.rowIndex][t.cellIndex]=t.textContent;scheduleMatrixDraft();updateSums()}});
 window.addEventListener('pagehide',saveMatrixDraft);
 for(const event of ['cctt:cloud-account','cctt:access-updated','cctt:draft-page'])window.addEventListener(event,restoreMatrixDraft);
 window.addEventListener('cctt:logout',()=>{draftOwner='';reset()});
