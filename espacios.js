@@ -235,24 +235,25 @@ async function gridRead(getWorker,canvas){
  }
  if(cells.every(row=>row.every(cell=>cell.known!==null)))
   return finish(cells.map(row=>row.map(cell=>cell.known)));
- function cellCanvas(cell,contrast,gap){
+ function cellCanvas(cell,contrast,gap,digits=cell.dc,invert=false){
   const {pixels,width,keep,minx,miny,bw,bh,br,bgc,bb}=cell;
   const base=document.createElement('canvas');base.width=bw+4;base.height=bh+4;
   const bctx=base.getContext('2d'),image=bctx.createImageData(bw+4,bh+4);
-  image.data.fill(255);
+  image.data.fill(invert?0:255);
+  for(let i=3;i<image.data.length;i+=4)image.data[i]=255;
   for(let j=0;j<bh;j++)for(let i=0;i<bw;i++){
    const s=((miny+j)*width+minx+i)*4,d=((j+2)*(bw+4)+i+2)*4;
    const dist=Math.max(Math.abs(pixels[s]-br),Math.abs(pixels[s+1]-bgc),Math.abs(pixels[s+2]-bb));
-   const gray=Math.max(0,255-Math.round(dist*contrast));
+   const gray=invert?Math.min(255,Math.round(dist*contrast)):Math.max(0,255-Math.round(dist*contrast));
    image.data[d]=image.data[d+1]=image.data[d+2]=gray;image.data[d+3]=255;
   }
   bctx.putImageData(image,0,0);
-  if(!gap||cell.dc<2)return base;
+  if(!gap||digits<2)return base;
   const proj=new Array(bw).fill(0);
   for(let i=0;i<bw;i++)for(let j=0;j<bh-2;j++)if(keep[(miny+j)*width+minx+i])proj[i]++;
   const bounds=[0];
-  for(let i=1;i<cell.dc;i++){
-   const target=Math.round(i*bw/cell.dc);let best=target,bestScore=Infinity;
+  for(let i=1;i<digits;i++){
+   const target=Math.round(i*bw/digits);let best=target,bestScore=Infinity;
    for(let x=Math.max(bounds.at(-1)+3,target-3);x<=Math.min(bw-3,target+3);x++){
     const score=proj[x]+Math.abs(x-target)*.6;
     if(score<bestScore){bestScore=score;best=x}
@@ -261,10 +262,10 @@ async function gridRead(getWorker,canvas){
   }
   bounds.push(bw);
   const out=document.createElement('canvas');
-  out.width=bw+gap*(cell.dc-1)+4;out.height=bh+4;
-  const octx=out.getContext('2d');octx.fillStyle='white';octx.fillRect(0,0,out.width,out.height);
+  out.width=bw+gap*(digits-1)+4;out.height=bh+4;
+  const octx=out.getContext('2d');octx.fillStyle=invert?'black':'white';octx.fillRect(0,0,out.width,out.height);
   let ox=2;
-  for(let i=0;i<cell.dc;i++){
+  for(let i=0;i<digits;i++){
    const sw=bounds[i+1]-bounds[i];
    octx.drawImage(base,bounds[i]+2,2,sw,bh,ox,2,sw,bh);
    ox+=sw+gap;
@@ -273,6 +274,7 @@ async function gridRead(getWorker,canvas){
  }
  const worker=await getWorker();
  await worker.setParameters({tessedit_pageseg_mode:'6',tessedit_char_whitelist:'0123456789,'});
+ const cleanRead=v=>String(v??'').replace(/[.,]/g,'').replace(/^0+(?=\d)/,'');
  const configs=[
   {cw:448,ch:184,digitH:80,contrast:1.6,gap:0},
   {cw:336,ch:138,digitH:64,contrast:2.5,gap:0},
@@ -281,7 +283,7 @@ async function gridRead(getWorker,canvas){
   {cw:224,ch:92,digitH:36,contrast:1.6,gap:0},
   {cw:336,ch:138,digitH:64,contrast:1.6,gap:5}
  ];
- const passes=[];
+ const passes=[];let perfectPass=false;
  for(const config of configs){
   const {cw,ch,digitH,contrast,gap}=config;
   const sheet=document.createElement('canvas');sheet.width=cw*n;sheet.height=ch*25;
@@ -311,7 +313,7 @@ async function gridRead(getWorker,canvas){
     if(cell.known!==null){units.push(cell.bw/cell.bh/cell.known.replace(/,/g,'').length);continue}
     let best='',bestConf=0;
     for(const pass of passes){
-     const v=pass.text[r][c].replace(/,/g,'').replace(/^0+(?=\d)/,'');
+     const v=cleanRead(pass.text[r][c]);
      if(/^\d+$/.test(v)&&pass.conf[r][c]>bestConf){best=v;bestConf=pass.conf[r][c]}
     }
     if(best&&bestConf>=75){const unit=cell.bw/cell.bh/best.length;if(unit>=.35&&unit<=1.1)units.push(unit)}
@@ -334,37 +336,97 @@ async function gridRead(getWorker,canvas){
     },0);
     return sum===Number(total);
    }).every(Boolean);
-  if(perfect)break;
+  if(perfect){perfectPass=true;break}
  }
- const needsTotal=cells[24].some((cell,c)=>cell.known===null&&cell.dc&&
-  !passes.some(pass=>/^\d+$/.test(pass.text[24][c].replace(/,/g,''))&&pass.text[24][c].replace(/,/g,'').length===cell.dc));
- if(needsTotal){
-  const cw=336,ch=138,sheet=document.createElement('canvas');
-  sheet.width=cw*n;sheet.height=ch;
-  const out=sheet.getContext('2d');out.fillStyle='white';out.fillRect(0,0,sheet.width,sheet.height);
-  for(let c=0;c<n;c++){
-   const cell=cells[24][c];if(!cell.dc)continue;
-   const tile=cellCanvas(cell,1,0);
-   const scale=Math.min(64/tile.height,(cw-24)/tile.width);
-   const nw=Math.max(1,Math.round(tile.width*scale)),nh=Math.max(1,Math.round(tile.height*scale));
-   out.drawImage(tile,c*cw+(cw-nw)/2,(ch-nh)/2,nw,nh);
+ function readingEvidence(r,c){
+  const cell=cells[r][c],map=new Map();
+  for(const pass of passes){
+   const v=cleanRead(pass.text[r][c]);
+   if(!/^\d+$/.test(v)||v.length>cell.dc+1)continue;
+   const t=map.get(v)||{v,votes:0,conf:0};
+   t.votes++;t.conf+=Math.round(pass.conf[r][c]);map.set(v,t);
   }
-  const {data:result}=await worker.recognize(sheet);
-  const text=Array.from({length:25},()=>Array(n).fill(''));
-  const conf=Array.from({length:25},()=>Array(n).fill(0));
-  for(const word of result.words){
-   const {x0,x1}=word.bbox,c=Math.floor((x0+x1)/(2*cw));
-   if(c>=n)continue;
-   text[24][c]+=word.text.trim();
-   conf[24][c]=Math.max(conf[24][c],word.confidence);
+  const entries=[...map.values()].map(t=>({...t,score:t.votes*100+t.conf-(t.v.length===cell.dc?0:340)}))
+   .sort((a,b)=>b.score-a.score||b.votes-a.votes||b.conf-a.conf);
+  return {entries,top:entries[0]||null,margin:entries.length?entries[0].score-(entries[1]?.score||0):0};
+ }
+ function bodyEstimate(c){
+  let sum=0,strong=0,weak=0;
+  for(let r=0;r<24;r++){
+   const cell=cells[r][c];
+   if(cell.known!==null){sum+=Number(cell.known.replace(/,/g,''));strong++;continue}
+   if(!cell.dc){weak++;continue}
+   const {top,margin}=readingEvidence(r,c);
+   if(top&&top.v.length===cell.dc&&top.votes>=3&&margin>=150)strong++;else weak++;
+   sum+=top?Number(top.v):0;
   }
-  passes.push({text,conf});
+  return {sum,strong,weak};
+ }
+ for(let c=0;c<n;c++){
+  const cell=cells[24][c];if(cell.known!==null||!cell.dc)continue;
+  const readings=passes.map(p=>p.text[24][c].trim());
+  const hits=readings.filter(v=>/^\d{1,3}[.,]\d{3}$/.test(v));
+  if(hits.length>=2)cell.dc=hits[0].replace(/\D/g,'').length;
+  else{
+   const long=readings.map(cleanRead).filter(v=>/^\d+$/.test(v)&&v.length===cell.dc+1);
+   const partial=readings.filter(v=>/^[.,]\d{3}$/.test(v));
+   if(long.length>=3&&cell.bw/cell.bh/(cell.dc+1)>=.42)cell.dc++;
+   else if(partial.length>=2&&long.length>=1)cell.dc++;
+  }
+ }
+ function totalsSettled(){
+  return cells[24].every((cell,c)=>{
+   if(cell.known!==null||!cell.dc)return true;
+   const {top,margin}=readingEvidence(24,c);
+   if(!top||top.v.length!==cell.dc)return false;
+   const body=bodyEstimate(c);
+   const close=body.weak>2||body.sum===Number(top.v)||Math.abs(body.sum-Number(top.v))<=Math.max(30,Number(top.v)*.03);
+   if(top.votes>=3&&margin>=250)return close||String(body.sum).length!==cell.dc||margin>=700;
+   if(top.votes>=2&&margin>=180)return close;
+   return false;
+  });
+ }
+ if(!perfectPass&&!totalsSettled()){
+  const totalConfigs=[
+   {cw:448,ch:184,digitH:96,contrast:.35,gap:0,psm:'6'},
+   {cw:336,ch:138,digitH:64,contrast:.75,gap:5,psm:'6'},
+   {cw:336,ch:138,digitH:64,contrast:1.6,gap:0,psm:'6'},
+   {cw:448,ch:184,digitH:96,contrast:.55,gap:0,invert:true,psm:'6'},
+   {cw:448,ch:184,digitH:96,contrast:1,gap:0,invert:true,psm:'11'},
+   {cw:336,ch:138,digitH:64,contrast:2.5,gap:0,psm:'6'}
+  ];
+  for(const config of totalConfigs){
+   if(totalsSettled())break;
+   const {cw,ch,digitH,contrast,gap}=config;
+   await worker.setParameters({tessedit_pageseg_mode:config.psm,tessedit_char_whitelist:'0123456789,'});
+   const sheet=document.createElement('canvas');
+   sheet.width=cw*n;sheet.height=ch;
+   const out=sheet.getContext('2d');out.fillStyle=config.invert?'black':'white';out.fillRect(0,0,sheet.width,sheet.height);
+   for(let c=0;c<n;c++){
+    const cell=cells[24][c];if(!cell.dc)continue;
+    const tile=cellCanvas(cell,contrast,gap,cell.dc+(config.digitsOffset||0),!!config.invert);
+    const scale=Math.min(digitH/tile.height,(cw-24)/tile.width);
+    const nw=Math.max(1,Math.round(tile.width*scale)),nh=Math.max(1,Math.round(tile.height*scale));
+    out.drawImage(tile,c*cw+(cw-nw)/2,(ch-nh)/2,nw,nh);
+   }
+   const {data:result}=await worker.recognize(sheet);
+   const text=Array.from({length:25},()=>Array(n).fill(''));
+   const conf=Array.from({length:25},()=>Array(n).fill(0));
+   for(const word of [...result.words].sort((a,b)=>a.bbox.x0-b.bbox.x0)){
+    const {x0,x1}=word.bbox,c=Math.floor((x0+x1)/(2*cw));
+    if(c>=n)continue;
+    text[24][c]+=word.text.trim();
+    conf[24][c]=Math.max(conf[24][c],word.confidence);
+   }
+   passes.push({text,conf});
+  }
+  await worker.setParameters({tessedit_pageseg_mode:'6',tessedit_char_whitelist:'0123456789,'});
  }
  const confuse={'0':[['9',220],['6',300],['8',300],['7',240]],'1':[['7',240]],'2':[['5',170],['9',110],['7',260]],'3':[['8',260],['9',260],['5',300]],'4':[['9',260]],'5':[['2',170],['6',260],['9',300],['3',300]],'6':[['8',240],['9',260],['0',300],['5',300]],'7':[['1',240]],'8':[['9',240],['6',260],['0',300]],'9':[['2',150],['8',260],['3',300]]};
  function tally(r,c){
   const map=new Map();
   for(const pass of passes){
-   const v=pass.text[r][c].replace(/,/g,'').replace(/^0+(?=\d)/,'');
+   const v=cleanRead(pass.text[r][c]);
    if(!/^\d+$/.test(v)||v.length>cells[r][c].dc+1)continue;
    const t=map.get(v)||{votes:0,conf:0};
    t.votes++;t.conf+=Math.round(pass.conf[r][c]);map.set(v,t);
@@ -406,8 +468,15 @@ async function gridRead(getWorker,canvas){
  }
  for(let r=0;r<25;r++)for(let c=0;c<n;c++){
   const cell=cells[r][c];if(cell.known!==null||!cell.dc)continue;
-  const hits=passes.filter(p=>/^\d{1,3}[.,]\d{3}$/.test(p.text[r][c].trim()));
-  if(hits.length>=2)cell.dc=hits[0].text[r][c].replace(/\D/g,'').length;
+  const readings=passes.map(p=>p.text[r][c].trim());
+  const hits=readings.filter(v=>/^\d{1,3}[.,]\d{3}$/.test(v));
+  if(hits.length>=2)cell.dc=hits[0].replace(/\D/g,'').length;
+  else if(r===24){
+   const long=readings.map(cleanRead).filter(v=>/^\d+$/.test(v)&&v.length===cell.dc+1);
+   const partial=readings.filter(v=>/^[.,]\d{3}$/.test(v));
+   if(long.length>=3&&cell.bw/cell.bh/(cell.dc+1)>=.42)cell.dc++;
+   else if(partial.length>=2&&long.length>=1)cell.dc++;
+  }
  }
  const lengthPenalty=(v,dc)=>v.length===dc?0:240+100*Math.abs(v.length-dc);
  const peerBonus=Array.from({length:25},()=>Array.from({length:n},()=>new Map()));
@@ -526,20 +595,44 @@ async function gridRead(getWorker,canvas){
     const value=Number(v);
     if(!targetOptions.has(value)||cost<targetOptions.get(value))targetOptions.set(value,cost);
    };
+   const body=bodyEstimate(c);
+   const plausible=value=>value<=Math.max(2500,body.sum*1.8+500);
+   const addGenerated=(v,cost)=>{if(plausible(Number(v)))addTarget(v,cost)};
    for(const [v,t] of tally(24,c)){
     const base=-(t.votes*100+t.conf)+lengthPenalty(v,totalCell.dc)-(peerBonus[24][c].get(v)||0);
     addTarget(v,base);
     if(v.length===totalCell.dc)for(let i=0;i<v.length;i++)
      for(const [d,penalty] of confuse[v[i]]||[])
-      addTarget(v.slice(0,i)+d+v.slice(i+1),base+penalty+260);
-    if(v.length===totalCell.dc-1)for(const d of [1,2,3,4,5,6,7,8,9])
-     addTarget(d+v,base+430);
-    if(v.length===totalCell.dc+1)for(let i=0;i<v.length;i++)
-     addTarget(v.slice(0,i)+v.slice(i+1),base+430);
+      addGenerated(v.slice(0,i)+d+v.slice(i+1),base+penalty+260);
+    if(v.length<totalCell.dc||(v.length===totalCell.dc&&totalCell.dc>=3)){
+     const prepend=v.length<totalCell.dc?[1,2,3,4,5,6,7,8,9]:[1];
+     for(const d of prepend)addGenerated(d+v,base+(v.length<totalCell.dc?430:560));
+     for(const d of [0,1,2,3,4,5,6,7,8,9])addGenerated(v+d,base+(v.length<totalCell.dc?500:620));
+     for(let i=1;i<v.length;i++)addGenerated(v.slice(0,i)+'1'+v.slice(i),base+620);
+    }
+    if(v.length>totalCell.dc)for(let i=0;i<v.length;i++)
+     addGenerated(v.slice(0,i)+v.slice(i+1),base+430);
    }
    for(const [v,bonus] of peerBonus[24][c])addTarget(v,180-bonus);
+   const totalEvidenceNow=readingEvidence(24,c);
+   const totalWeak=!totalEvidenceNow.top||totalEvidenceNow.top.v.length!==totalCell.dc||totalEvidenceNow.top.votes<=1;
+   const sumLength=String(body.sum).length;
+   const sumPlausibleLength=sumLength===totalCell.dc||(sumLength===totalCell.dc+1&&totalCell.bw/totalCell.bh/sumLength>=.42);
+   if(totalWeak&&body.weak<=2&&sumPlausibleLength)
+    addTarget(String(body.sum),240-body.strong*20+body.weak*180);
+   for(let other=0;other<n;other++){
+    if(other===c)continue;
+    const otherBody=bodyEstimate(other),otherWinner=voteWinner(24,other);
+    if(totalWeak&&otherWinner&&Number(otherWinner)===body.sum&&otherBody.sum===body.sum&&otherBody.weak<=2&&sumPlausibleLength)
+     addTarget(otherWinner,-320);
+   }
    const winner=voteWinner(24,c);
    if(winner!=='')target=Number(winner);
+   if(targetOptions.size>64){
+    const keep=new Set([...targetOptions.entries()].sort((a,b)=>a[1]-b[1]).slice(0,64).map(([v])=>v));
+    keep.add(body.sum);if(target!==null)keep.add(target);
+    for(const value of targetOptions.keys())if(!keep.has(value))targetOptions.delete(value);
+   }
   }
   text[24][c]=totalCell.known??voteWinner(24,c);
   const fixed=new Map();let fixedSum=0;
@@ -874,8 +967,8 @@ async function read(newFile){if(q('File').disabled)return;const previousTotals=s
  if(newFile){sourceFile=q('File').files[0];if(!sourceFile)return;book=pdf=null;options([]);
  if(/\.xlsx?$/i.test(sourceFile.name)){if(/\.xlsx$/i.test(sourceFile.name)&&window.JSZip){book=await localWorkbook(sourceFile)}else{const X=await lib('XLSX','https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js');book=X.read(await sourceFile.arrayBuffer(),{type:'array'})}options(book.SheetNames.map(n=>[n,n]))}
  else if(/\.pdf$/i.test(sourceFile.name)){if(!window.pdfjsLib)throw Error('El lector PDF no está disponible.');pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';pdf=await pdfjsLib.getDocument({data:await sourceFile.arrayBuffer()}).promise;options(Array.from({length:pdf.numPages},(_,i)=>['Página '+(i+1),i+1]))}}
- excelPreview=null;const result=await extract();if(owner!==window.ccttCurrentNavUser)return;data=result;pisOnly=excelPreview?.metric==='PIS Necesarios';opLabel.hidden=!pisOnly;opSelect.value='';sourceName=sourceFile.name+(pisOnly?' · '+q('Sheet').value:'');q('Totals').value=sourceTotals?formatTotals(sourceTotals):'';anchor=end=[0,0];render();say('Matriz importada. Contrasta los horarios, cantidades y totales con el documento original.');
- if(pisOnly){q('Summary').textContent=days.map((d,i)=>d+' · '+excelPreview.sums[i]).join('\n');say('PIS Necesarios importado. Verifica las cantidades y elige la operación de destino antes de enviar.')}
+ excelPreview=null;const result=await extract();if(owner!==window.ccttCurrentNavUser)return;data=result;pisOnly=excelPreview?.metric==='PIS Necesarios';opLabel.hidden=!pisOnly;opSelect.value='';sourceName=sourceFile.name+(pisOnly?' · '+q('Sheet').value:'');q('Totals').value=sourceTotals?formatTotals(sourceTotals):'';anchor=end=[0,0];render();say('Matriz importada. Contrasta los horarios, cantidades y totales con el documento original. · espacios 20261215e');
+ if(pisOnly){q('Summary').textContent=days.map((d,i)=>d+' · '+excelPreview.sums[i]).join('\n');say('PIS Necesarios importado. Verifica las cantidades y elige la operación de destino antes de enviar. · espacios 20261215e')}
  else if(excelPreview){const {sums,totals}=excelPreview; const notes=days.map((d,i)=>d+' · IMPO '+sums[2*i]+' / EXPO '+sums[2*i+1]);const gaps=data.slice(1).flatMap(row=>row.slice(1)).filter(x=>x==='').length;if(gaps)notes.push('Celdas vacías pendientes de revisión: '+gaps+'.');const diff=totals?.flatMap((v,i)=>/^\d+$/.test(v)&&Number(v)!==sums[i]?[header[i+1]+': '+sums[i]+' calculado / '+v+' en Excel']:[])??[];if(diff.length)notes.push('Diferencias con los totales del Excel: '+diff.join('; '));q('Summary').textContent=notes.join('\n');}
  }catch(e){sourceTotals=previousTotals;if(previousImage)q('Original').src=previousImage;q('Original').hidden=previousHidden;say('No se importó el archivo. La hoja anterior se conserva. '+e.message)}finally{q('File').disabled=q('Sheet').disabled=q('Validate').disabled=false;if(owner===window.ccttCurrentNavUser)scheduleMatrixDraft()}}
 q('File').onchange=()=>read(true);q('Sheet').onchange=()=>read(false);
@@ -957,7 +1050,7 @@ function restoreMatrixDraft(){
  restoring=true;draftOwner=user;
  try{reset();const raw=localStorage.getItem(matrixKey());if(!raw)return;
  const d=JSON.parse(raw);if(!Array.isArray(d.data)||!d.data.length||!d.data.every(r=>Array.isArray(r)&&r.length===d.data[0].length))return;
- data=d.data;sourceName=d.sourceName||'';sourceTotals=d.sourceTotals??null;pisOnly=d.pisOnly===true;opLabel.hidden=!pisOnly;opSelect.value=d.operation||'';q('Terminal').value=d.terminal||'';q('Zone').value=d.zone==='norte'?'norte':'sur';q('Totals').value=d.totalsText||'';if(sourceTotals&&sourceTotals.length===(pisOnly?7:14)&&sourceTotals.every(v=>/^\d+$/.test(v)))q('Totals').value=formatTotals(sourceTotals);render();say('Borrador recuperado'+(sourceName?' · '+sourceName:'')+'. Valida la matriz antes de enviarla.');
+ data=d.data;sourceName=d.sourceName||'';sourceTotals=d.sourceTotals??null;pisOnly=d.pisOnly===true;opLabel.hidden=!pisOnly;opSelect.value=d.operation||'';q('Terminal').value=d.terminal||'';q('Zone').value=d.zone==='norte'?'norte':'sur';q('Totals').value=d.totalsText||'';if(sourceTotals&&sourceTotals.length===(pisOnly?7:14)&&sourceTotals.every(v=>/^\d+$/.test(v)))q('Totals').value=formatTotals(sourceTotals);render();say('Borrador recuperado'+(sourceName?' · '+sourceName:'')+'. Son datos guardados de una importación anterior; para reprocesar el documento, selecciónalo de nuevo en «Documento». Valida la matriz antes de enviarla. · espacios 20261215e');
  }catch{say('No se pudo recuperar el borrador de matriz.')}finally{restoring=false}
 }
 grid.addEventListener('input',e=>{const t=e.target;if(t.isContentEditable&&t.matches('td')){data[t.parentNode.rowIndex][t.cellIndex]=t.textContent;scheduleMatrixDraft();updateSums()}});
