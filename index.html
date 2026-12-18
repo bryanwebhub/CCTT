@@ -2810,6 +2810,7 @@ body.cctt-authenticated :is(.page,dialog) :is(input,textarea,select)::placeholde
  <button class="navbtn" data-page="comparador"><span class="ico"><span data-nav-icon="compare"></span></span><span class="lbl">Comparación terminales</span></button>
  <button class="navbtn" data-page="reporte"><span class="ico"><span data-nav-icon="estatusTerminales"></span></span><span class="lbl">Generador de estatus terminales</span></button>
  <button class="navbtn" data-page="balance"><span class="ico"><span data-nav-icon="chart"></span></span><span class="lbl">Balance de citas</span></button>
+ <button class="navbtn" data-page="analisisPis"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M9 4v16M15 4v16"/></svg></span><span class="lbl">Análisis PIS · Citas e ingresos</span></button>
   
 
   
@@ -2984,6 +2985,40 @@ A continuación se anexa el estado de los cesionarios:</textarea></div><div clas
  <div class="card" style="margin-top:16px"><div class="row"><h3 style="margin:0">Balance por terminal</h3><span class="pill">Resumen antes / después</span><button type="button" class="btn bad" id="balClearSummary" data-iconized="1"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m9 9 6 6m6-6-6 6"/></svg>Limpiar balance</button></div><div class="table-wrap"><table class="tbl"><thead><tr><th>Terminal</th><th>Escenario</th><th>Indicador</th><th>Lun</th><th>Mar</th><th>Mié</th><th>Jue</th><th>Vie</th><th>Sáb</th><th>Dom</th><th>Total</th></tr></thead><tbody id="balTable"></tbody></table></div></div>
  <div class="card" style="margin-top:16px"><div class="row"><h3 style="margin:0">Variables con incremento por hora y día</h3><span class="pill" id="balCmpCount">0 hallazgos</span><button type="button" class="btn bad" id="balClearHourly" data-iconized="1"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m9 9 6 6m6-6-6 6"/></svg>Limpiar variables</button></div><div class="table-wrap"><table class="tbl"><thead><tr><th>Terminal</th><th>Día</th><th>Hora</th><th>Antes</th><th>Incremento</th><th>Sentido</th><th>Después</th><th>Detalle</th></tr></thead><tbody id="balCmpTable"></tbody></table></div></div>
  <div class="card" style="margin-top:16px"><div class="row"><h3 style="margin:0">Semanas comparadas con aumento detectado</h3><span class="pill">Antes / Después / Aumentadas</span><button type="button" class="btn bad" id="balClearWeekly" data-iconized="1"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m9 9 6 6m6-6-6 6"/></svg>Limpiar semanas comparadas</button></div><div id="balWeeklyExportPanel"><button type="button" class="btn" id="balExportConsolidatedXlsx"><svg class="bal-week-export-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h8l4 4v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h3Z"/><path d="M16 3v5h4M8 12l8 6m0-6-8 6"/></svg>Descargar comparación completa .xlsx</button><span class="muted small">Una sola hoja con Antes, Después y Aumentadas; formato y bordes conservados.</span></div><fieldset class="bal-week-terms" id="balWeekTerms"><legend>Cesionarios a mostrar y descargar</legend><label class="bal-week-term"><input type="checkbox" id="balWeekAll" checked> Todas</label><span id="balWeekTermList"></span></fieldset><div id="balWeeklyTables" class="bal-weekly-shell" style="margin-top:12px"><div class="empty">Procese las cuadrículas para generar las semanas completas por cesionario.</div></div></div>
+</section>
+
+
+<section class="page" id="page-analisisPis">
+<style>
+#page-analisisPis .apis-wrap{overflow:auto;max-height:70vh}
+#page-analisisPis .apis-table th,#page-analisisPis .apis-table td{white-space:nowrap}
+#page-analisisPis .apis-num{text-align:center}
+#page-analisisPis .apis-label{font-weight:700;text-align:left;white-space:normal}
+#page-analisisPis tr.apis-total td{font-weight:800;background:var(--sky,#e8eef7)}
+#page-analisisPis .apis-valor{font-size:34px;font-weight:900;margin:6px 0}
+#page-analisisPis .card{margin-top:14px}
+#page-analisisPis h4{margin:16px 0 8px}
+</style>
+<div class="section-title"><h2>Análisis PIS · Citas e ingresos</h2><span class="module-tag">Monitor de accesos · Monitor de citas · Resumen estadístico</span></div>
+<p class="muted" id="apisStatus">Sin información PIS recibida todavía en este navegador. Los datos quedan solo en este navegador; nada se sube a servidor en esta versión.</p>
+<div class="card" id="apisVacio"><h3>Cómo traer la información</h3><p>1) Abre el portal PIS con tu sesión y lleva Monitor de accesos, Monitor de citas de 1 día y Resumen estadístico a la misma fecha con «Día anterior».</p><p>2) En la extensión CCTT pulsa «PIS · Monitores y Resumen estadístico» y lee cada módulo; la lectura abre cada fila por hora y el detalle de cada cesionario.</p><p>3) Con esta pestaña del sitio abierta, pulsa «Enviar al sitio CCTT» en la extensión. La información aparecerá aquí en tablas tipo matriz.</p><p>Respaldo: también puedes importar el archivo JSON que descarga la extensión.</p><label class="btn">Importar lecturas (JSON) <input id="apisImportar" type="file" accept=".json,application/json" hidden></label></div>
+<div id="apisPanel" hidden>
+<div class="card"><h3>Consulta y matrices</h3>
+<div class="row bal-hourly-controls">
+<div class="field"><label for="apisFecha">Fecha / día recibido</label><select id="apisFecha"></select></div>
+<div class="field"><label for="apisDato">Dato</label><select id="apisDato"><option value="ingresos">Ingresos</option><option value="cumplidas">Citas cumplidas</option><option value="citas">Total de citas</option><option value="noCumplidas">Citas no cumplidas</option><option value="tipoOperacion">Por tipo de operación</option><option value="tipoCarga">Desglose por tipo de carga</option></select></div>
+<div class="field"><label for="apisOperacion">Tipo de operación</label><select id="apisOperacion"><option value="ambas">Ambas (Impo+Expo)</option><option value="impo">Solo Impo (Importación)</option><option value="expo">Solo Expo (Exportación)</option></select></div>
+<div class="field"><label for="apisZona">Zona</label><select id="apisZona"><option value="ambas">Ambas zonas</option><option value="Norte">Solo Zona Norte</option><option value="Sur">Solo Zona Sur</option></select></div>
+<div class="field"><label for="apisCesionario">Cesionario / terminal</label><select id="apisCesionario"><option value="todos">Todos</option></select></div>
+<div class="field"><label for="apisVista">Vista de la consulta</label><select id="apisVista"><option value="general">Dato general del día</option><option value="hora">Por hora</option><option value="cesionario">Por cesionario</option><option value="cesionarioHora">Por cesionario y hora</option></select></div>
+<div class="field"><label for="apisMatriz">Tabla tipo matriz</label><select id="apisMatriz"><option value="cesionarioHora">Cesionario × hora</option><option value="zonaOperacion">Zona × operación</option><option value="cesionarioOperacion">Cesionario × operación</option><option value="horaOperacion">Hora × operación</option><option value="ventanasHora">Ventanas por hora de los monitores</option><option value="diaDato">Día × dato (días guardados)</option><option value="comparativa">Comparativa entre módulos</option></select></div>
+<button type="button" class="btn" id="apisDescargar"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18m6-18v18"/></svg>Descargar matriz (.xlsx)</button>
+<button type="button" class="btn" id="apisBorrarDia">Borrar este día</button>
+</div>
+<p class="muted">El dato preciso sale de Resumen estadístico confirmado contra ambos monitores; las ventanas por hora de los monitores se muestran con sus diferencias y citas/cumplidas por hora se marcan no validadas. En el día actual el corte es hasta la última hora existente con datos. Importar respaldo JSON: <label class="btn">Seleccionar archivo <input id="apisImportar2" type="file" accept=".json,application/json" hidden></label></p>
+</div>
+<div id="apisContenido"></div>
+</div>
 </section>
 
 
@@ -4566,13 +4601,13 @@ function ccttRestorePhoto(session){const uid=session?.user?.id||'';if(window.__c
 function ccttCompletePhoto(){window.__ccttPhotoPending=false;const av=document.getElementById('miniAvatar');if(av)delete av.dataset.ccttPhotoPending;renderProfile()}
 function renderProfile(){let p=state.profile||baseState.profile;for(const [id,v] of [['profName',p.name],['profRole',p.role],['profEntity',p.entity]])document.getElementById(id).value=v||'';document.getElementById('miniName').textContent=p.name||'Operador CCTT';document.getElementById('miniRole').textContent=p.role||'Control operativo';let av=document.getElementById('miniAvatar'); let photo=p.photo||(window.__ccttPhotoPending?window.__ccttPhotoCached:'');if(p.photo&&window.__ccttPhotoUser){window.__ccttPhotoCached=p.photo;try{sessionStorage.setItem('cctt_profile_photo_'+window.__ccttPhotoUser,p.photo)}catch(_e){}}if(!window.__ccttPhotoPending&&window.__ccttPhotoUser&&!p.photo){window.__ccttPhotoCached='';try{sessionStorage.removeItem('cctt_profile_photo_'+window.__ccttPhotoUser)}catch(_e){}}if(photo){const img=av.querySelector('img');if(!img||img.getAttribute('src')!==photo){av.replaceChildren();const next=document.createElement('img');next.src=photo;next.alt='Fotografía de perfil';next.onload=()=>{if(window.__ccttPhotoCached===photo)delete av.dataset.ccttPhotoPending};av.appendChild(next)}if(!window.__ccttPhotoPending)delete av.dataset.ccttPhotoPending;}else if(window.__ccttPhotoPending){av.dataset.ccttPhotoPending='true';av.replaceChildren()}else{delete av.dataset.ccttPhotoPending;av.textContent=esc((p.name||'CC').split(/\s+/).map(x=>x[0]).join('').slice(0,2).toUpperCase())}let pp=document.getElementById('profilePreview');pp.src=p.photo||'data:image/svg+xml;charset=utf8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100"><rect width="100" height="100" rx="50" fill="#dce8f5"/><text x="50" y="58" text-anchor="middle" font-size="28">CCTT</text></svg>');let lp=document.getElementById('logoPreview');lp.src=window.CCTT_SHARED_LOGO||'data:image/svg+xml;charset=utf8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120"><rect width="120" height="120" rx="16" fill="#10233f"/><text x="60" y="70" fill="white" text-anchor="middle" font-size="26" font-family="Arial" font-weight="700">CCTT</text></svg>');let sl=document.getElementById('sideLogo');sl.innerHTML=window.CCTT_SHARED_LOGO?`<img src="${window.CCTT_SHARED_LOGO}" alt="Logo CCTT">`:'<span data-brand-icon="traffic"></span>';decorateNavIcons()}
 function readImg(input,cb){let f=input.files[0];if(!f)return;let r=new FileReader();r.onload=()=>cb(r.result);r.readAsDataURL(f)}
-function renderHome(){const pisTotal=Object.values(state.pis).reduce((a,b)=>a+b.length,0);const cmp=state.cmp?.length||0;const msgs=state.messages?.length||0;document.getElementById('homeKpis').innerHTML=kpi('Registros PIS',pisTotal)+kpi('Accidentes',state.accidents?.length||0)+kpi('Citas procesadas',cmp)+kpi('Comunicados',msgs+(state.pdfHistory?.length||0));const mods=[['matrizEspacios','Matriz de espacios por cesionario','Importar, revisar y enviar espacios a la extensión.'], ['recordatorioCumpleanos','Recordatorio de cumpleaños','Calendario mensual y anual con cumpleaños y edades calculadas.'], ['ruletaDecisiones','Ruleta de decisiones','Sorteo aleatorio de nombres, números y opciones mediante ruleta animada.'], ['simuladorTransito','Simulador de tránsito','Movimientos ilustrativos de peatones, ligeros y pesados sobre croquis y mapas.'], ['verificacionCitas','Verificación de citas','Lectura DEC, revisión visual y consulta del sitio PIS.'], ['conteos','Conteos','Captura diaria, gráficas, cierres de carriles y consolidado histórico.'],['bibliotecaOperativa','Biblioteca operativa','Catálogos institucionales, claves y referencias operativas.'],['mapaUbicaciones','Mapa de ubicaciones','Consulta de trazos, polígonos, puntos y grupos geográficos.'], ['mapasCroquis','Mapas y croquis','Editor profesional de rutas, flechas, símbolos, polígonos y leyendas.'], ['buquesManzanillo','Buques activos · Manzanillo','Visualizar el mapa AIS del puerto de Manzanillo en MarineTraffic.'], ['climaManzanillo','Clima y alertas · Manzanillo','Avisos oficiales y pronóstico meteorológico para Manzanillo.'],['pis','Bitácoras PIS','Carga DEI/DEV/DEC/DEO/DEA/DEP, consolidación y exportación.'],['accidentes','Accidentes CCTT','Registro con ID y turno automáticos; estadísticas mensual/anual.'],['comparador','Comparación terminales','Procesamiento de consultas Impo/Expo y estadísticas diaria/horaria.'],['reporte','Generador de estatus terminales','Estatus operativo por terminal y zona, con leyenda y reporte imprimible/PDF.'],['balance','Balance de citas','Comparación antes/después del incremento por terminal y día.'], ['cumplimientoCitas','Cumplimiento de citas','Programación semanal y seguimiento horario por terminal.'],['comunicadosPdf','Registro comunicados','Registro de PDF o múltiples imágenes y generación de PDF.'],['mensajes','Generador de textos','Guardar, buscar por palabra/ID/etiqueta y deshacer.'],  ['diccionarioProcesos','Diccionario de procesos','Folios operativos y procedimientos autorizados paso a paso.'],['consignas','Consignas','Seguimiento de consignas relacionadas y vencimientos.'],['turnos','Turnos','Calendario de grupos A–D con exportación anual.'],['controlCitas','Control citas portuarias','Resumen, No Show, cumplidas/no cumplidas y tipo de operación.'],['inc35macro','Generador de incidentes','Replica la hoja MACRO: plantillas, normalización de datos y salida lista para comunicación.'],['inc35copoma','Generador de Comunicados','Editor de comunicados con fecha/hora y formato institucional.'],['inc35vial','Reporte de vialidades','Estatus de vialidades internas/externas y texto listo para WhatsApp.'], ['editorImagenes','Editor de imágenes','Anota fotografías con rutas, flechas, rótulos y etiquetas; exporta PNG, JPEG, WebP y PDF.'], ['sobrevueloDron','Sobrevuelo de dron','Captura y copia de información de sobrevuelos.'], ['atencionAmbulancia','Atención por ambulancia','Reporte para solicitar atención médica y copiar a WhatsApp.'],['inc35bolet','Boletinados','Registro de conductas e incidencias con formato automático.'],['inc35redes','Reporte de redes sociales','Composición de imágenes, logo, texto y exportación PNG.'],['inc35pisrep','PIS-REP','Catálogo de códigos, prioridad, tiempo de respuesta e historial.']];document.getElementById('moduleCards').innerHTML=mods.map(([id,t,d])=>`<!-- MODIFICADO: tarjeta identificable para aplicar permisos. --><div class="card" data-page="${id}"><h3>${t}</h3><p class="muted">${d}</p><!-- MODIFICADO: el acceso conserva su chevrón y no repite el documento genérico. --><button class="btn" data-iconized="1" onclick="go('${id}')">Abrir módulo</button></div>`).join('');window.ccttCompleteAdminCatalog?.();if(window.ccttRenderIconHome)window.ccttRenderIconHome()}
+function renderHome(){const pisTotal=Object.values(state.pis).reduce((a,b)=>a+b.length,0);const cmp=state.cmp?.length||0;const msgs=state.messages?.length||0;document.getElementById('homeKpis').innerHTML=kpi('Registros PIS',pisTotal)+kpi('Accidentes',state.accidents?.length||0)+kpi('Citas procesadas',cmp)+kpi('Comunicados',msgs+(state.pdfHistory?.length||0));const mods=[['matrizEspacios','Matriz de espacios por cesionario','Importar, revisar y enviar espacios a la extensión.'], ['recordatorioCumpleanos','Recordatorio de cumpleaños','Calendario mensual y anual con cumpleaños y edades calculadas.'], ['ruletaDecisiones','Ruleta de decisiones','Sorteo aleatorio de nombres, números y opciones mediante ruleta animada.'], ['simuladorTransito','Simulador de tránsito','Movimientos ilustrativos de peatones, ligeros y pesados sobre croquis y mapas.'], ['verificacionCitas','Verificación de citas','Lectura DEC, revisión visual y consulta del sitio PIS.'], ['conteos','Conteos','Captura diaria, gráficas, cierres de carriles y consolidado histórico.'],['bibliotecaOperativa','Biblioteca operativa','Catálogos institucionales, claves y referencias operativas.'],['mapaUbicaciones','Mapa de ubicaciones','Consulta de trazos, polígonos, puntos y grupos geográficos.'], ['mapasCroquis','Mapas y croquis','Editor profesional de rutas, flechas, símbolos, polígonos y leyendas.'], ['buquesManzanillo','Buques activos · Manzanillo','Visualizar el mapa AIS del puerto de Manzanillo en MarineTraffic.'], ['climaManzanillo','Clima y alertas · Manzanillo','Avisos oficiales y pronóstico meteorológico para Manzanillo.'],['pis','Bitácoras PIS','Carga DEI/DEV/DEC/DEO/DEA/DEP, consolidación y exportación.'],['accidentes','Accidentes CCTT','Registro con ID y turno automáticos; estadísticas mensual/anual.'],['comparador','Comparación terminales','Procesamiento de consultas Impo/Expo y estadísticas diaria/horaria.'],['reporte','Generador de estatus terminales','Estatus operativo por terminal y zona, con leyenda y reporte imprimible/PDF.'],['balance','Balance de citas','Comparación antes/después del incremento por terminal y día.'], ['analisisPis','Análisis PIS · Citas e ingresos','Lecturas de Monitor de accesos, Monitor de citas y Resumen estadístico enviadas desde la extensión, en tablas tipo matriz.'], ['cumplimientoCitas','Cumplimiento de citas','Programación semanal y seguimiento horario por terminal.'],['comunicadosPdf','Registro comunicados','Registro de PDF o múltiples imágenes y generación de PDF.'],['mensajes','Generador de textos','Guardar, buscar por palabra/ID/etiqueta y deshacer.'],  ['diccionarioProcesos','Diccionario de procesos','Folios operativos y procedimientos autorizados paso a paso.'],['consignas','Consignas','Seguimiento de consignas relacionadas y vencimientos.'],['turnos','Turnos','Calendario de grupos A–D con exportación anual.'],['controlCitas','Control citas portuarias','Resumen, No Show, cumplidas/no cumplidas y tipo de operación.'],['inc35macro','Generador de incidentes','Replica la hoja MACRO: plantillas, normalización de datos y salida lista para comunicación.'],['inc35copoma','Generador de Comunicados','Editor de comunicados con fecha/hora y formato institucional.'],['inc35vial','Reporte de vialidades','Estatus de vialidades internas/externas y texto listo para WhatsApp.'], ['editorImagenes','Editor de imágenes','Anota fotografías con rutas, flechas, rótulos y etiquetas; exporta PNG, JPEG, WebP y PDF.'], ['sobrevueloDron','Sobrevuelo de dron','Captura y copia de información de sobrevuelos.'], ['atencionAmbulancia','Atención por ambulancia','Reporte para solicitar atención médica y copiar a WhatsApp.'],['inc35bolet','Boletinados','Registro de conductas e incidencias con formato automático.'],['inc35redes','Reporte de redes sociales','Composición de imágenes, logo, texto y exportación PNG.'],['inc35pisrep','PIS-REP','Catálogo de códigos, prioridad, tiempo de respuesta e historial.']];document.getElementById('moduleCards').innerHTML=mods.map(([id,t,d])=>`<!-- MODIFICADO: tarjeta identificable para aplicar permisos. --><div class="card" data-page="${id}"><h3>${t}</h3><p class="muted">${d}</p><!-- MODIFICADO: el acceso conserva su chevrón y no repite el documento genérico. --><button class="btn" data-iconized="1" onclick="go('${id}')">Abrir módulo</button></div>`).join('');window.ccttCompleteAdminCatalog?.();if(window.ccttRenderIconHome)window.ccttRenderIconHome()}
  function go(id){
  window.dispatchEvent(new Event('cctt:draft-leave'));
  if(id==='conteos' && window.ccttCanAccess && !window.ccttCanAccess(id) && window.ccttCanAccess('controlTerminales'))id='controlTerminales';
  const route=id;if(window.ccttCanAccess&&!window.ccttCanAccess(id))return;if(route==='controlTerminales')id='conteos';if(document.documentElement.classList.contains('cctt-cloud-home')){ if(!document.getElementById('page-'+id)){ccttSiteNotice('La pantalla de este módulo todavía no está disponible.');return;}}document.querySelectorAll('.page.active').forEach(x=>{x.classList.remove('active');if(x.id==='page-adminUsuarios')x.style.removeProperty('display')});document.getElementById('page-'+id).classList.add('active'); if(window.ccttCurrentNavUser){try{sessionStorage.setItem('cctt_last_page_'+window.ccttCurrentNavUser,route)}catch(_e){}}document.querySelectorAll('.navbtn').forEach(x=>x.classList.toggle('active',x.dataset.page===id));const n=document.querySelector(`.navbtn[data-page="${id}"] .lbl`)?.textContent||'Centro de Control de Tráfico Terrestre';document.getElementById('pageTitle').textContent=n; window.scrollTo({top:0,behavior:id==='verificacionCitas'?'instant':'smooth'}); window.ccttAccessLayout?.route(id);renderModule(id);if(id==="conteos")window.ccttOpenCounts?.(route);window.dispatchEvent(new Event('cctt:draft-page'))}
 function renderModule(id){
- const update={inicio:renderHome,perfil:renderProfile,pis:renderPIS,accidentes:renderAcc,comparador:renderCmp,reporte:()=>{ensureReport();renderReport()},balance:renderBal,comunicadosPdf:renderPdfHist,mensajes:renderMsgs,controlCitas:renderControl};
+ const update={inicio:renderHome,perfil:renderProfile,pis:renderPIS,accidentes:renderAcc,comparador:renderCmp,reporte:()=>{ensureReport();renderReport()},balance:renderBal,analisisPis:()=>window.renderAnalisisPis&&window.renderAnalisisPis(),comunicadosPdf:renderPdfHist,mensajes:renderMsgs,controlCitas:renderControl};
  if(update[id])update[id]();
  else if(id.startsWith('inc35'))renderInc35();
 }
@@ -7436,7 +7471,7 @@ body.cctt-authenticated .tbl th{font-size:12px}
 (()=>{
 'use strict';
  
-const modules=[['matrizEspacios','Matriz de espacios por cesionario'], ['directorioSitios','Directorio de sitios y áreas'], ['traficoTerrestre','Tráfico terrestre en tiempo real'], ['generadorCorreos','Generador de correos'], ['mensajesPersonajes','Mensajes con personajes'], ['aprendizajeModulos','Aprendizaje de módulos'], ['diagramasMentales','Diagramas y mapas mentales'], ['recordatorioCumpleanos','Recordatorio de cumpleaños'], ['ruletaDecisiones','Ruleta de decisiones'], ['simuladorTransito','Simulador de tránsito'], ['verificacionCitas','Verificación de citas'], ['conteos','Conteos'], ['controlTerminales','Control terminales'], ['fallos','Seguimiento de fallos'], ['documentacion','Documentación'],['bibliotecaOperativa','Biblioteca operativa'],['mapaUbicaciones','Mapa de ubicaciones'], ['mapasCroquis','Mapas y croquis'], ['buquesManzanillo','Buques activos · Manzanillo'], ['climaManzanillo','Clima y alertas · Manzanillo'],['inicio','Inicio'],['perfil','Perfil y logo'],['pis','Bitácoras PIS'],['accidentes','Accidentes CCTT'],['comparador','Comparación terminales'],['reporte','Generador de estatus terminales'],['balance','Balance de citas'], ['cumplimientoCitas','Cumplimiento de citas'],['comunicadosPdf','Registro comunicados'],['mensajes','Generador de textos'], ['avisosRecurrentes','Avisos recurrentes'], ['consignas','Consignas'],['controlCitas','Control citas portuarias'],['turnos','Turnos'],['inc35macro','Generador de incidentes'],['inc35copoma','Generador de Comunicados'],['inc35vial','Reporte de vialidades'], ['editorImagenes','Editor de imágenes'], ['sobrevueloDron','Sobrevuelo de dron'], ['atencionAmbulancia','Atención por ambulancia'],['inc35bolet','Boletinados'],['inc35redes','Reporte de redes sociales'],['inc35pisrep','PIS-REP'], ['autenticadorAutorizado','Autenticador autorizado'], ['diccionarioProcesos','Diccionario de procesos'], ['sesionesSeguridad','Sesiones y seguridad']];
+const modules=[['analisisPis','Análisis PIS · Citas e ingresos'],['matrizEspacios','Matriz de espacios por cesionario'], ['directorioSitios','Directorio de sitios y áreas'], ['traficoTerrestre','Tráfico terrestre en tiempo real'], ['generadorCorreos','Generador de correos'], ['mensajesPersonajes','Mensajes con personajes'], ['aprendizajeModulos','Aprendizaje de módulos'], ['diagramasMentales','Diagramas y mapas mentales'], ['recordatorioCumpleanos','Recordatorio de cumpleaños'], ['ruletaDecisiones','Ruleta de decisiones'], ['simuladorTransito','Simulador de tránsito'], ['verificacionCitas','Verificación de citas'], ['conteos','Conteos'], ['controlTerminales','Control terminales'], ['fallos','Seguimiento de fallos'], ['documentacion','Documentación'],['bibliotecaOperativa','Biblioteca operativa'],['mapaUbicaciones','Mapa de ubicaciones'], ['mapasCroquis','Mapas y croquis'], ['buquesManzanillo','Buques activos · Manzanillo'], ['climaManzanillo','Clima y alertas · Manzanillo'],['inicio','Inicio'],['perfil','Perfil y logo'],['pis','Bitácoras PIS'],['accidentes','Accidentes CCTT'],['comparador','Comparación terminales'],['reporte','Generador de estatus terminales'],['balance','Balance de citas'], ['cumplimientoCitas','Cumplimiento de citas'],['comunicadosPdf','Registro comunicados'],['mensajes','Generador de textos'], ['avisosRecurrentes','Avisos recurrentes'], ['consignas','Consignas'],['controlCitas','Control citas portuarias'],['turnos','Turnos'],['inc35macro','Generador de incidentes'],['inc35copoma','Generador de Comunicados'],['inc35vial','Reporte de vialidades'], ['editorImagenes','Editor de imágenes'], ['sobrevueloDron','Sobrevuelo de dron'], ['atencionAmbulancia','Atención por ambulancia'],['inc35bolet','Boletinados'],['inc35redes','Reporte de redes sociales'],['inc35pisrep','PIS-REP'], ['autenticadorAutorizado','Autenticador autorizado'], ['diccionarioProcesos','Diccionario de procesos'], ['sesionesSeguridad','Sesiones y seguridad']];
 const moduleIds=modules.map(m=>m[0]);
 let session=null,admin=false,secret='',permissions=null,adminReady=false;
   window.ccttAccessUnlocked=()=>adminReady&&(!!session||!!cloudModules);
@@ -7445,7 +7480,7 @@ const escapeHtml=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<
 const notify=(msg,error=false)=>{const el=$('ccttAdminMsg');if(el){el.textContent=msg;el.style.color=error?'#aa1b3e':'#205f48'}else ccttSiteNotice(msg)};
  let matrixManager=false,cloudModules=null;
 function hasAccess(id){if(id==='permisosMatriz')return !!window.ccttCurrentNavUser&&matrixManager; if(cloudModules){
- const permission=id==='ccttTotp'?'autenticadorAutorizado':id;
+ const permission=id==='ccttTotp'?'autenticadorAutorizado':id==='analisisPis'?'balance':id;
  return cloudModules.has('adminUsuarios')||id==='inicio'||cloudModules.has(id)||cloudModules.has(permission);
 }if(!session)return false; if(id==='traficoTerrestre'&&['creator','creador'].includes(String(session.user?.app_metadata?.role||'').toLowerCase()))return true;if(id==='adminUsuarios')return admin; if(id==='recuerdo')return true; if(id==='ccttTotp')return admin || (Array.isArray(permissions) && permissions.includes('autenticadorAutorizado'));return admin || (Array.isArray(permissions) && (id==='inicio' || permissions.includes(id)))}
  window.ccttCanAccess=id=>hasAccess(id);
@@ -20111,4 +20146,1846 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
  lock.onclick=reset;window.addEventListener('cctt:logout',reset);window.addEventListener('cctt:cloud-account',reset);
  new MutationObserver(()=>{if(!page.classList.contains('active')){reset();select.disabled=false}}).observe(page,{attributes:true,attributeFilter:['class']});
 })();
+</script><script>
+
+(function () {
+  'use strict';
+
+  var ETIQUETAS = {
+    citas: 'Total citas', cumplidas: 'Cumplidas', ingresos: 'Total ingresos',
+    fclLlenosImpo: 'FCL Llenos Impo', fclLlenosExpo: 'FCL Llenos Expo',
+    fclVaciosImpo: 'FCL Vacíos Impo', fclVaciosExpo: 'FCL Vacíos Expo',
+    transbordos: 'Transbordos', cargaSuelta: 'Carga suelta (LCL)',
+    cargaGeneral: 'Carga general (Trampa)', granelAgricola: 'Granel agrícola',
+    granelMineral: 'Granel mineral', automoviles: 'Automóviles',
+    noCumplidas: 'No cumplidas', tractos: 'Total tractos',
+    maniobras: 'Total maniobras', ingresoPuerto: 'Ingreso al puerto',
+    ingresoTerminal: 'Ingreso a terminal', salidaTerminal: 'Salida de terminal',
+    salidaPuerto: 'Salida del puerto', totalIngresos: 'Total ingresos',
+    totalCitas: 'Total citas'
+  };
+  var CAMPOS = ['citas', 'cumplidas', 'ingresos', 'fclLlenosImpo', 'fclLlenosExpo',
+    'fclVaciosImpo', 'fclVaciosExpo', 'transbordos', 'cargaSuelta', 'cargaGeneral',
+    'granelAgricola', 'granelMineral', 'automoviles', 'noCumplidas'];
+  var COMPONENTES_INGRESOS = ['fclLlenosImpo', 'fclLlenosExpo', 'fclVaciosImpo',
+    'fclVaciosExpo', 'transbordos', 'cargaSuelta', 'cargaGeneral',
+    'granelAgricola', 'granelMineral', 'automoviles'];
+
+  function compararTodo(fuentes) {
+    var monitor = fuentes.monitor || null;
+    var accesos = fuentes.accesos || null;
+    var resumen = fuentes.resumen || null;
+    var excel = fuentes.excel || null;
+    var diferencias = [], avisos = [], notas = [];
+    var comparaciones = 0, coincidencias = 0;
+
+    function registrar(comparacion, cesionario, hora, campo, fuenteA, valorA, fuenteB, valorB) {
+      if (valorA == null || valorB == null) return;
+      comparaciones++;
+      if (valorA === valorB) { coincidencias++; return; }
+      diferencias.push({
+        comparacion: comparacion, cesionario: cesionario || '', hora: hora || '',
+        campo: ETIQUETAS[campo] || campo, fuenteA: fuenteA, valorA: valorA,
+        fuenteB: fuenteB, valorB: valorB, diferencia: valorB - valorA
+      });
+    }
+    function fechasCompatibles(a, b, nombreA, nombreB) {
+      if (!a || !b) return false;
+      if (a.fecha && b.fecha && a.fecha !== b.fecha) {
+        avisos.push(nombreA + ' es del ' + a.fecha + ' y ' + nombreB + ' del ' + b.fecha +
+          ': no se comparan entre sí porque no son el mismo día.');
+        return false;
+      }
+      if (!a.fecha || !b.fecha) {
+        avisos.push('No se detectó la fecha de ' + (!a.fecha ? nombreA : nombreB) +
+          ' (el Excel exportado no la trae); la comparación supone que es el mismo día, verifícalo.');
+      }
+      return true;
+    }
+    function sumaHorasCesionarios(datos, inicio, campo) {
+      var total = 0, hay = false;
+      (datos.cesionarios || []).forEach(function (c) {
+        (c.horas || []).forEach(function (h) {
+          if (h.inicio === inicio && h[campo] != null) { total += h[campo]; hay = true; }
+        });
+      });
+      return hay ? total : null;
+    }
+    function porNombre(datos) {
+      var mapa = {};
+      (datos.cesionarios || []).forEach(function (c) { mapa[c.nombre] = c; });
+      return mapa;
+    }
+
+    
+    function internasResumen(datos, nombre) {
+      if (!datos) return;
+      (datos.cesionarios || []).forEach(function (c) {
+        if (c.horas && c.horas.length) {
+          CAMPOS.forEach(function (campo) {
+            var suma = 0, hay = false;
+            c.horas.forEach(function (h) { if (h[campo] != null) { suma += h[campo]; hay = true; } });
+            if (hay) registrar(nombre + ': suma del detalle horario contra total del cesionario',
+              c.nombre, '', campo, nombre + ' (suma por hora)', suma, nombre + ' (total)', c.total[campo]);
+          });
+        }
+        if (c.total.cumplidas != null && c.total.noCumplidas != null) {
+          registrar(nombre + ': cumplidas + no cumplidas contra total de citas', c.nombre, '',
+            'citas', nombre + ' (cumplidas + no cumplidas)', c.total.cumplidas + c.total.noCumplidas,
+            nombre + ' (total citas)', c.total.citas);
+        }
+        var componentes = 0, hayComp = false;
+        COMPONENTES_INGRESOS.forEach(function (campo) {
+          if (c.total[campo] != null) { componentes += c.total[campo]; hayComp = true; }
+        });
+        if (hayComp) {
+          registrar(nombre + ': desglose de ingresos contra total de ingresos', c.nombre, '',
+            'ingresos', nombre + ' (suma del desglose)', componentes, nombre + ' (total ingresos)', c.total.ingresos);
+        }
+      });
+      (datos.zonas || []).forEach(function (z) {
+        CAMPOS.forEach(function (campo) {
+          var suma = 0, hay = false;
+          (datos.cesionarios || []).forEach(function (c) {
+            if (c.zona === z.zona && c.total[campo] != null) { suma += c.total[campo]; hay = true; }
+          });
+          if (hay) registrar(nombre + ': suma de cesionarios contra total de zona', 'Zona ' + z.zona, '',
+            campo, nombre + ' (suma cesionarios)', suma, nombre + ' (total zona)', z.totales[campo]);
+        });
+      });
+      if (datos.totalGeneral) {
+        CAMPOS.forEach(function (campo) {
+          var suma = 0, hay = false;
+          (datos.cesionarios || []).forEach(function (c) {
+            if (c.total[campo] != null) { suma += c.total[campo]; hay = true; }
+          });
+          if (hay) registrar(nombre + ': suma de cesionarios contra total general', '', '',
+            campo, nombre + ' (suma cesionarios)', suma, nombre + ' (total general)', datos.totalGeneral[campo]);
+        });
+        if (datos.totalesDia) {
+          registrar(nombre + ': totales del día contra total general', '', '', 'citas',
+            nombre + ' (totales del día)', datos.totalesDia.citas, nombre + ' (total general)', datos.totalGeneral.citas);
+          registrar(nombre + ': totales del día contra total general', '', '', 'cumplidas',
+            nombre + ' (totales del día)', datos.totalesDia.cumplidas, nombre + ' (total general)', datos.totalGeneral.cumplidas);
+          registrar(nombre + ': totales del día contra total general', '', '', 'ingresos',
+            nombre + ' (totales del día)', datos.totalesDia.ingresos, nombre + ' (total general)', datos.totalGeneral.ingresos);
+          registrar(nombre + ': totales del día contra total general', '', '', 'noCumplidas',
+            nombre + ' (totales del día)', datos.totalesDia.noCumplidas, nombre + ' (total general)', datos.totalGeneral.noCumplidas);
+        }
+      }
+      
+      var tipo = datos.tipoOperacion;
+      if (tipo && tipo.total && datos.totalGeneral) {
+        registrar(nombre + ': Tipo de Operación contra total general', '', '', 'ingresos',
+          nombre + ' (Tipo de Operación)', tipo.total.totalIngresos, nombre + ' (total general)', datos.totalGeneral.ingresos);
+        registrar(nombre + ': Tipo de Operación contra total general', '', '', 'citas',
+          nombre + ' (Tipo de Operación)', tipo.total.totalCitas, nombre + ' (total general)', datos.totalGeneral.citas);
+      }
+      if (tipo) {
+        var mapa = porNombre(datos);
+        (tipo.cesionarios || []).forEach(function (nombreCes) {
+          var suma = 0, hay = false;
+          Object.keys(tipo.filas || {}).forEach(function (fila) {
+            var v = tipo.filas[fila].porCesionario[nombreCes];
+            if (v != null) { suma += v; hay = true; }
+          });
+          if (hay && mapa[nombreCes]) {
+            registrar(nombre + ': Importación + Exportación contra ingresos del cesionario', nombreCes, '',
+              'ingresos', nombre + ' (Tipo de Operación)', suma, nombre + ' (cesionario)', mapa[nombreCes].total.ingresos);
+          }
+        });
+        for (var inicio = 0; inicio < 24; inicio++) {
+          var sumaTipo = 0, hayTipo = false, etiqueta = '';
+          Object.keys(tipo.filas || {}).forEach(function (fila) {
+            (tipo.filas[fila].horas || []).forEach(function (h) {
+              if (h.inicio === inicio && h.totalIngresos != null) {
+                sumaTipo += h.totalIngresos; hayTipo = true; etiqueta = h.hora;
+              }
+            });
+          });
+          if (hayTipo) {
+            registrar(nombre + ': Tipo de Operación por hora contra ingresos por hora de cesionarios', '',
+              etiqueta, 'ingresos', nombre + ' (Tipo de Operación)', sumaTipo,
+              nombre + ' (suma cesionarios)', sumaHorasCesionarios(datos, inicio, 'ingresos'));
+          }
+        }
+      }
+    }
+    internasResumen(resumen, 'Resumen');
+    internasResumen(excel, 'Excel');
+
+    function internasMonitor(datos, nombre) {
+      if (!datos) return;
+      if (datos.totales) {
+        ['citas', 'maniobras', 'ingresoPuerto', 'ingresoTerminal', 'salidaTerminal', 'salidaPuerto']
+          .forEach(function (campo) {
+            var suma = 0, hay = false;
+            datos.horas.forEach(function (h) { if (h[campo] != null) { suma += h[campo]; hay = true; } });
+            if (hay) registrar(nombre + ': suma por hora contra fila Totales', '', '', campo,
+              nombre + ' (suma por hora)', suma, nombre + ' (Totales)', datos.totales[campo]);
+          });
+        notas.push(nombre + ': «Total tractos» por hora no es aditivo y no se suma; Ingreso/Salida de terminal y Salida del puerto pueden venir en 0.');
+      }
+      if (datos.ventanas && datos.ventanas.length) {
+        var sumas = { citas: 0, cumplidas: 0, ingresos: 0, sumaCesIngresos: 0, sumaTipoIngresos: 0 };
+        var hayV = { citas: false, cumplidas: false, ingresos: false, sumaCesIngresos: false, sumaTipoIngresos: false };
+        datos.ventanas.forEach(function (v) {
+          ['citas', 'cumplidas', 'ingresos'].forEach(function (campo) {
+            if (v.encabezado && v.encabezado[campo] != null) { sumas[campo] += v.encabezado[campo]; hayV[campo] = true; }
+          });
+          if (v.sumaCesionarios && v.sumaCesionarios.ingresos != null) { sumas.sumaCesIngresos += v.sumaCesionarios.ingresos; hayV.sumaCesIngresos = true; }
+          if (v.sumaTipoOperacion && v.sumaTipoOperacion.ingresos != null) { sumas.sumaTipoIngresos += v.sumaTipoOperacion.ingresos; hayV.sumaTipoIngresos = true; }
+        });
+        datos._sumaVentanas = sumas;
+        if (resumen && resumen.totalGeneral && fechasCompatibles(datos, resumen, nombre, 'Resumen')) {
+          if (hayV.citas) registrar(nombre + ' ventanas (diagnóstico, no validado) contra Resumen', '', '', 'citas',
+            nombre + ' (suma ventanas)', sumas.citas, 'Resumen (total general)', resumen.totalGeneral.citas);
+          if (hayV.cumplidas) registrar(nombre + ' ventanas (diagnóstico, no validado) contra Resumen', '', '', 'cumplidas',
+            nombre + ' (suma ventanas)', sumas.cumplidas, 'Resumen (total general)', resumen.totalGeneral.cumplidas);
+          if (hayV.ingresos) registrar(nombre + ' ventanas (diagnóstico, no validado) contra Resumen', '', '', 'ingresos',
+            nombre + ' (suma ventanas)', sumas.ingresos, 'Resumen (total general)', resumen.totalGeneral.ingresos);
+          if (hayV.sumaTipoIngresos) registrar(nombre + ' ventanas tipo de operación (diagnóstico, no validado) contra Resumen', '', '', 'ingresos',
+            nombre + ' (ventanas tipo operación)', sumas.sumaTipoIngresos, 'Resumen (total general)', resumen.totalGeneral.ingresos);
+          if (hayV.sumaCesIngresos) registrar(nombre + ' ventanas por cesionario (diagnóstico, no validado) contra Resumen', '', '', 'ingresos',
+            nombre + ' (ventanas cesionarios)', sumas.sumaCesIngresos, 'Resumen (total general)', resumen.totalGeneral.ingresos);
+        }
+      }
+    }
+    internasMonitor(monitor, 'Monitor de citas');
+    internasMonitor(accesos, 'Monitor de accesos');
+
+    
+    function monitorContraResumen(datos, nombre) {
+      if (!datos || !resumen || !fechasCompatibles(datos, resumen, nombre, 'Resumen')) return;
+      notas.push(nombre + ' no trae citas cumplidas en su tabla principal: contra Resumen se comparan total de citas e Ingreso al puerto por hora y del día. Las citas por hora no son dato preciso (ver Dato preciso).');
+      datos.horas.forEach(function (h) {
+        registrar(nombre + ' contra Resumen por hora', '', h.hora, 'citas',
+          nombre, h.citas, 'Resumen (suma cesionarios)', sumaHorasCesionarios(resumen, h.inicio, 'citas'));
+        registrar(nombre + ' contra Resumen por hora', '', h.hora, 'ingresoPuerto',
+          nombre + ' (Ingreso al puerto)', h.ingresoPuerto, 'Resumen (suma ingresos)', sumaHorasCesionarios(resumen, h.inicio, 'ingresos'));
+      });
+      if (datos.totales && resumen.totalGeneral) {
+        registrar(nombre + ' contra Resumen, total del día', '', '', 'citas',
+          nombre + ' (Totales)', datos.totales.citas, 'Resumen (total general)', resumen.totalGeneral.citas);
+        registrar(nombre + ' contra Resumen, total del día', '', '', 'ingresoPuerto',
+          nombre + ' (Ingreso al puerto)', datos.totales.ingresoPuerto, 'Resumen (total ingresos)', resumen.totalGeneral.ingresos);
+      }
+    }
+    monitorContraResumen(monitor, 'Monitor de citas');
+    monitorContraResumen(accesos, 'Monitor de accesos');
+
+    
+    if (resumen && excel && fechasCompatibles(resumen, excel, 'Resumen', 'Excel')) {
+      var mapaExcel = porNombre(excel);
+      (resumen.cesionarios || []).forEach(function (c) {
+        var otro = mapaExcel[c.nombre];
+        if (!otro) {
+          avisos.push('El cesionario ' + c.nombre + ' está en Resumen pero no en el Excel.');
+          return;
+        }
+        CAMPOS.forEach(function (campo) {
+          registrar('Resumen contra Excel, total por cesionario', c.nombre, '', campo,
+            'Resumen', c.total[campo], 'Excel', otro.total[campo]);
+        });
+        var horasExcel = {};
+        (otro.horas || []).forEach(function (h) { horasExcel[h.inicio] = h; });
+        (c.horas || []).forEach(function (h) {
+          var he = horasExcel[h.inicio];
+          if (!he) return;
+          CAMPOS.forEach(function (campo) {
+            registrar('Resumen contra Excel por hora', c.nombre, h.hora, campo,
+              'Resumen', h[campo], 'Excel', he[campo]);
+          });
+        });
+      });
+      Object.keys(mapaExcel).forEach(function (nombre) {
+        if (!porNombre(resumen)[nombre]) avisos.push('El cesionario ' + nombre + ' está en el Excel pero no en Resumen.');
+      });
+      if (resumen.totalGeneral && excel.totalGeneral) {
+        CAMPOS.forEach(function (campo) {
+          registrar('Resumen contra Excel, total general', '', '', campo,
+            'Resumen', resumen.totalGeneral[campo], 'Excel', excel.totalGeneral[campo]);
+        });
+      }
+      var tipoR = resumen.tipoOperacion, tipoE = excel.tipoOperacion;
+      if (tipoR && tipoE) {
+        Object.keys(tipoR.filas || {}).forEach(function (fila) {
+          var fr = tipoR.filas[fila], fe = (tipoE.filas || {})[fila];
+          if (!fe) return;
+          (tipoR.cesionarios || []).forEach(function (nombreCes) {
+            registrar('Resumen contra Excel, Tipo de Operación', nombreCes, fila, 'ingresos',
+              'Resumen', fr.porCesionario[nombreCes], 'Excel', fe.porCesionario[nombreCes]);
+          });
+          registrar('Resumen contra Excel, Tipo de Operación', '', fila, 'totalIngresos',
+            'Resumen', fr.totalIngresos, 'Excel', fe.totalIngresos);
+          registrar('Resumen contra Excel, Tipo de Operación', '', fila, 'totalCitas',
+            'Resumen', fr.totalCitas, 'Excel', fe.totalCitas);
+          var horasE = {};
+          (fe.horas || []).forEach(function (h) { horasE[h.inicio] = h; });
+          (fr.horas || []).forEach(function (h) {
+            var he = horasE[h.inicio];
+            if (!he) return;
+            (tipoR.cesionarios || []).forEach(function (nombreCes) {
+              registrar('Resumen contra Excel, Tipo de Operación por hora', nombreCes, fila + ' ' + h.hora,
+                'ingresos', 'Resumen', h.porCesionario[nombreCes], 'Excel', he.porCesionario[nombreCes]);
+            });
+            registrar('Resumen contra Excel, Tipo de Operación por hora', '', fila + ' ' + h.hora,
+              'totalIngresos', 'Resumen', h.totalIngresos, 'Excel', he.totalIngresos);
+            registrar('Resumen contra Excel, Tipo de Operación por hora', '', fila + ' ' + h.hora,
+              'totalCitas', 'Resumen', h.totalCitas, 'Excel', he.totalCitas);
+          });
+        });
+      }
+    }
+
+    return {
+      avisos: avisos,
+      notas: notas,
+      resumen: { comparaciones: comparaciones, coincidencias: coincidencias, diferencias: diferencias.length },
+      diferencias: diferencias
+    };
+  }
+
+
+  
+  function sumaHasta(horas, campo, corte) {
+    var total = 0, hay = false;
+    (horas || []).forEach(function (h) {
+      if (h.inicio != null && h.inicio <= corte && h[campo] != null) { total += h[campo]; hay = true; }
+    });
+    return hay ? total : null;
+  }
+  function datoPreciso(fuentes, opciones) {
+    opciones = opciones || {};
+    var ahora = opciones.ahora ? new Date(opciones.ahora) : new Date();
+    var hoy = opciones.hoy || (ahora.getFullYear() + '-' +
+      String(ahora.getMonth() + 1).padStart(2, '0') + '-' + String(ahora.getDate()).padStart(2, '0'));
+    var resumen = fuentes.resumen || null;
+    var monitor = fuentes.monitor || null;
+    var accesos = fuentes.accesos || null;
+    var excel = fuentes.excel || null;
+    var avisos = [], validaciones = [], noValidados = [];
+    var fecha = (resumen && resumen.fecha) || (accesos && accesos.fecha) || (monitor && monitor.fecha) || null;
+    [['Resumen', resumen], ['Monitor de accesos', accesos], ['Monitor de citas', monitor]].forEach(function (par) {
+      if (par[1] && par[1].fecha && fecha && par[1].fecha !== fecha) {
+        avisos.push(par[0] + ' es del ' + par[1].fecha + ' y la fecha consultada es ' + fecha +
+          ': no se usa para el dato preciso de este día.');
+      }
+    });
+    if (excel && !excel.fecha) avisos.push('El Excel importado no trae fecha; se supone del mismo día solo con esta advertencia.');
+    var esHoy = !!fecha && fecha === hoy;
+    var horaActual = ahora.getHours();
+
+    function hayDatosHora(inicio) {
+      var hay = false;
+      [monitor, accesos].forEach(function (m) {
+        (m && m.horas || []).forEach(function (h) {
+          if (h.inicio === inicio && ((h.ingresoPuerto || 0) > 0)) hay = true;
+        });
+      });
+      if (resumen) {
+        (resumen.cesionarios || []).forEach(function (c) {
+          (c.horas || []).forEach(function (h) {
+            if (h.inicio === inicio && ((h.ingresos || 0) > 0 || (h.cumplidas || 0) > 0)) hay = true;
+          });
+        });
+        var tipo = resumen.tipoOperacion;
+        if (tipo) Object.keys(tipo.filas || {}).forEach(function (fila) {
+          (tipo.filas[fila].horas || []).forEach(function (h) {
+            if (h.inicio === inicio && (h.totalIngresos || 0) > 0) hay = true;
+          });
+        });
+      }
+      return hay;
+    }
+    var corte = 23;
+    if (esHoy) {
+      corte = -1;
+      for (var i = 0; i <= horaActual && i < 24; i++) if (hayDatosHora(i)) corte = i;
+      if (corte < 0) corte = Math.min(horaActual, 23);
+    }
+    var etiquetaCorte = corte < 0 ? 'sin horas con datos'
+      : String(corte).padStart(2, '0') + ':00 - ' + String(corte + 1).padStart(2, '0') + ':00';
+    var parcial = esHoy;
+    if (esHoy) {
+      avisos.push('Día en curso: dato preciso cortado hasta la última hora con datos (' + etiquetaCorte +
+        (corte === horaActual ? ', hora en curso parcial' : '') +
+        '). Las horas futuras se excluyen y las no cumplidas aún no son definitivas. Los totales se mueven entre lecturas; revisa la hora de lectura de cada módulo.');
+    }
+
+    function validar(nombre, obtenido, esperado) {
+      if (obtenido == null || esperado == null) return null;
+      var v = { nombre: nombre, obtenido: obtenido, esperado: esperado,
+        diferencia: obtenido - esperado, pasa: obtenido === esperado };
+      validaciones.push(v);
+      return v;
+    }
+    var tg = resumen && resumen.totalGeneral ? resumen.totalGeneral : null;
+    var tipo = resumen && resumen.tipoOperacion ? resumen.tipoOperacion : null;
+    var imp = tipo && tipo.filas ? tipo.filas['Importación'] : null;
+    var exp = tipo && tipo.filas ? tipo.filas['Exportación'] : null;
+
+    if (tg) {
+      validar('Cumplidas + no cumplidas = total citas (Resumen)',
+        (tg.cumplidas || 0) + (tg.noCumplidas || 0), tg.citas);
+      ['citas', 'cumplidas', 'ingresos', 'noCumplidas'].forEach(function (campo) {
+        var suma = 0, hay = false;
+        (resumen.cesionarios || []).forEach(function (c) {
+          if (c.total[campo] != null) { suma += c.total[campo]; hay = true; }
+        });
+        if (hay) validar('Suma por cesionario = total puerto: ' + (ETIQUETAS[campo] || campo), suma, tg[campo]);
+      });
+      if (resumen.zonas && resumen.zonas.length) {
+        ['citas', 'cumplidas', 'ingresos', 'noCumplidas'].forEach(function (campo) {
+          var suma = 0, hay = false;
+          resumen.zonas.forEach(function (z) {
+            if (z.totales[campo] != null) { suma += z.totales[campo]; hay = true; }
+          });
+          if (hay) validar('Zona Norte + Zona Sur = total puerto: ' + (ETIQUETAS[campo] || campo), suma, tg[campo]);
+        });
+      }
+      var desglose = 0, hayDesglose = false;
+      COMPONENTES_INGRESOS.forEach(function (campo) {
+        if (tg[campo] != null) { desglose += tg[campo]; hayDesglose = true; }
+      });
+      if (hayDesglose) validar('Suma por tipo de carga = ingresos (Resumen)', desglose, tg.ingresos);
+    }
+    if (imp && exp && tg) {
+      validar('Importación + Exportación = ingresos (Resumen)',
+        (imp.totalIngresos || 0) + (exp.totalIngresos || 0), tg.ingresos);
+      validar('Importación + Exportación = citas (Resumen)',
+        (imp.totalCitas || 0) + (exp.totalCitas || 0), tg.citas);
+    }
+    
+    var impCorte = imp ? sumaHasta(imp.horas, 'totalIngresos', corte) : null;
+    var expCorte = exp ? sumaHasta(exp.horas, 'totalIngresos', corte) : null;
+    var ingresosCorte = (impCorte != null || expCorte != null) ? (impCorte || 0) + (expCorte || 0) : null;
+    var ingresos = esHoy ? ingresosCorte : (tg ? tg.ingresos : ingresosCorte);
+    [['Monitor de accesos', accesos], ['Monitor de citas', monitor]].forEach(function (par) {
+      var m = par[1];
+      if (!m || (m.fecha && fecha && m.fecha !== fecha)) return;
+      var sumaPuerto = sumaHasta(m.horas, 'ingresoPuerto', corte);
+      if (sumaPuerto != null && ingresos != null) {
+        validar('Suma Ingreso al puerto ' + par[0] + (esHoy ? ' hasta el corte' : ' 24 h') + ' = ingresos',
+          sumaPuerto, ingresos);
+      }
+      if (!esHoy && m.totales && tg) {
+        validar('Fila Total citas ' + par[0] + ' = total citas Resumen', m.totales.citas, tg.citas);
+        validar('Fila Total Ingreso al puerto ' + par[0] + ' = ingresos Resumen', m.totales.ingresoPuerto, tg.ingresos);
+      }
+    });
+    
+    var ingresosPorCesionario = [];
+    if (resumen) {
+      (resumen.cesionarios || []).forEach(function (c) {
+        var sumaIng = sumaHasta(c.horas, 'ingresos', corte);
+        if (!esHoy && sumaIng != null) {
+          validar('Detalle horario ingresos ' + c.nombre + ' = su total', sumaIng, c.total.ingresos);
+        }
+        ingresosPorCesionario.push({
+          nombre: c.nombre, zona: c.zona || '',
+          ingresos: esHoy ? sumaIng : c.total.ingresos,
+          estado: esHoy ? 'parcial hasta el corte' : 'preciso'
+        });
+        var sumaCitas = sumaHasta(c.horas, 'citas', 23);
+        if (!esHoy && sumaCitas != null && c.total.citas != null && sumaCitas !== c.total.citas) {
+          noValidados.push({ campo: 'Citas por hora ' + c.nombre, valor: sumaCitas,
+            referencia: c.total.citas, diferencia: sumaCitas - c.total.citas,
+            nota: 'El detalle horario de citas de Resumen sobrecuenta contra el total del cesionario; no usar como preciso.' });
+        }
+        var sumaCum = sumaHasta(c.horas, 'cumplidas', 23);
+        if (!esHoy && sumaCum != null && c.total.cumplidas != null && sumaCum !== c.total.cumplidas) {
+          noValidados.push({ campo: 'Cumplidas por hora ' + c.nombre, valor: sumaCum,
+            referencia: c.total.cumplidas, diferencia: sumaCum - c.total.cumplidas,
+            nota: 'El detalle horario de cumplidas de Resumen no suma el total del cesionario; no usar como preciso.' });
+        }
+      });
+      if (!esHoy && imp) validar('Detalle horario Importación = su total',
+        sumaHasta(imp.horas, 'totalIngresos', 23), imp.totalIngresos);
+      if (!esHoy && exp) validar('Detalle horario Exportación = su total',
+        sumaHasta(exp.horas, 'totalIngresos', 23), exp.totalIngresos);
+    }
+    [['Monitor de accesos', accesos], ['Monitor de citas', monitor]].forEach(function (par) {
+      var m = par[1];
+      if (!m || !m.ventanas || !m.ventanas.length || !tg) return;
+      var sumas = { citas: 0, cumplidas: 0, ingresos: 0, tipo: 0 };
+      var hay = { citas: false, cumplidas: false, ingresos: false, tipo: false };
+      m.ventanas.forEach(function (v) {
+        if (esHoy && v.inicio != null && v.inicio > corte) return;
+        ['citas', 'cumplidas', 'ingresos'].forEach(function (campo) {
+          if (v.encabezado && v.encabezado[campo] != null) { sumas[campo] += v.encabezado[campo]; hay[campo] = true; }
+        });
+        if (v.sumaTipoOperacion && v.sumaTipoOperacion.ingresos != null) {
+          sumas.tipo += v.sumaTipoOperacion.ingresos; hay.tipo = true;
+        }
+      });
+      if (hay.citas) noValidados.push({ campo: 'Citas suma ventanas ' + par[0], valor: sumas.citas,
+        referencia: tg.citas, diferencia: sumas.citas - tg.citas,
+        nota: 'Ventanas por hora solo diagnóstico; no dan el total preciso de citas.' });
+      if (hay.cumplidas) noValidados.push({ campo: 'Cumplidas suma ventanas ' + par[0], valor: sumas.cumplidas,
+        referencia: tg.cumplidas, diferencia: sumas.cumplidas - tg.cumplidas,
+        nota: 'Ventanas por hora solo diagnóstico; no dan las cumplidas precisas.' });
+      if (hay.tipo) noValidados.push({ campo: 'Ingresos por tipo de operación en ventanas ' + par[0], valor: sumas.tipo,
+        referencia: esHoy ? ingresos : tg.ingresos, diferencia: sumas.tipo - (esHoy ? ingresos : tg.ingresos),
+        nota: 'El tipo de operación preciso es el de Resumen estadístico, no el de las ventanas.' });
+    });
+    if (!esHoy && tg) {
+      noValidados.push({ campo: 'Citas y cumplidas por hora (cualquier fuente)', valor: null,
+        referencia: tg.citas, diferencia: null,
+        nota: 'Sin fuente precisa directa en los tres módulos: detalle Resumen sobrecuenta en varios cesionarios y las ventanas de ambos monitores no suman el total del día.' });
+    }
+
+    var campos = [
+      { campo: 'Ingresos' + (esHoy ? ' hasta el corte' : ' del día'), valor: ingresos,
+        fuente: 'Resumen estadístico, confirmado con Ingreso al puerto de ambos monitores',
+        estado: esHoy ? 'parcial hasta el corte' : 'preciso' },
+      { campo: 'Ingresos Importación' + (esHoy ? ' hasta el corte' : ''), valor: esHoy ? impCorte : (imp ? imp.totalIngresos : null),
+        fuente: 'Resumen estadístico, Ingresos por Tipo de Operación',
+        estado: esHoy ? 'parcial hasta el corte' : 'preciso' },
+      { campo: 'Ingresos Exportación' + (esHoy ? ' hasta el corte' : ''), valor: esHoy ? expCorte : (exp ? exp.totalIngresos : null),
+        fuente: 'Resumen estadístico, Ingresos por Tipo de Operación',
+        estado: esHoy ? 'parcial hasta el corte' : 'preciso' },
+      { campo: esHoy ? 'Total citas programadas del día (incluye horas futuras)' : 'Total citas del día',
+        valor: tg ? tg.citas : null, fuente: 'Resumen estadístico',
+        estado: esHoy ? 'parcial, incluye futuras' : 'preciso' },
+      { campo: esHoy ? 'Citas cumplidas hasta la lectura' : 'Citas cumplidas del día',
+        valor: tg ? tg.cumplidas : null, fuente: 'Resumen estadístico',
+        estado: esHoy ? 'parcial hasta la lectura' : 'preciso' },
+      { campo: esHoy ? 'Citas no cumplidas (aún no definitivas)' : 'Citas no cumplidas del día',
+        valor: tg ? tg.noCumplidas : null, fuente: 'Resumen estadístico',
+        estado: esHoy ? 'no definitivo, incluye futuras' : 'preciso' }
+    ];
+    return {
+      fecha: fecha, esHoy: esHoy, parcial: parcial,
+      corte: { inicio: corte, etiqueta: etiquetaCorte, horaEnCurso: esHoy && corte === horaActual },
+      lecturas: {
+        resumen: resumen ? resumen.leidoEn || null : null,
+        accesos: accesos ? accesos.leidoEn || null : null,
+        monitor: monitor ? monitor.leidoEn || null : null,
+        excel: excel ? excel.leidoEn || null : null
+      },
+      campos: campos,
+      ingresosPorCesionario: ingresosPorCesionario,
+      validaciones: validaciones,
+      noValidados: noValidados,
+      avisos: avisos
+    };
+  }
+
+
+  
+  var DATOS_CONSULTA = {
+    ingresos: 'Ingresos', cumplidas: 'Citas cumplidas', citas: 'Total de citas',
+    noCumplidas: 'Citas no cumplidas', tipoOperacion: 'Por tipo de operación',
+    tipoCarga: 'Desglose por tipo de carga'
+  };
+  var OPERACIONES_CONSULTA = {
+    ambas: 'Ambas (Impo+Expo)', impo: 'Solo Impo (Importación)',
+    expo: 'Solo Expo (Exportación)'
+  };
+  var FILA_OPERACION = { impo: 'Importación', expo: 'Exportación' };
+  var COMPONENTES_OPERACION = {
+    impo: ['fclLlenosImpo', 'fclVaciosImpo'],
+    expo: ['fclLlenosExpo', 'fclVaciosExpo']
+  };
+  var COMPONENTES_SIN_OPERACION = ['transbordos', 'cargaSuelta', 'cargaGeneral',
+    'granelAgricola', 'granelMineral', 'automoviles'];
+  function consultarDato(fuentes, sel, opciones) {
+    sel = sel || {};
+    var dato = DATOS_CONSULTA[sel.dato] ? sel.dato : 'ingresos';
+    var operacion = OPERACIONES_CONSULTA[sel.operacion] ? sel.operacion : 'ambas';
+    var filaOp = FILA_OPERACION[operacion] || null;
+    var filtrada = operacion !== 'ambas';
+    var zona = (sel.zona === 'Norte' || sel.zona === 'Sur') ? sel.zona : 'ambas';
+    var vista = ['general', 'hora', 'cesionario', 'cesionarioHora'].indexOf(sel.vista) >= 0 ? sel.vista : 'general';
+    var resumen = fuentes.resumen || null;
+    var monitor = fuentes.monitor || null;
+    var accesos = fuentes.accesos || null;
+    var excel = fuentes.excel || null;
+    if (!resumen) {
+      return { ok: false, faltante: 'resumen',
+        mensaje: 'Falta leer Resumen estadístico, que es la fuente que manda para este dato. Abre «Resumen estadístico» en el portal, en la misma fecha que los monitores, y pulsa «Leer Resumen».' };
+    }
+    var preciso = datoPreciso(fuentes, opciones);
+    var fecha = preciso.fecha, esHoy = preciso.esHoy, corte = preciso.corte.inicio;
+    var avisos = preciso.avisos.slice();
+    var cesionarios = (resumen.cesionarios || []).slice();
+    var elegido = null;
+    if (sel.cesionario && sel.cesionario !== 'todos') {
+      elegido = cesionarios.filter(function (c) { return c.nombre === sel.cesionario; })[0] || null;
+      if (!elegido) {
+        return { ok: false, faltante: 'cesionario',
+          mensaje: 'El cesionario «' + sel.cesionario + '» no está en la lectura de Resumen. Cesionarios leídos: ' +
+            cesionarios.map(function (c) { return c.nombre; }).join(', ') + '. Vuelve a leer Resumen en la fecha buscada.' };
+      }
+      if (elegido.zona) zona = elegido.zona;
+    }
+    var filtrados = elegido ? [elegido]
+      : cesionarios.filter(function (c) { return zona === 'ambas' || c.zona === zona; });
+    var alcance = elegido ? elegido.nombre + ' (Zona ' + (elegido.zona || 'sin zona') + ')'
+      : (zona === 'ambas' ? 'Ambas zonas' : 'Solo Zona ' + zona);
+    var alcancePuerto = !elegido && zona === 'ambas';
+    var porHoraNoValidado = (vista === 'hora' || vista === 'cesionarioHora') &&
+      (dato === 'citas' || dato === 'cumplidas' || dato === 'noCumplidas');
+    
+    var operacionAplicada = !filtrada || dato === 'ingresos' || dato === 'tipoOperacion' ||
+      dato === 'tipoCarga' ||
+      (dato === 'citas' && alcancePuerto && (vista === 'general' || vista === 'hora'));
+    var estado = porHoraNoValidado ? 'no validado'
+      : (esHoy ? 'parcial hasta el corte' : 'preciso');
+    if (filtrada && !operacionAplicada) {
+      estado += ' · ambas operaciones (sin corte ' + (operacion === 'impo' ? 'Impo' : 'Expo') + ')';
+    }
+    if (filtrada && dato === 'tipoCarga') {
+      estado += ' · solo componentes FCL de la operación';
+    }
+
+    function sumaTotal(lista, campo) {
+      var t = 0, hay = false;
+      lista.forEach(function (c) { if (c.total[campo] != null) { t += c.total[campo]; hay = true; } });
+      return hay ? t : null;
+    }
+    function sumaHora(lista, campo, inicio) {
+      var t = 0, hay = false;
+      lista.forEach(function (c) {
+        (c.horas || []).forEach(function (h) {
+          if (h.inicio === inicio && h[campo] != null) { t += h[campo]; hay = true; }
+        });
+      });
+      return hay ? t : null;
+    }
+    function sumaHorasHasta(lista, campo) {
+      var t = 0, hay = false;
+      for (var i = 0; i <= corte; i++) {
+        var v = sumaHora(lista, campo, i);
+        if (v != null) { t += v; hay = true; }
+      }
+      return hay ? t : null;
+    }
+    function etiquetaHora(inicio) {
+      return String(inicio).padStart(2, '0') + ':00 - ' + String(inicio + 1).padStart(2, '0') + ':00';
+    }
+    function valorCampo(campo) {
+      if (campo === 'ingresos' && esHoy) return sumaHorasHasta(filtrados, 'ingresos');
+      return sumaTotal(filtrados, campo);
+    }
+    var tipo = resumen.tipoOperacion || null;
+    function tipoValorEn(tipoDatos, fila, lista, hastaCorte) {
+      if (!tipoDatos || !tipoDatos.filas || !tipoDatos.filas[fila]) return null;
+      var f = tipoDatos.filas[fila], t = 0, hay = false;
+      if (hastaCorte && esHoy) {
+        (f.horas || []).forEach(function (h) {
+          if (h.inicio > corte) return;
+          lista.forEach(function (c) {
+            var v = h.porCesionario ? h.porCesionario[c.nombre] : null;
+            if (v != null) { t += v; hay = true; }
+          });
+        });
+      } else {
+        lista.forEach(function (c) {
+          var v = f.porCesionario ? f.porCesionario[c.nombre] : null;
+          if (v != null) { t += v; hay = true; }
+        });
+      }
+      if (!hay && tipoDatos.cesionarios && lista.length === tipoDatos.cesionarios.length) {
+        if (hastaCorte && esHoy) {
+          var th = 0, hayH = false;
+          (f.horas || []).forEach(function (h) {
+            if (h.inicio <= corte && h.totalIngresos != null) { th += h.totalIngresos; hayH = true; }
+          });
+          return hayH ? th : null;
+        }
+        return f.totalIngresos != null ? f.totalIngresos : null;
+      }
+      return hay ? t : null;
+    }
+    function tipoValor(fila, lista, hastaCorte) {
+      return tipoValorEn(tipo, fila, lista, hastaCorte);
+    }
+    function tipoHoraValor(fila, lista, inicio) {
+      if (!tipo || !tipo.filas || !tipo.filas[fila]) return null;
+      var f = tipo.filas[fila];
+      var h = (f.horas || []).filter(function (x) { return x.inicio === inicio; })[0];
+      if (!h) return null;
+      var t = 0, hay = false;
+      lista.forEach(function (c) {
+        var v = h.porCesionario ? h.porCesionario[c.nombre] : null;
+        if (v != null) { t += v; hay = true; }
+      });
+      if (!hay && h.totalIngresos != null && tipo.cesionarios &&
+          lista.length === tipo.cesionarios.length) return h.totalIngresos;
+      return hay ? t : null;
+    }
+    function sumaComponentes(lista, campos) {
+      var t = 0, hay = false;
+      campos.forEach(function (campo) {
+        var v = esHoy ? sumaHorasHasta(lista, campo) : sumaTotal(lista, campo);
+        if (v != null) { t += v; hay = true; }
+      });
+      return hay ? t : null;
+    }
+    function sumaComponentesHora(lista, campos, inicio) {
+      var t = 0, hay = false;
+      campos.forEach(function (campo) {
+        var v = sumaHora(lista, campo, inicio);
+        if (v != null) { t += v; hay = true; }
+      });
+      return hay ? t : null;
+    }
+    
+    function valorLista(lista) {
+      if (dato === 'ingresos') {
+        return filtrada ? tipoValor(filaOp, lista, true)
+          : (esHoy ? sumaHorasHasta(lista, 'ingresos') : sumaTotal(lista, 'ingresos'));
+      }
+      if (dato === 'tipoOperacion') {
+        if (filtrada) return tipoValor(filaOp, lista, true);
+        var i = tipoValor('Importación', lista, true), e = tipoValor('Exportación', lista, true);
+        return (i == null && e == null) ? null : (i || 0) + (e || 0);
+      }
+      if (dato === 'tipoCarga') {
+        return filtrada ? sumaComponentes(lista, COMPONENTES_OPERACION[operacion])
+          : (esHoy ? sumaHorasHasta(lista, 'ingresos') : sumaTotal(lista, 'ingresos'));
+      }
+      if (dato === 'citas' && filtrada && operacionAplicada) {
+        var f = tipo && tipo.filas ? tipo.filas[filaOp] : null;
+        return f && f.totalCitas != null ? f.totalCitas : null;
+      }
+      return sumaTotal(lista, dato);
+    }
+
+    var valor = null, valorDetalle = null, fuente = 'Resumen estadístico';
+    if (dato === 'tipoOperacion') {
+      var imp = tipoValor('Importación', filtrados, true);
+      var exp = tipoValor('Exportación', filtrados, true);
+      if (filtrada) {
+        valor = operacion === 'impo' ? imp : exp;
+        valorDetalle = [{ etiqueta: filaOp + ' (ingresos)', valor: valor }];
+      } else {
+        valor = (imp == null && exp == null) ? null : (imp || 0) + (exp || 0);
+        valorDetalle = [
+          { etiqueta: 'Importación (ingresos)', valor: imp },
+          { etiqueta: 'Exportación (ingresos)', valor: exp }
+        ];
+      }
+      fuente = 'Resumen estadístico, Ingresos por Tipo de Operación' +
+        (filtrada ? ' (' + filaOp + ')' : '');
+      if (!tipo) avisos.push('La lectura de Resumen no trae Ingresos por Tipo de Operación; vuelve a leer Resumen completo.');
+    } else if (dato === 'tipoCarga') {
+      if (filtrada) {
+        var camposOp = COMPONENTES_OPERACION[operacion];
+        valor = sumaComponentes(filtrados, camposOp);
+        valorDetalle = camposOp.map(function (campo) {
+          return { etiqueta: ETIQUETAS[campo],
+            valor: esHoy ? sumaHorasHasta(filtrados, campo) : sumaTotal(filtrados, campo) };
+        });
+        var sinDesglose = sumaComponentes(filtrados, COMPONENTES_SIN_OPERACION);
+        valorDetalle.push({ etiqueta: 'Sin desglose por operación (no incluido en el valor)',
+          valor: sinDesglose });
+        fuente = 'Resumen estadístico, desglose FCL ' + (operacion === 'impo' ? 'Impo' : 'Expo') +
+          ' por tipo de carga';
+        avisos.push('Con «' + OPERACIONES_CONSULTA[operacion] + '» entran ' +
+          camposOp.map(function (c) { return ETIQUETAS[c]; }).join(' y ') +
+          '. Transbordos, carga suelta, carga general, graneles y automóviles no traen desglose por operación en Resumen y quedan fuera de este valor' +
+          (sinDesglose != null ? ' (suman ' + sinDesglose + ' en el alcance elegido)' : '') +
+          '; el total de ingresos ' + (operacion === 'impo' ? 'Impo' : 'Expo') +
+          ' preciso es el de Ingresos por Tipo de Operación (consulta Ingresos con este mismo filtro).');
+      } else {
+        valor = valorCampo('ingresos');
+        valorDetalle = COMPONENTES_INGRESOS.map(function (campo) {
+          return { etiqueta: ETIQUETAS[campo], valor: esHoy ? sumaHorasHasta(filtrados, campo) : sumaTotal(filtrados, campo) };
+        }).filter(function (d) { return d.valor != null; });
+        fuente = 'Resumen estadístico, desglose de ingresos por tipo de carga';
+      }
+    } else if (dato === 'ingresos' && filtrada) {
+      valor = tipoValor(filaOp, filtrados, true);
+      fuente = 'Resumen estadístico, Ingresos por Tipo de Operación (' + filaOp + ')';
+      if (!tipo) avisos.push('La lectura de Resumen no trae Ingresos por Tipo de Operación; vuelve a leer Resumen completo.');
+    } else if (dato === 'citas' && filtrada && operacionAplicada) {
+      valor = valorLista(filtrados);
+      fuente = 'Resumen estadístico, Ingresos por Tipo de Operación (Total citas ' + filaOp + ')';
+      if (vista === 'hora') {
+        avisos.push('La serie horaria de Total citas por tipo de operación no suma el total del día en lo leído; se muestra marcada no validada, con su diferencia contra el total ' + filaOp + '.');
+      }
+    } else {
+      valor = valorCampo(dato);
+      if (dato === 'ingresos') fuente = 'Resumen estadístico, confirmado con Ingreso al puerto de ambos monitores';
+    }
+    if (filtrada && !operacionAplicada) {
+      if (dato === 'cumplidas' || dato === 'noCumplidas') {
+        avisos.push('Resumen estadístico no desglosa ' + DATOS_CONSULTA[dato].toLowerCase() +
+          ' por tipo de operación; se muestra el dato de ambas operaciones (Impo+Expo), marcado como tal. No se inventa el reparto Impo/Expo.');
+      } else {
+        avisos.push('Resumen solo da el total de citas por tipo de operación a nivel puerto, sin desglose por zona ni cesionario; para el alcance elegido se muestra el dato de ambas operaciones (Impo+Expo), marcado como tal. Para el corte ' +
+          (operacion === 'impo' ? 'Impo' : 'Expo') + ' elige Ambas zonas, Todos los cesionarios y vista general.');
+      }
+    }
+    if (porHoraNoValidado && !(dato === 'citas' && filtrada && operacionAplicada)) {
+      avisos.push('Citas y cumplidas por hora no son dato preciso en ningún módulo: el detalle horario de Resumen sobrecuenta en varios cesionarios y las ventanas de los monitores no suman el total del día. Se muestra marcado no validado, con su diferencia contra el total.');
+    }
+
+    
+    var tabla = { columnas: [], filas: [] };
+    var campoSimple = (dato === 'tipoOperacion' || dato === 'tipoCarga') ? 'ingresos' : dato;
+    var etiquetaValor = DATOS_CONSULTA[dato] +
+      (filtrada && operacionAplicada ? ' · ' + (operacion === 'impo' ? 'Impo' : 'Expo') : '') +
+      (filtrada && !operacionAplicada ? ' · ambas operaciones' : '');
+    function valorHoraLista(lista, inicio) {
+      if ((dato === 'ingresos' || dato === 'tipoOperacion') && filtrada) {
+        return tipoHoraValor(filaOp, lista, inicio);
+      }
+      if (dato === 'tipoCarga' && filtrada) {
+        return sumaComponentesHora(lista, COMPONENTES_OPERACION[operacion], inicio);
+      }
+      return sumaHora(lista, campoSimple, inicio);
+    }
+    if (vista === 'general') {
+      if (dato === 'citas' && filtrada && operacionAplicada) {
+        tabla.columnas = ['Tipo de operación', 'Total de citas'];
+        ['Importación', 'Exportación'].forEach(function (fila) {
+          var f = tipo && tipo.filas ? tipo.filas[fila] : null;
+          tabla.filas.push([fila + (fila === filaOp ? ' (elegida)' : ''),
+            f && f.totalCitas != null ? f.totalCitas : null]);
+        });
+        var fi = tipo && tipo.filas ? tipo.filas['Importación'] : null;
+        var fe = tipo && tipo.filas ? tipo.filas['Exportación'] : null;
+        tabla.filas.push(['Ambas (Impo+Expo)',
+          (fi && fi.totalCitas != null && fe && fe.totalCitas != null)
+            ? fi.totalCitas + fe.totalCitas : null]);
+      } else if (valorDetalle) {
+        tabla.columnas = ['Desglose', 'Valor'];
+        valorDetalle.forEach(function (d) { tabla.filas.push([d.etiqueta, d.valor]); });
+        tabla.filas.push([(dato === 'tipoCarga' && filtrada
+          ? 'Total FCL ' + (operacion === 'impo' ? 'Impo' : 'Expo') + ' · '
+          : 'Total · ') + alcance, valor]);
+      } else if (elegido) {
+        tabla.columnas = ['Alcance', etiquetaValor];
+        tabla.filas.push([alcance, valor]);
+        var deZona = cesionarios.filter(function (c) { return c.zona === elegido.zona; });
+        tabla.filas.push(['Total Zona ' + (elegido.zona || ''), valorLista(deZona)]);
+        tabla.filas.push(['Total ambas zonas', valorLista(cesionarios)]);
+      } else {
+        tabla.columnas = ['Alcance', etiquetaValor];
+        ['Norte', 'Sur'].forEach(function (z) {
+          var lista = cesionarios.filter(function (c) { return c.zona === z; });
+          if (lista.length) tabla.filas.push(['Zona ' + z, valorLista(lista)]);
+        });
+        tabla.filas.push(['Total · ' + alcance, valor]);
+      }
+    } else if (vista === 'hora') {
+      if (dato === 'tipoOperacion' && !filtrada) {
+        tabla.columnas = ['Hora', 'Importación', 'Exportación', 'Total ingresos'];
+        for (var i1 = 0; i1 <= corte; i1++) {
+          var vi = tipoHoraValor('Importación', filtrados, i1);
+          var ve = tipoHoraValor('Exportación', filtrados, i1);
+          tabla.filas.push([etiquetaHora(i1) + (esHoy && i1 === corte ? ' (parcial)' : ''),
+            vi, ve, (vi == null && ve == null) ? null : (vi || 0) + (ve || 0)]);
+        }
+      } else if (dato === 'citas' && filtrada && operacionAplicada) {
+        tabla.columnas = ['Hora', 'Total de citas ' + (operacion === 'impo' ? 'Impo' : 'Expo') +
+          ' (no validado)', 'Acumulado'];
+        var fOp = tipo && tipo.filas ? tipo.filas[filaOp] : null;
+        var acumC = 0;
+        for (var ic = 0; ic <= corte; ic++) {
+          var hc = fOp ? (fOp.horas || []).filter(function (x) { return x.inicio === ic; })[0] : null;
+          var vc = hc && hc.totalCitas != null ? hc.totalCitas : null;
+          if (vc != null) acumC += vc;
+          tabla.filas.push([etiquetaHora(ic) + (esHoy && ic === corte ? ' (parcial)' : ''), vc, acumC]);
+        }
+        tabla.filas.push(['Suma de horas mostradas', acumC, '']);
+        tabla.filas.push(['Total del día ' + filaOp + ' (Resumen, referencia)', valor, '']);
+        tabla.filas.push(['Diferencia suma por hora − total', valor == null ? null : acumC - valor, '']);
+      } else {
+        tabla.columnas = ['Hora', etiquetaValor + (porHoraNoValidado ? ' (no validado)' : ''),
+          'Acumulado'];
+        var acum = 0;
+        for (var i2 = 0; i2 <= corte; i2++) {
+          var v2 = valorHoraLista(filtrados, i2);
+          if (v2 != null) acum += v2;
+          tabla.filas.push([etiquetaHora(i2) + (esHoy && i2 === corte ? ' (parcial)' : ''), v2, acum]);
+        }
+        tabla.filas.push(['Suma de horas mostradas', acum, '']);
+        if (porHoraNoValidado) {
+          var ref = sumaTotal(filtrados, dato);
+          tabla.filas.push(['Total del día (Resumen, referencia)', ref, '']);
+          tabla.filas.push(['Diferencia suma por hora − total', ref == null ? null : acum - ref, '']);
+        }
+      }
+    } else if (vista === 'cesionario') {
+      if (dato === 'tipoOperacion' && !filtrada) {
+        tabla.columnas = ['Cesionario', 'Zona', 'Importación', 'Exportación', 'Total ingresos'];
+        filtrados.forEach(function (c) {
+          var i = tipoValor('Importación', [c], true), e = tipoValor('Exportación', [c], true);
+          tabla.filas.push([c.nombre, c.zona || '', i, e,
+            (i == null && e == null) ? null : (i || 0) + (e || 0)]);
+        });
+        tabla.filas.push(['Total · ' + alcance, '', tipoValor('Importación', filtrados, true),
+          tipoValor('Exportación', filtrados, true), valor]);
+      } else {
+        tabla.columnas = ['Cesionario', 'Zona', etiquetaValor];
+        filtrados.forEach(function (c) { tabla.filas.push([c.nombre, c.zona || '', valorLista([c])]); });
+        tabla.filas.push(['Total · ' + alcance, '', valor]);
+      }
+    } else { 
+      tabla.columnas = ['Hora'].concat(filtrados.map(function (c) { return c.nombre; })).concat(['Total']);
+      for (var i3 = 0; i3 <= corte; i3++) {
+        var fila = [etiquetaHora(i3) + (esHoy && i3 === corte ? ' (parcial)' : '')], tot = 0, hayF = false;
+        filtrados.forEach(function (c) {
+          var v = valorHoraLista([c], i3);
+          fila.push(v);
+          if (v != null) { tot += v; hayF = true; }
+        });
+        fila.push(hayF ? tot : null);
+        tabla.filas.push(fila);
+      }
+      var filaTot = ['Suma de horas mostradas'], gran = 0;
+      filtrados.forEach(function (c) {
+        var s = 0, hayS = false;
+        for (var ih = 0; ih <= corte; ih++) {
+          var vh = valorHoraLista([c], ih);
+          if (vh != null) { s += vh; hayS = true; }
+        }
+        filaTot.push(hayS ? s : null);
+        if (hayS) gran += s;
+      });
+      filaTot.push(gran);
+      tabla.filas.push(filaTot);
+    }
+
+    
+    function notaDiferencia(dif) {
+      if (dif == null) return '';
+      if (dif === 0) return 'Coincide con el dato preciso.';
+      var sentido = dif > 0 ? 'marca ' + dif + ' más' : 'marca ' + Math.abs(dif) + ' menos';
+      if (esHoy && Math.abs(dif) <= 5) {
+        return sentido + ': en día en curso se atribuye a corte de lectura en vivo (cada módulo se leyó en distinto momento).';
+      }
+      if (esHoy) return sentido + ': en día en curso puede ser corte de lectura; contrasta la hora de lectura de cada módulo.';
+      return sentido + ': en día cerrado se atribuye a definición distinta de la consulta de ese módulo, no a corte.';
+    }
+    var otros = [];
+    function agregarOtro(modulo, valorOtro, notaSin) {
+      if (valorOtro == null) {
+        otros.push({ modulo: modulo, valor: null, diferencia: null, nota: notaSin || 'Sin valor comparable en la lectura.' });
+        return;
+      }
+      var dif = valor == null ? null : valorOtro - valor;
+      otros.push({ modulo: modulo, valor: valorOtro, diferencia: dif, nota: notaDiferencia(dif) });
+    }
+    var sinDesglose = 'Ese módulo da total puerto, sin desglose por zona ni cesionario; no es comparable con el alcance elegido.';
+    var sinOperacion = 'Ese módulo no desglosa por tipo de operación; confirma el total de ambas operaciones, pero no el corte ' +
+      (operacion === 'impo' ? 'Impo' : 'Expo') + ' elegido.';
+    [['Monitor de accesos', accesos, 'Leer Monitor de accesos'],
+     ['Monitor de citas de 1 día', monitor, 'Leer Monitor de citas']].forEach(function (par) {
+      var m = par[1];
+      if (!m) {
+        otros.push({ modulo: par[0], valor: null, diferencia: null,
+          nota: 'Sin lectura: abre «' + par[0] + '» en la misma fecha y pulsa «' + par[2] + '» para confirmar.' });
+        return;
+      }
+      if (m.fecha && fecha && m.fecha !== fecha) {
+        otros.push({ modulo: par[0], valor: null, diferencia: null,
+          nota: 'Leído del ' + m.fecha + ', no del ' + fecha + ': no se compara. Llévalo a la misma fecha con «Día anterior» y vuelve a leerlo.' });
+        return;
+      }
+      if (!alcancePuerto) { agregarOtro(par[0], null, sinDesglose); return; }
+      if (filtrada && operacionAplicada &&
+          (dato === 'ingresos' || dato === 'tipoOperacion' || dato === 'tipoCarga' || dato === 'citas')) {
+        var totalAmbas = (dato === 'citas')
+          ? (esHoy ? sumaHasta(m.horas, 'citas', corte) : (m.totales ? m.totales.citas : sumaHasta(m.horas, 'citas', 23)))
+          : sumaHasta(m.horas, 'ingresoPuerto', corte);
+        agregarOtro(par[0], null, sinOperacion +
+          (totalAmbas != null ? ' Su total de ambas operaciones es ' + totalAmbas + '.' : ''));
+        return;
+      }
+      if (dato === 'ingresos' || dato === 'tipoCarga' || dato === 'tipoOperacion') {
+        if (dato === 'tipoOperacion') {
+          var sumaTipo = null;
+          if (m.ventanas && m.ventanas.length) {
+            var t = 0, hay = false;
+            m.ventanas.forEach(function (v) {
+              if (esHoy && v.inicio != null && v.inicio > corte) return;
+              if (v.sumaTipoOperacion && v.sumaTipoOperacion.ingresos != null) { t += v.sumaTipoOperacion.ingresos; hay = true; }
+            });
+            sumaTipo = hay ? t : null;
+          }
+          agregarOtro(par[0] + ' (ventanas, diagnóstico)', sumaTipo,
+            'Sin ventanas leídas: su tabla principal confirma ingresos totales, no el tipo de operación. Activa «Incluir ventanas por hora» y vuelve a leerlo si quieres este contraste.');
+        } else {
+          agregarOtro(par[0] + ' (Ingreso al puerto)', sumaHasta(m.horas, 'ingresoPuerto', corte));
+        }
+      } else if (dato === 'citas') {
+        agregarOtro(par[0] + ' (Total citas)', esHoy ? sumaHasta(m.horas, 'citas', corte) : (m.totales ? m.totales.citas : sumaHasta(m.horas, 'citas', 23)));
+      } else { 
+        var sumaVent = null;
+        if (m.ventanas && m.ventanas.length) {
+          var t2 = 0, hay2 = false;
+          m.ventanas.forEach(function (v) {
+            if (esHoy && v.inicio != null && v.inicio > corte) return;
+            var enc = v.encabezado || {};
+            var vCampo = dato === 'cumplidas' ? enc.cumplidas
+              : (enc.citas != null && enc.cumplidas != null ? enc.citas - enc.cumplidas : null);
+            if (vCampo != null) { t2 += vCampo; hay2 = true; }
+          });
+          sumaVent = hay2 ? t2 : null;
+        }
+        agregarOtro(par[0] + ' (ventanas, diagnóstico)', sumaVent,
+          'Su tabla principal no trae ' + DATOS_CONSULTA[dato].toLowerCase() + '; activa «Incluir ventanas por hora» y vuelve a leerlo si quieres este contraste.');
+      }
+    });
+    if (excel) {
+      var listaExcel = (excel.cesionarios || []).filter(function (c) {
+        return elegido ? c.nombre === elegido.nombre : (zona === 'ambas' || c.zona === zona);
+      });
+      var valorExcel = null;
+      if (dato === 'ingresos' && filtrada) {
+        valorExcel = tipoValorEn(excel.tipoOperacion, filaOp, listaExcel, false);
+      } else if (dato === 'tipoOperacion' && excel.tipoOperacion && excel.tipoOperacion.filas) {
+        if (filtrada) {
+          valorExcel = tipoValorEn(excel.tipoOperacion, filaOp, listaExcel, false);
+        } else {
+          var ti = 0, hayI = false;
+          ['Importación', 'Exportación'].forEach(function (fila) {
+            var v = tipoValorEn(excel.tipoOperacion, fila, listaExcel, false);
+            if (v != null) { ti += v; hayI = true; }
+          });
+          valorExcel = hayI ? ti : null;
+        }
+      } else if (dato === 'tipoCarga' && filtrada) {
+        var tExc = 0, hayExc = false;
+        COMPONENTES_OPERACION[operacion].forEach(function (campo) {
+          var v = sumaTotal(listaExcel, campo);
+          if (v != null) { tExc += v; hayExc = true; }
+        });
+        valorExcel = hayExc ? tExc : null;
+      } else if (dato === 'citas' && filtrada && operacionAplicada) {
+        var fExc = excel.tipoOperacion && excel.tipoOperacion.filas
+          ? excel.tipoOperacion.filas[filaOp] : null;
+        valorExcel = fExc && fExc.totalCitas != null ? fExc.totalCitas : null;
+      } else if (dato === 'tipoCarga' || dato === 'ingresos') {
+        valorExcel = sumaTotal(listaExcel, 'ingresos');
+      } else {
+        valorExcel = sumaTotal(listaExcel, dato);
+      }
+      agregarOtro('Excel exportado (sin fecha en el archivo)', valorExcel);
+    }
+
+    var validaciones = preciso.validaciones.filter(function (v) {
+      if (filtrada && /Importación \+ Exportación/.test(v.nombre)) return true;
+      if (dato === 'ingresos' || dato === 'tipoCarga') return /ingreso|Ingreso|tipo de carga/i.test(v.nombre);
+      if (dato === 'tipoOperacion') return /Importación|Exportación|ingreso/i.test(v.nombre);
+      return new RegExp(ETIQUETAS[dato] || dato, 'i').test(v.nombre) ||
+        /cumplidas \+ no cumplidas/i.test(v.nombre);
+    });
+    var titulo = DATOS_CONSULTA[dato] +
+      (filtrada && operacionAplicada ? ' · ' + OPERACIONES_CONSULTA[operacion] : '') +
+      (filtrada && !operacionAplicada ? ' · Ambas operaciones (sin corte ' +
+        (operacion === 'impo' ? 'Impo' : 'Expo') + ')' : '') +
+      ' · ' + alcance;
+    return {
+      ok: true,
+      selectores: { dato: dato, datoEtiqueta: DATOS_CONSULTA[dato],
+        operacion: operacion, operacionEtiqueta: OPERACIONES_CONSULTA[operacion],
+        operacionAplicada: operacionAplicada, zona: zona,
+        cesionario: elegido ? elegido.nombre : 'todos', vista: vista, alcance: alcance },
+      titulo: titulo,
+      valor: valor, valorDetalle: valorDetalle, fuente: fuente, estado: estado,
+      fecha: fecha, esHoy: esHoy, corte: preciso.corte, lecturas: preciso.lecturas,
+      tabla: tabla, otrosModulos: otros, validaciones: validaciones, avisos: avisos,
+      cesionariosDisponibles: cesionarios.map(function (c) { return { nombre: c.nombre, zona: c.zona || '' }; })
+    };
+  }
+
+  globalThis.CCTTPisCompare = { compararTodo: compararTodo, datoPreciso: datoPreciso, consultarDato: consultarDato, DATOS_CONSULTA: DATOS_CONSULTA, OPERACIONES_CONSULTA: OPERACIONES_CONSULTA, ETIQUETAS: ETIQUETAS, CAMPOS: CAMPOS };
+  if (typeof module !== 'undefined' && module.exports) module.exports = globalThis.CCTTPisCompare;
+})();
+
+</script><script>
+
+(function () {
+  'use strict';
+
+  var VISTAS = {
+    general: 'Dato general del día', hora: 'Por hora',
+    cesionario: 'Por cesionario', cesionarioHora: 'Por cesionario y hora'
+  };
+
+  function esc(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&apos;');
+  }
+  function colNombre(i) {
+    var n = i + 1, s = '';
+    while (n > 0) { var m = (n - 1) % 26; s = String.fromCharCode(65 + m) + s; n = Math.floor((n - 1) / 26); }
+    return s;
+  }
+  function slug(s) {
+    return String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '')
+      .toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '');
+  }
+
+  
+  var CRC_TABLA = null;
+  function crc32(bytes) {
+    if (!CRC_TABLA) {
+      CRC_TABLA = [];
+      for (var n = 0; n < 256; n++) {
+        var c = n;
+        for (var k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+        CRC_TABLA[n] = c >>> 0;
+      }
+    }
+    var crc = 0xFFFFFFFF;
+    for (var i = 0; i < bytes.length; i++) crc = CRC_TABLA[(crc ^ bytes[i]) & 0xFF] ^ (crc >>> 8);
+    return (crc ^ 0xFFFFFFFF) >>> 0;
+  }
+  function zipStore(archivos) {
+    var enc = new TextEncoder();
+    var partes = [], central = [], offset = 0;
+    var ahora = new Date();
+    var horaDos = ((ahora.getHours() & 31) << 11) | ((ahora.getMinutes() & 63) << 5) |
+      (Math.floor(ahora.getSeconds() / 2) & 31);
+    var fechaDos = (((Math.max(1980, ahora.getFullYear()) - 1980) & 127) << 9) |
+      (((ahora.getMonth() + 1) & 15) << 5) | (ahora.getDate() & 31);
+    archivos.forEach(function (a) {
+      var nombre = enc.encode(a.nombre), datos = a.datos, crc = crc32(datos);
+      var local = new DataView(new ArrayBuffer(30));
+      local.setUint32(0, 0x04034b50, true);
+      local.setUint16(4, 20, true);
+      local.setUint16(6, 0x0800, true); 
+      local.setUint16(8, 0, true);      
+      local.setUint16(10, horaDos, true);
+      local.setUint16(12, fechaDos, true);
+      local.setUint32(14, crc, true);
+      local.setUint32(18, datos.length, true);
+      local.setUint32(22, datos.length, true);
+      local.setUint16(26, nombre.length, true);
+      local.setUint16(28, 0, true);
+      partes.push(new Uint8Array(local.buffer), nombre, datos);
+      var cen = new DataView(new ArrayBuffer(46));
+      cen.setUint32(0, 0x02014b50, true);
+      cen.setUint16(4, 20, true);
+      cen.setUint16(6, 20, true);
+      cen.setUint16(8, 0x0800, true);
+      cen.setUint16(10, 0, true);
+      cen.setUint16(12, horaDos, true);
+      cen.setUint16(14, fechaDos, true);
+      cen.setUint32(16, crc, true);
+      cen.setUint32(20, datos.length, true);
+      cen.setUint32(24, datos.length, true);
+      cen.setUint16(28, nombre.length, true);
+      cen.setUint32(42, offset, true);
+      central.push(new Uint8Array(cen.buffer), nombre);
+      offset += 30 + nombre.length + datos.length;
+    });
+    var centralBytes = central.reduce(function (t, p) { return t + p.length; }, 0);
+    var fin = new DataView(new ArrayBuffer(22));
+    fin.setUint32(0, 0x06054b50, true);
+    fin.setUint16(8, archivos.length, true);
+    fin.setUint16(10, archivos.length, true);
+    fin.setUint32(12, centralBytes, true);
+    fin.setUint32(16, offset, true);
+    var todo = partes.concat(central, [new Uint8Array(fin.buffer)]);
+    var total = todo.reduce(function (t, p) { return t + p.length; }, 0);
+    var salida = new Uint8Array(total), pos = 0;
+    todo.forEach(function (p) { salida.set(p, pos); pos += p.length; });
+    return salida;
+  }
+
+  
+  var ST = {
+    titulo: 1, subtitulo: 2, seccion: 3, encabezado: 4, etiqueta: 5,
+    texto: 6, numero: 7, numeroTotal: 8, textoTotal: 9, centro: 10,
+    diferencia: 11, valor: 12, resultadoOk: 13, resultadoNo: 14
+  };
+  function stylesXml() {
+    var fuente = function (extra) {
+      return '<font>' + (extra || '') + '<sz val="11"/><name val="Noto Sans"/></font>';
+    };
+    return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n' +
+    '<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">' +
+    '<numFmts count="2">' +
+      '<numFmt numFmtId="164" formatCode="#,##0"/>' +
+      '<numFmt numFmtId="165" formatCode="#,##0;[Red]-#,##0"/>' +
+    '</numFmts>' +
+    '<fonts count="9">' +
+      fuente('<color rgb="FF351423"/>') +                                            
+      '<font><b/><sz val="16"/><color rgb="FFFFFFFF"/><name val="Noto Sans"/></font>' + 
+      '<font><i/><sz val="11"/><color rgb="FF5E1020"/><name val="Noto Sans"/></font>' + 
+      '<font><b/><sz val="12"/><color rgb="FFFFFFFF"/><name val="Noto Sans"/></font>' + 
+      '<font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Noto Sans"/></font>' + 
+      '<font><b/><sz val="11"/><color rgb="FF351423"/><name val="Noto Sans"/></font>' + 
+      '<font><b/><sz val="14"/><color rgb="FF781528"/><name val="Noto Sans"/></font>' + 
+      '<font><b/><sz val="11"/><color rgb="FF1E6B2E"/><name val="Noto Sans"/></font>' + 
+      '<font><b/><sz val="11"/><color rgb="FF9C5700"/><name val="Noto Sans"/></font>' + 
+    '</fonts>' +
+    '<fills count="7">' +
+      '<fill><patternFill patternType="none"/></fill>' +
+      '<fill><patternFill patternType="gray125"/></fill>' +
+      '<fill><patternFill patternType="solid"><fgColor rgb="FF781528"/></patternFill></fill>' + 
+      '<fill><patternFill patternType="solid"><fgColor rgb="FFF3E3E8"/></patternFill></fill>' + 
+      '<fill><patternFill patternType="solid"><fgColor rgb="FFFFFFFF"/></patternFill></fill>' + 
+      '<fill><patternFill patternType="solid"><fgColor rgb="FFFFF2CC"/></patternFill></fill>' + 
+      '<fill><patternFill patternType="solid"><fgColor rgb="FF5E1020"/></patternFill></fill>' + 
+    '</fills>' +
+    '<borders count="2">' +
+      '<border><left/><right/><top/><bottom/><diagonal/></border>' +
+      '<border>' +
+        '<left style="thin"><color rgb="FFC9A3AE"/></left>' +
+        '<right style="thin"><color rgb="FFC9A3AE"/></right>' +
+        '<top style="thin"><color rgb="FFC9A3AE"/></top>' +
+        '<bottom style="thin"><color rgb="FFC9A3AE"/></bottom>' +
+        '<diagonal/></border>' +
+    '</borders>' +
+    '<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>' +
+    '<cellXfs count="15">' +
+      '<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0" applyFont="1"/>' + 
+      '<xf numFmtId="0" fontId="1" fillId="6" borderId="0" xfId="0" applyFont="1" applyFill="1"><alignment vertical="center"/></xf>' + 
+      '<xf numFmtId="0" fontId="2" fillId="3" borderId="0" xfId="0" applyFont="1" applyFill="1"><alignment vertical="center" wrapText="1"/></xf>' + 
+      '<xf numFmtId="0" fontId="3" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1"><alignment vertical="center"/></xf>' + 
+      '<xf numFmtId="0" fontId="4" fillId="2" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf>' + 
+      '<xf numFmtId="0" fontId="5" fillId="3" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment vertical="center" wrapText="1"/></xf>' + 
+      '<xf numFmtId="0" fontId="0" fillId="4" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment vertical="center" wrapText="1"/></xf>' + 
+      '<xf numFmtId="164" fontId="0" fillId="4" borderId="1" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="right" vertical="center"/></xf>' + 
+      '<xf numFmtId="164" fontId="5" fillId="3" borderId="1" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="right" vertical="center"/></xf>' + 
+      '<xf numFmtId="0" fontId="5" fillId="3" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment vertical="center" wrapText="1"/></xf>' + 
+      '<xf numFmtId="0" fontId="0" fillId="4" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf>' + 
+      '<xf numFmtId="165" fontId="0" fillId="4" borderId="1" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="right" vertical="center"/></xf>' + 
+      '<xf numFmtId="164" fontId="6" fillId="3" borderId="1" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="right" vertical="center"/></xf>' + 
+      '<xf numFmtId="0" fontId="7" fillId="4" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>' + 
+      '<xf numFmtId="0" fontId="8" fillId="5" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>' + 
+    '</cellXfs>' +
+    '<cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles>' +
+    '<dxfs count="3">' +
+      '<dxf><font><b/><color rgb="FFFFFFFF"/><name val="Noto Sans"/></font>' +
+        '<fill><patternFill><bgColor rgb="FF781528"/></patternFill></fill></dxf>' +
+      '<dxf><fill><patternFill><bgColor rgb="FFFAF0F3"/></patternFill></fill></dxf>' +
+      '<dxf><font><b/><color rgb="FF351423"/><name val="Noto Sans"/></font>' +
+        '<fill><patternFill><bgColor rgb="FFF3E3E8"/></patternFill></fill></dxf>' +
+    '</dxfs>' +
+    '<tableStyles count="1" defaultTableStyle="CCTTConsulta">' +
+      '<tableStyle name="CCTTConsulta" pivot="0" table="1" count="3">' +
+        '<tableStyleElement type="headerRow" size="1" dxfId="0"/>' +
+        '<tableStyleElement type="firstRowStripe" size="1" dxfId="1"/>' +
+        '<tableStyleElement type="totalRow" size="1" dxfId="2"/>' +
+      '</tableStyle>' +
+    '</tableStyles>' +
+    '</styleSheet>';
+  }
+
+  function avisoBreve(r) {
+    if (/no validado/.test(r.estado || '')) {
+      return 'Dato no validado: se muestra con su diferencia contra el total; no usarlo como preciso.';
+    }
+    if (r.esHoy) {
+      return 'Día en curso: dato cortado hasta la última hora con datos (' +
+        (r.corte ? r.corte.etiqueta : '') +
+        (r.corte && r.corte.horaEnCurso ? ', hora en curso parcial' : '') + ').';
+    }
+    return '';
+  }
+
+  function nombreArchivoConsulta(r) {
+    var s = r.selectores || {};
+    var partes = ['PIS', slug(s.dato || 'consulta')];
+    if (s.operacion && s.operacion !== 'ambas') partes.push(s.operacion);
+    if (s.cesionario && s.cesionario !== 'todos') partes.push(slug(s.cesionario));
+    else if (s.zona === 'Norte' || s.zona === 'Sur') partes.push('zona_' + slug(s.zona));
+    partes.push(r.fecha || new Date().toISOString().slice(0, 10));
+    return partes.join('_') + '.xlsx';
+  }
+
+  
+  function generarConsultaXlsx(r) {
+    var s = r.selectores || {};
+    var zonaTxt = s.zona === 'Norte' ? 'Solo Zona Norte'
+      : s.zona === 'Sur' ? 'Solo Zona Sur' : 'Ambas zonas';
+    var info = [
+      ['Dato', s.datoEtiqueta || s.dato || ''],
+      ['Tipo de operación', s.operacionEtiqueta || 'Ambas (Impo+Expo)'],
+      ['Zona', zonaTxt],
+      ['Cesionario / terminal', s.cesionario === 'todos' ? 'Todos' : (s.cesionario || 'Todos')],
+      ['Vista', VISTAS[s.vista] || s.vista || ''],
+      ['Fecha consultada', r.fecha || 'No detectada'],
+      ['Corte', r.esHoy
+        ? 'Última hora con datos: ' + (r.corte ? r.corte.etiqueta : '') +
+          (r.corte && r.corte.horaEnCurso ? ' (hora en curso parcial)' : '')
+        : 'Día cerrado, 24 horas completas'],
+      ['Valor preciso', r.valor],
+      ['Estado', r.estado || ''],
+      ['Fuente que manda', r.fuente || '']
+    ];
+    var tablaCols = (r.tabla && r.tabla.columnas && r.tabla.columnas.length)
+      ? r.tabla.columnas.slice() : ['Alcance', 'Valor'];
+    var tablaFilas = (r.tabla && r.tabla.filas && r.tabla.filas.length)
+      ? r.tabla.filas : [[s.alcance || 'Total', r.valor]];
+    var valCols = ['Validación', 'Obtenido', 'Esperado', 'Diferencia', 'Resultado'];
+    var valFilas = (r.validaciones || []).map(function (v) {
+      return [v.nombre, v.obtenido, v.esperado, v.diferencia, v.pasa ? 'Pasa' : 'No pasa'];
+    });
+    if (!valFilas.length) {
+      valFilas = [['Sin validaciones aplicables a esta consulta', null, null, null, '—']];
+    }
+    var nCols = Math.max(2, tablaCols.length, valCols.length);
+
+    
+    var anchos = [];
+    for (var c = 0; c < nCols; c++) anchos[c] = 14;
+    function medir(col, valor, tope) {
+      if (valor == null) return;
+      var largo = String(valor).length + 2;
+      if (typeof valor === 'number') largo = String(Math.abs(valor)).length + 4;
+      anchos[col] = Math.max(anchos[col], Math.min(largo, tope));
+    }
+    info.forEach(function (f) { medir(0, f[0], 30); medir(1, f[1], 36); });
+    tablaCols.forEach(function (h, i) { medir(i, h, i === 0 ? 30 : 24); });
+    tablaFilas.forEach(function (f) {
+      f.forEach(function (v, i) { medir(i, v, i === 0 ? 30 : 24); });
+    });
+    valCols.forEach(function (h, i) { medir(i, h, i === 0 ? 46 : 18); });
+    valFilas.forEach(function (f) {
+      f.forEach(function (v, i) { medir(i, v, i === 0 ? 46 : 18); });
+    });
+
+    var filas = [];   
+    var merges = [];
+    var tablas = [];  
+    function fila(altura, celdas) { filas.push({ altura: altura || 18, celdas: celdas }); return filas.length; }
+    function altoTexto(textos) {
+      var lineas = 1;
+      textos.forEach(function (t, i) {
+        if (typeof t !== 'string') return;
+        var porLinea = Math.max(8, anchos[i] || 14);
+        lineas = Math.max(lineas, Math.ceil(t.length / porLinea));
+      });
+      return Math.min(64, Math.max(18, lineas * 15 + 4));
+    }
+    function seccion(texto) {
+      var n = fila(24, [{ col: 0, valor: texto, estilo: ST.seccion }]);
+      merges.push('A' + n + ':' + colNombre(nCols - 1) + n);
+    }
+    function encabezadoTabla(columnas) {
+      return fila(30, columnas.map(function (h, i) {
+        return { col: i, valor: h, estilo: ST.encabezado };
+      }));
+    }
+    function esTotal(f) {
+      return typeof f[0] === 'string' && /^(total|suma|ambas)\b/i.test(f[0].trim());
+    }
+
+    
+    var aviso = avisoBreve(r);
+    var fTitulo = fila(30, [{ col: 0, valor: 'PIS · Consulta de dato preciso', estilo: ST.titulo }]);
+    merges.push('A' + fTitulo + ':' + colNombre(nCols - 1) + fTitulo);
+    var anchoTotal = anchos.reduce(function (t, w) { return t + w; }, 0);
+    var subTexto = r.titulo + (aviso ? ' — ' + aviso : '');
+    var fSub = fila(Math.max(20, Math.ceil(subTexto.length / Math.max(40, anchoTotal)) * 15 + 5),
+      [{ col: 0, valor: subTexto, estilo: ST.subtitulo }]);
+    merges.push('A' + fSub + ':' + colNombre(nCols - 1) + fSub);
+    fila(8, []);
+
+    
+    seccion('1. Consulta de dato preciso');
+    var iniInfo = encabezadoTabla(['Concepto', 'Detalle']);
+    info.forEach(function (f) {
+      var esValor = f[0] === 'Valor preciso';
+      fila(altoTexto(f), [
+        { col: 0, valor: f[0], estilo: ST.etiqueta },
+        { col: 1, valor: f[1], estilo: esValor ? ST.valor
+          : (typeof f[1] === 'number' ? ST.numero : ST.texto) }
+      ]);
+    });
+    tablas.push({ nombre: 'ConsultaDatoPreciso', desde: iniInfo,
+      hasta: filas.length, columnas: ['Concepto', 'Detalle'] });
+    fila(8, []);
+
+    
+    seccion('2. Tabla de la consulta');
+    var iniTabla = encabezadoTabla(tablaCols);
+    tablaFilas.forEach(function (f) {
+      var total = esTotal(f);
+      fila(altoTexto(f), tablaCols.map(function (_, i) {
+        var v = i < f.length ? f[i] : null;
+        var estilo = typeof v === 'number'
+          ? (total ? ST.numeroTotal : ST.numero)
+          : (total ? ST.textoTotal : (i === 0 ? ST.texto : ST.centro));
+        return { col: i, valor: v, estilo: estilo };
+      }));
+    });
+    tablas.push({ nombre: 'TablaConsulta', desde: iniTabla,
+      hasta: filas.length, columnas: tablaCols });
+    fila(8, []);
+
+    
+    seccion('3. Validaciones que respaldan el dato');
+    var iniVal = encabezadoTabla(valCols);
+    valFilas.forEach(function (f) {
+      fila(altoTexto(f), [
+        { col: 0, valor: f[0], estilo: ST.texto },
+        { col: 1, valor: f[1], estilo: ST.numero },
+        { col: 2, valor: f[2], estilo: ST.numero },
+        { col: 3, valor: f[3], estilo: ST.diferencia },
+        { col: 4, valor: f[4], estilo: f[4] === 'Pasa' ? ST.resultadoOk
+          : (f[4] === 'No pasa' ? ST.resultadoNo : ST.centro) }
+      ]);
+    });
+    tablas.push({ nombre: 'ValidacionesConsulta', desde: iniVal,
+      hasta: filas.length, columnas: valCols });
+
+    var ultimaFila = filas.length;
+    var ultimaCol = colNombre(nCols - 1);
+
+    function celdaXml(filaN, celda) {
+      var ref = colNombre(celda.col) + filaN;
+      var sAttr = ' s="' + celda.estilo + '"';
+      if (celda.valor == null || celda.valor === '') return '<c r="' + ref + '"' + sAttr + '/>';
+      if (typeof celda.valor === 'number' && isFinite(celda.valor)) {
+        return '<c r="' + ref + '"' + sAttr + '><v>' + celda.valor + '</v></c>';
+      }
+      return '<c r="' + ref + '"' + sAttr + ' t="inlineStr"><is><t xml:space="preserve">' +
+        esc(celda.valor) + '</t></is></c>';
+    }
+    var sheetData = filas.map(function (f, i) {
+      var celdas = f.celdas.slice().sort(function (a, b) { return a.col - b.col; })
+        .map(function (c) { return celdaXml(i + 1, c); }).join('');
+      return '<row r="' + (i + 1) + '" ht="' + f.altura + '" customHeight="1">' + celdas + '</row>';
+    }).join('');
+    var colsXml = anchos.map(function (w, i) {
+      return '<col min="' + (i + 1) + '" max="' + (i + 1) + '" width="' +
+        w.toFixed(1) + '" customWidth="1"/>';
+    }).join('');
+    var mergesXml = merges.length
+      ? '<mergeCells count="' + merges.length + '">' +
+        merges.map(function (m) { return '<mergeCell ref="' + m + '"/>'; }).join('') +
+        '</mergeCells>' : '';
+    var orientacion = nCols > 6 ? 'landscape' : 'portrait';
+    var sheetXml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n' +
+      '<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" ' +
+      'xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">' +
+      '<sheetPr><pageSetUpPr fitToPage="1"/></sheetPr>' +
+      '<dimension ref="A1:' + ultimaCol + ultimaFila + '"/>' +
+      '<sheetViews><sheetView workbookViewId="0" showGridLines="0">' +
+      '<pane ySplit="2" topLeftCell="A3" activePane="bottomLeft" state="frozen"/>' +
+      '<selection pane="bottomLeft" activeCell="A3" sqref="A3"/></sheetView></sheetViews>' +
+      '<sheetFormatPr defaultRowHeight="18"/>' +
+      '<cols>' + colsXml + '</cols>' +
+      '<sheetData>' + sheetData + '</sheetData>' +
+      mergesXml +
+      '<printOptions horizontalCentered="1"/>' +
+      '<pageMargins left="0.4" right="0.4" top="0.5" bottom="0.5" header="0.3" footer="0.3"/>' +
+      '<pageSetup paperSize="1" orientation="' + orientacion +
+      '" fitToWidth="1" fitToHeight="0"/>' +
+      '<headerFooter><oddFooter><C><sz val="9"/><name val="Noto Sans"/>' +
+      'PIS · Consulta de dato preciso · Página &amp;P de &amp;N</C></oddFooter></headerFooter>' +
+      '<tableParts count="' + tablas.length + '">' +
+      tablas.map(function (_, i) { return '<tablePart r:id="rId' + (i + 1) + '"/>'; }).join('') +
+      '</tableParts></worksheet>';
+
+    function tablaXml(tabla, id) {
+      var ref = 'A' + tabla.desde + ':' +
+        colNombre(tabla.columnas.length - 1) + tabla.hasta;
+      var vistos = {};
+      var cols = tabla.columnas.map(function (h, i) {
+        var nombre = String(h == null || h === '' ? 'Columna ' + (i + 1) : h);
+        if (vistos[nombre]) nombre = nombre + ' ' + (i + 1);
+        vistos[nombre] = true;
+        return '<tableColumn id="' + (i + 1) + '" name="' + esc(nombre) + '"/>';
+      }).join('');
+      return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n' +
+        '<table xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" id="' + id +
+        '" name="' + tabla.nombre + '" displayName="' + tabla.nombre + '" ref="' + ref +
+        '" totalsRowShown="0"><tableColumns count="' + tabla.columnas.length + '">' + cols +
+        '</tableColumns><tableStyleInfo name="CCTTConsulta" showFirstColumn="0" ' +
+        'showLastColumn="0" showRowStripes="1" showColumnStripes="0"/></table>';
+    }
+
+    var enc = new TextEncoder();
+    var archivos = [
+      { nombre: '[Content_Types].xml', datos: enc.encode(
+        '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n' +
+        '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">' +
+        '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>' +
+        '<Default Extension="xml" ContentType="application/xml"/>' +
+        '<Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>' +
+        '<Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>' +
+        '<Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>' +
+        tablas.map(function (_, i) {
+          return '<Override PartName="/xl/tables/table' + (i + 1) +
+            '.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.table+xml"/>';
+        }).join('') +
+        '<Override PartName="/docProps/core.xml" ContentType="application/vnd.openxmlformats-package.core-properties+xml"/>' +
+        '<Override PartName="/docProps/app.xml" ContentType="application/vnd.openxmlformats-officedocument.extended-properties+xml"/>' +
+        '</Types>') },
+      { nombre: '_rels/.rels', datos: enc.encode(
+        '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n' +
+        '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+        '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/>' +
+        '<Relationship Id="rId2" Type="http://schemas.openxmlformats.org/package/2006/relationships/metadata/core-properties" Target="docProps/core.xml"/>' +
+        '<Relationship Id="rId3" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/extended-properties" Target="docProps/app.xml"/>' +
+        '</Relationships>') },
+      { nombre: 'xl/workbook.xml', datos: enc.encode(
+        '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n' +
+        '<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" ' +
+        'xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">' +
+        '<fileVersion appName="xl"/>' +
+        '<workbookPr defaultThemeVersion="166925"/>' +
+        '<bookViews><workbookView xWindow="0" yWindow="0" windowWidth="16000" windowHeight="9000"/></bookViews>' +
+        '<sheets><sheet name="Consulta dato preciso" sheetId="1" r:id="rId1"/></sheets>' +
+        '<definedNames>' +
+        '<definedName name="_xlnm.Print_Area" localSheetId="0">\'Consulta dato preciso\'!$A$1:$' +
+          ultimaCol + '$' + ultimaFila + '</definedName>' +
+        '<definedName name="_xlnm.Print_Titles" localSheetId="0">\'Consulta dato preciso\'!$1:$2</definedName>' +
+        '</definedNames>' +
+        '<calcPr calcId="191029"/></workbook>') },
+      { nombre: 'xl/_rels/workbook.xml.rels', datos: enc.encode(
+        '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n' +
+        '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+        '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/>' +
+        '<Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>' +
+        '</Relationships>') },
+      { nombre: 'xl/worksheets/sheet1.xml', datos: enc.encode(sheetXml) },
+      { nombre: 'xl/worksheets/_rels/sheet1.xml.rels', datos: enc.encode(
+        '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n' +
+        '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+        tablas.map(function (_, i) {
+          return '<Relationship Id="rId' + (i + 1) +
+            '" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/table" Target="../tables/table' +
+            (i + 1) + '.xml"/>';
+        }).join('') + '</Relationships>') },
+      { nombre: 'xl/styles.xml', datos: enc.encode(stylesXml()) }
+    ];
+    tablas.forEach(function (tabla, i) {
+      archivos.push({ nombre: 'xl/tables/table' + (i + 1) + '.xml',
+        datos: enc.encode(tablaXml(tabla, i + 1)) });
+    });
+    var ahoraIso = new Date().toISOString().replace(/\.\d+Z$/, 'Z');
+    archivos.push(
+      { nombre: 'docProps/core.xml', datos: enc.encode(
+        '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n' +
+        '<cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" ' +
+        'xmlns:dc="http://purl.org/dc/elements/1.1/" ' +
+        'xmlns:dcterms="http://purl.org/dc/terms/" ' +
+        'xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">' +
+        '<dc:title>PIS · Consulta de dato preciso</dc:title>' +
+        '<dc:creator>CCTT</dc:creator>' +
+        '<dcterms:created xsi:type="dcterms:W3CDTF">' + ahoraIso + '</dcterms:created>' +
+        '<dcterms:modified xsi:type="dcterms:W3CDTF">' + ahoraIso + '</dcterms:modified>' +
+        '</cp:coreProperties>') },
+      { nombre: 'docProps/app.xml', datos: enc.encode(
+        '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n' +
+        '<Properties xmlns="http://schemas.openxmlformats.org/officeDocument/2006/extended-properties">' +
+        '<Application>CCTT</Application></Properties>') }
+    );
+    return zipStore(archivos);
+  }
+
+  globalThis.CCTTPisXlsx = {
+    generarConsultaXlsx: generarConsultaXlsx,
+    nombreArchivoConsulta: nombreArchivoConsulta
+  };
+  if (typeof module !== 'undefined' && module.exports) module.exports = globalThis.CCTTPisXlsx;
+})();
+
+</script><script>
+(()=>{ 
+'use strict';
+const $=id=>document.getElementById(id);
+const CLAVE='ccttAnalisisPisDias';
+const fmt=n=>n==null||n===''?'—':Number(n).toLocaleString('es-MX');
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let ultimaMatriz=null,ultimaConsulta=null;
+function cargarDias(){try{const d=JSON.parse(localStorage.getItem(CLAVE)||'{}');return d&&typeof d==='object'&&!Array.isArray(d)?d:{}}catch(_e){return{}}}
+function guardarDias(d){localStorage.setItem(CLAVE,JSON.stringify(d))}
+function fechasOrdenadas(d){return Object.keys(d).sort().reverse()}
+function validarLectura(k,v){
+ if(!v||typeof v!=='object'||Array.isArray(v))return null;
+ if(k==='resumen'||k==='excel'){
+  if(!Array.isArray(v.cesionarios)||!v.cesionarios.length)return null;
+  if(!v.cesionarios.every(c=>c&&typeof c.nombre==='string'&&c.total&&typeof c.total==='object'))return null;
+ }else{
+  if(!Array.isArray(v.horas)||!v.horas.length)return null;
+  if(!v.horas.every(h=>h&&Number.isInteger(h.inicio)))return null;
+ }
+ if(v.fecha!=null&&!/^\d{4}-\d{2}-\d{2}$/.test(v.fecha))return null;
+ return v;
+}
+function recibir(payload){
+ if(!payload||payload.version!==1||!payload.lecturas||typeof payload.lecturas!=='object')throw Error('La información PIS recibida no tiene el formato esperado.');
+ const lecturas={};
+ for(const k of['accesos','monitor','resumen','excel']){
+  const v=validarLectura(k,payload.lecturas[k]);
+  if(v)lecturas[k]=v;
+ }
+ if(!Object.keys(lecturas).length)throw Error('No llegó ninguna lectura PIS válida. Lee los módulos en la extensión y envía de nuevo.');
+ const dias=cargarDias(),recibidoEn=new Date().toISOString(),tocadas=new Set();
+ const fechaExcel=lecturas.excel?(lecturas.excel.fecha||lecturas.resumen?.fecha||lecturas.accesos?.fecha||lecturas.monitor?.fecha||null):null;
+ for(const[k,v]of Object.entries(lecturas)){
+  const fecha=k==='excel'?fechaExcel:v.fecha;
+  if(!fecha)continue;
+  if(!dias[fecha])dias[fecha]={fecha,recibidoEn,lecturas:{}};
+  dias[fecha].lecturas[k]=v;
+  dias[fecha].recibidoEn=recibidoEn;
+  tocadas.add(fecha);
+ }
+ if(!tocadas.size)throw Error('Las lecturas no traen fecha; no se guardaron. Lee Resumen o un monitor con fecha visible y envía de nuevo.');
+ guardarDias(dias);
+ return[...tocadas].sort();
+}
+window.addEventListener('message',e=>{
+ if(e.source!==window||e.origin!==location.origin||e.data?.type!=='cctt-pis-send')return;
+ const nonce=e.data.nonce;
+ try{
+  const fechas=recibir(e.data.payload);
+  const mensaje='Información PIS recibida en el sitio: '+fechas.join(', ')+'. Abre «Análisis PIS · Citas e ingresos» para analizarla en tablas tipo matriz.';
+  window.postMessage({type:'cctt-pis-result',nonce,ok:true,fechas,mensaje},location.origin);
+  const sel=$('apisFecha');if(sel)sel.value=fechas[fechas.length-1];
+  renderAnalisisPis();
+  if(typeof window.go==='function'&&(!window.ccttCanAccess||window.ccttCanAccess('analisisPis')))window.go('analisisPis');
+  const st=$('apisStatus');if(st)st.textContent=mensaje;
+ }catch(err){
+  window.postMessage({type:'cctt-pis-result',nonce,ok:false,error:err.message},location.origin);
+ }
+});
+function diaActual(){
+ const dias=cargarDias(),fechas=fechasOrdenadas(dias);
+ const sel=$('apisFecha');
+ let fecha=sel&&sel.value&&dias[sel.value]?sel.value:fechas[0];
+ return{dias,fechas,fecha,dia:fecha?dias[fecha]:null};
+}
+function fuentesDe(dia){
+ const l=dia?.lecturas||{};
+ return{accesos:l.accesos||null,monitor:l.monitor||null,resumen:l.resumen||null,excel:l.excel||null};
+}
+function tablaHtml(columnas,filas,opciones={}){
+ const nums=filas.flatMap(f=>f.slice(1).filter(v=>typeof v==='number'));
+ const max=Math.max(...nums,1);
+ const head='<tr>'+columnas.map(c=>'<th>'+esc(c)+'</th>').join('')+'</tr>';
+ const body=filas.map(f=>{
+  const esTotal=/^total/i.test(String(f[0]));
+  return'<tr'+(esTotal?' class="apis-total"':'')+'>'+f.map((v,i)=>{
+   if(i===0)return'<td class="apis-label">'+esc(v)+'</td>';
+   let estilo='';
+   if(opciones.sombreado&&typeof v==='number'&&v>0&&!esTotal){
+    const a=(0.08+0.5*(v/max)).toFixed(3);
+    estilo=' style="background:rgba(37,99,235,'+a+')"';
+   }
+   const texto=typeof v==='number'?(v===0?'—':fmt(v)):esc(v??'—');
+   return'<td class="apis-num"'+estilo+'>'+texto+'</td>';
+  }).join('')+'</tr>';
+ }).join('');
+ return'<div class="table-wrap apis-wrap"><table class="tbl apis-table"><thead>'+head+'</thead><tbody>'+body+'</tbody></table></div>';
+}
+function sumaHoras(horas,campo,corte){
+ if(!Array.isArray(horas))return null;
+ let s=0,hay=false;
+ for(const h of horas){if(corte!=null&&h.inicio>corte)continue;if(h[campo]!=null){s+=h[campo];hay=true}}
+ return hay?s:null;
+}
+function corteDe(fuentes,consulta){
+ return consulta?.esHoy?consulta.corte.inicio:23;
+}
+function cesionariosFiltrados(resumen){
+ const zona=$('apisZona').value,ces=$('apisCesionario').value;
+ return(resumen?.cesionarios||[]).filter(c=>(ces!=='todos'?c.nombre===ces:(zona==='ambas'||c.zona===zona)));
+}
+function valorCesionarioHora(resumen,c,inicio,dato,operacion){
+ if(dato==='ingresos'&&operacion!=='ambas'){
+  const fila=resumen.tipoOperacion?.filas?.[operacion==='impo'?'Importación':'Exportación'];
+  const h=(fila?.horas||[]).find(x=>x.inicio===inicio);
+  return h?h.porCesionario?.[c.nombre]??null:null;
+ }
+ const campo={ingresos:'ingresos',cumplidas:'cumplidas',citas:'citas',noCumplidas:'noCumplidas'}[dato];
+ if(!campo)return null;
+ const h=(c.horas||[]).find(x=>x.inicio===inicio);
+ return h?h[campo]??null:null;
+}
+function construirMatriz(fuentes,consulta){
+ const vista=$('apisMatriz').value,dato=$('apisDato').value,operacion=$('apisOperacion').value;
+ const resumen=fuentes.resumen,corte=corteDe(fuentes,consulta);
+ const etiquetaDato={ingresos:'Ingresos',cumplidas:'Citas cumplidas',citas:'Total de citas',noCumplidas:'Citas no cumplidas',tipoOperacion:'Ingresos por tipo de operación',tipoCarga:'Desglose por tipo de carga'}[dato];
+ if(vista==='diaDato'){
+  const dias=cargarDias(),fechas=Object.keys(dias).sort();
+  const filas=fechas.map(f=>{
+   const r=dias[f].lecturas?.resumen,tg=r?.totalGeneral||{};
+   const imp=r?.tipoOperacion?.filas?.['Importación']?.totalIngresos??null;
+   const exp=r?.tipoOperacion?.filas?.['Exportación']?.totalIngresos??null;
+   return[f,tg.citas??null,tg.cumplidas??null,tg.noCumplidas??null,tg.ingresos??null,imp,exp];
+  });
+  const tot=['Total',...[1,2,3,4,5,6].map(i=>filas.reduce((a,f)=>a+(f[i]||0),0))];
+  return{titulo:'Día × dato · días guardados en este navegador',columnas:['Fecha','Total citas','Cumplidas','No cumplidas','Ingresos','Ingresos Impo','Ingresos Expo'],filas:[...filas,tot],sombreado:false};
+ }
+ if(vista==='ventanasHora'){
+  const va=new Map((fuentes.accesos?.ventanas||[]).map(v=>[v.inicio,v]));
+  const vm=new Map((fuentes.monitor?.ventanas||[]).map(v=>[v.inicio,v]));
+  const imp=resumen?.tipoOperacion?.filas?.['Importación'],exp=resumen?.tipoOperacion?.filas?.['Exportación'];
+  const filas=[];
+  for(let h=0;h<=corte;h++){
+   const a=va.get(h)?.encabezado||{},m=vm.get(h)?.encabezado||{};
+   const ri=(imp?.horas||[]).find(x=>x.inicio===h)?.totalIngresos??null;
+   const re=(exp?.horas||[]).find(x=>x.inicio===h)?.totalIngresos??null;
+   const res=(ri==null&&re==null)?null:(ri||0)+(re||0);
+   filas.push([String(h).padStart(2,'0')+':00',a.citas??null,a.cumplidas??null,a.ingresos??null,m.citas??null,m.cumplidas??null,m.ingresos??null,res,
+    a.ingresos!=null&&res!=null?a.ingresos-res:null,m.ingresos!=null&&res!=null?m.ingresos-res:null]);
+  }
+  const tot=['Total',...[1,2,3,4,5,6,7,8,9].map(i=>filas.reduce((x,f)=>x+(f[i]||0),0))];
+  return{titulo:'Ventanas por hora de los monitores contra Resumen · lectura fila por fila',columnas:['Hora','Accesos citas','Accesos cumplidas','Accesos ingresos','Monitor citas','Monitor cumplidas','Monitor ingresos','Resumen ingresos (preciso)','Dif. Accesos','Dif. Monitor'],filas:[...filas,tot],sombreado:true,nota:'Cada ventana se abrió y leyó fila por fila en la extensión. El ingreso preciso es el de Resumen; citas y cumplidas de ventanas se muestran con su diferencia, no como dato preciso. Filas leídas: Monitor de accesos '+(fuentes.accesos?.ventanas?.length||0)+' · Monitor de citas '+(fuentes.monitor?.ventanas?.length||0)+'.'};
+ }
+ if(vista==='comparativa'){
+  const comp=window.CCTTPisCompare.compararTodo(fuentes);
+  const filas=comp.diferencias.slice(0,300).map(d=>[d.comparacion+(d.cesionario?' · '+d.cesionario:'')+(d.hora?' · '+d.hora:''),d.campo,d.valorA,d.valorB,d.diferencia]);
+  return{titulo:'Comparativa entre módulos · diferencias ('+fmt(comp.resumen.diferencias)+' de '+fmt(comp.resumen.comparaciones)+' comparaciones)',columnas:['Comparación','Campo','Valor A','Valor B','Diferencia (B−A)'],filas:filas.length?filas:[['Sin diferencias en lo comparado','','','','']],sombreado:false,nota:comp.diferencias.length>300?'Se muestran las primeras 300 diferencias.':''};
+ }
+ if(!resumen)return{titulo:'Matriz',columnas:['Sin Resumen'],filas:[['Lee y envía Resumen estadístico para construir matrices por cesionario.']],sombreado:false};
+ const filtrados=cesionariosFiltrados(resumen);
+ if(vista==='cesionarioHora'){
+  const datoMatriz=['ingresos','cumplidas','citas','noCumplidas'].includes(dato)?dato:'ingresos';
+  const horas=Array.from({length:corte+1},(_,i)=>i);
+  const columnas=['Cesionario',...horas.map(h=>String(h).padStart(2,'0')+':00'),'Total'];
+  const filas=filtrados.map(c=>{
+   const vals=horas.map(h=>valorCesionarioHora(resumen,c,h,datoMatriz,operacion));
+   return[c.nombre+' ('+(c.zona||'')+')',...vals,vals.reduce((a,v)=>a+(v||0),0)];
+  });
+  const tot=['Total',...horas.map((h,i)=>filas.reduce((a,f)=>a+(f[i+1]||0),0)),filas.reduce((a,f)=>a+f[f.length-1],0)];
+  const noValidado=['citas','cumplidas','noCumplidas'].includes(datoMatriz);
+  return{titulo:'Cesionario × hora · '+etiquetaDato+(operacion!=='ambas'&&datoMatriz==='ingresos'?' · '+(operacion==='impo'?'Solo Impo':'Solo Expo'):'')+(noValidado?' · no validado por hora':''),columnas,filas:[...filas,tot],sombreado:true,nota:noValidado?'Citas y cumplidas por hora no tienen fuente precisa directa; se muestran marcadas no validadas.':''};
+ }
+ if(vista==='zonaOperacion'||vista==='cesionarioOperacion'){
+  const imp=resumen.tipoOperacion?.filas?.['Importación'],exp=resumen.tipoOperacion?.filas?.['Exportación'];
+  const valorOp=(fila,c)=>c?fila?.porCesionario?.[c.nombre]??null:fila?.totalIngresos??null;
+  let filas;
+  if(vista==='zonaOperacion'){
+   filas=['Norte','Sur'].map(z=>{
+    const cs=resumen.cesionarios.filter(c=>c.zona===z);
+    const i=cs.reduce((a,c)=>a+(valorOp(imp,c)||0),0),e=cs.reduce((a,c)=>a+(valorOp(exp,c)||0),0);
+    return['Zona '+z,i,e,i+e];
+   });
+  }else{
+   filas=filtrados.map(c=>{
+    const i=valorOp(imp,c),e=valorOp(exp,c);
+    return[c.nombre+' ('+(c.zona||'')+')',i,e,(i||0)+(e||0)];
+   });
+  }
+  const tot=['Total',...[1,2,3].map(i=>filas.reduce((a,f)=>a+(f[i]||0),0))];
+  return{titulo:(vista==='zonaOperacion'?'Zona × operación':'Cesionario × operación')+' · ingresos',columnas:[vista==='zonaOperacion'?'Zona':'Cesionario','Impo (Importación)','Expo (Exportación)','Total'],filas:[...filas,tot],sombreado:true};
+ }
+ if(vista==='horaOperacion'){
+  const imp=resumen.tipoOperacion?.filas?.['Importación'],exp=resumen.tipoOperacion?.filas?.['Exportación'];
+  const filas=[];
+  for(let h=0;h<=corte;h++){
+   const i=(imp?.horas||[]).find(x=>x.inicio===h)?.totalIngresos??null;
+   const e=(exp?.horas||[]).find(x=>x.inicio===h)?.totalIngresos??null;
+   filas.push([String(h).padStart(2,'0')+':00 - '+String(h+1).padStart(2,'0')+':00',i,e,(i||0)+(e||0)]);
+  }
+  const tot=['Total',...[1,2,3].map(i=>filas.reduce((a,f)=>a+(f[i]||0),0))];
+  return{titulo:'Hora × operación · ingresos',columnas:['Hora','Impo (Importación)','Expo (Exportación)','Total'],filas:[...filas,tot],sombreado:true};
+ }
+ return{titulo:'Matriz',columnas:['Vista'],filas:[['Elige una vista de matriz.']],sombreado:false};
+}
+function reconstruirCesionarios(resumen){
+ const sel=$('apisCesionario');if(!sel)return;
+ const previo=sel.value;
+ sel.replaceChildren(new Option('Todos','todos'));
+ (resumen?.cesionarios||[]).forEach(c=>sel.append(new Option(c.nombre+' · Zona '+(c.zona||''),c.nombre)));
+ sel.value=[...sel.options].some(o=>o.value===previo)?previo:'todos';
+}
+function renderAnalisisPis(){
+ const host=$('apisContenido');if(!host)return;
+ const{dias,fechas,fecha,dia}=diaActual();
+ const selFecha=$('apisFecha');
+ if(selFecha){
+  const previo=selFecha.value;
+  selFecha.replaceChildren(...fechas.map(f=>new Option(f,f)));
+  selFecha.value=fechas.includes(previo)?previo:(fecha||'');
+ }
+ const vacio=$('apisVacio'),panel=$('apisPanel');
+ if(!dia){
+  if(vacio)vacio.hidden=false;
+  if(panel)panel.hidden=true;
+  const st=$('apisStatus');if(st)st.textContent='Sin información PIS recibida todavía en este navegador.';
+  return;
+ }
+ if(vacio)vacio.hidden=true;
+ if(panel)panel.hidden=false;
+ const fuentes=fuentesDe(dia);
+ reconstruirCesionarios(fuentes.resumen);
+ const nombres={accesos:'Monitor de accesos',monitor:'Monitor de citas',resumen:'Resumen estadístico',excel:'Excel'};
+ const recibidas=Object.entries(fuentes).filter(([,v])=>v).map(([k,v])=>nombres[k]+(v.leidoEn?' · leído '+new Date(v.leidoEn).toLocaleString('es-MX'):'')).join(' · ');
+ const st=$('apisStatus');
+ if(st)st.textContent='Fecha '+fecha+' · recibido en el sitio '+(dia.recibidoEn?new Date(dia.recibidoEn).toLocaleString('es-MX'):'')+' · '+recibidas+'. Los datos quedan solo en este navegador; nada se sube a servidor en esta versión.';
+ const consulta=window.CCTTPisCompare.consultarDato(fuentes,{
+  dato:$('apisDato').value,operacion:$('apisOperacion').value,zona:$('apisZona').value,
+  cesionario:$('apisCesionario').value,vista:$('apisVista').value});
+ ultimaConsulta=consulta.ok?consulta:null;
+ if(consulta.ok&&consulta.selectores.cesionario!=='todos')$('apisZona').value=consulta.selectores.zona;
+ let html='';
+ if(!consulta.ok){
+  html+='<div class="card"><h3>Consulta de dato preciso</h3><p>'+esc(consulta.mensaje)+'</p></div>';
+ }else{
+  html+='<div class="card"><h3>'+esc(consulta.titulo)+'</h3><p class="apis-valor">'+fmt(consulta.valor)+'</p>';
+  if(consulta.valorDetalle)html+='<p class="muted">'+consulta.valorDetalle.map(d=>esc(d.etiqueta)+': '+fmt(d.valor)).join(' · ')+'</p>';
+  html+='<p>Estado: <strong>'+esc(consulta.estado)+'</strong> · Fuente que manda: '+esc(consulta.fuente)+'</p>';
+  html+='<p class="muted">Fecha consultada: '+esc(consulta.fecha||fecha)+(consulta.esHoy?' · día en curso, corte hasta la última hora con datos: '+esc(consulta.corte.etiqueta)+(consulta.corte.horaEnCurso?' (hora en curso parcial)':''):' · día cerrado, 24 horas completas')+'</p>';
+  html+='<h4>Qué marcaron los otros módulos</h4>'+tablaHtml(['Módulo','Valor','Diferencia','Nota'],consulta.otrosModulos.map(o=>[o.modulo,o.valor,o.diferencia,o.nota]));
+  if(consulta.validaciones.length)html+='<h4>Validaciones que respaldan el dato</h4>'+tablaHtml(['Validación','Obtenido','Esperado','Diferencia','Resultado'],consulta.validaciones.map(v=>[v.nombre,v.obtenido,v.esperado,v.diferencia,v.pasa?'Pasa':'No pasa']));
+  const preciso=window.CCTTPisCompare.datoPreciso(fuentes);
+  if(preciso.noValidados.length)html+='<h4>No validado</h4>'+tablaHtml(['Campo','Valor','Referencia','Diferencia','Nota'],preciso.noValidados.map(n=>[n.campo,n.valor,n.referencia,n.diferencia,n.nota]));
+  html+='</div>';
+ }
+ const matriz=construirMatriz(fuentes,consulta.ok?consulta:null);
+ ultimaMatriz={...matriz,fecha};
+ html+='<div class="card"><h3>'+esc(matriz.titulo)+'</h3>'+(matriz.nota?'<p class="muted">'+esc(matriz.nota)+'</p>':'')+tablaHtml(matriz.columnas,matriz.filas,{sombreado:matriz.sombreado})+'</div>';
+ host.innerHTML=html;
+ const btn=$('apisDescargar');if(btn)btn.disabled=!ultimaMatriz;
+}
+window.renderAnalisisPis=renderAnalisisPis;
+function descargarMatriz(){
+ if(!ultimaMatriz)return;
+ const m=ultimaMatriz;
+ const filas=[[m.titulo],['Fecha',m.fecha],[],m.columnas,...m.filas];
+ const bytes=window.CCTTPisXlsx.generarConsultaXlsx({
+  titulo:m.titulo,fecha:m.fecha,esHoy:m.fecha===new Date().toISOString().slice(0,10),
+  corte:ultimaConsulta?.corte,valor:ultimaConsulta?.valor??null,
+  estado:ultimaConsulta?.estado||'matriz de análisis',fuente:ultimaConsulta?.fuente||'Resumen estadístico y ventanas de monitores',
+  selectores:{dato:$('apisDato').value,datoEtiqueta:$('apisDato').selectedOptions[0]?.textContent||'',operacion:$('apisOperacion').value,operacionEtiqueta:$('apisOperacion').selectedOptions[0]?.textContent||'',zona:$('apisZona').value,cesionario:$('apisCesionario').value,vista:$('apisMatriz').value,alcance:m.titulo},
+  tabla:{columnas:m.columnas,filas:m.filas},validaciones:ultimaConsulta?.validaciones||[]});
+ const nombre='Analisis_PIS_'+m.titulo.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'_').replace(/^_|_$/g,'')+'_'+m.fecha+'.xlsx';
+ if(bytes){
+  const url=URL.createObjectURL(new Blob([bytes],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}));
+  const a=document.createElement('a');a.href=url;a.download=nombre;a.click();
+  setTimeout(()=>URL.revokeObjectURL(url),4000);
+ }else if(typeof exportSimpleXlsx==='function'){
+  exportSimpleXlsx([{name:'Análisis PIS',rows:filas}],nombre);
+ }
+}
+document.addEventListener('DOMContentLoaded',()=>{
+ ['apisFecha','apisDato','apisOperacion','apisZona','apisCesionario','apisVista','apisMatriz'].forEach(id=>{
+  const el=$(id);if(el)el.addEventListener('change',renderAnalisisPis);
+ });
+ const btn=$('apisDescargar');if(btn)btn.onclick=descargarMatriz;
+ const borrar=$('apisBorrarDia');
+ if(borrar)borrar.onclick=()=>{
+  const{fecha}=diaActual();if(!fecha)return;
+  const dias=cargarDias();delete dias[fecha];guardarDias(dias);
+  renderAnalisisPis();
+  const st=$('apisStatus');if(st)st.textContent='Se borró el día '+fecha+' de este navegador.';
+ };
+ const archivo=$('apisImportar');const archivo2=$('apisImportar2');
+ [archivo,archivo2].filter(Boolean).forEach(archivo=>archivo.addEventListener('change',async()=>{
+  const file=archivo.files[0];if(!file)return;
+  try{
+   const payload=JSON.parse(await file.text());
+   const fechas=recibir(payload.payload||payload);
+   $('apisFecha').value=fechas[fechas.length-1];
+   renderAnalisisPis();
+   $('apisStatus').textContent='Información PIS importada desde archivo: '+fechas.join(', ')+'.';
+  }catch(err){
+   $('apisStatus').textContent='No se importó el archivo: '+err.message;
+  }
+  archivo.value='';
+ }));
+ renderAnalisisPis();
+});
+})();
+
 </script><script src="borradores.js"></script></body></html>
