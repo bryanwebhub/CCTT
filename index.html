@@ -22472,31 +22472,55 @@ function renderAll() {
   renderMap();
 }
 
-async function load(force = false) {
-  if (loading || (loadedOk && !force)) { if (loadedOk) renderMap(); return; }
+let loadQueued = false;
+async function load(force = false, silent = false) {
+  if (loading) { loadQueued = true; return; }
+  if (loadedOk && !force) { renderMap(); return; }
   if (typeof window.ccttCanAccess === 'function' && !window.ccttCanAccess('personalOperativo')) {
     setStatus('Sin permiso para Personal operativo · APK. Se requiere administración o el módulo Sesiones y seguridad.');
     return;
   }
   loading = true;
-  setStatus('Consultando dispositivos, aviso, alertas SOS, intentos y pines…');
+  if (!silent) setStatus('Consultando dispositivos, aviso, alertas SOS, intentos y pines…');
+  // En actualización automática no se pisa el aviso que se esté escribiendo.
+  const avisoDirty = silent && data && (
+    $('poAvisoTitulo').value !== ((data.aviso && data.aviso.titulo) || '') ||
+    $('poAvisoTexto').value !== ((data.aviso && data.aviso.texto) || '') ||
+    $('poAvisoImagen').value !== ((data.aviso && data.aviso.imagen) || ''));
   try {
     data = await api('apk-admin-list');
     loadedOk = true;
-    renderAll();
+    if (avisoDirty) { renderDevices(); renderSos(); renderAttempts(); renderMap(); }
+    else renderAll();
     const pendientes = ((data.sos || []).filter((x) => !x.ackAt)).length;
     setStatus('Datos actualizados: ' + (data.devices || []).length + ' dispositivo(s), ' +
       pendientes + ' alerta(s) SOS pendiente(s), ' + (data.attempts || []).length +
       ' intento(s) y ' + (data.pins || []).length + ' pin(es) de área.');
   } catch (error) {
-    loadedOk = false;
-    setStatus(error.message);
+    if (!silent) { loadedOk = false; setStatus(error.message); }
     renderMap();
   } finally {
     loading = false;
+    if (loadQueued) { loadQueued = false; void load(true, true); }
   }
 }
-window.renderPersonalOperativo = () => { void load(false); };
+// Al volver al módulo siempre se vuelve a consultar: un dispositivo recién
+// vinculado desde la APK debe aparecer sin recargar la página.
+window.renderPersonalOperativo = () => { void load(true, loadedOk); };
+// Actualización automática mientras el módulo está abierto y visible, para
+// ver vinculaciones, SOS e intentos en cuanto llegan desde la APK.
+setInterval(() => {
+  const page = $('page-personalOperativo');
+  if (page && page.classList.contains('active') && !document.hidden) void load(true, true);
+}, 15000);
+document.addEventListener('visibilitychange', () => {
+  const page = $('page-personalOperativo');
+  if (!document.hidden && page && page.classList.contains('active')) void load(true, true);
+});
+window.addEventListener('focus', () => {
+  const page = $('page-personalOperativo');
+  if (page && page.classList.contains('active')) void load(true, true);
+});
 
 $('poRefresh').addEventListener('click', () => { void load(true); });
 $('poAvisoPublicar').addEventListener('click', async () => {
@@ -22550,7 +22574,7 @@ $('poCodigoGenerar').addEventListener('click', async () => {
     $('poCodigoCaduca').textContent = 'Para ' + personnelName + (areaName ? ' · ' + areaName : '') +
       '. Caduca el ' + fmtFecha(result.expiresAt) + ' y solo puede usarse una vez.';
     $('poCodigoResultado').hidden = false;
-    setStatus('Código de vinculación generado para ' + personnelName + '.');
+    setStatus('Código de vinculación generado para ' + personnelName + '. Al capturarlo en la APK, el dispositivo aparecerá en la tabla en segundos, sin recargar.');
   } catch (error) {
     setStatus(error.message);
   } finally {
