@@ -3081,21 +3081,39 @@ A continuación se anexa el estado de los cesionarios:</textarea></div><div clas
 #page-personalOperativo .po-coords{max-height:240px;overflow:auto}
 #page-personalOperativo input.po-inline{min-width:130px}
 #page-personalOperativo .po-icon{width:16px;height:16px;flex:0 0 16px}
+#page-personalOperativo .po-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#page-personalOperativo .po-actions .btn{display:inline-flex;align-items:center;gap:6px}
+#page-personalOperativo .po-badge-po-alta{background:color-mix(in srgb,var(--cctt-theme-accent,var(--blue)) 14%,transparent)}
+#page-personalOperativo .po-badge-po-urgente{background:color-mix(in srgb,var(--cctt-theme-accent,var(--blue)) 28%,transparent);border-width:2px}
+#page-personalOperativo .po-aviso-item{border:1px solid var(--cctt-theme-line,var(--line));border-radius:12px;padding:14px;margin-top:12px;background:var(--cctt-theme-card,var(--card));color:var(--cctt-theme-text,var(--text))}
+#page-personalOperativo .po-aviso-item h4{margin:0;font-size:16px}
+#page-personalOperativo .po-aviso-item p{white-space:pre-wrap}
+#page-personalOperativo .po-aviso-head{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+#page-personalOperativo .po-lecturas{margin:8px 0;padding-left:18px;color:var(--cctt-theme-text,var(--text))}
+#page-personalOperativo .po-duplicado{border:1px solid var(--cctt-theme-accent,var(--blue));border-radius:10px;padding:8px 10px;margin-top:8px;background:color-mix(in srgb,var(--cctt-theme-accent,var(--blue)) 14%,transparent);color:var(--cctt-theme-text,var(--text));white-space:normal;min-width:220px}
+#page-personalOperativo .po-historial{margin-top:6px;white-space:normal}
 </style>
-<div class="section-title"><h2>Personal operativo · APK</h2><span class="module-tag">Aviso · Vinculación · Ubicaciones · SOS</span></div>
+<div class="section-title"><h2>Personal operativo · APK</h2><span class="module-tag">Avisos · Vinculación · Ubicaciones · SOS</span></div>
 <p class="po-status" id="poStatus" role="status" aria-live="polite">Sin consultar todavía. Al abrir el módulo se consulta el backend APK; si aún no está desplegado, aquí se indicará sin afectar el resto del sitio.</p>
 <div class="row"><button type="button" class="btn" id="poRefresh"><svg class="po-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.4 6M20 4v7h-7"/></svg> Actualizar</button></div>
 <div class="grid g2">
-<div class="card po-card"><h3>Aviso para la APK</h3>
+<div class="card po-card"><h3 id="poAvisoFormTitulo">Publicar aviso para la APK</h3>
 <div class="field"><label for="poAvisoTitulo">Título (máximo 120 caracteres)</label><input id="poAvisoTitulo" maxlength="120" autocomplete="off"></div>
 <div class="field"><label for="poAvisoTexto">Texto (máximo 2000 caracteres)</label><textarea id="poAvisoTexto" maxlength="2000" rows="5"></textarea></div>
 <div class="field"><label for="poAvisoImagen">Imagen (URL HTTPS, opcional)</label><input id="poAvisoImagen" maxlength="2048" inputmode="url" autocomplete="off" placeholder="https://…"></div>
-<div class="row"><button type="button" class="btn primary" id="poAvisoPublicar"><svg class="po-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 13-6v15L3 14zM16 8h5v7h-5M5 15l2 7h4l-2-6"/></svg> Publicar aviso</button><button type="button" class="btn" id="poAvisoBaja">Dar de baja el aviso</button></div>
-<p class="muted">El aviso vigente se entrega a cada dispositivo al vincularse y en cada sincronización. Dar de baja deja a la APK sin aviso.</p></div>
+<div class="grid g2">
+<div class="field"><label for="poAvisoPrioridad">Prioridad</label><select id="poAvisoPrioridad"><option value="normal">Normal</option><option value="alta">Alta</option><option value="urgente">Urgente</option></select></div>
+<div class="field"><label for="poAvisoAudiencia">Audiencia</label><select id="poAvisoAudiencia"><option value="">Todos los dispositivos</option></select></div>
+</div>
+<div class="field"><label for="poAvisoVigencia">Vigencia hasta (opcional)</label><input id="poAvisoVigencia" type="datetime-local"></div>
+<div class="row"><button type="button" class="btn primary" id="poAvisoPublicar"><svg class="po-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 13-6v15L3 14zM16 8h5v7h-5M5 15l2 7h4l-2-6"/></svg> <span id="poAvisoPublicarTexto">Publicar aviso</span></button><button type="button" class="btn" id="poAvisoCancelar" hidden><svg class="po-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></svg> Cancelar edición</button></div>
+<p class="muted">Puede haber varios avisos vigentes a la vez. Se entregan a cada dispositivo al vincularse y en cada sincronización, primero los urgentes, luego los de prioridad alta y después los normales. La audiencia limita el aviso a un solo dispositivo y la vigencia lo deja de entregar al vencerse.</p></div>
 <div class="card po-card"><h3>Vista previa del aviso</h3>
-<div class="po-preview" id="poAvisoPreview"><img id="poAvisoPreviewImg" alt="Imagen del aviso" hidden><h4 id="poAvisoPreviewTitulo">Sin aviso</h4><p id="poAvisoPreviewTexto">Escribe el título y el texto para ver cómo se mostrará en la APK.</p></div>
+<div class="po-preview" id="poAvisoPreview"><img id="poAvisoPreviewImg" alt="Imagen del aviso" hidden><h4 id="poAvisoPreviewTitulo">Sin aviso</h4><p id="poAvisoPreviewTexto">Escribe el título y el texto para ver cómo se mostrará en la APK.</p><p class="muted" id="poAvisoPreviewMeta"></p></div>
 <p class="muted" id="poAvisoFecha"></p></div>
 </div>
+<div class="card po-card"><h3>Avisos publicados</h3>
+<div id="poAvisosList"><p class="empty">Sin avisos todavía.</p></div></div>
 <div class="card po-card"><h3>Código de vinculación por dispositivo</h3>
 <div class="grid g2">
 <div class="field"><label for="poCodigoPersonal">Nombre del personal</label><input id="poCodigoPersonal" maxlength="120" autocomplete="off"></div>
@@ -3106,7 +3124,7 @@ A continuación se anexa el estado de los cesionarios:</textarea></div><div clas
 <p class="muted">Cada código sirve para un solo dispositivo, caduca en 24 horas y queda ligado al personal y área indicados.</p></div>
 <div class="card po-card"><h3>Dispositivos y personal</h3>
 <div class="table-wrap"><table class="tbl"><thead><tr><th>Personal</th><th>Área</th><th>Dispositivo</th><th>Estado</th><th>Última conexión</th><th>Ubicación recibida</th><th>Acción</th></tr></thead><tbody id="poDevicesBody"><tr><td colspan="7" class="empty">Sin datos todavía.</td></tr></tbody></table></div>
-<p class="muted">Desactivar un dispositivo se informa a la APK en su siguiente sincronización (configuración inactiva).</p></div>
+<p class="muted">Pausar un dispositivo se informa a la APK en su siguiente sincronización (configuración inactiva) y puede reanudarse. Eliminar borra el dispositivo y todo su historial de forma irreversible. Si dos registros comparten personal y dispositivo, se marcan como posible duplicado sin borrar nada automáticamente.</p></div>
 <div class="card po-card"><h3>Alertas SOS</h3>
 <div class="table-wrap"><table class="tbl"><thead><tr><th>Fecha</th><th>Personal</th><th>Área</th><th>Coordenadas</th><th>Estado</th><th>Acción</th></tr></thead><tbody id="poSosBody"><tr><td colspan="6" class="empty">Sin alertas todavía.</td></tr></tbody></table></div></div>
 <div class="card po-card"><h3>Mapa de pines de área y ubicaciones</h3>
@@ -22097,6 +22115,10 @@ let loading = false;
 let map = null;
 let baseLayer = null;
 let markerLayer = null;
+let editingAvisoId = null;
+let editingAvisoEstado = 'vigente';
+let avisoFormDirty = false;
+let devicesDirty = false;
 
 function setStatus(text) { const el = $('poStatus'); if (el) el.textContent = text; }
 function fmtFecha(value) {
@@ -22127,6 +22149,38 @@ function emptyRow(body, cols, text) {
   tr.append(td);
   body.append(tr);
 }
+
+const PO_ICONOS = {
+  guardar: '<path d="M5 3h11l3 3v15H5zM8 3v5h7V3M8 21v-7h8v7"/>',
+  pausar: '<path d="M8 5v14M16 5v14"/>',
+  reanudar: '<path d="m7 4 13 8-13 8z"/>',
+  eliminar: '<path d="M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14M10 11v6M14 11v6"/>',
+  editar: '<path d="m4 20 4-1L20 7l-3-3L5 16zM14 6l3 3"/>',
+  archivar: '<path d="M3 8h18v13H3zM3 8l2-5h14l2 5M9 13h6"/>',
+};
+function poBoton(texto, icono, clase) {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = clase || 'btn';
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  svg.setAttribute('class', 'po-icon');
+  svg.setAttribute('viewBox', '0 0 24 24');
+  svg.setAttribute('aria-hidden', 'true');
+  svg.setAttribute('fill', 'none');
+  svg.setAttribute('stroke', 'currentColor');
+  svg.setAttribute('stroke-width', '1.8');
+  svg.setAttribute('stroke-linecap', 'round');
+  svg.setAttribute('stroke-linejoin', 'round');
+  svg.innerHTML = PO_ICONOS[icono] || '';
+  button.append(svg, document.createTextNode(texto));
+  return button;
+}
+async function poConfirmar(texto) {
+  if (typeof window.ccttSiteConfirm === 'function') return !!(await window.ccttSiteConfirm(texto));
+  return window.confirm(texto);
+}
+const PO_PRIORIDAD = { normal: 'Normal', alta: 'Alta', urgente: 'Urgente' };
+const PO_ESTADO = { vigente: 'Vigente', pausado: 'Pausado', archivado: 'Archivado' };
 
 async function api(action, extra = {}) {
   if (typeof window.ccttCloudGetToken !== 'function') {
@@ -22168,29 +22222,323 @@ function updatePreview() {
     img.hidden = true;
     img.removeAttribute('src');
   }
+  const audiencia = $('poAvisoAudiencia');
+  const audienciaTexto = audiencia && audiencia.selectedOptions && audiencia.selectedOptions[0]
+    ? audiencia.selectedOptions[0].textContent : 'Todos los dispositivos';
+  const vigencia = $('poAvisoVigencia').value;
+  $('poAvisoPreviewMeta').textContent =
+    'Prioridad ' + (PO_PRIORIDAD[$('poAvisoPrioridad').value] || 'Normal').toLowerCase() +
+    ' · ' + audienciaTexto +
+    (vigencia ? ' · Vigente hasta ' + fmtFecha(new Date(vigencia).toISOString()) : ' · Sin vencimiento') + '.';
 }
 $('poAvisoPreviewImg').addEventListener('error', () => { $('poAvisoPreviewImg').hidden = true; });
-['poAvisoTitulo', 'poAvisoTexto', 'poAvisoImagen'].forEach((id) => $(id).addEventListener('input', updatePreview));
+['poAvisoTitulo', 'poAvisoTexto', 'poAvisoImagen', 'poAvisoPrioridad', 'poAvisoAudiencia', 'poAvisoVigencia']
+  .forEach((id) => {
+    $(id).addEventListener('input', () => { avisoFormDirty = true; updatePreview(); });
+    $(id).addEventListener('change', () => { avisoFormDirty = true; updatePreview(); });
+  });
 
-function renderAviso() {
-  const aviso = data && data.aviso;
-  $('poAvisoTitulo').value = aviso ? (aviso.titulo || '') : '';
-  $('poAvisoTexto').value = aviso ? (aviso.texto || '') : '';
-  $('poAvisoImagen').value = aviso ? (aviso.imagen || '') : '';
-  $('poAvisoFecha').textContent = aviso
-    ? 'Aviso vigente publicado: ' + fmtFecha(aviso.fecha) + '.'
-    : 'No hay aviso vigente para la APK.';
+function poAvisos() {
+  if (data && Array.isArray(data.avisos)) return data.avisos;
+  if (data && data.aviso) return [{ ...data.aviso, prioridad: 'normal', estado: 'vigente', lecturas: [] }];
+  return [];
+}
+function poDispositivo(id) {
+  return ((data && data.devices) || []).find((device) => device.id === id) || null;
+}
+function poAudienciaTexto(aviso) {
+  if (!aviso.audienciaDeviceId) return 'Todos los dispositivos';
+  const device = poDispositivo(aviso.audienciaDeviceId);
+  if (!device) return 'Dispositivo eliminado';
+  return (device.personnelName || 'Sin personal') + ' · ' + (device.deviceName || 'Sin nombre');
+}
+function poVigenciaTexto(aviso) {
+  if (!aviso.vigenciaHasta) return 'Sin vencimiento';
+  const vencido = Date.parse(aviso.vigenciaHasta) <= Date.now();
+  return (vencido ? 'Vencido el ' : 'Vigente hasta ') + fmtFecha(aviso.vigenciaHasta);
+}
+function poFechaLocalInput(value) {
+  if (!value) return '';
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return '';
+  const pad = (n) => String(n).padStart(2, '0');
+  return date.getFullYear() + '-' + pad(date.getMonth() + 1) + '-' + pad(date.getDate()) +
+    'T' + pad(date.getHours()) + ':' + pad(date.getMinutes());
+}
+function renderAudienciaOptions() {
+  const select = $('poAvisoAudiencia');
+  const actual = select.value;
+  select.replaceChildren();
+  const todos = document.createElement('option');
+  todos.value = '';
+  todos.textContent = 'Todos los dispositivos';
+  select.append(todos);
+  for (const device of (data && data.devices) || []) {
+    const option = document.createElement('option');
+    option.value = device.id;
+    option.textContent = (device.personnelName || 'Sin personal') + ' · ' +
+      (device.deviceName || 'Sin nombre') + (device.active ? '' : ' (pausado)');
+    select.append(option);
+  }
+  if (actual && ![...select.options].some((option) => option.value === actual)) {
+    const option = document.createElement('option');
+    option.value = actual;
+    option.textContent = 'Dispositivo eliminado (audiencia actual)';
+    option.dataset.poMissing = '1';
+    select.append(option);
+  }
+  select.value = actual;
+}
+function resetAvisoForm() {
+  editingAvisoId = null;
+  editingAvisoEstado = 'vigente';
+  avisoFormDirty = false;
+  $('poAvisoTitulo').value = '';
+  $('poAvisoTexto').value = '';
+  $('poAvisoImagen').value = '';
+  $('poAvisoPrioridad').value = 'normal';
+  $('poAvisoAudiencia').value = '';
+  $('poAvisoVigencia').value = '';
+  $('poAvisoFormTitulo').textContent = 'Publicar aviso para la APK';
+  $('poAvisoPublicarTexto').textContent = 'Publicar aviso';
+  $('poAvisoCancelar').hidden = true;
   updatePreview();
-  if (!aviso) {
-    $('poAvisoPreviewTitulo').textContent = 'Sin aviso';
-    $('poAvisoPreviewTexto').textContent = 'Escribe el título y el texto para ver cómo se mostrará en la APK.';
+  $('poAvisoPreviewTitulo').textContent = 'Sin aviso';
+  $('poAvisoPreviewTexto').textContent = 'Escribe el título y el texto para ver cómo se mostrará en la APK.';
+}
+function renderAviso() {
+  const avisos = poAvisos();
+  const vigentes = avisos.filter((aviso) => aviso.estado === 'vigente').length;
+  $('poAvisoFecha').textContent = avisos.length
+    ? avisos.length + ' aviso(s) registrado(s), ' + vigentes + ' vigente(s).'
+    : 'No hay avisos registrados para la APK.';
+  if (!editingAvisoId && !avisoFormDirty) updatePreview();
+}
+function editarAviso(aviso) {
+  editingAvisoId = aviso.id;
+  editingAvisoEstado = aviso.estado || 'vigente';
+  avisoFormDirty = false;
+  $('poAvisoTitulo').value = aviso.titulo || '';
+  $('poAvisoTexto').value = aviso.texto || '';
+  $('poAvisoImagen').value = aviso.imagen || '';
+  $('poAvisoPrioridad').value = PO_PRIORIDAD[aviso.prioridad] ? aviso.prioridad : 'normal';
+  renderAudienciaOptions();
+  $('poAvisoAudiencia').value = aviso.audienciaDeviceId || '';
+  if (aviso.audienciaDeviceId && $('poAvisoAudiencia').value !== aviso.audienciaDeviceId) {
+    const option = document.createElement('option');
+    option.value = aviso.audienciaDeviceId;
+    option.textContent = 'Dispositivo eliminado (audiencia actual)';
+    option.dataset.poMissing = '1';
+    $('poAvisoAudiencia').append(option);
+    $('poAvisoAudiencia').value = aviso.audienciaDeviceId;
+  }
+  $('poAvisoVigencia').value = poFechaLocalInput(aviso.vigenciaHasta);
+  $('poAvisoFormTitulo').textContent = 'Editar aviso';
+  $('poAvisoPublicarTexto').textContent = 'Guardar cambios';
+  $('poAvisoCancelar').hidden = false;
+  updatePreview();
+  setStatus('Editando el aviso «' + (aviso.titulo || 'Sin título') + '» (' +
+    (PO_ESTADO[editingAvisoEstado] || editingAvisoEstado) + '). La actualización automática no pisará el formulario.');
+  try { $('poAvisoFormTitulo').scrollIntoView({ block: 'start' }); } catch { /* sin desplazamiento */ }
+  try { $('poAvisoTitulo').focus(); } catch { /* sin foco */ }
+}
+async function cambiarEstadoAviso(aviso, estado, button) {
+  button.disabled = true;
+  try {
+    await api('apk-aviso-save', {
+      id: aviso.id, titulo: aviso.titulo || '', texto: aviso.texto || '', imagen: aviso.imagen || '',
+      prioridad: aviso.prioridad || 'normal', estado,
+      vigenciaHasta: aviso.vigenciaHasta || null, audienciaDeviceId: aviso.audienciaDeviceId || null,
+    });
+    if (editingAvisoId === aviso.id) editingAvisoEstado = estado;
+    setStatus('Aviso «' + (aviso.titulo || 'Sin título') + '» ahora está ' +
+      (PO_ESTADO[estado] || estado).toLowerCase() + '.');
+    await load(true, true);
+  } catch (error) {
+    setStatus(error.message);
+    button.disabled = false;
+  }
+}
+async function eliminarAviso(aviso, button) {
+  const ok = await poConfirmar('¿Eliminar definitivamente el aviso «' + (aviso.titulo || 'Sin título') +
+    '»? Se borrará también su registro de lecturas (recibidos y vistos). Esta acción no se puede deshacer.');
+  if (!ok) return;
+  button.disabled = true;
+  try {
+    await api('apk-aviso-delete', { id: aviso.id });
+    if (editingAvisoId === aviso.id) resetAvisoForm();
+    setStatus('Aviso eliminado: ' + (aviso.titulo || 'Sin título') + '.');
+    await load(true, true);
+  } catch (error) {
+    setStatus(error.message);
+    button.disabled = false;
+  }
+}
+function renderAvisos() {
+  const contenedor = $('poAvisosList');
+  const avisos = poAvisos();
+  contenedor.replaceChildren();
+  if (!avisos.length) {
+    const p = document.createElement('p');
+    p.className = 'empty';
+    p.textContent = 'Sin avisos todavía. Publica el primero con el formulario de arriba.';
+    contenedor.append(p);
+    return;
+  }
+  for (const estado of ['vigente', 'pausado', 'archivado']) {
+    const grupo = avisos.filter((aviso) => (aviso.estado || 'vigente') === estado);
+    const tituloGrupo = document.createElement('h4');
+    tituloGrupo.textContent = (PO_ESTADO[estado] || estado) + 's (' + grupo.length + ')';
+    contenedor.append(tituloGrupo);
+    if (!grupo.length) {
+      const p = document.createElement('p');
+      p.className = 'muted';
+      p.textContent = 'Sin avisos ' + (PO_ESTADO[estado] || estado).toLowerCase() + 's.';
+      contenedor.append(p);
+      continue;
+    }
+    for (const aviso of grupo) {
+      const item = document.createElement('article');
+      item.className = 'po-aviso-item';
+      const head = document.createElement('div');
+      head.className = 'po-aviso-head';
+      const titulo = document.createElement('h4');
+      titulo.textContent = aviso.titulo || 'Sin título';
+      const badges = document.createElement('span');
+      badges.className = 'po-actions';
+      const badgePrioridad = document.createElement('span');
+      badgePrioridad.className = 'po-badge po-badge-po-' + (aviso.prioridad || 'normal');
+      badgePrioridad.textContent = 'Prioridad ' + (PO_PRIORIDAD[aviso.prioridad] || 'Normal').toLowerCase();
+      const badgeEstado = document.createElement('span');
+      badgeEstado.className = 'po-badge';
+      badgeEstado.textContent = PO_ESTADO[aviso.estado] || aviso.estado || 'Vigente';
+      badges.append(badgePrioridad, badgeEstado);
+      head.append(titulo, badges);
+      item.append(head);
+      if (aviso.texto) {
+        const texto = document.createElement('p');
+        texto.textContent = aviso.texto;
+        item.append(texto);
+      }
+      const meta = document.createElement('p');
+      meta.className = 'muted';
+      meta.textContent = 'Audiencia: ' + poAudienciaTexto(aviso) + ' · ' + poVigenciaTexto(aviso) +
+        ' · Actualizado: ' + fmtFecha(aviso.fecha) + '.';
+      item.append(meta);
+      const lecturas = Array.isArray(aviso.lecturas) ? aviso.lecturas : [];
+      const resumen = aviso.resumen || {};
+      const vistos = typeof resumen.vistos === 'number' ? resumen.vistos
+        : (typeof aviso.vistos === 'number' ? aviso.vistos : lecturas.filter((l) => l.vistoFecha).length);
+      const recibidos = typeof resumen.recibidos === 'number' ? resumen.recibidos
+        : (typeof aviso.recibidos === 'number' ? aviso.recibidos : lecturas.filter((l) => l.recibidoFecha).length);
+      const total = typeof resumen.totalDispositivos === 'number' ? resumen.totalDispositivos
+        : (typeof aviso.totalDispositivos === 'number' ? aviso.totalDispositivos
+          : (aviso.audienciaDeviceId ? 1 : ((data && data.devices) || []).length));
+      const lecturaResumen = document.createElement('p');
+      lecturaResumen.textContent = 'Lectura: vistos ' + vistos + ' · recibidos ' + recibidos +
+        ' · total ' + total + ' dispositivo(s).';
+      item.append(lecturaResumen);
+      const audienciaDevices = aviso.audienciaDeviceId
+        ? [poDispositivo(aviso.audienciaDeviceId)].filter(Boolean)
+        : ((data && data.devices) || []);
+      const detalle = document.createElement('ul');
+      detalle.className = 'po-lecturas';
+      if (!audienciaDevices.length && !lecturas.length) {
+        const li = document.createElement('li');
+        li.textContent = aviso.audienciaDeviceId
+          ? 'Sin ver. El dispositivo de audiencia ya no existe.'
+          : 'Sin ver. Aún no hay dispositivos vinculados.';
+        detalle.append(li);
+      }
+      const idsDetalle = new Set();
+      for (const device of audienciaDevices) {
+        idsDetalle.add(device.id);
+        const lectura = lecturas.find((l) => l.deviceId === device.id);
+        const li = document.createElement('li');
+        const nombre = (device.personnelName || 'Sin personal') + ' · ' + (device.deviceName || 'Sin nombre');
+        li.textContent = lectura && lectura.vistoFecha
+          ? nombre + ': visto ' + fmtFecha(lectura.vistoFecha) + '.'
+          : nombre + ': Sin ver' + (lectura && lectura.recibidoFecha
+            ? ' (recibido ' + fmtFecha(lectura.recibidoFecha) + ').' : '.');
+        detalle.append(li);
+      }
+      for (const lectura of lecturas) {
+        if (idsDetalle.has(lectura.deviceId)) continue;
+        const li = document.createElement('li');
+        const nombre = (lectura.personnelName || 'Dispositivo eliminado') + ' · ' +
+          (lectura.deviceName || 'Sin nombre');
+        li.textContent = lectura.vistoFecha
+          ? nombre + ': visto ' + fmtFecha(lectura.vistoFecha) + '.'
+          : nombre + ': Sin ver' + (lectura.recibidoFecha
+            ? ' (recibido ' + fmtFecha(lectura.recibidoFecha) + ').' : '.');
+        detalle.append(li);
+      }
+      item.append(detalle);
+      const acciones = document.createElement('div');
+      acciones.className = 'po-actions';
+      const editar = poBoton('Editar', 'editar');
+      editar.addEventListener('click', () => editarAviso(aviso));
+      acciones.append(editar);
+      if (estado === 'vigente') {
+        const pausar = poBoton('Pausar', 'pausar');
+        pausar.addEventListener('click', () => { void cambiarEstadoAviso(aviso, 'pausado', pausar); });
+        acciones.append(pausar);
+      }
+      if (estado !== 'vigente') {
+        const reanudar = poBoton('Reanudar', 'reanudar');
+        reanudar.addEventListener('click', () => { void cambiarEstadoAviso(aviso, 'vigente', reanudar); });
+        acciones.append(reanudar);
+      }
+      if (estado !== 'archivado') {
+        const archivar = poBoton('Archivar', 'archivar');
+        archivar.addEventListener('click', () => { void cambiarEstadoAviso(aviso, 'archivado', archivar); });
+        acciones.append(archivar);
+      }
+      const eliminar = poBoton('Eliminar', 'eliminar', 'btn bad');
+      eliminar.addEventListener('click', () => { void eliminarAviso(aviso, eliminar); });
+      acciones.append(eliminar);
+      item.append(acciones);
+      contenedor.append(item);
+    }
   }
 }
 
+function poHistorial(device) {
+  return (device.sosCount || 0) + (device.attemptsCount || 0) + (device.pinsCount || 0);
+}
+function poDuplicados(devices) {
+  const grupos = new Map();
+  for (const device of devices) {
+    const personal = String(device.personnelName || '').trim().toLowerCase().replace(/\s+/g, ' ');
+    const nombre = String(device.deviceName || '').trim().toLowerCase().replace(/\s+/g, ' ');
+    if (!personal || !nombre) continue;
+    const clave = personal + '|' + nombre;
+    if (!grupos.has(clave)) grupos.set(clave, []);
+    grupos.get(clave).push(device);
+  }
+  const resultado = new Map();
+  for (const grupo of grupos.values()) {
+    if (grupo.length < 2) continue;
+    const ordenados = [...grupo].sort((a, b) => {
+      const ubicacionA = typeof a.lat === 'number' && typeof a.lng === 'number' ? 1 : 0;
+      const ubicacionB = typeof b.lat === 'number' && typeof b.lng === 'number' ? 1 : 0;
+      if (ubicacionB !== ubicacionA) return ubicacionB - ubicacionA;
+      if (poHistorial(b) !== poHistorial(a)) return poHistorial(b) - poHistorial(a);
+      return String(b.lastSeen || '').localeCompare(String(a.lastSeen || ''));
+    });
+    const conservar = ordenados[0];
+    for (const device of grupo) {
+      resultado.set(device.id, { conservarId: conservar.id, total: grupo.length });
+    }
+  }
+  return resultado;
+}
 function renderDevices() {
   const body = $('poDevicesBody');
   const devices = (data && data.devices) || [];
+  devicesDirty = false;
   if (!devices.length) { emptyRow(body, 7, 'Aún no hay dispositivos vinculados. Genera un código y captúralo en la APK.'); return; }
+  const duplicados = poDuplicados(devices);
   body.replaceChildren();
   for (const device of devices) {
     const tr = document.createElement('tr');
@@ -22199,47 +22547,96 @@ function renderDevices() {
     personal.maxLength = 120;
     personal.value = device.personnelName || '';
     personal.setAttribute('aria-label', 'Nombre del personal');
+    personal.addEventListener('input', () => { devicesDirty = true; });
     const tdPersonal = document.createElement('td'); tdPersonal.append(personal);
     const area = document.createElement('input');
     area.className = 'po-inline';
     area.maxLength = 120;
     area.value = device.areaName || '';
     area.setAttribute('aria-label', 'Área');
+    area.addEventListener('input', () => { devicesDirty = true; });
     const tdArea = document.createElement('td'); tdArea.append(area);
+    const tdDispositivo = document.createElement('td');
+    const nombreDispositivo = document.createElement('div');
+    nombreDispositivo.textContent = device.deviceName || 'Sin nombre';
+    const historial = document.createElement('div');
+    historial.className = 'muted po-historial';
+    historial.textContent = 'Historial: SOS ' + (device.sosCount || 0) + ' · intentos ' +
+      (device.attemptsCount || 0) + ' · pines ' + (device.pinsCount || 0) + '.';
+    tdDispositivo.append(nombreDispositivo, historial);
+    const duplicado = duplicados.get(device.id);
+    if (duplicado) {
+      const avisoDuplicado = document.createElement('div');
+      avisoDuplicado.className = 'po-duplicado';
+      avisoDuplicado.setAttribute('role', 'note');
+      avisoDuplicado.textContent = duplicado.conservarId === device.id
+        ? 'Posible duplicado: hay ' + duplicado.total + ' registros con el mismo personal y dispositivo. ' +
+          'Sugerencia: conservar este registro, porque es el que tiene ubicación o más historial, y revisar el otro antes de eliminarlo.'
+        : 'Posible duplicado: hay ' + duplicado.total + ' registros con el mismo personal y dispositivo. ' +
+          'Sugerencia: conservar el otro registro, porque es el que tiene ubicación o más historial; este es candidato a eliminar tras revisarlo.';
+      tdDispositivo.append(avisoDuplicado);
+    }
     const badge = document.createElement('span');
     badge.className = 'po-badge';
-    badge.textContent = device.active ? 'Activo' : 'Inactivo';
+    badge.textContent = device.active ? 'Activo' : 'Pausado';
     const tdEstado = document.createElement('td'); tdEstado.append(badge);
     const ubicacion = typeof device.lat === 'number' && typeof device.lng === 'number'
       ? fmtCoord(device.lat) + ', ' + fmtCoord(device.lng) + (device.locationFecha ? ' · ' + fmtFecha(device.locationFecha) : '')
       : 'Sin ubicación';
-    const activeLabel = document.createElement('label');
-    const active = document.createElement('input');
-    active.type = 'checkbox';
-    active.checked = !!device.active;
-    activeLabel.append(active, document.createTextNode(' Activo'));
-    const save = document.createElement('button');
-    save.type = 'button';
-    save.className = 'btn';
-    save.textContent = 'Guardar';
-    save.addEventListener('click', async () => {
+    const guardar = async (active, mensaje, button) => {
       if (!personal.value.trim()) { setStatus('Escribe el nombre del personal antes de guardar.'); return; }
-      save.disabled = true;
+      button.disabled = true;
       try {
         await api('apk-device-update', {
           deviceId: device.id, personnelName: personal.value.trim(),
-          areaName: area.value.trim(), active: active.checked,
+          areaName: area.value.trim(), active,
         });
-        setStatus('Dispositivo actualizado: ' + personal.value.trim() + '.');
-        await load(true);
+        devicesDirty = false;
+        setStatus(mensaje);
+        await load(true, true);
       } catch (error) {
         setStatus(error.message);
-        save.disabled = false;
+        button.disabled = false;
+      }
+    };
+    const save = poBoton('Guardar', 'guardar');
+    save.addEventListener('click', () => {
+      void guardar(!!device.active, 'Dispositivo actualizado: ' + personal.value.trim() + '.', save);
+    });
+    const pausa = poBoton(device.active ? 'Pausar' : 'Reanudar', device.active ? 'pausar' : 'reanudar');
+    pausa.addEventListener('click', () => {
+      void guardar(!device.active,
+        (device.active ? 'Dispositivo pausado: ' : 'Dispositivo reanudado: ') + personal.value.trim() + '.', pausa);
+    });
+    const eliminar = poBoton('Eliminar', 'eliminar', 'btn bad');
+    eliminar.addEventListener('click', async () => {
+      const ok = await poConfirmar('¿Eliminar definitivamente el dispositivo de ' +
+        (device.personnelName || 'personal operativo') + ' (' + (device.deviceName || 'Sin nombre') + ')? ' +
+        'Se borrará también todo su historial: ' + (device.sosCount || 0) + ' alerta(s) SOS, ' +
+        (device.attemptsCount || 0) + ' intento(s), ' + (device.pinsCount || 0) +
+        ' pin(es) de área y sus lecturas de avisos. Su token dejará de funcionar. ' +
+        'Esta acción es irreversible y no se puede deshacer.');
+      if (!ok) return;
+      eliminar.disabled = true;
+      try {
+        const resultado = await api('apk-device-delete', { deviceId: device.id });
+        const borrados = resultado.borrados || {};
+        devicesDirty = false;
+        setStatus('Dispositivo eliminado: ' + (device.personnelName || 'personal operativo') +
+          '. Historial borrado: SOS ' + (borrados.sos || 0) + ', intentos ' + (borrados.attempts || 0) +
+          ', pines ' + (borrados.pins || 0) + ', lecturas ' + (borrados.lecturas || 0) + '.');
+        await load(true, true);
+      } catch (error) {
+        setStatus(error.message);
+        eliminar.disabled = false;
       }
     });
     const tdAccion = document.createElement('td');
-    tdAccion.append(activeLabel, document.createElement('br'), save);
-    tr.append(tdPersonal, tdArea, cell(device.deviceName || 'Sin nombre'), tdEstado,
+    const acciones = document.createElement('div');
+    acciones.className = 'po-actions';
+    acciones.append(save, pausa, eliminar);
+    tdAccion.append(acciones);
+    tr.append(tdPersonal, tdArea, tdDispositivo, tdEstado,
       cell(fmtFecha(device.lastSeen)), cell(ubicacion), tdAccion);
     body.append(tr);
   }
@@ -22465,7 +22862,9 @@ new MutationObserver(() => {
 }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-cctt-scheme'] });
 
 function renderAll() {
+  renderAudienciaOptions();
   renderAviso();
+  renderAvisos();
   renderDevices();
   renderSos();
   renderAttempts();
@@ -22481,21 +22880,22 @@ async function load(force = false, silent = false) {
     return;
   }
   loading = true;
-  if (!silent) setStatus('Consultando dispositivos, aviso, alertas SOS, intentos y pines…');
-  // En actualización automática no se pisa el aviso que se esté escribiendo.
-  const avisoDirty = silent && data && (
-    $('poAvisoTitulo').value !== ((data.aviso && data.aviso.titulo) || '') ||
-    $('poAvisoTexto').value !== ((data.aviso && data.aviso.texto) || '') ||
-    $('poAvisoImagen').value !== ((data.aviso && data.aviso.imagen) || ''));
+  if (!silent) setStatus('Consultando dispositivos, avisos, alertas SOS, intentos y pines…');
   try {
     data = await api('apk-admin-list');
     loadedOk = true;
-    if (avisoDirty) { renderDevices(); renderSos(); renderAttempts(); renderMap(); }
-    else renderAll();
+    renderAudienciaOptions();
+    renderAviso();
+    renderAvisos();
+    if (!devicesDirty) renderDevices();
+    renderSos();
+    renderAttempts();
+    renderMap();
     const pendientes = ((data.sos || []).filter((x) => !x.ackAt)).length;
+    const vigentes = poAvisos().filter((aviso) => aviso.estado === 'vigente').length;
     setStatus('Datos actualizados: ' + (data.devices || []).length + ' dispositivo(s), ' +
-      pendientes + ' alerta(s) SOS pendiente(s), ' + (data.attempts || []).length +
-      ' intento(s) y ' + (data.pins || []).length + ' pin(es) de área.');
+      vigentes + ' aviso(s) vigente(s), ' + pendientes + ' alerta(s) SOS pendiente(s), ' +
+      (data.attempts || []).length + ' intento(s) y ' + (data.pins || []).length + ' pin(es) de área.');
   } catch (error) {
     if (!silent) { loadedOk = false; setStatus(error.message); }
     renderMap();
@@ -22527,40 +22927,51 @@ $('poAvisoPublicar').addEventListener('click', async () => {
   const titulo = $('poAvisoTitulo').value.trim();
   const texto = $('poAvisoTexto').value.trim();
   const imagen = $('poAvisoImagen').value.trim();
-  if (!titulo && !texto && !imagen) { setStatus('Escribe el título o el texto del aviso, o usa «Dar de baja el aviso».'); return; }
+  if (!titulo && !texto && !imagen) { setStatus('Escribe el título o el texto del aviso, o indica una imagen HTTPS.'); return; }
   if (imagen) {
     let valid = false;
     try { valid = new URL(imagen).protocol === 'https:'; } catch { valid = false; }
     if (!valid) { setStatus('La imagen debe ser una URL HTTPS válida o dejarse vacía.'); return; }
   }
+  const audienciaSelect = $('poAvisoAudiencia');
+  const audienciaOption = audienciaSelect.selectedOptions && audienciaSelect.selectedOptions[0];
+  if (audienciaOption && audienciaOption.dataset.poMissing) {
+    setStatus('La audiencia actual es un dispositivo eliminado. Elige «Todos los dispositivos» u otro dispositivo antes de guardar.');
+    return;
+  }
+  const vigenciaValor = $('poAvisoVigencia').value;
+  let vigenciaHasta = null;
+  if (vigenciaValor) {
+    const vigenciaFecha = new Date(vigenciaValor);
+    if (Number.isNaN(vigenciaFecha.getTime())) { setStatus('La vigencia del aviso no es una fecha válida.'); return; }
+    vigenciaHasta = vigenciaFecha.toISOString();
+  }
   const button = $('poAvisoPublicar');
   button.disabled = true;
   try {
-    await api('apk-aviso-save', { titulo, texto, imagen });
-    setStatus('Aviso publicado para la APK.');
-    await load(true);
+    const payload = {
+      titulo, texto, imagen,
+      prioridad: $('poAvisoPrioridad').value,
+      estado: editingAvisoId ? editingAvisoEstado : 'vigente',
+      vigenciaHasta,
+      audienciaDeviceId: audienciaSelect.value || null,
+    };
+    if (editingAvisoId) payload.id = editingAvisoId;
+    const resultado = await api('apk-aviso-save', payload);
+    const guardado = resultado.aviso || {};
+    resetAvisoForm();
+    setStatus((payload.id ? 'Aviso actualizado: ' : 'Aviso publicado: ') +
+      (guardado.titulo || titulo || 'Sin título') + '.');
+    await load(true, true);
   } catch (error) {
     setStatus(error.message);
   } finally {
     button.disabled = false;
   }
 });
-$('poAvisoBaja').addEventListener('click', async () => {
-  if (typeof window.ccttSiteConfirm === 'function') {
-    const ok = await window.ccttSiteConfirm('¿Dar de baja el aviso vigente de la APK?');
-    if (!ok) return;
-  }
-  const button = $('poAvisoBaja');
-  button.disabled = true;
-  try {
-    await api('apk-aviso-save', { titulo: '', texto: '', imagen: '' });
-    setStatus('Aviso dado de baja. La APK ya no recibirá aviso.');
-    await load(true);
-  } catch (error) {
-    setStatus(error.message);
-  } finally {
-    button.disabled = false;
-  }
+$('poAvisoCancelar').addEventListener('click', () => {
+  resetAvisoForm();
+  setStatus('Edición cancelada. El formulario quedó listo para publicar un aviso nuevo.');
 });
 $('poCodigoGenerar').addEventListener('click', async () => {
   const personnelName = $('poCodigoPersonal').value.trim();
