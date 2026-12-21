@@ -2796,7 +2796,50 @@ body.cctt-authenticated :is(.page,dialog) :is(input,textarea,select)::placeholde
 .cloud-boot #reportPreview[data-await-format]>*{visibility:hidden;grid-area:1/1}
 .cloud-boot #reportPreview[data-await-format]::before{content:'Preparando vista previa…';grid-area:1/1}
 #copTemplatePreview .cctt-v35-stage:not([data-composed]){visibility:hidden}
-</style></head>
+</style>
+<style id="ccttContrastR36">
+html[data-cctt-scheme="dark"] body.cctt-authenticated{--sky:#2b3d5c;--cctt-beige:#46313d;--cctt-beige-2:#2c2430;color-scheme:dark}
+html[data-cctt-scheme="dark"] body.cctt-authenticated :is(.card,.table-wrap,.cctt-site-dialog-panel){background:var(--cctt-theme-card,#202c3e)!important;color:var(--cctt-theme-text,#f5f7ff);border-color:var(--cctt-theme-line,#43536b)}
+html[data-cctt-scheme="dark"] body.cctt-authenticated .topbar{background:var(--cctt-theme-card,#202c3e)!important;border-bottom-color:var(--cctt-theme-line,#43536b)!important;color:var(--cctt-theme-text,#f5f7ff)}
+html[data-cctt-scheme="dark"] body.cctt-authenticated :is(.top-title,.section-title h2,.card h2,.card h3,.card h4){color:var(--cctt-theme-text,#f5f7ff)}
+html[data-cctt-scheme="dark"] body.cctt-authenticated .page :is(input:not([type="color"]):not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]),select,textarea),
+html[data-cctt-scheme="dark"] body.cctt-authenticated :is(.cctt-site-dialog-panel,.location-panel,.asset-modal-card,.cctt-catalog-dialog,.cctt-msg-edit-panel) :is(input:not([type="color"]):not([type="checkbox"]):not([type="radio"]),select,textarea){background:var(--cctt-theme-input,#152032)!important;color:var(--cctt-theme-inputtext,#f5f7ff)!important;border-color:var(--cctt-theme-line,#43536b)!important;-webkit-text-fill-color:var(--cctt-theme-inputtext,#f5f7ff);caret-color:var(--cctt-theme-inputtext,#f5f7ff)}
+html[data-cctt-scheme="dark"] body.cctt-authenticated .page :is(input,textarea)::placeholder{color:#aebdd3!important;opacity:1}
+html[data-cctt-scheme="dark"] body.cctt-authenticated select option{background:#202c3e;color:#f5f7ff}
+html[data-cctt-scheme="dark"] body.cctt-authenticated :is(input[type="checkbox"],input[type="radio"]){accent-color:#b79cff}
+html[data-cctt-scheme="dark"] body.cctt-authenticated .page :is(.btn:not(.primary):not(.dark):not(.ok):not(.warn):not(.bad),.mini-btn,.tab:not(.active),.ctl-tab:not(.active),.date-chip,.template-option,.cctt-perm-option){background:var(--cctt-theme-card,#202c3e)!important;color:var(--cctt-theme-text,#f5f7ff)!important;border-color:var(--cctt-theme-line,#43536b)!important}
+html[data-cctt-scheme="dark"] body.cctt-authenticated .page :is(.btn.ok,.pill.ok){background:#123b2e!important;color:#8fe3c0!important}
+html[data-cctt-scheme="dark"] body.cctt-authenticated .page :is(.btn.warn,.pill.warn){background:#453314!important;color:#ffd98a!important}
+html[data-cctt-scheme="dark"] body.cctt-authenticated .page :is(.btn.bad,.pill.bad){background:#4a1f2b!important;color:#ffb3c2!important}
+html[data-cctt-scheme="dark"] body.cctt-authenticated .page .pill{background:#2b3d5c;color:#dbe7ff}
+html[data-cctt-scheme="dark"] body.cctt-authenticated :is(.kpi,.drop,.notice,.module-tag,.company-suggest,.location-panel,.editor-toolbar,.rich-editor,.asset-modal-card,.cctt-catalog-dialog,.rep-status-manager,.rep-status-chip){background:var(--cctt-theme-card,#202c3e)!important;color:var(--cctt-theme-text,#f5f7ff)!important;border-color:var(--cctt-theme-line,#43536b)!important}
+html[data-cctt-scheme="dark"] body.cctt-authenticated .danger-note{background:#4a1f2b!important;color:#ffd7de!important}
+html[data-cctt-scheme="dark"] body.cctt-authenticated .editor-toolbar button{background:#304056!important;color:#f5f7ff!important;border-color:#55657d!important}
+html[data-cctt-scheme="dark"] body.cctt-authenticated .tbl th{background:var(--cctt-theme-table,#304056)!important;color:var(--cctt-theme-text,#f5f7ff)!important}
+html[data-cctt-scheme="dark"] body.cctt-authenticated .tbl td{border-bottom-color:var(--cctt-theme-line,#43536b)}
+html[data-cctt-scheme="dark"] body.cctt-authenticated .tbl tbody tr:hover td{background:#2b3d5c}
+html[data-cctt-scheme="dark"] body.cctt-authenticated #page-balance :is(.bal-hourly-section,.bal-summary-section){background:#2b3d5c!important;color:#f5f7ff!important}
+html[data-cctt-scheme="dark"] body.cctt-authenticated #page-balance :is(tr.bal-total-row td,tr.bal-hourly-total-row td,tr.bal-summary-total-row td,.bal-hourly-total-row td:first-child){background:#35496b!important;color:#ffffff!important}
+html[data-cctt-scheme="dark"] body.cctt-authenticated #page-balance :is(.bal-hourly-zero,.bal-summary-zero){color:#aebdd3!important}
+html[data-cctt-scheme="dark"] body.cctt-authenticated #page-balance .bal-grid-scroll{background:var(--cctt-theme-card,#202c3e)}
+html[data-cctt-scheme="dark"] body.cctt-authenticated #page-balance .bal-grid-table th{background:#304056!important;color:#f5f7ff!important;border-color:#43536b!important}
+html[data-cctt-scheme="dark"] body.cctt-authenticated #page-balance .bal-grid-table td{border-color:#43536b!important;color:#f5f7ff}
+html[data-cctt-scheme="dark"] body.cctt-authenticated #page-balance .bal-grid-table td.bal-grid-terminal{background:#26364c!important}
+html[data-cctt-scheme="dark"] body.cctt-authenticated #page-balance .bal-grid-table td.bal-grid-impo{background:#1d3550!important}
+html[data-cctt-scheme="dark"] body.cctt-authenticated #page-balance .bal-grid-table td.bal-grid-expo{background:#1e3a2f!important}
+html[data-cctt-scheme="dark"] body.cctt-authenticated #page-balance .bal-grid-table td.bal-grid-date{background:#234034!important}
+html[data-cctt-scheme="dark"] body.cctt-authenticated #page-balance .bal-grid-table input{background:transparent!important;color:#f5f7ff!important;-webkit-text-fill-color:#f5f7ff}
+html[data-cctt-scheme="dark"] body.cctt-authenticated #page-balance .bal-grid-table input:focus{background:#2b3d5c!important}
+html[data-cctt-scheme="dark"] body.cctt-authenticated #page-balance .bal-grid-table .bal-grid-date input{background:transparent!important;color:#8fe3c0!important;-webkit-text-fill-color:#8fe3c0}
+html[data-cctt-scheme="dark"] body.cctt-authenticated #page-balance .bal-grid-table .bal-grid-time input{background:transparent!important;color:#ffd98a!important;-webkit-text-fill-color:#ffd98a}
+html[data-cctt-scheme="dark"] body.cctt-authenticated .page a{color:#a9c6ff}
+html[data-cctt-scheme="dark"] body.cctt-authenticated .page :is(input,select,textarea,button):focus-visible{outline:2px solid #b79cff;outline-offset:2px}
+html:not([data-cctt-scheme="dark"]) body.cctt-authenticated .page :is(input:not([type="color"]):not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]),select,textarea){color:var(--cctt-theme-inputtext,#152238);-webkit-text-fill-color:var(--cctt-theme-inputtext,#152238)}
+html:not([data-cctt-scheme="dark"]) body.cctt-authenticated .page :is(input,textarea)::placeholder{color:#5f6b7a;opacity:1}
+html:not([data-cctt-scheme="dark"]) body.cctt-authenticated .page :is(.btn.warn,.pill.warn){color:#7a4a00}
+html:not([data-cctt-scheme="dark"]) body.cctt-authenticated #page-balance :is(.bal-hourly-section,.bal-summary-section,tr.bal-total-row td,tr.bal-hourly-total-row td){color:#221b1f}
+</style>
+</head>
 <body>
 <div class="app">
 <aside class="sidebar">
