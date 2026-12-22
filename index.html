@@ -3172,6 +3172,137 @@ A continuación se anexa el estado de los cesionarios:</textarea></div><div clas
 @media(max-width:1180px){#page-personalOperativo .po-shell{grid-template-columns:1fr}#page-personalOperativo .po-rail{position:static;min-height:0}#page-personalOperativo .po-nav{flex-direction:row;flex-wrap:wrap}#page-personalOperativo .po-nav button{width:auto}#page-personalOperativo .po-rail-foot{margin-top:0}#page-personalOperativo .po-overview{grid-template-columns:1fr}}
 @media(max-width:820px){#page-personalOperativo .po-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}#page-personalOperativo #poAvisosList{grid-template-columns:1fr}#page-personalOperativo .po-map{height:300px}}
 @media(max-width:520px){#page-personalOperativo .po-kpis{grid-template-columns:1fr}#page-personalOperativo .po-top-actions{width:100%}#page-personalOperativo .po-top-actions .btn{flex:1;justify-content:center}}
+#page-personalOperativo{--po-accent-text:#6d28d9;--po-surface-2:color-mix(in srgb,var(--po-text) 6%,var(--po-surface));--po-surface-3:color-mix(in srgb,var(--po-text) 11%,var(--po-surface));--po-input:var(--cctt-theme-input,var(--po-surface));--po-input-text:var(--cctt-theme-inputtext,var(--po-text))}
+html[data-cctt-scheme="dark"] #page-personalOperativo,html.dark #page-personalOperativo{--po-accent-text:#d2bbff}
+#page-personalOperativo .po-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:36px;padding:8px 14px;border:1px solid var(--po-line);border-radius:8px;background:var(--po-surface-3);color:var(--po-text);font:inherit;font-size:13px;font-weight:700;cursor:pointer;transition:background-color 120ms ease-out,border-color 120ms ease-out,opacity 120ms ease-out}
+#page-personalOperativo .po-btn:hover:not(:disabled){border-color:var(--po-accent)}
+#page-personalOperativo .po-btn:disabled{opacity:.55;cursor:not-allowed}
+#page-personalOperativo .po-btn-primary{background:var(--po-accent);border-color:var(--po-accent);color:#fff}
+#page-personalOperativo .po-btn-primary:hover:not(:disabled){background:#6d28d9;border-color:#6d28d9}
+#page-personalOperativo .po-btn-accent{color:var(--po-accent-text)}
+#page-personalOperativo .po-btn-warn{background:#92400e;border-color:#92400e;color:#fef3c7}
+#page-personalOperativo .po-btn-bad{background:#93000a;border-color:#93000a;color:#ffdad6}
+#page-personalOperativo .po-btn-sm{min-height:32px;padding:5px 11px;font-size:12px}
+#page-personalOperativo .po-link-btn{border:0;background:transparent;color:var(--po-accent-text);font:inherit;font-size:12px;font-weight:700;cursor:pointer;padding:2px 4px;display:inline-flex;align-items:center;gap:4px}
+#page-personalOperativo .po-link-btn:hover:not(:disabled){text-decoration:underline}
+#page-personalOperativo .po-link-btn:disabled{opacity:.55;cursor:not-allowed}
+#page-personalOperativo :focus-visible{outline:2px solid var(--po-accent-text);outline-offset:2px}
+#page-personalOperativo .po-fleet-bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;border:1px solid var(--po-line);border-radius:12px;background:var(--po-surface);color:var(--po-text);padding:12px}
+#page-personalOperativo .po-search{position:relative;flex:1 1 260px;max-width:340px;display:flex;align-items:center}
+#page-personalOperativo .po-search .po-icon{position:absolute;left:10px;color:var(--po-muted);pointer-events:none}
+#page-personalOperativo .po-search input{width:100%;padding:7px 12px 7px 34px;border:1px solid var(--po-line);border-radius:6px;background:var(--po-input);color:var(--po-input-text);font:inherit;font-size:14px}
+#page-personalOperativo .po-fleet-bar select{padding:7px 10px;border:1px solid var(--po-line);border-radius:6px;background:var(--po-input);color:var(--po-input-text);font:inherit;font-size:14px}
+#page-personalOperativo .po-fleet-resumen{margin-left:auto;border-radius:999px;padding:4px 12px;background:var(--po-surface-2);color:var(--po-muted);font-size:12px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+#page-personalOperativo .po-master-detail{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:16px;align-items:start}
+#page-personalOperativo .po-fleet-card{border:1px solid var(--po-line);border-radius:12px;background:var(--po-surface);color:var(--po-text);overflow:hidden;min-width:0}
+#page-personalOperativo .po-fleet-wrap{border:0;border-radius:0;overflow-x:auto}
+#page-personalOperativo .po-fleet-table{min-width:0;width:100%;font-size:13px}
+#page-personalOperativo .po-fleet-table th{background:var(--po-surface-2);color:var(--po-muted);font-size:11px;text-transform:uppercase;letter-spacing:.04em;padding:9px 12px;border-bottom:1px solid var(--po-line);white-space:nowrap}
+#page-personalOperativo .po-fleet-table td{padding:9px 12px;border-bottom:1px solid var(--po-line);vertical-align:top;white-space:normal;color:var(--po-text)}
+#page-personalOperativo .po-fleet-row{cursor:pointer;transition:background-color 120ms ease-out}
+#page-personalOperativo .po-fleet-row:hover{background:var(--po-surface-2)}
+#page-personalOperativo .po-fleet-row.po-selected{background:color-mix(in srgb,var(--po-accent) 16%,var(--po-surface));box-shadow:inset 3px 0 0 var(--po-accent)}
+#page-personalOperativo .po-cell-main{display:block;font-weight:700;font-size:13px}
+#page-personalOperativo .po-cell-sub{display:block;color:var(--po-muted);font-size:12px;margin-top:1px}
+#page-personalOperativo .po-cell-mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px}
+#page-personalOperativo .po-dup-badge{display:inline-block;margin-top:4px;border:1px solid var(--po-accent-text);color:var(--po-accent-text);border-radius:999px;padding:1px 8px;font-size:11px;font-weight:700}
+#page-personalOperativo .po-estado-badge{display:inline-block;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:800;white-space:nowrap}
+#page-personalOperativo .po-estado-activo{background:#065f46;color:#d1fae5}
+#page-personalOperativo .po-estado-pausado{background:#92400e;color:#fef3c7}
+#page-personalOperativo .po-estado-baja{background:#93000a;color:#ffdad6}
+#page-personalOperativo .po-inspector{border:1px solid var(--po-line);border-radius:12px;background:var(--po-surface);color:var(--po-text);padding:16px;display:flex;flex-direction:column;gap:14px;min-width:0}
+#page-personalOperativo .po-insp-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;border-bottom:1px solid var(--po-line);padding-bottom:12px}
+#page-personalOperativo .po-insp-title-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#page-personalOperativo .po-insp-head h3{margin:0;font-size:18px;line-height:1.25}
+#page-personalOperativo .po-insp-sub{color:var(--po-muted);font-size:12px;font-variant-numeric:tabular-nums;margin-top:3px}
+#page-personalOperativo .po-insp-historial{border-radius:6px;padding:3px 9px;background:var(--po-surface-2);color:var(--po-muted);font-size:12px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+#page-personalOperativo .po-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#page-personalOperativo .po-form-grid .po-span2{grid-column:span 2}
+#page-personalOperativo .po-field{display:flex;flex-direction:column;gap:4px;min-width:0}
+#page-personalOperativo .po-field>span,#page-personalOperativo .po-field-label{font-size:12px;font-weight:700;color:var(--po-muted)}
+#page-personalOperativo .po-field input,#page-personalOperativo .po-field select{width:100%;padding:7px 10px;border:1px solid var(--po-line);border-radius:6px;background:var(--po-input);color:var(--po-input-text);font:inherit;font-size:14px;min-height:36px}
+#page-personalOperativo .po-field input.po-mono-input{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px}
+#page-personalOperativo .po-gps-strip{display:flex;align-items:center;justify-content:space-between;gap:10px;border:1px solid var(--po-line);border-radius:6px;background:var(--po-surface-2);padding:8px 12px;font-size:12px}
+#page-personalOperativo .po-gps-strip .po-gps-label{display:inline-flex;align-items:center;gap:6px;color:var(--po-muted);font-weight:700}
+#page-personalOperativo .po-gps-strip .po-gps-label .po-icon{color:var(--po-accent-text)}
+#page-personalOperativo .po-gps-coords{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;font-variant-numeric:tabular-nums;text-align:right}
+#page-personalOperativo .po-gps-coords small{display:block;color:var(--po-muted)}
+#page-personalOperativo .po-insp-actions{display:flex;gap:8px}
+#page-personalOperativo .po-insp-actions .po-btn-primary{flex:1}
+#page-personalOperativo .po-insp-lifecycle{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;border-top:1px solid var(--po-line);padding-top:12px}
+#page-personalOperativo .po-insp-lifecycle .po-life-left{display:flex;gap:6px;flex-wrap:wrap}
+#page-personalOperativo .po-insp-nota{margin:0;color:var(--po-muted);font-size:12px}
+#page-personalOperativo .po-codigo-box{border:1px solid var(--po-accent);border-radius:8px;background:var(--po-surface-2);padding:12px;display:flex;flex-direction:column;gap:10px}
+#page-personalOperativo .po-codigo-box[hidden]{display:none!important}
+#page-personalOperativo .po-codigo-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#page-personalOperativo .po-codigo-badge{border-radius:999px;padding:2px 10px;background:color-mix(in srgb,var(--po-accent) 32%,var(--po-surface));color:var(--po-text);font-size:12px;font-weight:800;white-space:nowrap}
+#page-personalOperativo .po-codigo-owner{margin:0;color:var(--po-muted);font-size:12px}
+#page-personalOperativo .po-code-tiles{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;padding:12px;border:1px solid var(--po-line);border-radius:12px;background:var(--po-input)}
+#page-personalOperativo .po-code-tile{height:48px;border:1px solid var(--po-line);border-radius:6px;background:var(--po-surface-2);display:flex;align-items:center;justify-content:center;transition:border-color 120ms ease-out,background-color 120ms ease-out,opacity 120ms ease-out}
+#page-personalOperativo .po-code-tile span{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:20px;font-weight:800;color:var(--po-muted);font-variant-numeric:tabular-nums}
+#page-personalOperativo .po-code-tile.po-tile-locked{border-color:var(--po-accent);background:color-mix(in srgb,var(--po-accent) 16%,var(--po-surface))}
+#page-personalOperativo .po-code-tile.po-tile-locked span{color:var(--po-accent-text)}
+#page-personalOperativo .po-code-tiles.po-tiles-vencido .po-code-tile{opacity:.45}
+#page-personalOperativo .po-code-tiles.po-tiles-vinculado .po-code-tile{border-color:#059669}
+#page-personalOperativo .po-code-tiles.po-tiles-vinculado .po-code-tile span{color:#059669}
+@keyframes poCharLock{0%{transform:translateY(-6px) scale(.9);opacity:.35}65%{transform:translateY(2px) scale(1.04);opacity:1}100%{transform:translateY(0) scale(1);opacity:1}}
+#page-personalOperativo .po-char-locked{animation:poCharLock 200ms cubic-bezier(.2,0,0,1) forwards}
+#page-personalOperativo .po-vigencia{display:flex;flex-direction:column;gap:4px}
+#page-personalOperativo .po-vigencia-head{display:flex;align-items:center;justify-content:space-between;font-size:12px;color:var(--po-muted)}
+#page-personalOperativo .po-countdown{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;font-weight:800;color:var(--po-accent-text);font-variant-numeric:tabular-nums}
+#page-personalOperativo .po-vigencia-barra{height:6px;border-radius:999px;background:var(--po-surface-3);overflow:hidden}
+#page-personalOperativo .po-vigencia-fill{height:100%;width:0;border-radius:999px;background:var(--po-accent);transition:width 200ms linear}
+#page-personalOperativo .po-vigencia-fill.po-fill-vencido{background:#b91c1c}
+#page-personalOperativo .po-vigencia-fill.po-fill-vinculado{background:#059669}
+#page-personalOperativo .po-codigo-estado{display:flex;align-items:center;gap:8px;margin:0;font-size:12px;color:var(--po-muted)}
+#page-personalOperativo .po-codigo-estado .po-icon{color:var(--po-accent-text)}
+#page-personalOperativo .po-espera-dot{width:8px;height:8px;border-radius:50%;background:var(--po-accent);flex:0 0 8px;animation:poEspera 1200ms ease-in-out infinite}
+@keyframes poEspera{0%,100%{opacity:1}50%{opacity:.3}}
+#page-personalOperativo .po-codigo-estado.po-estado-ok{color:#047857;font-weight:700}
+html[data-cctt-scheme="dark"] #page-personalOperativo .po-codigo-estado.po-estado-ok,html.dark #page-personalOperativo .po-codigo-estado.po-estado-ok{color:#6ee7b7}
+#page-personalOperativo .po-codigo-estado.po-estado-error{color:#b91c1c;font-weight:700}
+html[data-cctt-scheme="dark"] #page-personalOperativo .po-codigo-estado.po-estado-error,html.dark #page-personalOperativo .po-codigo-estado.po-estado-error{color:#ffb4ab}
+#page-personalOperativo .po-drawer-backdrop{justify-content:center;align-items:center;padding:20px}
+#page-personalOperativo .po-alta-panel{width:min(1024px,100%);max-height:92vh;overflow:auto;border:1px solid var(--po-line);border-radius:16px;background:var(--po-surface);color:var(--po-text);box-shadow:0 24px 64px rgba(0,0,0,.4);animation:poSurfaceEnter 200ms cubic-bezier(.2,0,0,1)}
+@keyframes poSurfaceEnter{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+#page-personalOperativo .po-alta-head{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:16px 24px;border-bottom:1px solid var(--po-line);background:var(--po-surface-2)}
+#page-personalOperativo .po-alta-head-main{display:flex;align-items:center;gap:12px;min-width:0}
+#page-personalOperativo .po-alta-head-mark{width:40px;height:40px;border-radius:8px;background:var(--po-accent);color:#fff;display:flex;align-items:center;justify-content:center;flex:0 0 40px}
+#page-personalOperativo .po-alta-head-mark .po-icon{width:21px;height:21px}
+#page-personalOperativo .po-alta-head h3{margin:0;font-size:18px;line-height:1.25}
+#page-personalOperativo .po-alta-head p{margin:2px 0 0;color:var(--po-muted);font-size:12px}
+#page-personalOperativo .po-alta-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+#page-personalOperativo .po-alta-form{padding:24px;display:flex;flex-direction:column;justify-content:space-between;gap:18px;min-width:0}
+#page-personalOperativo .po-area-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#page-personalOperativo .po-area-head-actions{display:flex;align-items:center;gap:6px}
+#page-personalOperativo .po-area-sugerencias{grid-column:span 2;display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+#page-personalOperativo .po-area-sugerencias[hidden]{display:none!important}
+#page-personalOperativo .po-area-sugerencias .po-sug-label{color:var(--po-muted);font-size:12px}
+#page-personalOperativo .po-area-chip{border:1px solid var(--po-line);border-radius:999px;background:var(--po-surface-3);color:var(--po-text);font:inherit;font-size:12px;font-weight:700;padding:3px 11px;cursor:pointer;transition:border-color 120ms ease-out}
+#page-personalOperativo .po-area-chip:hover{border-color:var(--po-accent)}
+#page-personalOperativo .po-alta-footer{display:flex;flex-direction:column;gap:8px;border-top:1px solid var(--po-line);padding-top:14px}
+#page-personalOperativo .po-alta-footer-actions{display:flex;gap:8px;flex-wrap:wrap}
+#page-personalOperativo .po-alta-footer-actions .po-btn-primary{flex:1}
+#page-personalOperativo .po-alta-nota{margin:0;color:var(--po-muted);font-size:12px}
+#page-personalOperativo .po-alta-mensaje{margin:0;font-size:12px;font-weight:700;color:var(--po-accent-text)}
+#page-personalOperativo .po-alta-mensaje:empty{display:none}
+#page-personalOperativo .po-codigo-card{padding:24px;background:var(--po-surface-2);border-left:1px solid var(--po-line);display:flex;flex-direction:column;justify-content:space-between;gap:18px;min-width:0}
+#page-personalOperativo .po-codigo-card-main{display:flex;flex-direction:column;gap:14px}
+#page-personalOperativo .po-codigo-card h4{margin:0;font-size:15px}
+#page-personalOperativo .po-codigo-card-actions{display:flex;flex-direction:column;gap:12px}
+#page-personalOperativo .po-codigo-info{display:flex;align-items:flex-start;gap:8px;border:1px solid var(--po-line);border-radius:8px;background:var(--po-surface);padding:12px;color:var(--po-muted);font-size:12px}
+#page-personalOperativo .po-codigo-info .po-icon{color:var(--po-accent-text);margin-top:1px}
+#page-personalOperativo .po-baja-backdrop{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.66);display:flex;align-items:center;justify-content:center;padding:20px}
+#page-personalOperativo .po-baja-backdrop[hidden]{display:none!important}
+#page-personalOperativo .po-baja-panel{width:min(448px,100%);border:1px solid var(--po-line);border-radius:12px;background:var(--po-surface);color:var(--po-text);padding:24px;display:flex;flex-direction:column;gap:14px;animation:poSurfaceEnter 200ms cubic-bezier(.2,0,0,1)}
+#page-personalOperativo .po-baja-panel h3{margin:0;font-size:18px}
+#page-personalOperativo .po-baja-panel p{margin:0;color:var(--po-muted);font-size:13px}
+#page-personalOperativo .po-baja-panel input{width:100%;padding:9px 12px;border:1px solid var(--po-line);border-radius:6px;background:var(--po-input);color:var(--po-input-text);font:inherit;font-size:14px}
+#page-personalOperativo .po-baja-actions{display:flex;justify-content:flex-end;gap:8px}
+@media(max-width:1180px){#page-personalOperativo .po-master-detail{grid-template-columns:1fr}}
+@media(max-width:900px){#page-personalOperativo .po-alta-grid{grid-template-columns:1fr}#page-personalOperativo .po-codigo-card{border-left:0;border-top:1px solid var(--po-line)}#page-personalOperativo .po-fleet-resumen{margin-left:0}}
+@media(max-width:560px){#page-personalOperativo .po-form-grid{grid-template-columns:1fr}#page-personalOperativo .po-form-grid .po-span2,#page-personalOperativo .po-area-sugerencias{grid-column:span 1}#page-personalOperativo .po-alta-form,#page-personalOperativo .po-codigo-card{padding:16px}#page-personalOperativo .po-alta-head{padding:14px 16px}#page-personalOperativo .po-code-tile{height:42px}#page-personalOperativo .po-code-tile span{font-size:16px}#page-personalOperativo .po-fleet-table th:nth-child(3),#page-personalOperativo .po-fleet-table td:nth-child(3){display:none}}
+@media(prefers-reduced-motion:reduce){#page-personalOperativo .po-char-locked,#page-personalOperativo .po-alta-panel,#page-personalOperativo .po-baja-panel,#page-personalOperativo .po-espera-dot{animation:none}}
 </style>
 <div class="po-shell">
 <aside class="po-rail" aria-label="Personal operativo APK">
@@ -3203,10 +3334,44 @@ A continuación se anexa el estado de los cesionarios:</textarea></div><div clas
 </div></div>
 </section>
 <section class="po-view" data-po-panel="equipos" aria-label="Equipos" hidden>
-<div class="po-toolbar"><div class="field"><label for="poFleetSearch">Buscar equipo</label><input id="poFleetSearch" type="search" autocomplete="off" placeholder="Personal, modelo, serie o teléfono"></div><div class="field po-filter-area"><label for="poFleetArea">Área</label><select id="poFleetArea"><option value="">Todas las áreas</option></select></div><button type="button" class="btn po-btn-primary" id="poOpenAlta2"><svg class="po-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg> Alta y código ligado</button></div>
-<div class="card po-card"><h3>Equipos · Ficha técnica</h3>
-<div class="table-wrap"><table class="tbl"><thead><tr><th>Personal</th><th>Área</th><th>Modelo</th><th>Número de serie</th><th>Número de teléfono</th><th>Cubo cargador</th><th>Cable</th><th>Estado</th><th>Última conexión</th><th>Ubicación recibida</th><th>Acción</th></tr></thead><tbody id="poDevicesBody"><tr><td colspan="11" class="empty">Sin datos todavía.</td></tr></tbody></table></div>
-<p class="muted">La ficha (personal, área, modelo, serie, teléfono, cubo y cable) se edita en la fila y se guarda con «Guardar ficha». Pausar se informa a la APK en su siguiente sincronización y puede reanudarse; la baja es formal, pide motivo, guarda fecha y motivo, y el equipo deja de sincronizar como activo y de recibir avisos hasta reactivarlo. Eliminar borra el equipo y todo su historial de forma irreversible. Si dos registros comparten personal y modelo, se marcan como posible duplicado sin borrar nada automáticamente.</p></div>
+<div class="po-fleet-bar">
+<div class="po-search"><svg class="po-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg><input id="poFleetSearch" type="search" autocomplete="off" placeholder="Personal, modelo, serie o teléfono..." aria-label="Buscar equipo"></div>
+<select id="poFleetArea" aria-label="Filtrar por área"><option value="">Todas las áreas</option></select>
+<select id="poFleetEstado" aria-label="Filtrar por estado"><option value="">Todos los estados</option><option value="activo">Activos</option><option value="pausado">Pausados</option><option value="baja">Dados de baja</option></select>
+<span class="po-fleet-resumen" id="poFleetResumen">0 dispositivos • 0 SOS • 0 intentos</span>
+</div>
+<div class="po-master-detail">
+<section class="po-fleet-card" aria-label="Listado de equipos"><div class="table-wrap po-fleet-wrap"><table class="tbl po-fleet-table"><thead><tr><th scope="col">Personal / Área</th><th scope="col">Equipo y Serie</th><th scope="col">Accesorios</th><th scope="col">Estado</th></tr></thead><tbody id="poDevicesBody"><tr><td colspan="4" class="empty">Sin datos todavía.</td></tr></tbody></table></div></section>
+<aside class="po-inspector" aria-label="Editor de ficha técnica">
+<header class="po-insp-head"><div><div class="po-insp-title-row"><h3 id="poInspTitle">Sin equipo seleccionado</h3><span class="po-estado-badge po-estado-pausado" id="poInspBadge" hidden>—</span></div><div class="po-insp-sub" id="poInspSub">Selecciona un equipo del listado para ver su ficha.</div></div><span class="po-insp-historial" id="poInspHistorial">SOS 0 · Int 0 · Pin 0</span></header>
+<p class="empty" id="poInspVacio">Aún no hay equipos registrados. Da de alta el primero con su ficha y genera su código ligado.</p>
+<div id="poInspFormWrap" hidden>
+<div class="po-form-grid">
+<label class="po-field"><span>Personal</span><input id="poInspPersonal" maxlength="120" autocomplete="off"></label>
+<label class="po-field"><span>Área</span><input id="poInspArea" maxlength="120" autocomplete="off" placeholder="Sin asignar" list="poAreaList"></label>
+<label class="po-field"><span>Modelo</span><input id="poInspModelo" maxlength="120" autocomplete="off"></label>
+<label class="po-field"><span>Número de serie</span><input id="poInspSerie" class="po-mono-input" maxlength="80" autocomplete="off" placeholder="Pendiente"></label>
+<label class="po-field po-span2"><span>Número de teléfono</span><input id="poInspTelefono" class="po-mono-input" maxlength="32" inputmode="tel" autocomplete="off" placeholder="Ej. 314 102 4490"></label>
+<label class="po-field"><span>Cubo cargador</span><select id="poInspCubo"><option value="">Sin registrar</option><option value="si">Sí, entregado</option><option value="no">No entregado</option></select></label>
+<label class="po-field"><span>Cable</span><select id="poInspCable"><option value="">Sin registrar</option><option value="si">Sí, entregado</option><option value="no">No entregado</option></select></label>
+</div>
+<div class="po-duplicado" id="poInspDuplicado" role="note" hidden></div>
+<div class="po-gps-strip" style="margin-top:12px"><span class="po-gps-label"><svg class="po-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.6-7-11a7 7 0 1 1 14 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>Ubicación GPS:</span><span class="po-gps-coords"><span id="poInspCoords">Sin ubicación</span><small id="poInspUbicacionFecha"></small></span></div>
+<div class="po-insp-actions" style="margin-top:12px"><button type="button" class="po-btn po-btn-primary" id="poInspGuardar"><svg class="po-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h11l3 3v15H5zM8 3v5h7V3M8 21v-7h8v7"/></svg>Guardar ficha</button><button type="button" class="po-btn po-btn-accent" id="poInspCodigoBtn"><svg class="po-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM21 14v.01M14 21v.01M18 18h3v3h-3z"/></svg>Código</button></div>
+<p class="po-insp-nota" id="poInspCodigoNota" style="margin-top:8px"></p>
+<div class="po-codigo-box" id="poInspCodigoBox" style="margin-top:12px" hidden>
+<div class="po-codigo-top"><span class="po-codigo-badge" id="poInspCodigoBadge">Un solo uso • 10 min</span><button type="button" class="po-link-btn" id="poInspCodigoRegen"><svg class="po-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.4 6M20 4v7h-7"/></svg><span id="poInspCodigoRegenLabel">Regenerar</span></button></div>
+<p class="po-codigo-owner" id="poInspCodigoOwner"></p>
+<div class="po-code-tiles" id="poInspCodigoTiles" aria-live="polite"></div>
+<div class="po-vigencia"><div class="po-vigencia-head"><span>Vigencia restante</span><span class="po-countdown" id="poInspCodigoCountdown">--:--</span></div><div class="po-vigencia-barra"><div class="po-vigencia-fill" id="poInspCodigoBarra"></div></div></div>
+<p class="po-codigo-estado" id="poInspCodigoEstado" role="status"></p>
+<button type="button" class="po-btn" id="poInspCodigoCopiar"><svg class="po-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><span id="poInspCodigoCopiarLabel">Copiar código</span></button>
+</div>
+<div class="po-insp-lifecycle" style="margin-top:14px"><div class="po-life-left"><button type="button" class="po-btn po-btn-sm" id="poInspPausa">Pausar</button><button type="button" class="po-btn po-btn-sm po-btn-warn" id="poInspBaja">Dar de baja</button><button type="button" class="po-btn po-btn-sm" id="poInspReactivar" hidden>Reactivar</button></div><button type="button" class="po-btn po-btn-sm po-btn-bad" id="poInspEliminar">Eliminar</button></div>
+</div>
+<p class="po-insp-nota">Selecciona una fila para editar su ficha. Pausar se informa a la APK en su siguiente sincronización y puede reanudarse; la baja es formal, pide motivo, guarda fecha y motivo, y el equipo deja de sincronizar como activo y de recibir avisos hasta reactivarlo. Eliminar borra el equipo y todo su historial de forma irreversible. Si dos registros comparten personal y modelo, se marcan como posible duplicado sin borrar nada automáticamente.</p>
+</aside>
+</div>
 </section>
 <section class="po-view" data-po-panel="avisos" aria-label="Avisos APK" hidden>
 <div class="grid g2">
@@ -3248,23 +3413,49 @@ A continuación se anexa el estado de los cesionarios:</textarea></div><div clas
 <div class="table-wrap"><table class="tbl"><thead><tr><th>Fecha</th><th>Personal</th><th>Área</th><th>Coordenadas</th><th>Estado</th><th>Acción</th></tr></thead><tbody id="poSosBody"><tr><td colspan="6" class="empty">Sin alertas todavía.</td></tr></tbody></table></div></div>
 </section>
 </div>
-<div class="po-drawer-backdrop" id="poAltaDrawer" hidden><div class="po-drawer" role="dialog" aria-modal="true" aria-labelledby="poAltaDrawerTitle">
-<div class="po-drawer-head"><div><h3 id="poAltaDrawerTitle">Alta de equipo y vinculación</h3><span class="po-muted">Ficha técnica y código de un solo uso (24 h)</span></div><button type="button" class="btn" id="poCloseAlta" aria-label="Cerrar alta de equipo"><svg class="po-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
-<div class="card po-card"><h3>Alta de equipo · Ficha técnica y código de vinculación</h3>
-<div class="grid g2">
-<div class="field"><label for="poCodigoPersonal">Nombre del personal</label><input id="poCodigoPersonal" maxlength="120" autocomplete="off"></div>
-<div class="field"><label for="poCodigoArea">Área</label><input id="poCodigoArea" maxlength="120" autocomplete="off"></div>
-<div class="field"><label for="poAltaModelo">Modelo del equipo</label><input id="poAltaModelo" maxlength="120" autocomplete="off" placeholder="Ej. Galaxy A55"></div>
-<div class="field"><label for="poAltaSerie">Número de serie</label><input id="poAltaSerie" maxlength="80" autocomplete="off"></div>
-<div class="field"><label for="poAltaTelefono">Número de teléfono</label><input id="poAltaTelefono" maxlength="32" inputmode="tel" autocomplete="off"></div>
-<div class="field"><label for="poAltaCubo">Cubo cargador</label><select id="poAltaCubo"><option value="">Sin registrar</option><option value="si">Sí, entregado</option><option value="no">No entregado</option></select></div>
-<div class="field"><label for="poAltaCable">Cable</label><select id="poAltaCable"><option value="">Sin registrar</option><option value="si">Sí, entregado</option><option value="no">No entregado</option></select></div>
+<div class="po-drawer-backdrop" id="poAltaDrawer" hidden><div class="po-alta-panel" role="dialog" aria-modal="true" aria-labelledby="poAltaDrawerTitle">
+<header class="po-alta-head"><div class="po-alta-head-main"><div class="po-alta-head-mark"><svg class="po-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2M10 6h4"/></svg></div><div><h3 id="poAltaDrawerTitle">Alta de equipo y código de vinculación</h3><p>Registra la ficha técnica y genera un código único de un solo uso para la APK</p></div></div><button type="button" class="po-btn po-btn-sm" id="poCloseAlta"><svg class="po-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m14 6-6 6 6 6"/></svg>Volver a equipos</button></header>
+<div class="po-alta-grid">
+<section class="po-alta-form" aria-label="Formulario de alta de equipo">
+<div class="po-form-grid">
+<label class="po-field"><span>Nombre del personal</span><input id="poCodigoPersonal" maxlength="120" autocomplete="off" placeholder="Nombre completo"></label>
+<div class="po-field"><div class="po-area-head"><span class="po-field-label">Área</span><span class="po-area-head-actions"><button type="button" class="po-link-btn" id="poAreaGuardarSug">+ Guardar</button><button type="button" class="po-link-btn" id="poAreaToggleSug" style="color:var(--po-muted)">Sugerencias</button></span></div><input id="poCodigoArea" maxlength="120" autocomplete="off" placeholder="Ej. Muelle 4" list="poAreaList" aria-label="Área"></div>
+<div class="po-area-sugerencias" id="poAreaSugerencias"><span class="po-sug-label">Frecuentes:</span></div>
+<label class="po-field"><span>Modelo del equipo</span><input id="poAltaModelo" maxlength="120" autocomplete="off" placeholder="Ej. Galaxy A55"></label>
+<label class="po-field"><span>Número de serie</span><input id="poAltaSerie" class="po-mono-input" maxlength="80" autocomplete="off" placeholder="SN-000000"></label>
+<label class="po-field po-span2"><span>Número de teléfono</span><input id="poAltaTelefono" class="po-mono-input" maxlength="32" inputmode="tel" autocomplete="off" placeholder="314 000 0000"></label>
+<label class="po-field"><span>Cubo cargador</span><select id="poAltaCubo"><option value="">Sin registrar</option><option value="si">Sí, entregado</option><option value="no">No entregado</option></select></label>
+<label class="po-field"><span>Cable</span><select id="poAltaCable"><option value="">Sin registrar</option><option value="si">Sí, entregado</option><option value="no">No entregado</option></select></label>
 </div>
-<div class="row"><button type="button" class="btn" id="poAltaEquipo"><svg class="po-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg> Dar de alta equipo</button><button type="button" class="btn primary" id="poCodigoGenerar"><svg class="po-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg> Dar de alta y generar código ligado</button></div>
-<div id="poCodigoResultado" hidden><p class="muted">Código de un solo uso para capturar en la APK:</p><p class="po-code" id="poCodigoValor"></p><p class="muted" id="poCodigoCaduca"></p><button type="button" class="btn" id="poCodigoCopiar">Copiar código</button></div>
-<p class="muted">El alta previa crea la ficha del equipo (personal, área, modelo, serie, teléfono, cubo y cable) antes de vincularlo. El código ligado asocia la APK a esa ficha al capturarlo, sin crear un registro duplicado sin ficha. Cada código sirve para un solo uso y caduca en 24 horas; para un equipo ya registrado, usa «Generar código» en su fila de la tabla de abajo.</p></div>
+<div class="po-alta-footer">
+<div class="po-alta-footer-actions"><button type="button" class="po-btn" id="poAltaEquipo"><svg class="po-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>Dar de alta equipo</button><button type="button" class="po-btn po-btn-primary" id="poCodigoGenerar"><svg class="po-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>Dar de alta y generar código ligado</button></div>
+<p class="po-alta-nota">Crea la ficha sin duplicados; el código asocia la APK directamente a este registro. Cada código sirve para un solo uso, caduca en 10 minutos y al regenerarlo el anterior sin usar deja de servir.</p>
+<p class="po-alta-mensaje" id="poAltaMensaje" role="status" aria-live="polite"></p>
+</div>
+</section>
+<aside class="po-codigo-card" id="poCodigoResultado" aria-label="Código de vinculación generado">
+<div class="po-codigo-card-main">
+<div class="po-codigo-top"><span class="po-codigo-badge" id="poCodigoBadge">Un solo uso • 10 min</span><button type="button" class="po-link-btn" id="poCodigoRegenerar" hidden><svg class="po-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.4 6M20 4v7h-7"/></svg><span id="poCodigoRegenerarLabel">Regenerar</span></button></div>
+<div><h4>Código para capturar en la APK</h4><p class="po-codigo-owner" id="poCodigoCaduca" style="margin-top:4px">Se genera al dar de alta el equipo con código ligado.</p></div>
+<div class="po-code-tiles" id="poCodigoValor" aria-live="polite"></div>
+<div class="po-vigencia"><div class="po-vigencia-head"><span>Vigencia restante</span><span class="po-countdown" id="poCodigoCountdown">--:--</span></div><div class="po-vigencia-barra"><div class="po-vigencia-fill" id="poCodigoBarra"></div></div></div>
+<p class="po-codigo-estado" id="poCodigoEstado" role="status"></p>
+</div>
+<div class="po-codigo-card-actions">
+<button type="button" class="po-btn" id="poCodigoCopiar" disabled><svg class="po-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><span id="poCodigoCopiarLabel">Copiar código</span></button>
+<button type="button" class="po-btn po-btn-primary" id="poCodigoVerEquipos" hidden>Ver en Equipos</button>
+<div class="po-codigo-info"><svg class="po-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8.2v.2"/></svg><span>El operador ingresa este código desde el ícono de engrane en CCTT Laboral para vincular su dispositivo.</span></div>
+</div>
+</aside>
+</div>
+<datalist id="poAreaList"></datalist>
 </div></div>
-</div>
+<div class="po-baja-backdrop" id="poBajaModal" hidden><div class="po-baja-panel" role="dialog" aria-modal="true" aria-labelledby="poBajaTitulo">
+<h3 id="poBajaTitulo">Dar de baja equipo</h3>
+<p id="poBajaTexto">El equipo dejará de sincronizar como activo y de recibir avisos hasta reactivarlo. Indica el motivo de baja:</p>
+<input id="poBajaMotivo" maxlength="500" autocomplete="off" placeholder="Ej. Cambio de turno / Equipo en reparación" aria-label="Motivo de la baja">
+<div class="po-baja-actions"><button type="button" class="po-btn" id="poBajaCancelar">Cancelar</button><button type="button" class="po-btn po-btn-warn" id="poBajaConfirmar">Confirmar baja</button></div>
+</div></div>
 </section>
 
 <section class="page" id="page-consignas"><div class="section-title con-page-heading"><h2>Consignas <span class="con-heading-sub">OPERACIONES · seguimiento y trazabilidad</span></h2><button type="button" class="btn primary" id="conNewFast" data-iconized="1"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>Nueva consigna</button></div><div class="con-command-header"><div class="con-command-brand"><span class="con-brand-badge"><svg class="cctt-ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg></span><span><strong>Centro de seguimiento</strong><span class="muted">Registro, vínculos y trazabilidad</span></span></div><div class="con-command-tabs" id="conCommandTabs"><button class="btn" type="button" data-con-view="list">Lista de Consignas</button><button class="btn" type="button" data-con-view="new">Nueva consigna</button><button class="btn" type="button" data-con-view="detail">Detalle y Trazabilidad</button><button class="btn" type="button" data-con-view="map">Mapa de relaciones</button></div></div><div id="conCommandList" class="card con-command-list"><div class="row" style="justify-content:space-between"><h3>Consignas registradas</h3><span id="conCommandSummary" class="muted"></span></div><div class="con-command-filters"><input id="conCommandSearch" placeholder="Buscar título, contexto o responsable" aria-label="Buscar consignas"><select id="conCommandStatus"><option value="">Todos los estados</option><option value="vigente">Vigentes</option><option value="atendida">Atendidas</option></select><select id="conCommandPriority"><option value="">Todas las prioridades</option><option value="alta">Alta</option><option value="media">Media</option><option value="baja">Baja</option></select></div><div class="con-reference-alert" id="conReferenceAlert" hidden><strong><svg class="cctt-ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 10 18H2L12 3Z"/><path d="M12 10v5"/><path d="M12 18.5v.01"/></svg> Atención requerida</strong><span id="conReferenceAlertText"></span><button type="button" class="btn" id="conReferenceAlertGo">Ver pendientes</button><button type="button" class="con-reference-x" id="conReferenceAlertClose" aria-label="Cerrar aviso"><svg class="cctt-ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><div class="con-reference-toolbar"><div class="con-ref-search-wrap"><span aria-hidden="true"><svg class="cctt-ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg></span></div><label class="con-reference-date">Filtrar fecha <input type="date" id="conReferenceDate"></label><span id="conReferenceChips" class="con-reference-chips"></span></div><div class="con-reference-subtabs" id="conReferenceSubtabs"><button type="button" class="active" data-ref-tab="urgent">Hoy / Vencidas <span id="conRefUrgentCount">0</span></button><button type="button" data-ref-tab="upcoming">Próximas <span id="conRefUpcomingCount">0</span></button><button type="button" data-ref-tab="closed">Cerradas <span id="conRefClosedCount">0</span></button><small><svg class="cctt-ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg> Prioridad por vencimiento</small></div><div id="conCommandItems" class="con-command-items"></div></div>
@@ -22254,6 +22445,10 @@ let editingAvisoEstado = 'vigente';
 let avisoFormDirty = false;
 let devicesDirty = false;
 let rulesDirty = false;
+let selectedDeviceId = null;
+let inspectorDeviceId = null;
+let altaDeviceId = null;
+let altaCreada = false;
 
 function setStatus(text) { const el = $('poStatus'); if (el) el.textContent = text; }
 function fmtFecha(value) {
@@ -22818,233 +23013,566 @@ function poDuplicados(devices) {
   }
   return resultado;
 }
-function renderDevices() {
+function poAccesorioTexto(valor) {
+  return valor === true ? 'Sí, entregado' : (valor === false ? 'No entregado' : 'Sin registrar');
+}
+function poAccesorioCorto(valor) {
+  return valor === true ? 'Sí' : (valor === false ? 'No' : 'Sin registrar');
+}
+function poEstadoBadgeClase(estado) {
+  return estado === 'activo' ? 'po-estado-activo' : (estado === 'baja' ? 'po-estado-baja' : 'po-estado-pausado');
+}
+function poDeviceById(id) {
+  return ((data && data.devices) || []).find((device) => String(device.id) === String(id)) || null;
+}
+
+// Código de vinculación: un solo estado compartido por la tarjeta de Alta y
+// el inspector de Equipos, para que regenerar en una superficie se refleje en
+// la otra. Contrato backend: apk-code-create devuelve code, expiresAt y
+// ttlSeconds (600); regenerar invalida el anterior sin usar y un equipo ya
+// vinculado se rechaza con error.
+let poCodigoActivo = null;
+let poCodigoTimer = null;
+const poCodigoAnimTimers = {};
+const PO_CODIGO_CHARSET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+function poCodigoRestanteMs() {
+  if (!poCodigoActivo || !poCodigoActivo.expiresAt) return 0;
+  return Math.max(0, poCodigoActivo.expiresAt - Date.now());
+}
+function poFmtCountdown(ms) {
+  const total = Math.ceil(Math.max(0, ms) / 1000);
+  const minutos = Math.floor(total / 60);
+  const segundos = total % 60;
+  return String(minutos).padStart(2, '0') + ':' + String(segundos).padStart(2, '0');
+}
+function poCodigoTiles(container, code, animar) {
+  if (!container) return;
+  const clave = code || '';
+  if (!animar && container.dataset.codigo === clave && container.children.length) return;
+  container.dataset.codigo = clave;
+  const timers = poCodigoAnimTimers[container.id] || [];
+  timers.forEach((timer) => { clearTimeout(timer); clearInterval(timer); });
+  poCodigoAnimTimers[container.id] = [];
+  container.replaceChildren();
+  const chars = clave ? clave.split('') : Array(8).fill('–');
+  container.style.gridTemplateColumns = 'repeat(' + chars.length + ',minmax(0,1fr))';
+  const reducir = typeof window.matchMedia === 'function' &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  chars.forEach((finalChar, idx) => {
+    const tile = document.createElement('div');
+    tile.className = 'po-code-tile';
+    const span = document.createElement('span');
+    span.textContent = finalChar;
+    tile.append(span);
+    container.append(tile);
+    if (!clave) return;
+    if (!animar || reducir) {
+      tile.classList.add('po-tile-locked');
+      return;
+    }
+    span.textContent = PO_CODIGO_CHARSET[Math.floor(Math.random() * PO_CODIGO_CHARSET.length)];
+    const interval = setInterval(() => {
+      span.textContent = PO_CODIGO_CHARSET[Math.floor(Math.random() * PO_CODIGO_CHARSET.length)];
+    }, 45);
+    const timeout = setTimeout(() => {
+      clearInterval(interval);
+      span.textContent = finalChar;
+      tile.classList.add('po-tile-locked', 'po-char-locked');
+    }, 120 + idx * 70);
+    poCodigoAnimTimers[container.id].push(interval, timeout);
+  });
+}
+function poCodigoEstadoHtml(el, tipo, texto) {
+  if (!el) return;
+  el.className = 'po-codigo-estado' + (tipo === 'ok' ? ' po-estado-ok' : (tipo === 'error' ? ' po-estado-error' : ''));
+  el.replaceChildren();
+  if (tipo === 'esperando') {
+    const dot = document.createElement('span');
+    dot.className = 'po-espera-dot';
+    dot.setAttribute('aria-hidden', 'true');
+    el.append(dot, document.createTextNode(texto));
+    return;
+  }
+  if (tipo === 'ok' || tipo === 'error') {
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('class', 'po-icon');
+    svg.setAttribute('viewBox', '0 0 24 24');
+    svg.setAttribute('aria-hidden', 'true');
+    svg.setAttribute('fill', 'none');
+    svg.setAttribute('stroke', 'currentColor');
+    svg.setAttribute('stroke-width', '1.8');
+    svg.setAttribute('stroke-linecap', 'round');
+    svg.setAttribute('stroke-linejoin', 'round');
+    svg.innerHTML = tipo === 'ok'
+      ? '<circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/>'
+      : '<circle cx="12" cy="12" r="9"/><path d="M12 8v5m0 3.2v.3"/>';
+    el.append(svg, document.createTextNode(texto));
+    return;
+  }
+  el.textContent = texto;
+}
+// Pinta una tarjeta de código (Alta o inspector) desde poCodigoActivo.
+// `aplica` indica si el código activo pertenece a esa superficie.
+function poCodigoPintarTarjeta(ids, aplica, animar) {
+  const badge = $(ids.badge);
+  const regen = $(ids.regen);
+  const regenLabel = $(ids.regenLabel);
+  const owner = $(ids.owner);
+  const tiles = $(ids.tiles);
+  const countdown = $(ids.countdown);
+  const barra = $(ids.barra);
+  const estado = $(ids.estado);
+  const copiar = $(ids.copiar);
+  if (!badge || !tiles) return;
+  const activo = aplica ? poCodigoActivo : null;
+  const ttl = activo && activo.ttlSeconds ? activo.ttlSeconds : 600;
+  badge.textContent = 'Un solo uso • ' + Math.round(ttl / 60) + ' min';
+  tiles.classList.remove('po-tiles-vencido', 'po-tiles-vinculado');
+  barra.classList.remove('po-fill-vencido', 'po-fill-vinculado');
+  if (!activo) {
+    poCodigoTiles(tiles, '', false);
+    owner.textContent = ids.ownerVacio;
+    countdown.textContent = '--:--';
+    barra.style.width = '0%';
+    poCodigoEstadoHtml(estado, '', ids.estadoVacio);
+    copiar.disabled = true;
+    regen.hidden = true;
+    return;
+  }
+  poCodigoTiles(tiles, activo.code || '', animar);
+  const para = 'Para ' + (activo.personal || 'personal operativo') +
+    (activo.area ? ' · ' + activo.area : '');
+  if (activo.estado === 'vinculado') {
+    tiles.classList.add('po-tiles-vinculado');
+    barra.classList.add('po-fill-vinculado');
+    barra.style.width = '100%';
+    countdown.textContent = 'Vinculado';
+    owner.textContent = para + ' • Código ya utilizado.';
+    poCodigoEstadoHtml(estado, 'ok', 'Equipo vinculado correctamente. Ya no se genera otro código para esta ficha.');
+    copiar.disabled = true;
+    regen.hidden = true;
+    return;
+  }
+  if (activo.estado === 'error') {
+    barra.style.width = '0%';
+    countdown.textContent = '--:--';
+    owner.textContent = para + ' • La ficha ya quedó creada.';
+    poCodigoEstadoHtml(estado, 'error', activo.error || 'No se pudo generar el código. Genera otro código para la misma ficha.');
+    copiar.disabled = true;
+    regen.hidden = false;
+    regenLabel.textContent = 'Generar otro código';
+    return;
+  }
+  const restante = poCodigoRestanteMs();
+  if (activo.estado === 'vencido' || restante <= 0) {
+    tiles.classList.add('po-tiles-vencido');
+    barra.classList.add('po-fill-vencido');
+    barra.style.width = '0%';
+    countdown.textContent = '00:00';
+    owner.textContent = para + ' • Caducó el ' + fmtFecha(activo.expiresAt) + '.';
+    poCodigoEstadoHtml(estado, 'error', 'Código vencido. Genera otro código para la misma ficha; el anterior ya no sirve.');
+    copiar.disabled = true;
+    regen.hidden = false;
+    regenLabel.textContent = 'Generar otro código';
+    return;
+  }
+  owner.textContent = para + ' • Caduca el ' + fmtFecha(activo.expiresAt) + '.';
+  countdown.textContent = poFmtCountdown(restante);
+  barra.style.width = Math.min(100, Math.max(0, (restante / (ttl * 1000)) * 100)) + '%';
+  poCodigoEstadoHtml(estado, 'esperando',
+    'Esperando vinculación… se detecta automáticamente cuando la APK se vincule.');
+  copiar.disabled = false;
+  regen.hidden = false;
+  regenLabel.textContent = 'Regenerar';
+}
+function poCodigoPintar(animar) {
+  poCodigoPintarTarjeta({
+    badge: 'poCodigoBadge', regen: 'poCodigoRegenerar', regenLabel: 'poCodigoRegenerarLabel',
+    owner: 'poCodigoCaduca', tiles: 'poCodigoValor', countdown: 'poCodigoCountdown',
+    barra: 'poCodigoBarra', estado: 'poCodigoEstado', copiar: 'poCodigoCopiar',
+    ownerVacio: 'Se genera al dar de alta el equipo con código ligado.',
+    estadoVacio: 'Sin código todavía. Da de alta el equipo y genera su código ligado.',
+  }, !!(poCodigoActivo && altaDeviceId !== null &&
+    String(poCodigoActivo.deviceId) === String(altaDeviceId)), animar);
+  const verEquipos = $('poCodigoVerEquipos');
+  if (verEquipos) {
+    verEquipos.hidden = !(poCodigoActivo && poCodigoActivo.estado === 'vinculado' &&
+      altaDeviceId !== null && String(poCodigoActivo.deviceId) === String(altaDeviceId));
+  }
+  const enInspector = !!(poCodigoActivo && selectedDeviceId !== null &&
+    String(poCodigoActivo.deviceId) === String(selectedDeviceId));
+  const box = $('poInspCodigoBox');
+  if (box) box.hidden = !enInspector;
+  poCodigoPintarTarjeta({
+    badge: 'poInspCodigoBadge', regen: 'poInspCodigoRegen', regenLabel: 'poInspCodigoRegenLabel',
+    owner: 'poInspCodigoOwner', tiles: 'poInspCodigoTiles', countdown: 'poInspCodigoCountdown',
+    barra: 'poInspCodigoBarra', estado: 'poInspCodigoEstado', copiar: 'poInspCodigoCopiar',
+    ownerVacio: '', estadoVacio: '',
+  }, enInspector, animar);
+}
+function poCodigoTick() {
+  if (!poCodigoActivo || poCodigoActivo.estado !== 'esperando') {
+    if (poCodigoTimer) { clearInterval(poCodigoTimer); poCodigoTimer = null; }
+    return;
+  }
+  if (poCodigoRestanteMs() <= 0) {
+    poCodigoActivo.estado = 'vencido';
+    setStatus('El código de vinculación de ' + (poCodigoActivo.personal || 'personal operativo') +
+      ' venció. Genera otro código para la misma ficha si aún necesitas vincularlo.');
+    poCodigoPintar(false);
+    if (poCodigoTimer) { clearInterval(poCodigoTimer); poCodigoTimer = null; }
+    return;
+  }
+  poCodigoPintar(false);
+}
+function poCodigoArrancarTimer() {
+  if (poCodigoTimer) clearInterval(poCodigoTimer);
+  poCodigoTimer = setInterval(poCodigoTick, 250);
+}
+// Genera (o regenera) el código de una ficha. Regenerar invalida el anterior
+// sin usar en el backend. Devuelve el resultado o null si no se pudo.
+async function poGenerarCodigo(device, button) {
+  if (!device || device.id === null || device.id === undefined) return null;
+  if (device.vinculado === true) {
+    poCodigoActivo = {
+      deviceId: device.id, code: (poCodigoActivo && String(poCodigoActivo.deviceId) === String(device.id))
+        ? poCodigoActivo.code : '',
+      expiresAt: 0, ttlSeconds: 600, estado: 'vinculado',
+      personal: device.personnelName || '', area: device.areaName || '',
+    };
+    poCodigoPintar(false);
+    setStatus('El equipo de ' + (device.personnelName || 'personal operativo') +
+      ' ya está vinculado: no se genera otro código para esta ficha.');
+    return null;
+  }
+  if (button) button.disabled = true;
+  try {
+    const result = await api('apk-code-create', { deviceId: device.id });
+    if (!result || !result.code) throw new Error('El backend no devolvió un código de vinculación.');
+    const ttlSeconds = Number(result.ttlSeconds) > 0 ? Number(result.ttlSeconds) : 600;
+    const expiresAt = Date.parse(result.expiresAt);
+    poCodigoActivo = {
+      deviceId: device.id,
+      code: String(result.code),
+      expiresAt: Number.isNaN(expiresAt) ? Date.now() + ttlSeconds * 1000 : expiresAt,
+      ttlSeconds,
+      estado: 'esperando',
+      creadoEn: Date.now(),
+      personal: device.personnelName || '',
+      area: device.areaName || '',
+    };
+    poCodigoPintar(true);
+    poCodigoArrancarTimer();
+    setStatus('Código ligado generado para ' + (device.personnelName || 'personal operativo') +
+      '. Caduca en ' + Math.round(ttlSeconds / 60) + ' minutos y solo puede usarse una vez; ' +
+      'al capturarlo en la APK, el equipo quedará vinculado a esta ficha sin crear un duplicado.');
+    return result;
+  } catch (error) {
+    const mensaje = error && error.message ? error.message : 'No se pudo generar el código.';
+    if (/vincul/i.test(mensaje)) {
+      poCodigoActivo = {
+        deviceId: device.id, code: '', expiresAt: 0, ttlSeconds: 600, estado: 'vinculado',
+        personal: device.personnelName || '', area: device.areaName || '',
+      };
+      poCodigoPintar(false);
+      setStatus('No se generó el código: ' + mensaje);
+    } else {
+      poCodigoActivo = {
+        deviceId: device.id, code: '', expiresAt: 0, ttlSeconds: 600, estado: 'error',
+        error: 'No se pudo generar el código: ' + mensaje + ' Genera otro código para la misma ficha.',
+        personal: device.personnelName || '', area: device.areaName || '',
+      };
+      poCodigoPintar(false);
+      setStatus(mensaje);
+    }
+    return null;
+  } finally {
+    if (button) button.disabled = false;
+  }
+}
+// Detecta la vinculación con los datos frescos del auto-refresh, sin tocar
+// ningún formulario en edición.
+function poCodigoRevisarVinculo() {
+  if (!poCodigoActivo || poCodigoActivo.estado === 'vinculado' || poCodigoActivo.estado === 'error') return;
+  const device = poDeviceById(poCodigoActivo.deviceId);
+  if (!device) return;
+  const vinculado = device.vinculado === true ||
+    (device.vinculado === undefined && device.lastSeen &&
+      Date.parse(device.lastSeen) > (poCodigoActivo.creadoEn || 0));
+  if (!vinculado) return;
+  poCodigoActivo.estado = 'vinculado';
+  if (device.personnelName) poCodigoActivo.personal = device.personnelName;
+  if (device.areaName) poCodigoActivo.area = device.areaName;
+  poCodigoPintar(false);
+  const mensaje = $('poAltaMensaje');
+  if (mensaje && altaDeviceId !== null && String(altaDeviceId) === String(device.id)) {
+    mensaje.textContent = 'Equipo vinculado correctamente: ' + (device.personnelName || 'personal operativo') + '.';
+  }
+  setStatus('Equipo vinculado correctamente: ' + (device.personnelName || 'personal operativo') +
+    '. Ya aparece en Equipos con su ficha.');
+}
+async function poCopiarCodigo(labelEl) {
+  const code = poCodigoActivo && poCodigoActivo.estado === 'esperando' ? poCodigoActivo.code : '';
+  if (!code) return;
+  let copiado = false;
+  try {
+    await navigator.clipboard.writeText(code);
+    copiado = true;
+  } catch {
+    try {
+      const temporal = document.createElement('textarea');
+      temporal.value = code;
+      temporal.style.position = 'fixed';
+      temporal.style.opacity = '0';
+      document.body.append(temporal);
+      temporal.select();
+      copiado = document.execCommand('copy');
+      temporal.remove();
+    } catch { copiado = false; }
+  }
+  if (copiado) {
+    if (labelEl) {
+      labelEl.textContent = '¡Código copiado!';
+      setTimeout(() => { labelEl.textContent = 'Copiar código'; }, 1800);
+    }
+    setStatus('Código copiado: ' + code + '.');
+  } else {
+    setStatus('Copia el código manualmente: ' + code + '.');
+  }
+}
+
+function poFleetFiltrados(devices) {
+  const q = ($('poFleetSearch').value || '').trim().toLowerCase();
+  const area = $('poFleetArea').value || '';
+  const estadoFiltro = $('poFleetEstado') ? $('poFleetEstado').value || '' : '';
+  return devices.filter((device) => {
+    const ficha = poFicha(device);
+    const texto = [device.personnelName, device.areaName, device.deviceName,
+      ficha.serialNumber, ficha.phoneNumber].filter(Boolean).join(' ').toLowerCase();
+    if (q && !texto.includes(q)) return false;
+    if (area === '__sin_asignar__') { if (device.areaName) return false; }
+    else if (area && device.areaName !== area) return false;
+    if (estadoFiltro && poEstadoEquipo(device) !== estadoFiltro) return false;
+    return true;
+  });
+}
+function renderFleetTable() {
   const body = $('poDevicesBody');
+  if (!body) return;
   const devices = (data && data.devices) || [];
-  devicesDirty = false;
-  if (!devices.length) { emptyRow(body, 11, 'Aún no hay equipos registrados. Da de alta el primero con su ficha y genera su código ligado.'); return; }
+  const filtrados = poFleetFiltrados(devices);
+  const resumen = $('poFleetResumen');
+  if (resumen) {
+    const sos = ((data && data.sos) || []).length;
+    const intentos = ((data && data.attempts) || []).length;
+    resumen.textContent = (filtrados.length !== devices.length
+      ? filtrados.length + ' de ' + devices.length
+      : String(devices.length)) +
+      ' dispositivos • ' + sos + ' SOS • ' + intentos + ' intentos';
+  }
+  if (!devices.length) {
+    emptyRow(body, 4, 'Aún no hay equipos registrados. Da de alta el primero con su ficha y genera su código ligado.');
+    return;
+  }
+  if (!filtrados.length) {
+    emptyRow(body, 4, 'Sin equipos con esos filtros. Ajusta la búsqueda, el área o el estado.');
+    return;
+  }
   const duplicados = poDuplicados(devices);
   body.replaceChildren();
-  for (const device of devices) {
+  for (const device of filtrados) {
     const estado = poEstadoEquipo(device);
     const ficha = poFicha(device);
     const tr = document.createElement('tr');
-    const campo = (valor, etiqueta, max) => {
-      const input = document.createElement('input');
-      input.className = 'po-inline';
-      input.maxLength = max;
-      input.value = valor || '';
-      input.setAttribute('aria-label', etiqueta);
-      input.addEventListener('input', () => { devicesDirty = true; });
-      const td = document.createElement('td'); td.append(input);
-      return { input, td };
+    tr.className = 'po-fleet-row' +
+      (selectedDeviceId !== null && String(device.id) === String(selectedDeviceId) ? ' po-selected' : '');
+    tr.dataset.deviceId = device.id;
+    tr.tabIndex = 0;
+    tr.setAttribute('aria-selected',
+      selectedDeviceId !== null && String(device.id) === String(selectedDeviceId) ? 'true' : 'false');
+    const celda = (principal, secundaria, mono) => {
+      const td = document.createElement('td');
+      const main = document.createElement('span');
+      main.className = 'po-cell-main' + (mono ? ' po-cell-mono' : '');
+      main.textContent = principal;
+      const sub = document.createElement('span');
+      sub.className = 'po-cell-sub';
+      sub.textContent = secundaria;
+      td.append(main, sub);
+      return td;
     };
-    const personal = campo(device.personnelName, 'Nombre del personal', 120);
-    const area = campo(device.areaName, 'Área', 120);
-    const modelo = campo(device.deviceName, 'Modelo del equipo', 120);
-    const historial = document.createElement('div');
-    historial.className = 'muted po-historial';
-    historial.textContent = 'Historial: SOS ' + (device.sosCount || 0) + ' · intentos ' +
-      (device.attemptsCount || 0) + ' · pines ' + (device.pinsCount || 0) + '.';
-    modelo.td.append(historial);
-    const duplicado = duplicados.get(device.id);
-    if (duplicado) {
-      const avisoDuplicado = document.createElement('div');
-      avisoDuplicado.className = 'po-duplicado';
-      avisoDuplicado.setAttribute('role', 'note');
-      avisoDuplicado.textContent = duplicado.conservarId === device.id
-        ? 'Posible duplicado: hay ' + duplicado.total + ' registros con el mismo personal y modelo. ' +
-          'Sugerencia: conservar este registro, porque es el que tiene ubicación o más historial, y revisar el otro antes de eliminarlo.'
-        : 'Posible duplicado: hay ' + duplicado.total + ' registros con el mismo personal y modelo. ' +
-          'Sugerencia: conservar el otro registro, porque es el que tiene ubicación o más historial; este es candidato a eliminar tras revisarlo.';
-      modelo.td.append(avisoDuplicado);
+    const tdPersonal = celda(device.personnelName || 'Sin personal', device.areaName || 'Sin asignar');
+    if (duplicados.has(device.id)) {
+      const badgeDup = document.createElement('span');
+      badgeDup.className = 'po-dup-badge';
+      badgeDup.textContent = 'Posible duplicado';
+      tdPersonal.append(badgeDup);
     }
-    const serie = campo(ficha.serialNumber, 'Número de serie', 80);
-    const telefono = campo(ficha.phoneNumber, 'Número de teléfono', 32);
-    telefono.input.inputMode = 'tel';
-    const cubo = poAccesorioSelect(ficha.charger, 'Cubo cargador');
-    const tdCubo = document.createElement('td'); tdCubo.append(cubo);
-    const cable = poAccesorioSelect(ficha.cable, 'Cable');
-    const tdCable = document.createElement('td'); tdCable.append(cable);
+    const tdEquipo = celda(device.deviceName || 'Sin modelo',
+      ficha.serialNumber ? 'Serie: ' + ficha.serialNumber : 'Sin serie');
+    const tdAccesorios = celda('Cubo: ' + poAccesorioTexto(ficha.charger),
+      'Cable: ' + poAccesorioTexto(ficha.cable));
+    tdAccesorios.firstChild.className = 'po-cell-sub';
+    tdAccesorios.firstChild.style.marginTop = '0';
     const tdEstado = document.createElement('td');
     const badge = document.createElement('span');
-    badge.className = 'po-badge';
+    badge.className = 'po-estado-badge ' + poEstadoBadgeClase(estado);
     badge.textContent = PO_ESTADO_EQUIPO[estado] || estado;
-    tdEstado.append(badge);
-    const vinculo = document.createElement('div');
-    vinculo.className = 'muted po-historial';
+    const vinculo = document.createElement('span');
+    vinculo.className = 'po-cell-sub';
     vinculo.textContent = poVinculado(device) ? 'Vinculado' : 'Pendiente de vincular';
-    tdEstado.append(vinculo);
-    if (estado === 'baja') {
-      const bajaInfo = document.createElement('div');
-      bajaInfo.className = 'muted po-historial';
-      bajaInfo.textContent = 'Baja: ' + fmtFecha(device.bajaAt) +
-        (device.bajaMotivo ? ' · ' + device.bajaMotivo : '');
-      tdEstado.append(bajaInfo);
-    }
-    const ubicacion = typeof device.lat === 'number' && typeof device.lng === 'number'
-      ? fmtCoord(device.lat) + ', ' + fmtCoord(device.lng) +
-        (device.locationFecha ? ' · ' + fmtFecha(device.locationFecha) + ' (' + poAntiguedad(device.locationFecha) + ')' : '')
-      : 'Sin ubicación';
-    const payloadFicha = () => ({
-      deviceId: device.id,
-      personnelName: personal.input.value.trim(),
-      areaName: area.input.value.trim(),
-      deviceName: modelo.input.value.trim(),
-      ficha: {
-        serialNumber: serie.input.value.trim(),
-        phoneNumber: telefono.input.value.trim(),
-        charger: poAccesorioValor(cubo),
-        cable: poAccesorioValor(cable),
-      },
-    });
-    const guardar = async (extra, mensaje, button) => {
-      if (!personal.input.value.trim()) { setStatus('Escribe el nombre del personal antes de guardar.'); return; }
-      button.disabled = true;
-      try {
-        await api('apk-device-update', { ...payloadFicha(), ...extra });
-        devicesDirty = false;
-        await load(true, true);
-        setStatus(mensaje);
-      } catch (error) {
-        setStatus(error.message);
-        button.disabled = false;
-      }
-    };
-    const acciones = document.createElement('div');
-    acciones.className = 'po-actions';
-    let tdAccionExtra = null;
-    const save = poBoton('Guardar ficha', 'guardar');
-    save.addEventListener('click', () => {
-      void guardar({}, 'Ficha actualizada: ' + personal.input.value.trim() + '.', save);
-    });
-    acciones.append(save);
-    if (estado === 'activo' || estado === 'pausado') {
-      const pausa = poBoton(estado === 'activo' ? 'Pausar' : 'Reanudar',
-        estado === 'activo' ? 'pausar' : 'reanudar');
-      pausa.addEventListener('click', () => {
-        void guardar({ estadoEquipo: estado === 'activo' ? 'pausado' : 'activo' },
-          (estado === 'activo' ? 'Equipo pausado: ' : 'Equipo reanudado: ') +
-          personal.input.value.trim() + '.', pausa);
-      });
-      acciones.append(pausa);
-      const codigo = poBoton('Generar código', 'codigo');
-      codigo.addEventListener('click', async () => {
-        codigo.disabled = true;
-        try {
-          const result = await api('apk-code-create', { deviceId: device.id });
-          $('poCodigoValor').textContent = result.code;
-          $('poCodigoCaduca').textContent = 'Para ' + (device.personnelName || 'personal operativo') +
-            (device.areaName ? ' · ' + device.areaName : '') + '. Caduca el ' + fmtFecha(result.expiresAt) +
-            ' y solo puede usarse una vez; al capturarlo, la APK se asocia a esta ficha.';
-          $('poCodigoResultado').hidden = false;
-          setStatus('Código ligado generado para ' + (device.personnelName || 'personal operativo') +
-            '. Al capturarlo en la APK, el equipo quedará vinculado a esta ficha sin crear un duplicado.');
-          try { $('poCodigoResultado').scrollIntoView({ block: 'center' }); } catch { /* sin desplazamiento */ }
-        } catch (error) {
-          setStatus(error.message);
-        } finally {
-          codigo.disabled = false;
-        }
-      });
-      acciones.append(codigo);
-      const baja = poBoton('Dar de baja', 'baja');
-      const bajaForm = document.createElement('div');
-      bajaForm.className = 'po-baja-form';
-      bajaForm.hidden = true;
-      const motivo = document.createElement('textarea');
-      motivo.maxLength = 500;
-      motivo.placeholder = 'Motivo de la baja (requerido)';
-      motivo.setAttribute('aria-label', 'Motivo de la baja');
-      const bajaAcciones = document.createElement('div');
-      bajaAcciones.className = 'po-actions';
-      const confirmarBaja = poBoton('Confirmar baja', 'baja', 'btn bad');
-      const cancelarBaja = poBoton('Cancelar', 'eliminar');
-      bajaAcciones.append(confirmarBaja, cancelarBaja);
-      bajaForm.append(motivo, bajaAcciones);
-      baja.addEventListener('click', () => {
-        bajaForm.hidden = false;
-        baja.hidden = true;
-        try { motivo.focus(); } catch { /* sin foco */ }
-      });
-      cancelarBaja.addEventListener('click', () => {
-        bajaForm.hidden = true;
-        baja.hidden = false;
-        motivo.value = '';
-      });
-      confirmarBaja.addEventListener('click', async () => {
-        const textoMotivo = motivo.value.trim();
-        if (!textoMotivo) { setStatus('Escribe el motivo de la baja antes de confirmarla.'); return; }
-        const ok = await poConfirmar('¿Dar de baja el equipo de ' +
-          (device.personnelName || 'personal operativo') + ' (' + (device.deviceName || 'Sin modelo') + ')? ' +
-          'Quedará registrado con fecha y motivo, dejará de sincronizar como activo y de recibir avisos. ' +
-          'Podrás reactivarlo después; su historial no se borra.');
-        if (!ok) return;
-        confirmarBaja.disabled = true;
-        try {
-          const resultado = await api('apk-device-baja', { deviceId: device.id, motivo: textoMotivo });
-          devicesDirty = false;
-          await load(true, true);
-          setStatus('Equipo dado de baja: ' + (device.personnelName || 'personal operativo') +
-            ' el ' + fmtFecha(resultado.bajaAt) + '. Motivo: ' + textoMotivo + '.');
-        } catch (error) {
-          setStatus(error.message);
-          confirmarBaja.disabled = false;
-        }
-      });
-      acciones.append(baja);
-      tdAccionExtra = bajaForm;
-    }
-    if (estado === 'baja') {
-      const reactivar = poBoton('Reactivar', 'reactivar');
-      reactivar.addEventListener('click', async () => {
-        const ok = await poConfirmar('¿Reactivar el equipo de ' +
-          (device.personnelName || 'personal operativo') + '? Volverá a estado activo, ' +
-          'sincronizará como activo y recibirá avisos; se limpia su fecha y motivo de baja.');
-        if (!ok) return;
-        reactivar.disabled = true;
-        try {
-          await api('apk-device-reactivar', { deviceId: device.id });
-          devicesDirty = false;
-          await load(true, true);
-          setStatus('Equipo reactivado: ' + (device.personnelName || 'personal operativo') + '.');
-        } catch (error) {
-          setStatus(error.message);
-          reactivar.disabled = false;
-        }
-      });
-      acciones.append(reactivar);
-    }
-    const eliminar = poBoton('Eliminar', 'eliminar', 'btn bad');
-    eliminar.addEventListener('click', async () => {
-      const ok = await poConfirmar('¿Eliminar definitivamente el equipo de ' +
-        (device.personnelName || 'personal operativo') + ' (' + (device.deviceName || 'Sin modelo') + ')? ' +
-        'Se borrará también su ficha y todo su historial: ' + (device.sosCount || 0) + ' alerta(s) SOS, ' +
-        (device.attemptsCount || 0) + ' intento(s), ' + (device.pinsCount || 0) +
-        ' pin(es) de área y sus lecturas de avisos. Su token dejará de funcionar. ' +
-        'Esta acción es irreversible y no se puede deshacer.');
-      if (!ok) return;
-      eliminar.disabled = true;
-      try {
-        const resultado = await api('apk-device-delete', { deviceId: device.id });
-        const borrados = resultado.borrados || {};
-        devicesDirty = false;
-        await load(true, true);
-        setStatus('Equipo eliminado: ' + (device.personnelName || 'personal operativo') +
-          '. Historial borrado: SOS ' + (borrados.sos || 0) + ', intentos ' + (borrados.attempts || 0) +
-          ', pines ' + (borrados.pins || 0) + ', lecturas ' + (borrados.lecturas || 0) + '.');
-      } catch (error) {
-        setStatus(error.message);
-        eliminar.disabled = false;
+    tdEstado.append(badge, vinculo);
+    tr.append(tdPersonal, tdEquipo, tdAccesorios, tdEstado);
+    tr.addEventListener('click', () => { void poSeleccionarEquipo(device.id); });
+    tr.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        void poSeleccionarEquipo(device.id);
       }
     });
-    acciones.append(eliminar);
-    const tdAccion = document.createElement('td');
-    tdAccion.append(acciones);
-    if (tdAccionExtra) tdAccion.append(tdAccionExtra);
-    tr.append(personal.td, area.td, modelo.td, serie.td, telefono.td, tdCubo, tdCable,
-      tdEstado, cell(fmtFecha(device.lastSeen)), cell(ubicacion), tdAccion);
     body.append(tr);
+  }
+}
+async function poSeleccionarEquipo(id) {
+  if (selectedDeviceId !== null && String(id) === String(selectedDeviceId)) return;
+  if (devicesDirty) {
+    const ok = await poConfirmar('Tienes cambios sin guardar en la ficha actual. ' +
+      '¿Descartarlos y abrir la ficha del otro equipo?');
+    if (!ok) return;
+    devicesDirty = false;
+  }
+  selectedDeviceId = id;
+  renderFleetTable();
+  renderInspector();
+}
+function renderInspector() {
+  const devices = (data && data.devices) || [];
+  let device = selectedDeviceId !== null ? poDeviceById(selectedDeviceId) : null;
+  if (!device && devices.length) {
+    device = devices[0];
+    selectedDeviceId = device.id;
+  }
+  if (!device) selectedDeviceId = null;
+  const vacio = $('poInspVacio');
+  const wrap = $('poInspFormWrap');
+  if (!device) {
+    $('poInspTitle').textContent = 'Sin equipo seleccionado';
+    $('poInspBadge').hidden = true;
+    $('poInspSub').textContent = devices.length
+      ? 'Selecciona un equipo del listado para ver su ficha.'
+      : 'Da de alta el primer equipo para ver su ficha.';
+    $('poInspHistorial').textContent = 'SOS 0 · Int 0 · Pin 0';
+    vacio.hidden = devices.length > 0;
+    wrap.hidden = true;
+    inspectorDeviceId = null;
+    poCodigoPintar(false);
+    return;
+  }
+  vacio.hidden = true;
+  wrap.hidden = false;
+  const estado = poEstadoEquipo(device);
+  const ficha = poFicha(device);
+  $('poInspTitle').textContent = device.personnelName || 'Sin personal';
+  const badge = $('poInspBadge');
+  badge.hidden = false;
+  badge.className = 'po-estado-badge ' + poEstadoBadgeClase(estado);
+  badge.textContent = PO_ESTADO_EQUIPO[estado] || estado;
+  $('poInspSub').textContent = (poVinculado(device) ? 'Vinculado' : 'Sin vincular') +
+    ' • Última conexión: ' + (device.lastSeen ? fmtFecha(device.lastSeen) : 'sin conexión') +
+    (estado === 'baja'
+      ? ' • Baja: ' + fmtFecha(device.bajaAt) + (device.bajaMotivo ? ' · ' + device.bajaMotivo : '')
+      : '');
+  $('poInspHistorial').textContent = 'SOS ' + (device.sosCount || 0) +
+    ' · Int ' + (device.attemptsCount || 0) + ' · Pin ' + (device.pinsCount || 0);
+  // El auto-refresh no pisa la ficha en edición del mismo equipo.
+  if (!devicesDirty || String(inspectorDeviceId) !== String(device.id)) {
+    $('poInspPersonal').value = device.personnelName || '';
+    $('poInspArea').value = device.areaName || '';
+    $('poInspModelo').value = device.deviceName || '';
+    $('poInspSerie').value = ficha.serialNumber || '';
+    $('poInspTelefono').value = ficha.phoneNumber || '';
+    $('poInspCubo').value = ficha.charger === true ? 'si' : (ficha.charger === false ? 'no' : '');
+    $('poInspCable').value = ficha.cable === true ? 'si' : (ficha.cable === false ? 'no' : '');
+    if (String(inspectorDeviceId) !== String(device.id)) devicesDirty = false;
+  }
+  inspectorDeviceId = device.id;
+  const duplicado = poDuplicados(devices).get(device.id);
+  const avisoDuplicado = $('poInspDuplicado');
+  if (duplicado) {
+    avisoDuplicado.hidden = false;
+    avisoDuplicado.textContent = duplicado.conservarId === device.id
+      ? 'Posible duplicado: hay ' + duplicado.total + ' registros con el mismo personal y modelo. ' +
+        'Sugerencia: conservar este registro, porque es el que tiene ubicación o más historial, y revisar el otro antes de eliminarlo.'
+      : 'Posible duplicado: hay ' + duplicado.total + ' registros con el mismo personal y modelo. ' +
+        'Sugerencia: conservar el otro registro, porque es el que tiene ubicación o más historial; este es candidato a eliminar tras revisarlo.';
+  } else {
+    avisoDuplicado.hidden = true;
+    avisoDuplicado.textContent = '';
+  }
+  const tieneUbicacion = typeof device.lat === 'number' && typeof device.lng === 'number';
+  $('poInspCoords').textContent = tieneUbicacion
+    ? fmtCoord(device.lat) + ', ' + fmtCoord(device.lng)
+    : 'Sin ubicación';
+  $('poInspUbicacionFecha').textContent = tieneUbicacion && device.locationFecha
+    ? fmtFecha(device.locationFecha) + ' (' + poAntiguedad(device.locationFecha) + ')'
+    : '';
+  const pausa = $('poInspPausa');
+  pausa.hidden = estado === 'baja';
+  pausa.textContent = estado === 'pausado' ? 'Reanudar' : 'Pausar';
+  $('poInspBaja').hidden = estado === 'baja';
+  $('poInspReactivar').hidden = estado !== 'baja';
+  const codigoBtn = $('poInspCodigoBtn');
+  const nota = $('poInspCodigoNota');
+  if (estado === 'baja') {
+    codigoBtn.disabled = true;
+    nota.textContent = 'Equipo dado de baja: reactívalo para generar un código de vinculación.';
+  } else if (device.vinculado === true) {
+    codigoBtn.disabled = true;
+    nota.textContent = 'Ya vinculado: no se genera otro código para esta ficha.';
+  } else {
+    codigoBtn.disabled = false;
+    nota.textContent = poCodigoActivo && String(poCodigoActivo.deviceId) === String(device.id) &&
+      poCodigoActivo.estado === 'esperando'
+      ? 'Hay un código vigente para esta ficha; regenerarlo invalida el anterior sin usar.'
+      : '';
+  }
+  poCodigoPintar(false);
+}
+function renderDevices() {
+  renderFleetTable();
+  renderInspector();
+}
+function poInspectorPayload(device) {
+  return {
+    deviceId: device.id,
+    personnelName: $('poInspPersonal').value.trim(),
+    areaName: $('poInspArea').value.trim(),
+    deviceName: $('poInspModelo').value.trim(),
+    ficha: {
+      serialNumber: $('poInspSerie').value.trim(),
+      phoneNumber: $('poInspTelefono').value.trim(),
+      charger: poAccesorioValor($('poInspCubo')),
+      cable: poAccesorioValor($('poInspCable')),
+    },
+  };
+}
+async function poInspectorGuardar(extra, mensaje, button) {
+  const device = poDeviceById(selectedDeviceId);
+  if (!device) return;
+  if (!$('poInspPersonal').value.trim()) {
+    setStatus('Escribe el nombre del personal antes de guardar.');
+    return;
+  }
+  button.disabled = true;
+  try {
+    await api('apk-device-update', { ...poInspectorPayload(device), ...extra });
+    devicesDirty = false;
+    await load(true, true);
+    setStatus(mensaje);
+  } catch (error) {
+    setStatus(error.message);
+  } finally {
+    button.disabled = false;
   }
 }
 
@@ -23380,7 +23908,8 @@ async function load(force = false, silent = false) {
     renderRules();
     renderAviso();
     renderAvisos();
-    if (!devicesDirty) renderDevices();
+    poCodigoRevisarVinculo();
+    renderDevices();
     renderSos();
     renderAttempts();
     renderResumen();
@@ -23480,58 +24009,155 @@ function poAltaPayload() {
     },
   };
 }
+function poAreasFrecuentes() {
+  const conteo = new Map();
+  for (const device of ((data && data.devices) || [])) {
+    if (device.areaName) conteo.set(device.areaName, (conteo.get(device.areaName) || 0) + 1);
+  }
+  let guardadas = [];
+  try {
+    guardadas = JSON.parse(window.localStorage.getItem('cctt-po-area-sugerencias') || '[]');
+    if (!Array.isArray(guardadas)) guardadas = [];
+  } catch { guardadas = []; }
+  const frecuentes = [...conteo.entries()]
+    .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+    .map(([area]) => area);
+  return [...new Set([...guardadas.filter(Boolean), ...frecuentes])].slice(0, 8);
+}
+function renderAreaSugerencias() {
+  const bar = $('poAreaSugerencias');
+  if (!bar) return;
+  const areas = poAreasFrecuentes();
+  bar.replaceChildren();
+  const label = document.createElement('span');
+  label.className = 'po-sug-label';
+  label.textContent = 'Frecuentes:';
+  bar.append(label);
+  if (!areas.length) {
+    const vacio = document.createElement('span');
+    vacio.className = 'po-sug-label';
+    vacio.textContent = 'aún sin áreas frecuentes; escribe una y guárdala.';
+    bar.append(vacio);
+  }
+  for (const area of areas) {
+    const chip = document.createElement('button');
+    chip.type = 'button';
+    chip.className = 'po-area-chip';
+    chip.textContent = area;
+    chip.addEventListener('click', () => { $('poCodigoArea').value = area; });
+    bar.append(chip);
+  }
+  const lista = $('poAreaList');
+  if (lista) {
+    lista.replaceChildren();
+    for (const area of areas) {
+      const option = document.createElement('option');
+      option.value = area;
+      lista.append(option);
+    }
+  }
+}
 function poLimpiarAlta() {
   for (const id of ['poCodigoPersonal', 'poCodigoArea', 'poAltaModelo', 'poAltaSerie', 'poAltaTelefono']) {
     $(id).value = '';
   }
   $('poAltaCubo').value = '';
   $('poAltaCable').value = '';
+  $('poAltaMensaje').textContent = '';
+}
+function poAltaBotonesHabilitados(habilitados) {
+  $('poAltaEquipo').disabled = !habilitados;
+  $('poCodigoGenerar').disabled = !habilitados;
 }
 async function poDarDeAlta(conCodigo, button) {
+  if (altaCreada) {
+    setStatus('Esta ficha ya quedó creada. Genera otro código desde la tarjeta o cierra y abre una nueva alta.');
+    return;
+  }
   const payload = poAltaPayload();
   if (!payload.personnelName) {
     setStatus('Escribe el nombre del personal para dar de alta el equipo con su ficha.');
+    $('poCodigoPersonal').focus();
     return;
   }
-  button.disabled = true;
+  poAltaBotonesHabilitados(false);
   try {
     const alta = await api('apk-device-create', payload);
     const device = alta.device || {};
+    altaDeviceId = device.id;
+    altaCreada = true;
+    selectedDeviceId = device.id;
     let mensaje;
     if (conCodigo) {
-      const result = await api('apk-code-create', { deviceId: device.id });
-      $('poCodigoValor').textContent = result.code;
-      $('poCodigoCaduca').textContent = 'Para ' + payload.personnelName +
-        (payload.areaName ? ' · ' + payload.areaName : '') + '. Caduca el ' + fmtFecha(result.expiresAt) +
-        ' y solo puede usarse una vez; al capturarlo, la APK se asocia a esta ficha.';
-      $('poCodigoResultado').hidden = false;
-      mensaje = 'Equipo dado de alta con su ficha y código ligado generado para ' + payload.personnelName +
-        '. Al capturarlo en la APK quedará vinculado a esta ficha, sin crear un duplicado.';
+      const result = await poGenerarCodigo({
+        id: device.id,
+        personnelName: payload.personnelName,
+        areaName: payload.areaName,
+        vinculado: device.vinculado,
+      }, button);
+      poAltaBotonesHabilitados(false);
+      mensaje = result
+        ? 'Equipo dado de alta con su ficha y código ligado generado para ' + payload.personnelName +
+          '. Al capturarlo en la APK quedará vinculado a esta ficha, sin crear un duplicado.'
+        : 'Equipo dado de alta con su ficha: ' + payload.personnelName +
+          '. El código no se pudo generar; usa «Generar otro código» en la tarjeta para la misma ficha.';
+      $('poAltaMensaje').textContent = result
+        ? 'Ficha creada. Comparte el código con el operador; caduca en 10 minutos.'
+        : 'Ficha creada sin código. Genera otro código desde la tarjeta.';
+      await load(true, true);
+      setStatus(mensaje);
     } else {
       mensaje = 'Equipo dado de alta con su ficha: ' + payload.personnelName +
-        '. Genera su código ligado desde su fila en «Equipos · Ficha técnica» cuando vayas a vincularlo.';
+        '. Genera su código ligado desde «Código» en su ficha de Equipos cuando vayas a vincularlo.';
+      await load(true, true);
+      poCloseAltaDrawer();
+      poSwitchView('equipos');
+      renderDevices();
+      setStatus(mensaje);
     }
-    poLimpiarAlta();
-    await load(true, true);
-    setStatus(mensaje);
   } catch (error) {
     setStatus(error.message);
-  } finally {
-    button.disabled = false;
+    if (!altaCreada) poAltaBotonesHabilitados(true);
   }
 }
 $('poAltaEquipo').addEventListener('click', () => { void poDarDeAlta(false, $('poAltaEquipo')); });
 $('poCodigoGenerar').addEventListener('click', () => { void poDarDeAlta(true, $('poCodigoGenerar')); });
-$('poCodigoCopiar').addEventListener('click', async () => {
-  const code = $('poCodigoValor').textContent.trim();
-  if (!code) return;
-  try {
-    await navigator.clipboard.writeText(code);
-    setStatus('Código copiado: ' + code + '.');
-  } catch {
-    setStatus('Copia el código manualmente: ' + code + '.');
-  }
+$('poCodigoCopiar').addEventListener('click', () => { void poCopiarCodigo($('poCodigoCopiarLabel')); });
+$('poCodigoRegenerar').addEventListener('click', async () => {
+  if (altaDeviceId === null) return;
+  const device = poDeviceById(altaDeviceId) || {
+    id: altaDeviceId,
+    personnelName: $('poCodigoPersonal').value.trim(),
+    areaName: $('poCodigoArea').value.trim(),
+    vinculado: false,
+  };
+  await poGenerarCodigo(device, $('poCodigoRegenerar'));
 });
+$('poCodigoVerEquipos').addEventListener('click', () => {
+  poCloseAltaDrawer();
+  poSwitchView('equipos');
+  renderDevices();
+});
+$('poAreaGuardarSug').addEventListener('click', () => {
+  const area = $('poCodigoArea').value.trim();
+  if (!area) {
+    setStatus('Escribe un área para guardarla como sugerencia.');
+    return;
+  }
+  try {
+    const guardadas = JSON.parse(window.localStorage.getItem('cctt-po-area-sugerencias') || '[]');
+    const lista = Array.isArray(guardadas) ? guardadas.filter(Boolean) : [];
+    if (!lista.includes(area)) lista.unshift(area);
+    window.localStorage.setItem('cctt-po-area-sugerencias', JSON.stringify(lista.slice(0, 12)));
+  } catch { /* sin almacenamiento local */ }
+  renderAreaSugerencias();
+  setStatus('Área «' + area + '» guardada en sugerencias frecuentes.');
+});
+$('poAreaToggleSug').addEventListener('click', () => {
+  const bar = $('poAreaSugerencias');
+  bar.hidden = !bar.hidden;
+});
+
 // Descarga XLSX de todo Personal operativo · APK. Mismo patrón que la
 // consulta PIS: ZIP almacenado sin librerías nuevas, tablas reales de
 // Excel (tableParts), marcos en cada celda y fuente Noto Sans. No incluye
@@ -24017,7 +24643,7 @@ $('poDescargarXlsx').addEventListener('click', async () => {
 
 const PO_VIEWS = {
   resumen: ['Centro de control operativo', 'Monitoreo de flota APK, alertas SOS y ubicación en tiempo real'],
-  equipos: ['Equipos · Ficha técnica', 'Inventario operativo, accesorios entregados y códigos de vinculación'],
+  equipos: ['Equipos · Ficha técnica', 'Inventario operativo, accesorios entregados, estado y códigos de vinculación'],
   avisos: ['Avisos para la APK', 'Comunicados con vista previa en tiempo real, prioridad y vigencia'],
   bloqueos: ['Bloqueo de sitios y descargas', 'Reglas de navegación, restricción de tiendas e historial de intentos'],
   sos: ['Alertas SOS', 'Atención prioritaria de emergencias reportadas desde campo'],
@@ -24054,15 +24680,7 @@ function poBadge(texto, clase) {
   return badge;
 }
 function poApplyFleetFilter() {
-  const q = ($('poFleetSearch').value || '').trim().toLowerCase();
-  const area = $('poFleetArea').value || '';
-  document.querySelectorAll('#poDevicesBody > tr').forEach((tr) => {
-    const valores = [...tr.querySelectorAll('input, select')].map((el) => el.value || '').join(' ');
-    const texto = (tr.textContent + ' ' + valores).toLowerCase();
-    const areaInput = tr.querySelectorAll('input')[1];
-    const coincideArea = !area || (areaInput && areaInput.value === area);
-    tr.hidden = !!((q && !texto.includes(q)) || !coincideArea);
-  });
+  renderFleetTable();
 }
 function renderResumen() {
   const devices = (data && data.devices) || [];
@@ -24121,7 +24739,8 @@ function renderResumen() {
     overviewDevices.append(poMiniItem(device.personnelName || 'Sin personal',
       [device.deviceName, device.areaName, device.lastSeen ? fmtFecha(device.lastSeen) : 'Sin conexión']
         .filter(Boolean).join(' · '),
-      poBadge(estado === 'activo' ? 'Activo' : estado === 'baja' ? 'Baja' : 'Pausado')));
+      poBadge(estado === 'activo' ? 'Activo' : estado === 'baja' ? 'Baja' : 'Pausado',
+        'po-estado-badge ' + poEstadoBadgeClase(estado))));
   }
   const overviewAttempts = $('poOverviewAttempts');
   overviewAttempts.replaceChildren();
@@ -24141,11 +24760,17 @@ function renderResumen() {
   areaSelect.replaceChildren();
   const todas = document.createElement('option');
   todas.value = ''; todas.textContent = 'Todas las áreas'; areaSelect.append(todas);
+  if (devices.some((d) => !d.areaName)) {
+    const sinAsignar = document.createElement('option');
+    sinAsignar.value = '__sin_asignar__'; sinAsignar.textContent = 'Sin asignar';
+    areaSelect.append(sinAsignar);
+  }
   for (const area of areas) {
     const option = document.createElement('option');
     option.value = area; option.textContent = area; areaSelect.append(option);
   }
-  areaSelect.value = areas.includes(areaActual) ? areaActual : '';
+  areaSelect.value = (areas.includes(areaActual) || areaActual === '__sin_asignar__') ? areaActual : '';
+  renderAreaSugerencias();
   poApplyFleetFilter();
 }
 document.querySelectorAll('#page-personalOperativo [data-po-view]').forEach((button) => {
@@ -24156,21 +24781,168 @@ document.querySelectorAll('#page-personalOperativo [data-po-go]').forEach((butto
 });
 $('poFleetSearch').addEventListener('input', poApplyFleetFilter);
 $('poFleetArea').addEventListener('change', poApplyFleetFilter);
+if ($('poFleetEstado')) $('poFleetEstado').addEventListener('change', poApplyFleetFilter);
+for (const id of ['poInspPersonal', 'poInspArea', 'poInspModelo', 'poInspSerie', 'poInspTelefono', 'poInspCubo', 'poInspCable']) {
+  $(id).addEventListener('input', () => { devicesDirty = true; });
+  $(id).addEventListener('change', () => { devicesDirty = true; });
+}
+$('poInspGuardar').addEventListener('click', () => {
+  void poInspectorGuardar({}, 'Ficha actualizada: ' + $('poInspPersonal').value.trim() + '.', $('poInspGuardar'));
+});
+$('poInspPausa').addEventListener('click', () => {
+  const device = poDeviceById(selectedDeviceId);
+  if (!device) return;
+  const estado = poEstadoEquipo(device);
+  void poInspectorGuardar(
+    { estadoEquipo: estado === 'activo' ? 'pausado' : 'activo' },
+    (estado === 'activo' ? 'Equipo pausado: ' : 'Equipo reanudado: ') + $('poInspPersonal').value.trim() + '.',
+    $('poInspPausa'));
+});
+$('poInspCodigoBtn').addEventListener('click', async () => {
+  const device = poDeviceById(selectedDeviceId);
+  if (!device) return;
+  if (poCodigoActivo && String(poCodigoActivo.deviceId) === String(device.id) &&
+      poCodigoActivo.estado === 'esperando' && poCodigoRestanteMs() > 0) {
+    poCodigoPintar(false);
+    try { $('poInspCodigoBox').scrollIntoView({ block: 'center' }); } catch { /* sin desplazamiento */ }
+    return;
+  }
+  await poGenerarCodigo(device, $('poInspCodigoBtn'));
+  renderInspector();
+});
+$('poInspCodigoRegen').addEventListener('click', async () => {
+  const device = poDeviceById(selectedDeviceId);
+  if (!device) return;
+  await poGenerarCodigo(device, $('poInspCodigoRegen'));
+  renderInspector();
+});
+$('poInspCodigoCopiar').addEventListener('click', () => {
+  void poCopiarCodigo($('poInspCodigoCopiarLabel'));
+});
+function poCerrarBajaModal() {
+  $('poBajaModal').hidden = true;
+  $('poBajaMotivo').value = '';
+}
+$('poInspBaja').addEventListener('click', () => {
+  const device = poDeviceById(selectedDeviceId);
+  if (!device) return;
+  $('poBajaTexto').textContent = 'El equipo de ' + (device.personnelName || 'personal operativo') +
+    ' dejará de sincronizar como activo y de recibir avisos hasta reactivarlo. ' +
+    'Quedará registrado con fecha y motivo; su historial no se borra. Indica el motivo de baja:';
+  $('poBajaModal').hidden = false;
+  try { $('poBajaMotivo').focus(); } catch { /* sin foco */ }
+});
+$('poBajaCancelar').addEventListener('click', poCerrarBajaModal);
+$('poBajaModal').addEventListener('click', (event) => {
+  if (event.target === $('poBajaModal')) poCerrarBajaModal();
+});
+$('poBajaConfirmar').addEventListener('click', async () => {
+  const device = poDeviceById(selectedDeviceId);
+  if (!device) { poCerrarBajaModal(); return; }
+  const motivo = $('poBajaMotivo').value.trim();
+  if (!motivo) {
+    setStatus('Escribe el motivo de la baja antes de confirmarla.');
+    try { $('poBajaMotivo').focus(); } catch { /* sin foco */ }
+    return;
+  }
+  const button = $('poBajaConfirmar');
+  button.disabled = true;
+  try {
+    const resultado = await api('apk-device-baja', { deviceId: device.id, motivo });
+    devicesDirty = false;
+    poCerrarBajaModal();
+    await load(true, true);
+    setStatus('Equipo dado de baja: ' + (device.personnelName || 'personal operativo') +
+      ' el ' + fmtFecha(resultado.bajaAt) + '. Motivo: ' + motivo + '.');
+  } catch (error) {
+    setStatus(error.message);
+  } finally {
+    button.disabled = false;
+  }
+});
+$('poInspReactivar').addEventListener('click', async () => {
+  const device = poDeviceById(selectedDeviceId);
+  if (!device) return;
+  const ok = await poConfirmar('¿Reactivar el equipo de ' +
+    (device.personnelName || 'personal operativo') + '? Volverá a estado activo, ' +
+    'sincronizará como activo y recibirá avisos; se limpia su fecha y motivo de baja.');
+  if (!ok) return;
+  const button = $('poInspReactivar');
+  button.disabled = true;
+  try {
+    await api('apk-device-reactivar', { deviceId: device.id });
+    devicesDirty = false;
+    await load(true, true);
+    setStatus('Equipo reactivado: ' + (device.personnelName || 'personal operativo') + '.');
+  } catch (error) {
+    setStatus(error.message);
+  } finally {
+    button.disabled = false;
+  }
+});
+$('poInspEliminar').addEventListener('click', async () => {
+  const device = poDeviceById(selectedDeviceId);
+  if (!device) return;
+  const ok = await poConfirmar('¿Eliminar definitivamente el equipo de ' +
+    (device.personnelName || 'personal operativo') + ' (' + (device.deviceName || 'Sin modelo') + ')? ' +
+    'Se borrará también su ficha y todo su historial: ' + (device.sosCount || 0) + ' alerta(s) SOS, ' +
+    (device.attemptsCount || 0) + ' intento(s), ' + (device.pinsCount || 0) +
+    ' pin(es) de área y sus lecturas de avisos. Su token dejará de funcionar. ' +
+    'Esta acción es irreversible y no se puede deshacer.');
+  if (!ok) return;
+  const button = $('poInspEliminar');
+  button.disabled = true;
+  try {
+    const resultado = await api('apk-device-delete', { deviceId: device.id });
+    const borrados = resultado.borrados || {};
+    devicesDirty = false;
+    if (poCodigoActivo && String(poCodigoActivo.deviceId) === String(device.id)) poCodigoActivo = null;
+    if (altaDeviceId !== null && String(altaDeviceId) === String(device.id)) {
+      altaDeviceId = null;
+      altaCreada = false;
+    }
+    selectedDeviceId = null;
+    inspectorDeviceId = null;
+    await load(true, true);
+    setStatus('Equipo eliminado: ' + (device.personnelName || 'personal operativo') +
+      '. Historial borrado: SOS ' + (borrados.sos || 0) + ', intentos ' + (borrados.attempts || 0) +
+      ', pines ' + (borrados.pins || 0) + ', lecturas ' + (borrados.lecturas || 0) + '.');
+  } catch (error) {
+    setStatus(error.message);
+  } finally {
+    button.disabled = false;
+  }
+});
 function poOpenAltaDrawer() {
+  const esperando = !!(poCodigoActivo && poCodigoActivo.estado === 'esperando' &&
+    poCodigoRestanteMs() > 0 && altaDeviceId !== null &&
+    String(poCodigoActivo.deviceId) === String(altaDeviceId));
+  if (!esperando) {
+    poLimpiarAlta();
+    altaDeviceId = null;
+    altaCreada = false;
+    poAltaBotonesHabilitados(true);
+  }
+  renderAreaSugerencias();
+  poCodigoPintar(false);
   $('poAltaDrawer').hidden = false;
-  $('poCodigoPersonal').focus();
+  try { $('poCodigoPersonal').focus(); } catch { /* sin foco */ }
 }
 function poCloseAltaDrawer() { $('poAltaDrawer').hidden = true; }
 $('poOpenAlta').addEventListener('click', poOpenAltaDrawer);
-$('poOpenAlta2').addEventListener('click', poOpenAltaDrawer);
 $('poCloseAlta').addEventListener('click', poCloseAltaDrawer);
 $('poAltaDrawer').addEventListener('click', (event) => {
   if (event.target === $('poAltaDrawer')) poCloseAltaDrawer();
 });
 document.addEventListener('keydown', (event) => {
-  if (event.key === 'Escape' && !$('poAltaDrawer').hidden) poCloseAltaDrawer();
+  if (event.key !== 'Escape') return;
+  if (!$('poBajaModal').hidden) { poCerrarBajaModal(); return; }
+  if (!$('poAltaDrawer').hidden) poCloseAltaDrawer();
 });
 renderResumen();
+renderDevices();
+renderAreaSugerencias();
+poCodigoPintar(false);
 
 updatePreview();
 })();
