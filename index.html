@@ -3092,10 +3092,15 @@ A continuación se anexa el estado de los cesionarios:</textarea></div><div clas
 #page-personalOperativo .po-lecturas{margin:8px 0;padding-left:18px;color:var(--cctt-theme-text,var(--text))}
 #page-personalOperativo .po-duplicado{border:1px solid var(--cctt-theme-accent,var(--blue));border-radius:10px;padding:8px 10px;margin-top:8px;background:color-mix(in srgb,var(--cctt-theme-accent,var(--blue)) 14%,transparent);color:var(--cctt-theme-text,var(--text));white-space:normal;min-width:220px}
 #page-personalOperativo .po-historial{margin-top:6px;white-space:normal}
+#page-personalOperativo .po-check{display:flex;gap:10px;align-items:center;cursor:pointer}
+#page-personalOperativo .po-check input{width:20px;height:20px;flex:0 0 20px;margin:0}
+#page-personalOperativo select.po-inline{min-width:110px}
+#page-personalOperativo .po-baja-form{display:flex;flex-direction:column;gap:8px;min-width:220px;margin-top:8px}
+#page-personalOperativo .po-baja-form textarea{min-height:64px}
 </style>
-<div class="section-title"><h2>Personal operativo · APK</h2><span class="module-tag">Avisos · Vinculación · Ubicaciones · SOS</span></div>
+<div class="section-title"><h2>Personal operativo · APK</h2><span class="module-tag">Avisos · Ficha técnica · Vinculación · Bloqueos · Ubicaciones · SOS</span></div>
 <p class="po-status" id="poStatus" role="status" aria-live="polite">Sin consultar todavía. Al abrir el módulo se consulta el backend APK; si aún no está desplegado, aquí se indicará sin afectar el resto del sitio.</p>
-<div class="row"><button type="button" class="btn" id="poRefresh"><svg class="po-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.4 6M20 4v7h-7"/></svg> Actualizar</button></div>
+<div class="row"><button type="button" class="btn" id="poRefresh"><svg class="po-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.4 6M20 4v7h-7"/></svg> Actualizar</button><button type="button" class="btn" id="poDescargarXlsx"><svg class="po-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 17v3h16v-3"/></svg> Descargar XLSX de todo</button></div>
 <div class="grid g2">
 <div class="card po-card"><h3 id="poAvisoFormTitulo">Publicar aviso para la APK</h3>
 <div class="field"><label for="poAvisoTitulo">Título (máximo 120 caracteres)</label><input id="poAvisoTitulo" maxlength="120" autocomplete="off"></div>
@@ -3114,17 +3119,32 @@ A continuación se anexa el estado de los cesionarios:</textarea></div><div clas
 </div>
 <div class="card po-card"><h3>Avisos publicados</h3>
 <div id="poAvisosList"><p class="empty">Sin avisos todavía.</p></div></div>
-<div class="card po-card"><h3>Código de vinculación por dispositivo</h3>
+<div class="card po-card"><h3>Alta de equipo · Ficha técnica y código de vinculación</h3>
 <div class="grid g2">
 <div class="field"><label for="poCodigoPersonal">Nombre del personal</label><input id="poCodigoPersonal" maxlength="120" autocomplete="off"></div>
 <div class="field"><label for="poCodigoArea">Área</label><input id="poCodigoArea" maxlength="120" autocomplete="off"></div>
+<div class="field"><label for="poAltaModelo">Modelo del equipo</label><input id="poAltaModelo" maxlength="120" autocomplete="off" placeholder="Ej. Galaxy A55"></div>
+<div class="field"><label for="poAltaSerie">Número de serie</label><input id="poAltaSerie" maxlength="80" autocomplete="off"></div>
+<div class="field"><label for="poAltaTelefono">Número de teléfono</label><input id="poAltaTelefono" maxlength="32" inputmode="tel" autocomplete="off"></div>
+<div class="field"><label for="poAltaCubo">Cubo cargador</label><select id="poAltaCubo"><option value="">Sin registrar</option><option value="si">Sí, entregado</option><option value="no">No entregado</option></select></div>
+<div class="field"><label for="poAltaCable">Cable</label><select id="poAltaCable"><option value="">Sin registrar</option><option value="si">Sí, entregado</option><option value="no">No entregado</option></select></div>
 </div>
-<div class="row"><button type="button" class="btn primary" id="poCodigoGenerar"><svg class="po-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg> Generar código</button></div>
+<div class="row"><button type="button" class="btn" id="poAltaEquipo"><svg class="po-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg> Dar de alta equipo</button><button type="button" class="btn primary" id="poCodigoGenerar"><svg class="po-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg> Dar de alta y generar código ligado</button></div>
 <div id="poCodigoResultado" hidden><p class="muted">Código de un solo uso para capturar en la APK:</p><p class="po-code" id="poCodigoValor"></p><p class="muted" id="poCodigoCaduca"></p><button type="button" class="btn" id="poCodigoCopiar">Copiar código</button></div>
-<p class="muted">Cada código sirve para un solo dispositivo, caduca en 24 horas y queda ligado al personal y área indicados.</p></div>
-<div class="card po-card"><h3>Dispositivos y personal</h3>
-<div class="table-wrap"><table class="tbl"><thead><tr><th>Personal</th><th>Área</th><th>Dispositivo</th><th>Estado</th><th>Última conexión</th><th>Ubicación recibida</th><th>Acción</th></tr></thead><tbody id="poDevicesBody"><tr><td colspan="7" class="empty">Sin datos todavía.</td></tr></tbody></table></div>
-<p class="muted">Pausar un dispositivo se informa a la APK en su siguiente sincronización (configuración inactiva) y puede reanudarse. Eliminar borra el dispositivo y todo su historial de forma irreversible. Si dos registros comparten personal y dispositivo, se marcan como posible duplicado sin borrar nada automáticamente.</p></div>
+<p class="muted">El alta previa crea la ficha del equipo (personal, área, modelo, serie, teléfono, cubo y cable) antes de vincularlo. El código ligado asocia la APK a esa ficha al capturarlo, sin crear un registro duplicado sin ficha. Cada código sirve para un solo uso y caduca en 24 horas; para un equipo ya registrado, usa «Generar código» en su fila de la tabla de abajo.</p></div>
+<div class="card po-card"><h3>Equipos · Ficha técnica</h3>
+<div class="table-wrap"><table class="tbl"><thead><tr><th>Personal</th><th>Área</th><th>Modelo</th><th>Número de serie</th><th>Número de teléfono</th><th>Cubo cargador</th><th>Cable</th><th>Estado</th><th>Última conexión</th><th>Ubicación recibida</th><th>Acción</th></tr></thead><tbody id="poDevicesBody"><tr><td colspan="11" class="empty">Sin datos todavía.</td></tr></tbody></table></div>
+<p class="muted">La ficha (personal, área, modelo, serie, teléfono, cubo y cable) se edita en la fila y se guarda con «Guardar ficha». Pausar se informa a la APK en su siguiente sincronización y puede reanudarse; la baja es formal, pide motivo, guarda fecha y motivo, y el equipo deja de sincronizar como activo y de recibir avisos hasta reactivarlo. Eliminar borra el equipo y todo su historial de forma irreversible. Si dos registros comparten personal y modelo, se marcan como posible duplicado sin borrar nada automáticamente.</p></div>
+<div class="card po-card"><h3>Bloqueo de sitios y descargas</h3>
+<div class="grid g2">
+<div class="field"><label for="poRulesScope">Alcance de la regla</label><select id="poRulesScope"><option value="">Todos los dispositivos</option></select></div>
+<div class="field"><label class="po-check"><input type="checkbox" id="poRulesBlockDownloads"> Evitar descargar otras apps (Play Store, tiendas e instaladores)</label></div>
+</div>
+<div class="field"><label for="poRulesDomains">Dominios bloqueados (uno por línea, máximo 200)</label><textarea id="poRulesDomains" rows="6" maxlength="20000" autocomplete="off" spellcheck="false" placeholder="facebook.com&#10;youtube.com"></textarea></div>
+<p class="muted" id="poRulesScopeNote">Regla general para los dispositivos sin regla propia. Un dispositivo con regla propia usa la suya en lugar de la general.</p>
+<div class="row"><button type="button" class="btn primary" id="poRulesSave"><svg class="po-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h11l3 3v15H5zM8 3v5h7V3M8 21v-7h8v7"/></svg> Guardar reglas de bloqueo</button></div>
+<p class="muted" id="poRulesStatus" role="status" aria-live="polite">Al abrir el módulo se cargan las reglas guardadas.</p>
+<p class="muted">Con la protección activa, la APK bloquea estos sitios y, si el interruptor está encendido, la descarga de otras apps; cada intento se registra y aparecerá en «Intentos de apertura de aplicaciones». Sin Device Owner no es un bloqueo total: depende de que la protección de la APK siga activa en el equipo.</p></div>
 <div class="card po-card"><h3>Alertas SOS</h3>
 <div class="table-wrap"><table class="tbl"><thead><tr><th>Fecha</th><th>Personal</th><th>Área</th><th>Coordenadas</th><th>Estado</th><th>Acción</th></tr></thead><tbody id="poSosBody"><tr><td colspan="6" class="empty">Sin alertas todavía.</td></tr></tbody></table></div></div>
 <div class="card po-card"><h3>Mapa de pines de área y ubicaciones</h3>
@@ -22119,6 +22139,7 @@ let editingAvisoId = null;
 let editingAvisoEstado = 'vigente';
 let avisoFormDirty = false;
 let devicesDirty = false;
+let rulesDirty = false;
 
 function setStatus(text) { const el = $('poStatus'); if (el) el.textContent = text; }
 function fmtFecha(value) {
@@ -22157,6 +22178,9 @@ const PO_ICONOS = {
   eliminar: '<path d="M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14M10 11v6M14 11v6"/>',
   editar: '<path d="m4 20 4-1L20 7l-3-3L5 16zM14 6l3 3"/>',
   archivar: '<path d="M3 8h18v13H3zM3 8l2-5h14l2 5M9 13h6"/>',
+  baja: '<path d="M5 21V4m0 1h11l-2 4 2 4H5"/>',
+  reactivar: '<path d="M20 11a8 8 0 1 0-2.4 6M20 4v7h-7"/>',
+  codigo: '<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>',
 };
 function poBoton(texto, icono, clase) {
   const button = document.createElement('button');
@@ -22181,6 +22205,45 @@ async function poConfirmar(texto) {
 }
 const PO_PRIORIDAD = { normal: 'Normal', alta: 'Alta', urgente: 'Urgente' };
 const PO_ESTADO = { vigente: 'Vigente', pausado: 'Pausado', archivado: 'Archivado' };
+const PO_ESTADO_EQUIPO = { activo: 'Activo', pausado: 'Pausado', baja: 'Baja' };
+function poEstadoEquipo(device) {
+  if (device && PO_ESTADO_EQUIPO[device.estadoEquipo]) return device.estadoEquipo;
+  return device && device.active ? 'activo' : 'pausado';
+}
+function poFicha(device) {
+  const ficha = device && device.ficha && typeof device.ficha === 'object' ? device.ficha : {};
+  return {
+    serialNumber: ficha.serialNumber || '',
+    phoneNumber: ficha.phoneNumber || '',
+    charger: ficha.charger === true ? true : (ficha.charger === false ? false : null),
+    cable: ficha.cable === true ? true : (ficha.cable === false ? false : null),
+  };
+}
+function poVinculado(device) { return !device || device.vinculado !== false; }
+function poAccesorioValor(select) {
+  return select.value === 'si' ? true : (select.value === 'no' ? false : null);
+}
+function poAccesorioSelect(valor, etiqueta) {
+  const select = document.createElement('select');
+  select.className = 'po-inline';
+  select.setAttribute('aria-label', etiqueta);
+  for (const [value, texto] of [['', 'Sin registrar'], ['si', 'Sí'], ['no', 'No']]) {
+    const option = document.createElement('option');
+    option.value = value;
+    option.textContent = texto;
+    select.append(option);
+  }
+  select.value = valor === true ? 'si' : (valor === false ? 'no' : '');
+  select.addEventListener('input', () => { devicesDirty = true; });
+  select.addEventListener('change', () => { devicesDirty = true; });
+  return select;
+}
+function poEstadoSufijo(device) {
+  const estado = poEstadoEquipo(device);
+  if (estado === 'baja') return ' (baja)';
+  if (!poVinculado(device)) return ' (pendiente de vincular)';
+  return estado === 'pausado' ? ' (pausado)' : '';
+}
 
 async function api(action, extra = {}) {
   if (typeof window.ccttCloudGetToken !== 'function') {
@@ -22277,7 +22340,7 @@ function renderAudienciaOptions() {
     const option = document.createElement('option');
     option.value = device.id;
     option.textContent = (device.personnelName || 'Sin personal') + ' · ' +
-      (device.deviceName || 'Sin nombre') + (device.active ? '' : ' (pausado)');
+      (device.deviceName || 'Sin nombre') + poEstadoSufijo(device);
     select.append(option);
   }
   if (actual && ![...select.options].some((option) => option.value === actual)) {
@@ -22289,6 +22352,95 @@ function renderAudienciaOptions() {
   }
   select.value = actual;
 }
+function poRules() {
+  const rules = (data && data.rules) || {};
+  const general = rules.general && typeof rules.general === 'object' ? rules.general : {};
+  return {
+    general: {
+      blockedDomains: Array.isArray(general.blockedDomains) ? general.blockedDomains : [],
+      blockAppDownloads: general.blockAppDownloads === true,
+      updatedAt: general.updatedAt || null,
+    },
+    byDevice: rules.byDevice && typeof rules.byDevice === 'object' ? rules.byDevice : {},
+  };
+}
+function renderRulesOptions() {
+  const select = $('poRulesScope');
+  if (!select) return;
+  const actual = select.value;
+  select.replaceChildren();
+  const todos = document.createElement('option');
+  todos.value = '';
+  todos.textContent = 'Todos los dispositivos';
+  select.append(todos);
+  for (const device of (data && data.devices) || []) {
+    const option = document.createElement('option');
+    option.value = device.id;
+    option.textContent = (device.personnelName || 'Sin personal') + ' · ' +
+      (device.deviceName || 'Sin nombre') + poEstadoSufijo(device);
+    select.append(option);
+  }
+  if (actual && [...select.options].some((option) => option.value === actual)) {
+    select.value = actual;
+  } else if (actual) {
+    select.value = '';
+    rulesDirty = false;
+  }
+}
+function renderRulesForm() {
+  const scope = $('poRulesScope').value;
+  const rules = poRules();
+  const propia = scope ? rules.byDevice[scope] : null;
+  const efectiva = propia || rules.general;
+  $('poRulesDomains').value = (Array.isArray(efectiva.blockedDomains) ? efectiva.blockedDomains : []).join('\n');
+  $('poRulesBlockDownloads').checked = efectiva.blockAppDownloads === true;
+  const device = scope ? poDispositivo(scope) : null;
+  $('poRulesScopeNote').textContent = !scope
+    ? 'Regla general para los dispositivos sin regla propia. Un dispositivo con regla propia usa la suya en lugar de la general.'
+    : propia
+      ? 'Regla propia de ' + ((device && device.personnelName) || 'este dispositivo') +
+        ': sustituye a la regla general en este equipo.'
+      : 'Este dispositivo aún no tiene regla propia: se muestra la regla general que se le aplica ahora. Al guardar se creará una regla solo para él.';
+}
+function renderRules() {
+  renderRulesOptions();
+  if (!rulesDirty) renderRulesForm();
+}
+$('poRulesScope').addEventListener('change', () => { rulesDirty = false; renderRulesForm(); });
+['poRulesDomains', 'poRulesBlockDownloads'].forEach((id) => {
+  $(id).addEventListener('input', () => { rulesDirty = true; });
+  $(id).addEventListener('change', () => { rulesDirty = true; });
+});
+$('poRulesSave').addEventListener('click', async () => {
+  const scope = $('poRulesScope').value;
+  const button = $('poRulesSave');
+  button.disabled = true;
+  try {
+    const resultado = await api('apk-rules-save', {
+      deviceId: scope || null,
+      blockedDomains: $('poRulesDomains').value,
+      blockAppDownloads: $('poRulesBlockDownloads').checked,
+    });
+    if (data && resultado.rules) data.rules = resultado.rules;
+    rulesDirty = false;
+    renderRules();
+    const efectiva = resultado.effective || resultado.rule || {};
+    const total = Array.isArray(efectiva.blockedDomains) ? efectiva.blockedDomains.length : 0;
+    const device = scope ? poDispositivo(scope) : null;
+    const mensaje = 'Reglas de bloqueo guardadas para ' +
+      (scope ? ((device && device.personnelName) || 'el dispositivo seleccionado') : 'todos los dispositivos') +
+      ': ' + total + ' dominio(s) bloqueado(s) y descargas de otras apps ' +
+      (efectiva.blockAppDownloads ? 'evitadas' : 'permitidas') +
+      '. Se aplican en la siguiente sincronización de la APK.';
+    $('poRulesStatus').textContent = mensaje;
+    setStatus(mensaje);
+  } catch (error) {
+    $('poRulesStatus').textContent = 'No se pudieron guardar las reglas de bloqueo: ' + error.message;
+    setStatus(error.message);
+  } finally {
+    button.disabled = false;
+  }
+});
 function resetAvisoForm() {
   editingAvisoId = null;
   editingAvisoEstado = 'vigente';
@@ -22438,9 +22590,10 @@ function renderAvisos() {
       lecturaResumen.textContent = 'Lectura: vistos ' + vistos + ' · recibidos ' + recibidos +
         ' · total ' + total + ' dispositivo(s).';
       item.append(lecturaResumen);
-      const audienciaDevices = aviso.audienciaDeviceId
+      const audienciaDevices = (aviso.audienciaDeviceId
         ? [poDispositivo(aviso.audienciaDeviceId)].filter(Boolean)
-        : ((data && data.devices) || []);
+        : ((data && data.devices) || []))
+        .filter((device) => poVinculado(device) && poEstadoEquipo(device) !== 'baja');
       const detalle = document.createElement('ul');
       detalle.className = 'po-lecturas';
       if (!audienciaDevices.length && !lecturas.length) {
@@ -22537,82 +22690,203 @@ function renderDevices() {
   const body = $('poDevicesBody');
   const devices = (data && data.devices) || [];
   devicesDirty = false;
-  if (!devices.length) { emptyRow(body, 7, 'Aún no hay dispositivos vinculados. Genera un código y captúralo en la APK.'); return; }
+  if (!devices.length) { emptyRow(body, 11, 'Aún no hay equipos registrados. Da de alta el primero con su ficha y genera su código ligado.'); return; }
   const duplicados = poDuplicados(devices);
   body.replaceChildren();
   for (const device of devices) {
+    const estado = poEstadoEquipo(device);
+    const ficha = poFicha(device);
     const tr = document.createElement('tr');
-    const personal = document.createElement('input');
-    personal.className = 'po-inline';
-    personal.maxLength = 120;
-    personal.value = device.personnelName || '';
-    personal.setAttribute('aria-label', 'Nombre del personal');
-    personal.addEventListener('input', () => { devicesDirty = true; });
-    const tdPersonal = document.createElement('td'); tdPersonal.append(personal);
-    const area = document.createElement('input');
-    area.className = 'po-inline';
-    area.maxLength = 120;
-    area.value = device.areaName || '';
-    area.setAttribute('aria-label', 'Área');
-    area.addEventListener('input', () => { devicesDirty = true; });
-    const tdArea = document.createElement('td'); tdArea.append(area);
-    const tdDispositivo = document.createElement('td');
-    const nombreDispositivo = document.createElement('div');
-    nombreDispositivo.textContent = device.deviceName || 'Sin nombre';
+    const campo = (valor, etiqueta, max) => {
+      const input = document.createElement('input');
+      input.className = 'po-inline';
+      input.maxLength = max;
+      input.value = valor || '';
+      input.setAttribute('aria-label', etiqueta);
+      input.addEventListener('input', () => { devicesDirty = true; });
+      const td = document.createElement('td'); td.append(input);
+      return { input, td };
+    };
+    const personal = campo(device.personnelName, 'Nombre del personal', 120);
+    const area = campo(device.areaName, 'Área', 120);
+    const modelo = campo(device.deviceName, 'Modelo del equipo', 120);
     const historial = document.createElement('div');
     historial.className = 'muted po-historial';
     historial.textContent = 'Historial: SOS ' + (device.sosCount || 0) + ' · intentos ' +
       (device.attemptsCount || 0) + ' · pines ' + (device.pinsCount || 0) + '.';
-    tdDispositivo.append(nombreDispositivo, historial);
+    modelo.td.append(historial);
     const duplicado = duplicados.get(device.id);
     if (duplicado) {
       const avisoDuplicado = document.createElement('div');
       avisoDuplicado.className = 'po-duplicado';
       avisoDuplicado.setAttribute('role', 'note');
       avisoDuplicado.textContent = duplicado.conservarId === device.id
-        ? 'Posible duplicado: hay ' + duplicado.total + ' registros con el mismo personal y dispositivo. ' +
+        ? 'Posible duplicado: hay ' + duplicado.total + ' registros con el mismo personal y modelo. ' +
           'Sugerencia: conservar este registro, porque es el que tiene ubicación o más historial, y revisar el otro antes de eliminarlo.'
-        : 'Posible duplicado: hay ' + duplicado.total + ' registros con el mismo personal y dispositivo. ' +
+        : 'Posible duplicado: hay ' + duplicado.total + ' registros con el mismo personal y modelo. ' +
           'Sugerencia: conservar el otro registro, porque es el que tiene ubicación o más historial; este es candidato a eliminar tras revisarlo.';
-      tdDispositivo.append(avisoDuplicado);
+      modelo.td.append(avisoDuplicado);
     }
+    const serie = campo(ficha.serialNumber, 'Número de serie', 80);
+    const telefono = campo(ficha.phoneNumber, 'Número de teléfono', 32);
+    telefono.input.inputMode = 'tel';
+    const cubo = poAccesorioSelect(ficha.charger, 'Cubo cargador');
+    const tdCubo = document.createElement('td'); tdCubo.append(cubo);
+    const cable = poAccesorioSelect(ficha.cable, 'Cable');
+    const tdCable = document.createElement('td'); tdCable.append(cable);
+    const tdEstado = document.createElement('td');
     const badge = document.createElement('span');
     badge.className = 'po-badge';
-    badge.textContent = device.active ? 'Activo' : 'Pausado';
-    const tdEstado = document.createElement('td'); tdEstado.append(badge);
+    badge.textContent = PO_ESTADO_EQUIPO[estado] || estado;
+    tdEstado.append(badge);
+    const vinculo = document.createElement('div');
+    vinculo.className = 'muted po-historial';
+    vinculo.textContent = poVinculado(device) ? 'Vinculado' : 'Pendiente de vincular';
+    tdEstado.append(vinculo);
+    if (estado === 'baja') {
+      const bajaInfo = document.createElement('div');
+      bajaInfo.className = 'muted po-historial';
+      bajaInfo.textContent = 'Baja: ' + fmtFecha(device.bajaAt) +
+        (device.bajaMotivo ? ' · ' + device.bajaMotivo : '');
+      tdEstado.append(bajaInfo);
+    }
     const ubicacion = typeof device.lat === 'number' && typeof device.lng === 'number'
       ? fmtCoord(device.lat) + ', ' + fmtCoord(device.lng) + (device.locationFecha ? ' · ' + fmtFecha(device.locationFecha) : '')
       : 'Sin ubicación';
-    const guardar = async (active, mensaje, button) => {
-      if (!personal.value.trim()) { setStatus('Escribe el nombre del personal antes de guardar.'); return; }
+    const payloadFicha = () => ({
+      deviceId: device.id,
+      personnelName: personal.input.value.trim(),
+      areaName: area.input.value.trim(),
+      deviceName: modelo.input.value.trim(),
+      ficha: {
+        serialNumber: serie.input.value.trim(),
+        phoneNumber: telefono.input.value.trim(),
+        charger: poAccesorioValor(cubo),
+        cable: poAccesorioValor(cable),
+      },
+    });
+    const guardar = async (extra, mensaje, button) => {
+      if (!personal.input.value.trim()) { setStatus('Escribe el nombre del personal antes de guardar.'); return; }
       button.disabled = true;
       try {
-        await api('apk-device-update', {
-          deviceId: device.id, personnelName: personal.value.trim(),
-          areaName: area.value.trim(), active,
-        });
+        await api('apk-device-update', { ...payloadFicha(), ...extra });
         devicesDirty = false;
-        setStatus(mensaje);
         await load(true, true);
+        setStatus(mensaje);
       } catch (error) {
         setStatus(error.message);
         button.disabled = false;
       }
     };
-    const save = poBoton('Guardar', 'guardar');
+    const acciones = document.createElement('div');
+    acciones.className = 'po-actions';
+    let tdAccionExtra = null;
+    const save = poBoton('Guardar ficha', 'guardar');
     save.addEventListener('click', () => {
-      void guardar(!!device.active, 'Dispositivo actualizado: ' + personal.value.trim() + '.', save);
+      void guardar({}, 'Ficha actualizada: ' + personal.input.value.trim() + '.', save);
     });
-    const pausa = poBoton(device.active ? 'Pausar' : 'Reanudar', device.active ? 'pausar' : 'reanudar');
-    pausa.addEventListener('click', () => {
-      void guardar(!device.active,
-        (device.active ? 'Dispositivo pausado: ' : 'Dispositivo reanudado: ') + personal.value.trim() + '.', pausa);
-    });
+    acciones.append(save);
+    if (estado === 'activo' || estado === 'pausado') {
+      const pausa = poBoton(estado === 'activo' ? 'Pausar' : 'Reanudar',
+        estado === 'activo' ? 'pausar' : 'reanudar');
+      pausa.addEventListener('click', () => {
+        void guardar({ estadoEquipo: estado === 'activo' ? 'pausado' : 'activo' },
+          (estado === 'activo' ? 'Equipo pausado: ' : 'Equipo reanudado: ') +
+          personal.input.value.trim() + '.', pausa);
+      });
+      acciones.append(pausa);
+      const codigo = poBoton('Generar código', 'codigo');
+      codigo.addEventListener('click', async () => {
+        codigo.disabled = true;
+        try {
+          const result = await api('apk-code-create', { deviceId: device.id });
+          $('poCodigoValor').textContent = result.code;
+          $('poCodigoCaduca').textContent = 'Para ' + (device.personnelName || 'personal operativo') +
+            (device.areaName ? ' · ' + device.areaName : '') + '. Caduca el ' + fmtFecha(result.expiresAt) +
+            ' y solo puede usarse una vez; al capturarlo, la APK se asocia a esta ficha.';
+          $('poCodigoResultado').hidden = false;
+          setStatus('Código ligado generado para ' + (device.personnelName || 'personal operativo') +
+            '. Al capturarlo en la APK, el equipo quedará vinculado a esta ficha sin crear un duplicado.');
+          try { $('poCodigoResultado').scrollIntoView({ block: 'center' }); } catch { /* sin desplazamiento */ }
+        } catch (error) {
+          setStatus(error.message);
+        } finally {
+          codigo.disabled = false;
+        }
+      });
+      acciones.append(codigo);
+      const baja = poBoton('Dar de baja', 'baja');
+      const bajaForm = document.createElement('div');
+      bajaForm.className = 'po-baja-form';
+      bajaForm.hidden = true;
+      const motivo = document.createElement('textarea');
+      motivo.maxLength = 500;
+      motivo.placeholder = 'Motivo de la baja (requerido)';
+      motivo.setAttribute('aria-label', 'Motivo de la baja');
+      const bajaAcciones = document.createElement('div');
+      bajaAcciones.className = 'po-actions';
+      const confirmarBaja = poBoton('Confirmar baja', 'baja', 'btn bad');
+      const cancelarBaja = poBoton('Cancelar', 'eliminar');
+      bajaAcciones.append(confirmarBaja, cancelarBaja);
+      bajaForm.append(motivo, bajaAcciones);
+      baja.addEventListener('click', () => {
+        bajaForm.hidden = false;
+        baja.hidden = true;
+        try { motivo.focus(); } catch { /* sin foco */ }
+      });
+      cancelarBaja.addEventListener('click', () => {
+        bajaForm.hidden = true;
+        baja.hidden = false;
+        motivo.value = '';
+      });
+      confirmarBaja.addEventListener('click', async () => {
+        const textoMotivo = motivo.value.trim();
+        if (!textoMotivo) { setStatus('Escribe el motivo de la baja antes de confirmarla.'); return; }
+        const ok = await poConfirmar('¿Dar de baja el equipo de ' +
+          (device.personnelName || 'personal operativo') + ' (' + (device.deviceName || 'Sin modelo') + ')? ' +
+          'Quedará registrado con fecha y motivo, dejará de sincronizar como activo y de recibir avisos. ' +
+          'Podrás reactivarlo después; su historial no se borra.');
+        if (!ok) return;
+        confirmarBaja.disabled = true;
+        try {
+          const resultado = await api('apk-device-baja', { deviceId: device.id, motivo: textoMotivo });
+          devicesDirty = false;
+          await load(true, true);
+          setStatus('Equipo dado de baja: ' + (device.personnelName || 'personal operativo') +
+            ' el ' + fmtFecha(resultado.bajaAt) + '. Motivo: ' + textoMotivo + '.');
+        } catch (error) {
+          setStatus(error.message);
+          confirmarBaja.disabled = false;
+        }
+      });
+      acciones.append(baja);
+      tdAccionExtra = bajaForm;
+    }
+    if (estado === 'baja') {
+      const reactivar = poBoton('Reactivar', 'reactivar');
+      reactivar.addEventListener('click', async () => {
+        const ok = await poConfirmar('¿Reactivar el equipo de ' +
+          (device.personnelName || 'personal operativo') + '? Volverá a estado activo, ' +
+          'sincronizará como activo y recibirá avisos; se limpia su fecha y motivo de baja.');
+        if (!ok) return;
+        reactivar.disabled = true;
+        try {
+          await api('apk-device-reactivar', { deviceId: device.id });
+          devicesDirty = false;
+          await load(true, true);
+          setStatus('Equipo reactivado: ' + (device.personnelName || 'personal operativo') + '.');
+        } catch (error) {
+          setStatus(error.message);
+          reactivar.disabled = false;
+        }
+      });
+      acciones.append(reactivar);
+    }
     const eliminar = poBoton('Eliminar', 'eliminar', 'btn bad');
     eliminar.addEventListener('click', async () => {
-      const ok = await poConfirmar('¿Eliminar definitivamente el dispositivo de ' +
-        (device.personnelName || 'personal operativo') + ' (' + (device.deviceName || 'Sin nombre') + ')? ' +
-        'Se borrará también todo su historial: ' + (device.sosCount || 0) + ' alerta(s) SOS, ' +
+      const ok = await poConfirmar('¿Eliminar definitivamente el equipo de ' +
+        (device.personnelName || 'personal operativo') + ' (' + (device.deviceName || 'Sin modelo') + ')? ' +
+        'Se borrará también su ficha y todo su historial: ' + (device.sosCount || 0) + ' alerta(s) SOS, ' +
         (device.attemptsCount || 0) + ' intento(s), ' + (device.pinsCount || 0) +
         ' pin(es) de área y sus lecturas de avisos. Su token dejará de funcionar. ' +
         'Esta acción es irreversible y no se puede deshacer.');
@@ -22622,22 +22896,21 @@ function renderDevices() {
         const resultado = await api('apk-device-delete', { deviceId: device.id });
         const borrados = resultado.borrados || {};
         devicesDirty = false;
-        setStatus('Dispositivo eliminado: ' + (device.personnelName || 'personal operativo') +
+        await load(true, true);
+        setStatus('Equipo eliminado: ' + (device.personnelName || 'personal operativo') +
           '. Historial borrado: SOS ' + (borrados.sos || 0) + ', intentos ' + (borrados.attempts || 0) +
           ', pines ' + (borrados.pins || 0) + ', lecturas ' + (borrados.lecturas || 0) + '.');
-        await load(true, true);
       } catch (error) {
         setStatus(error.message);
         eliminar.disabled = false;
       }
     });
+    acciones.append(eliminar);
     const tdAccion = document.createElement('td');
-    const acciones = document.createElement('div');
-    acciones.className = 'po-actions';
-    acciones.append(save, pausa, eliminar);
     tdAccion.append(acciones);
-    tr.append(tdPersonal, tdArea, tdDispositivo, tdEstado,
-      cell(fmtFecha(device.lastSeen)), cell(ubicacion), tdAccion);
+    if (tdAccionExtra) tdAccion.append(tdAccionExtra);
+    tr.append(personal.td, area.td, modelo.td, serie.td, telefono.td, tdCubo, tdCable,
+      tdEstado, cell(fmtFecha(device.lastSeen)), cell(ubicacion), tdAccion);
     body.append(tr);
   }
 }
@@ -22863,6 +23136,7 @@ new MutationObserver(() => {
 
 function renderAll() {
   renderAudienciaOptions();
+  renderRules();
   renderAviso();
   renderAvisos();
   renderDevices();
@@ -22885,6 +23159,7 @@ async function load(force = false, silent = false) {
     data = await api('apk-admin-list');
     loadedOk = true;
     renderAudienciaOptions();
+    renderRules();
     renderAviso();
     renderAvisos();
     if (!devicesDirty) renderDevices();
@@ -22973,25 +23248,61 @@ $('poAvisoCancelar').addEventListener('click', () => {
   resetAvisoForm();
   setStatus('Edición cancelada. El formulario quedó listo para publicar un aviso nuevo.');
 });
-$('poCodigoGenerar').addEventListener('click', async () => {
-  const personnelName = $('poCodigoPersonal').value.trim();
-  const areaName = $('poCodigoArea').value.trim();
-  if (!personnelName) { setStatus('Escribe el nombre del personal para generar su código de vinculación.'); return; }
-  const button = $('poCodigoGenerar');
+function poAltaPayload() {
+  return {
+    personnelName: $('poCodigoPersonal').value.trim(),
+    areaName: $('poCodigoArea').value.trim(),
+    deviceName: $('poAltaModelo').value.trim(),
+    ficha: {
+      serialNumber: $('poAltaSerie').value.trim(),
+      phoneNumber: $('poAltaTelefono').value.trim(),
+      charger: $('poAltaCubo').value === 'si' ? true : ($('poAltaCubo').value === 'no' ? false : null),
+      cable: $('poAltaCable').value === 'si' ? true : ($('poAltaCable').value === 'no' ? false : null),
+    },
+  };
+}
+function poLimpiarAlta() {
+  for (const id of ['poCodigoPersonal', 'poCodigoArea', 'poAltaModelo', 'poAltaSerie', 'poAltaTelefono']) {
+    $(id).value = '';
+  }
+  $('poAltaCubo').value = '';
+  $('poAltaCable').value = '';
+}
+async function poDarDeAlta(conCodigo, button) {
+  const payload = poAltaPayload();
+  if (!payload.personnelName) {
+    setStatus('Escribe el nombre del personal para dar de alta el equipo con su ficha.');
+    return;
+  }
   button.disabled = true;
   try {
-    const result = await api('apk-code-create', { personnelName, areaName });
-    $('poCodigoValor').textContent = result.code;
-    $('poCodigoCaduca').textContent = 'Para ' + personnelName + (areaName ? ' · ' + areaName : '') +
-      '. Caduca el ' + fmtFecha(result.expiresAt) + ' y solo puede usarse una vez.';
-    $('poCodigoResultado').hidden = false;
-    setStatus('Código de vinculación generado para ' + personnelName + '. Al capturarlo en la APK, el dispositivo aparecerá en la tabla en segundos, sin recargar.');
+    const alta = await api('apk-device-create', payload);
+    const device = alta.device || {};
+    let mensaje;
+    if (conCodigo) {
+      const result = await api('apk-code-create', { deviceId: device.id });
+      $('poCodigoValor').textContent = result.code;
+      $('poCodigoCaduca').textContent = 'Para ' + payload.personnelName +
+        (payload.areaName ? ' · ' + payload.areaName : '') + '. Caduca el ' + fmtFecha(result.expiresAt) +
+        ' y solo puede usarse una vez; al capturarlo, la APK se asocia a esta ficha.';
+      $('poCodigoResultado').hidden = false;
+      mensaje = 'Equipo dado de alta con su ficha y código ligado generado para ' + payload.personnelName +
+        '. Al capturarlo en la APK quedará vinculado a esta ficha, sin crear un duplicado.';
+    } else {
+      mensaje = 'Equipo dado de alta con su ficha: ' + payload.personnelName +
+        '. Genera su código ligado desde su fila en «Equipos · Ficha técnica» cuando vayas a vincularlo.';
+    }
+    poLimpiarAlta();
+    await load(true, true);
+    setStatus(mensaje);
   } catch (error) {
     setStatus(error.message);
   } finally {
     button.disabled = false;
   }
-});
+}
+$('poAltaEquipo').addEventListener('click', () => { void poDarDeAlta(false, $('poAltaEquipo')); });
+$('poCodigoGenerar').addEventListener('click', () => { void poDarDeAlta(true, $('poCodigoGenerar')); });
 $('poCodigoCopiar').addEventListener('click', async () => {
   const code = $('poCodigoValor').textContent.trim();
   if (!code) return;
@@ -23000,6 +23311,488 @@ $('poCodigoCopiar').addEventListener('click', async () => {
     setStatus('Código copiado: ' + code + '.');
   } catch {
     setStatus('Copia el código manualmente: ' + code + '.');
+  }
+});
+// Descarga XLSX de todo Personal operativo · APK. Mismo patrón que la
+// consulta PIS: ZIP almacenado sin librerías nuevas, tablas reales de
+// Excel (tableParts), marcos en cada celda y fuente Noto Sans. No incluye
+// tokens ni códigos de vinculación.
+function poFechaExcel(value) {
+  if (!value) return '';
+  const date = new Date(value);
+  return Number.isNaN(date.getTime()) ? String(value) : date;
+}
+function poSiNo(valor) {
+  return valor === true ? 'Sí' : (valor === false ? 'No' : 'Sin registrar');
+}
+function poXlsxHojas(datos) {
+  const devices = (datos && datos.devices) || [];
+  const porId = new Map(devices.map((d) => [d.id, d]));
+  const equipos = devices.map((d) => {
+    const ficha = poFicha(d);
+    return [
+      d.personnelName || '', d.areaName || '', d.deviceName || '',
+      ficha.serialNumber, ficha.phoneNumber, poSiNo(ficha.charger), poSiNo(ficha.cable),
+      PO_ESTADO_EQUIPO[poEstadoEquipo(d)] || poEstadoEquipo(d),
+      poVinculado(d) ? 'Vinculado' : 'Pendiente de vincular',
+      poFechaExcel(d.lastSeen),
+      typeof d.lat === 'number' ? d.lat : '', typeof d.lng === 'number' ? d.lng : '',
+      typeof d.precision === 'number' ? d.precision : '', poFechaExcel(d.locationFecha),
+      poFechaExcel(d.bajaAt), d.bajaMotivo || '',
+      d.sosCount || 0, d.attemptsCount || 0, d.pinsCount || 0,
+      poFechaExcel(d.createdAt), poFechaExcel(d.linkedAt), poFechaExcel(d.updatedAt), d.id || '',
+    ];
+  });
+  const avisos = [];
+  for (const aviso of (datos && datos.avisos) || []) {
+    const lecturas = Array.isArray(aviso.lecturas) ? aviso.lecturas : [];
+    const audiencia = (aviso.audienciaDeviceId
+      ? [porId.get(aviso.audienciaDeviceId)].filter(Boolean)
+      : devices.filter((d) => poVinculado(d) && poEstadoEquipo(d) !== 'baja'));
+    const resumen = aviso.resumen || {};
+    const base = [
+      aviso.titulo || '', aviso.texto || '', aviso.imagen || '',
+      PO_PRIORIDAD[aviso.prioridad] || aviso.prioridad || '',
+      PO_ESTADO[aviso.estado] || aviso.estado || '',
+      aviso.audienciaDeviceId
+        ? ((porId.get(aviso.audienciaDeviceId)?.personnelName || 'Dispositivo eliminado'))
+        : 'Todos los dispositivos',
+      poFechaExcel(aviso.vigenciaHasta), poFechaExcel(aviso.fecha),
+    ];
+    const cola = [
+      typeof resumen.vistos === 'number' ? resumen.vistos : (aviso.vistos || 0),
+      typeof resumen.recibidos === 'number' ? resumen.recibidos : (aviso.recibidos || 0),
+      typeof resumen.totalDispositivos === 'number' ? resumen.totalDispositivos : (aviso.totalDispositivos || 0),
+      aviso.id || '',
+    ];
+    const ids = new Set();
+    for (const device of audiencia) {
+      ids.add(device.id);
+      const lectura = lecturas.find((l) => l.deviceId === device.id);
+      avisos.push([...base,
+        device.personnelName || '', device.deviceName || '',
+        lectura ? poFechaExcel(lectura.recibidoFecha) : '',
+        lectura ? poFechaExcel(lectura.vistoFecha) : '',
+        lectura && lectura.vistoFecha ? 'Visto' : (lectura && lectura.recibidoFecha ? 'Recibido, sin ver' : 'Sin ver'),
+        ...cola, device.id || '']);
+    }
+    for (const lectura of lecturas) {
+      if (ids.has(lectura.deviceId)) continue;
+      avisos.push([...base,
+        lectura.personnelName || 'Dispositivo eliminado', lectura.deviceName || '',
+        poFechaExcel(lectura.recibidoFecha), poFechaExcel(lectura.vistoFecha),
+        lectura.vistoFecha ? 'Visto' : 'Recibido, sin ver',
+        ...cola, lectura.deviceId || '']);
+    }
+    if (!audiencia.length && !lecturas.length) {
+      avisos.push([...base, '', '', '', '', 'Sin ver', ...cola, '']);
+    }
+  }
+  const sos = ((datos && datos.sos) || []).map((item) => [
+    poFechaExcel(item.fecha), item.personnelName || '', item.areaName || '', item.deviceName || '',
+    typeof item.lat === 'number' ? item.lat : '', typeof item.lng === 'number' ? item.lng : '',
+    typeof item.precision === 'number' ? item.precision : '',
+    item.ackAt ? 'Atendida' : 'Pendiente', poFechaExcel(item.ackAt), item.deviceId || '', item.id || '',
+  ]);
+  const intentos = ((datos && datos.attempts) || []).map((item) => [
+    poFechaExcel(item.fecha), item.personnelName || '', item.areaName || '', item.deviceName || '',
+    item.aplicacion || '', item.paquete || '', item.evento || '', item.deviceId || '',
+  ]);
+  const pines = [];
+  for (const pin of (datos && datos.pins) || []) {
+    pines.push(['Pin de área', pin.nombre || '', pin.personnelName || '', pin.areaName || '',
+      pin.deviceName || '', pin.lat, pin.lng,
+      typeof pin.radio === 'number' ? pin.radio : '', '', poFechaExcel(pin.fecha), pin.deviceId || '']);
+  }
+  for (const d of devices) {
+    if (typeof d.lat === 'number' && typeof d.lng === 'number') {
+      pines.push(['Ubicación actual', d.personnelName || '', d.personnelName || '', d.areaName || '',
+        d.deviceName || '', d.lat, d.lng, '',
+        typeof d.precision === 'number' ? d.precision : '',
+        poFechaExcel(d.locationFecha || d.lastSeen), d.id || '']);
+    }
+  }
+  const reglasDatos = (datos && datos.rules) || {};
+  const reglas = [];
+  const filaRegla = (alcance, regla, device) => [
+    alcance,
+    device ? (device.personnelName || '') : '',
+    device ? (device.deviceName || '') : '',
+    (Array.isArray(regla?.blockedDomains) ? regla.blockedDomains : []).join('\n'),
+    Array.isArray(regla?.blockedDomains) ? regla.blockedDomains.length : 0,
+    regla && regla.blockAppDownloads ? 'Sí' : 'No',
+    poFechaExcel(regla?.updatedAt),
+    device ? (device.id || '') : '',
+  ];
+  reglas.push(filaRegla('Todos los dispositivos (regla general)', reglasDatos.general || {}, null));
+  for (const [deviceId, regla] of Object.entries(reglasDatos.byDevice || {})) {
+    reglas.push(filaRegla('Equipo con regla propia', regla, porId.get(deviceId) || { id: deviceId }));
+  }
+  return [
+    {
+      name: 'Equipos', tableName: 'EquiposPersonalOperativo',
+      headers: ['Personal', 'Área', 'Modelo', 'Número de serie', 'Número de teléfono',
+        'Cubo cargador', 'Cable', 'Estado', 'Vinculación', 'Última conexión',
+        'Latitud', 'Longitud', 'Precisión ubicación (m)', 'Fecha ubicación',
+        'Fecha de baja', 'Motivo de baja', 'Alertas SOS', 'Intentos', 'Pines',
+        'Fecha de alta', 'Fecha de vinculación', 'Última actualización', 'ID equipo'],
+      widths: [24, 16, 20, 20, 18, 14, 14, 12, 20, 18, 14, 14, 16, 18, 18, 32, 12, 12, 10, 18, 20, 20, 24],
+      rows: equipos,
+    },
+    {
+      name: 'Avisos y vistos', tableName: 'AvisosYVistos',
+      headers: ['Título', 'Texto', 'Imagen', 'Prioridad', 'Estado', 'Audiencia',
+        'Vigencia hasta', 'Actualizado', 'Personal', 'Modelo', 'Recibido', 'Visto',
+        'Estado de lectura', 'Vistos (resumen)', 'Recibidos (resumen)', 'Total dispositivos',
+        'ID aviso', 'ID equipo'],
+      widths: [26, 44, 30, 12, 12, 24, 18, 18, 24, 20, 18, 18, 18, 14, 16, 16, 24, 24],
+      rows: avisos,
+    },
+    {
+      name: 'Alertas SOS', tableName: 'AlertasSOS',
+      headers: ['Fecha', 'Personal', 'Área', 'Modelo', 'Latitud', 'Longitud',
+        'Precisión (m)', 'Estado', 'Atendida', 'ID equipo', 'ID alerta'],
+      widths: [18, 24, 16, 20, 14, 14, 14, 12, 18, 24, 24],
+      rows: sos,
+    },
+    {
+      name: 'Intentos', tableName: 'IntentosApertura',
+      headers: ['Fecha', 'Personal', 'Área', 'Modelo', 'Aplicación', 'Paquete', 'Evento', 'ID equipo'],
+      widths: [18, 24, 16, 20, 24, 32, 18, 24],
+      rows: intentos,
+    },
+    {
+      name: 'Pines y ubicaciones', tableName: 'PinesYUbicaciones',
+      headers: ['Tipo', 'Nombre', 'Personal', 'Área', 'Modelo', 'Latitud', 'Longitud',
+        'Radio (m)', 'Precisión (m)', 'Fecha', 'ID equipo'],
+      widths: [18, 26, 24, 16, 20, 14, 14, 12, 14, 18, 24],
+      rows: pines,
+    },
+    {
+      name: 'Reglas de bloqueo', tableName: 'ReglasDeBloqueo',
+      headers: ['Alcance', 'Personal', 'Modelo', 'Dominios bloqueados', 'Total dominios',
+        'Evitar descargar otras apps', 'Actualizada', 'ID equipo'],
+      widths: [36, 24, 20, 44, 14, 24, 18, 24],
+      rows: reglas,
+    },
+  ];
+}
+function poXlsxNombreArchivo() {
+  let fecha;
+  try {
+    const partes = new Intl.DateTimeFormat('en-CA', {
+      timeZone: 'America/Mexico_City', year: 'numeric', month: '2-digit', day: '2-digit',
+    }).formatToParts(new Date());
+    const valor = (tipo) => partes.find((parte) => parte.type === tipo).value;
+    fecha = valor('year') + '-' + valor('month') + '-' + valor('day');
+  } catch {
+    fecha = new Date().toISOString().slice(0, 10);
+  }
+  return 'Personal_operativo_APK_' + fecha + '.xlsx';
+}
+function poGenerarXlsx(datos) {
+  const hojas = poXlsxHojas(datos);
+  const esc = (v) => String(v ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  const colNombre = (n) => {
+    let texto = '';
+    for (let x = n + 1; x > 0; x = Math.floor((x - 1) / 26)) {
+      texto = String.fromCharCode(65 + ((x - 1) % 26)) + texto;
+    }
+    return texto;
+  };
+  const serialExcel = (date) => {
+    try {
+      const partes = new Intl.DateTimeFormat('en-CA', {
+        timeZone: 'America/Mexico_City', year: 'numeric', month: '2-digit', day: '2-digit',
+        hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23',
+      }).formatToParts(date);
+      const valor = (tipo) => Number(partes.find((parte) => parte.type === tipo).value);
+      return (Date.UTC(valor('year'), valor('month') - 1, valor('day'),
+        valor('hour'), valor('minute'), valor('second')) / 86400000) + 25569;
+    } catch {
+      return (date.getTime() / 86400000) + 25569;
+    }
+  };
+  const estilos =
+    '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n' +
+    '<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">' +
+    '<numFmts count="1"><numFmt numFmtId="164" formatCode="dd/mm/yyyy hh:mm"/></numFmts>' +
+    '<fonts count="3">' +
+      '<font><sz val="11"/><name val="Noto Sans"/></font>' +
+      '<font><b/><sz val="14"/><color rgb="FFFFFFFF"/><name val="Noto Sans"/></font>' +
+      '<font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Noto Sans"/></font>' +
+    '</fonts>' +
+    '<fills count="3">' +
+      '<fill><patternFill patternType="none"/></fill>' +
+      '<fill><patternFill patternType="gray125"/></fill>' +
+      '<fill><patternFill patternType="solid"><fgColor rgb="FF781528"/><bgColor indexed="64"/></patternFill></fill>' +
+    '</fills>' +
+    '<borders count="2">' +
+      '<border><left/><right/><top/><bottom/><diagonal/></border>' +
+      '<border>' +
+        '<left style="thin"><color rgb="FFB8A6AD"/></left>' +
+        '<right style="thin"><color rgb="FFB8A6AD"/></right>' +
+        '<top style="thin"><color rgb="FFB8A6AD"/></top>' +
+        '<bottom style="thin"><color rgb="FFB8A6AD"/></bottom><diagonal/>' +
+      '</border>' +
+    '</borders>' +
+    '<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>' +
+    '<cellXfs count="6">' +
+      '<xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyFont="1" applyBorder="1" applyAlignment="1"><alignment vertical="center" wrapText="1"/></xf>' +
+      '<xf numFmtId="0" fontId="1" fillId="2" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment vertical="center"/></xf>' +
+      '<xf numFmtId="0" fontId="2" fillId="2" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf>' +
+      '<xf numFmtId="164" fontId="0" fillId="0" borderId="1" xfId="0" applyNumberFormat="1" applyFont="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>' +
+      '<xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyFont="1" applyBorder="1" applyAlignment="1"><alignment horizontal="right" vertical="center"/></xf>' +
+      '<xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyFont="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf>' +
+    '</cellXfs>' +
+    '<cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles>' +
+    '<dxfs count="2">' +
+      '<dxf><font><b/><color rgb="FFFFFFFF"/><name val="Noto Sans"/></font>' +
+        '<fill><patternFill><bgColor rgb="FF781528"/></patternFill></fill></dxf>' +
+      '<dxf><fill><patternFill><bgColor rgb="FFFAF0F3"/></patternFill></fill></dxf>' +
+    '</dxfs>' +
+    '<tableStyles count="1" defaultTableStyle="CCTTPersonalOperativo">' +
+      '<tableStyle name="CCTTPersonalOperativo" pivot="0" table="1" count="2">' +
+        '<tableStyleElement type="headerRow" size="1" dxfId="0"/>' +
+        '<tableStyleElement type="firstRowStripe" size="1" dxfId="1"/>' +
+      '</tableStyle>' +
+    '</tableStyles>' +
+    '</styleSheet>';
+  const celdaXml = (filaN, col, valor, estiloForzado) => {
+    const ref = colNombre(col) + filaN;
+    let estilo = estiloForzado;
+    if (estilo === undefined) {
+      estilo = valor instanceof Date ? 3 : (typeof valor === 'number' ? 4 : 0);
+    }
+    if (valor === null || valor === undefined || valor === '') {
+      return '<c r="' + ref + '" s="' + estilo + '"/>';
+    }
+    if (valor instanceof Date) {
+      return '<c r="' + ref + '" s="' + estilo + '"><v>' + serialExcel(valor) + '</v></c>';
+    }
+    if (typeof valor === 'number' && Number.isFinite(valor)) {
+      return '<c r="' + ref + '" s="' + estilo + '"><v>' + valor + '</v></c>';
+    }
+    return '<c r="' + ref + '" s="' + estilo + '" t="inlineStr"><is><t xml:space="preserve">' +
+      esc(valor) + '</t></is></c>';
+  };
+  const hojaXml = (hoja) => {
+    const nCols = hoja.headers.length;
+    const ultimaCol = colNombre(nCols - 1);
+    const filasDatos = hoja.rows.length ? hoja.rows : [[]];
+    const ultimaFila = 2 + filasDatos.length;
+    let sheetData = '<row r="1" ht="30" customHeight="1">' +
+      celdaXml(1, 0, 'Personal operativo · APK — ' + hoja.name, 1) +
+      hoja.headers.slice(1).map((_, i) => celdaXml(1, i + 1, '', 1)).join('') + '</row>';
+    sheetData += '<row r="2" ht="34" customHeight="1">' +
+      hoja.headers.map((h, i) => celdaXml(2, i, h, 2)).join('') + '</row>';
+    filasDatos.forEach((fila, indice) => {
+      const filaN = indice + 3;
+      const lineas = Math.max(1, ...hoja.headers.map((_, i) => {
+        const valor = fila[i];
+        if (typeof valor !== 'string') return 1;
+        return Math.ceil(valor.length / Math.max(8, hoja.widths[i] || 14)) +
+          (valor.match(/\n/g) || []).length;
+      }));
+      const altura = Math.min(90, Math.max(18, lineas * 15 + 4));
+      sheetData += '<row r="' + filaN + '" ht="' + altura + '" customHeight="1">' +
+        hoja.headers.map((_, i) => celdaXml(filaN, i, fila[i])).join('') + '</row>';
+    });
+    const cols = hoja.widths.map((w, i) =>
+      '<col min="' + (i + 1) + '" max="' + (i + 1) + '" width="' + w + '" customWidth="1"/>').join('');
+    return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n' +
+      '<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" ' +
+      'xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">' +
+      '<sheetPr><pageSetUpPr fitToPage="1"/></sheetPr>' +
+      '<dimension ref="A1:' + ultimaCol + ultimaFila + '"/>' +
+      '<sheetViews><sheetView workbookViewId="0" showGridLines="0">' +
+      '<pane ySplit="2" topLeftCell="A3" activePane="bottomLeft" state="frozen"/>' +
+      '<selection pane="bottomLeft" activeCell="A3" sqref="A3"/></sheetView></sheetViews>' +
+      '<sheetFormatPr defaultRowHeight="18"/>' +
+      '<cols>' + cols + '</cols>' +
+      '<sheetData>' + sheetData + '</sheetData>' +
+      '<mergeCells count="1"><mergeCell ref="A1:' + ultimaCol + '1"/></mergeCells>' +
+      '<printOptions horizontalCentered="1"/>' +
+      '<pageMargins left="0.4" right="0.4" top="0.5" bottom="0.5" header="0.3" footer="0.3"/>' +
+      '<pageSetup paperSize="1" orientation="' + (nCols > 6 ? 'landscape' : 'portrait') +
+      '" fitToWidth="1" fitToHeight="0"/>' +
+      '<headerFooter><oddFooter><C><sz val="9"/><name val="Noto Sans"/>' +
+      'Personal operativo · APK · ' + esc(hoja.name) + ' · Página &amp;P de &amp;N</C></oddFooter></headerFooter>' +
+      '<tableParts count="1"><tablePart r:id="rId1"/></tableParts></worksheet>';
+  };
+  const tablaXml = (hoja, id) => {
+    const ultimaCol = colNombre(hoja.headers.length - 1);
+    const ultimaFila = 2 + Math.max(1, hoja.rows.length);
+    const cols = hoja.headers.map((h, i) =>
+      '<tableColumn id="' + (i + 1) + '" name="' + esc(h) + '"/>').join('');
+    return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n' +
+      '<table xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" id="' + id +
+      '" name="' + hoja.tableName + '" displayName="' + hoja.tableName +
+      '" ref="A2:' + ultimaCol + ultimaFila + '" totalsRowShown="0">' +
+      '<tableColumns count="' + hoja.headers.length + '">' + cols + '</tableColumns>' +
+      '<tableStyleInfo name="CCTTPersonalOperativo" showFirstColumn="0" ' +
+      'showLastColumn="0" showRowStripes="1" showColumnStripes="0"/></table>';
+  };
+  const enc = new TextEncoder();
+  const ahoraIso = new Date().toISOString().replace(/\.\d+Z$/, 'Z');
+  const archivos = [
+    { nombre: '[Content_Types].xml', datos: enc.encode(
+      '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n' +
+      '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">' +
+      '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>' +
+      '<Default Extension="xml" ContentType="application/xml"/>' +
+      '<Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>' +
+      hojas.map((_, i) => '<Override PartName="/xl/worksheets/sheet' + (i + 1) +
+        '.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>').join('') +
+      '<Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>' +
+      hojas.map((_, i) => '<Override PartName="/xl/tables/table' + (i + 1) +
+        '.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.table+xml"/>').join('') +
+      '<Override PartName="/docProps/core.xml" ContentType="application/vnd.openxmlformats-package.core-properties+xml"/>' +
+      '<Override PartName="/docProps/app.xml" ContentType="application/vnd.openxmlformats-officedocument.extended-properties+xml"/>' +
+      '</Types>') },
+    { nombre: '_rels/.rels', datos: enc.encode(
+      '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n' +
+      '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+      '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/>' +
+      '<Relationship Id="rId2" Type="http://schemas.openxmlformats.org/package/2006/relationships/metadata/core-properties" Target="docProps/core.xml"/>' +
+      '<Relationship Id="rId3" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/extended-properties" Target="docProps/app.xml"/>' +
+      '</Relationships>') },
+    { nombre: 'xl/workbook.xml', datos: enc.encode(
+      '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n' +
+      '<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" ' +
+      'xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">' +
+      '<fileVersion appName="xl"/><workbookPr defaultThemeVersion="166925"/>' +
+      '<bookViews><workbookView xWindow="0" yWindow="0" windowWidth="16000" windowHeight="9000"/></bookViews>' +
+      '<sheets>' + hojas.map((hoja, i) =>
+        '<sheet name="' + esc(hoja.name) + '" sheetId="' + (i + 1) + '" r:id="rId' + (i + 1) + '"/>').join('') +
+      '</sheets><definedNames>' +
+      hojas.map((hoja, i) => {
+        const ultimaCol = colNombre(hoja.headers.length - 1);
+        const ultimaFila = 2 + Math.max(1, hoja.rows.length);
+        return '<definedName name="_xlnm.Print_Area" localSheetId="' + i + '">\'' + esc(hoja.name) +
+          '\'!$A$1:$' + ultimaCol + '$' + ultimaFila + '</definedName>' +
+          '<definedName name="_xlnm.Print_Titles" localSheetId="' + i + '">\'' + esc(hoja.name) +
+          '\'!$1:$2</definedName>';
+      }).join('') +
+      '</definedNames><calcPr calcId="191029"/></workbook>') },
+    { nombre: 'xl/_rels/workbook.xml.rels', datos: enc.encode(
+      '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n' +
+      '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+      hojas.map((_, i) => '<Relationship Id="rId' + (i + 1) +
+        '" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet' +
+        (i + 1) + '.xml"/>').join('') +
+      '<Relationship Id="rId' + (hojas.length + 1) +
+      '" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>' +
+      '</Relationships>') },
+    { nombre: 'xl/styles.xml', datos: enc.encode(estilos) },
+  ];
+  hojas.forEach((hoja, i) => {
+    archivos.push({ nombre: 'xl/worksheets/sheet' + (i + 1) + '.xml', datos: enc.encode(hojaXml(hoja)) });
+    archivos.push({ nombre: 'xl/worksheets/_rels/sheet' + (i + 1) + '.xml.rels', datos: enc.encode(
+      '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n' +
+      '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+      '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/table" Target="../tables/table' +
+      (i + 1) + '.xml"/></Relationships>') });
+    archivos.push({ nombre: 'xl/tables/table' + (i + 1) + '.xml', datos: enc.encode(tablaXml(hoja, i + 1)) });
+  });
+  archivos.push(
+    { nombre: 'docProps/core.xml', datos: enc.encode(
+      '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n' +
+      '<cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" ' +
+      'xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" ' +
+      'xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">' +
+      '<dc:title>Personal operativo · APK</dc:title><dc:creator>CCTT</dc:creator>' +
+      '<dcterms:created xsi:type="dcterms:W3CDTF">' + ahoraIso + '</dcterms:created>' +
+      '<dcterms:modified xsi:type="dcterms:W3CDTF">' + ahoraIso + '</dcterms:modified>' +
+      '</cp:coreProperties>') },
+    { nombre: 'docProps/app.xml', datos: enc.encode(
+      '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n' +
+      '<Properties xmlns="http://schemas.openxmlformats.org/officeDocument/2006/extended-properties">' +
+      '<Application>CCTT</Application></Properties>') },
+  );
+  return poZipStore(archivos);
+}
+const PO_CRC_TABLA = (() => {
+  const tabla = new Uint32Array(256);
+  for (let n = 0; n < 256; n++) {
+    let c = n;
+    for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1;
+    tabla[n] = c >>> 0;
+  }
+  return tabla;
+})();
+function poCrc32(datos) {
+  let crc = 0xFFFFFFFF;
+  for (let i = 0; i < datos.length; i++) {
+    crc = PO_CRC_TABLA[(crc ^ datos[i]) & 0xFF] ^ (crc >>> 8);
+  }
+  return (crc ^ 0xFFFFFFFF) >>> 0;
+}
+function poZipStore(archivos) {
+  const enc = new TextEncoder();
+  const partes = [];
+  const central = [];
+  let offset = 0;
+  const u16 = (v) => [v & 0xFF, (v >>> 8) & 0xFF];
+  const u32 = (v) => [v & 0xFF, (v >>> 8) & 0xFF, (v >>> 16) & 0xFF, (v >>> 24) & 0xFF];
+  for (const archivo of archivos) {
+    const nombre = enc.encode(archivo.nombre);
+    const datos = archivo.datos;
+    const crc = poCrc32(datos);
+    const local = new Uint8Array([
+      ...u32(0x04034B50), ...u16(20), ...u16(0x0800), ...u16(0), ...u16(0), ...u16(0x21),
+      ...u32(crc), ...u32(datos.length), ...u32(datos.length), ...u16(nombre.length), ...u16(0),
+    ]);
+    partes.push(local, nombre, datos);
+    central.push(new Uint8Array([
+      ...u32(0x02014B50), ...u16(20), ...u16(20), ...u16(0x0800), ...u16(0), ...u16(0), ...u16(0x21),
+      ...u32(crc), ...u32(datos.length), ...u32(datos.length), ...u16(nombre.length),
+      ...u16(0), ...u16(0), ...u16(0), ...u16(0), ...u32(0), ...u32(offset),
+    ]), nombre);
+    offset += local.length + nombre.length + datos.length;
+  }
+  const centralBytes = central.reduce((total, parte) => total + parte.length, 0);
+  const fin = new Uint8Array([
+    ...u32(0x06054B50), ...u16(0), ...u16(0), ...u16(archivos.length), ...u16(archivos.length),
+    ...u32(centralBytes), ...u32(offset), ...u16(0),
+  ]);
+  const total = offset + centralBytes + fin.length;
+  const salida = new Uint8Array(total);
+  let pos = 0;
+  for (const parte of [...partes, ...central, fin]) {
+    salida.set(parte, pos);
+    pos += parte.length;
+  }
+  return salida;
+}
+window.CCTTPoXlsx = { generar: poGenerarXlsx, hojas: poXlsxHojas, nombreArchivo: poXlsxNombreArchivo };
+$('poDescargarXlsx').addEventListener('click', async () => {
+  const button = $('poDescargarXlsx');
+  button.disabled = true;
+  try {
+    setStatus('Preparando la descarga XLSX con equipos, avisos y vistos, alertas SOS, intentos, pines y ubicaciones y reglas de bloqueo…');
+    const datos = await api('apk-admin-export');
+    const bytes = poGenerarXlsx(datos);
+    const nombre = poXlsxNombreArchivo();
+    const url = URL.createObjectURL(new Blob([bytes], {
+      type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+    }));
+    const enlace = document.createElement('a');
+    enlace.href = url;
+    enlace.download = nombre;
+    document.body.append(enlace);
+    enlace.click();
+    enlace.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 4000);
+    setStatus('XLSX descargado: ' + nombre + ' con ' + (datos.devices || []).length + ' equipo(s), ' +
+      (datos.avisos || []).length + ' aviso(s), ' + (datos.sos || []).length + ' alerta(s) SOS, ' +
+      (datos.attempts || []).length + ' intento(s) y ' + (datos.pins || []).length +
+      ' pin(es). Sin tokens ni códigos de vinculación.');
+  } catch (error) {
+    setStatus('No se pudo descargar el XLSX: ' + error.message);
+  } finally {
+    button.disabled = false;
   }
 });
 updatePreview();
