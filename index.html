@@ -3110,6 +3110,21 @@ A continuación se anexa el estado de los cesionarios:</textarea></div><div clas
 #page-personalOperativo .po-map{height:340px;border:1px solid var(--po-line);border-radius:12px;background:var(--po-surface);color:var(--po-text);z-index:0}
 #page-personalOperativo .po-map .leaflet-container{background:var(--po-surface);color:var(--po-text);font:inherit}
 #page-personalOperativo .po-map-sub{margin:-4px 0 10px}
+#page-personalOperativo .po-map .leaflet-tile-pane{z-index:200}
+#page-personalOperativo .po-map .leaflet-overlay-pane{z-index:400}
+#page-personalOperativo .po-map .leaflet-marker-pane{z-index:650}
+#page-personalOperativo .po-map .leaflet-tooltip-pane{z-index:680}
+#page-personalOperativo .po-map .leaflet-popup-pane{z-index:700}
+#page-personalOperativo .po-marker-icon{background:transparent;border:0}
+#page-personalOperativo .po-marker{display:block;width:46px;height:54px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.55)) drop-shadow(0 0 2px rgba(0,0,0,.65))}
+#page-personalOperativo .po-marker svg{display:block;width:46px;height:54px}
+#page-personalOperativo .po-map .leaflet-tooltip.po-marker-label{background:#fff;color:#111827;border:2px solid #111827;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,.45);font-size:12px;font-weight:700;line-height:1.25;padding:3px 9px;white-space:nowrap}
+#page-personalOperativo .po-map .leaflet-tooltip.po-marker-label:before{display:none}
+#page-personalOperativo .po-map .leaflet-tooltip.po-marker-label-equipo{border-color:#6d28d9}
+#page-personalOperativo .po-map .leaflet-tooltip.po-marker-label-area{border-color:#b45309}
+#page-personalOperativo .po-map .leaflet-tooltip.po-marker-label-sos{border-color:#b91c1c}
+#page-personalOperativo .po-map .leaflet-popup-content-wrapper{background:#fff;color:#111827}
+#page-personalOperativo .po-map .leaflet-popup-tip{background:#fff}
 #page-personalOperativo .po-coords{max-height:200px;overflow:auto}
 #page-personalOperativo .po-mini{display:flex;flex-direction:column}
 #page-personalOperativo .po-mini-item{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:9px 0;border-top:1px solid var(--po-line);font-size:13px}
@@ -22229,6 +22244,11 @@ let loading = false;
 let map = null;
 let baseLayer = null;
 let markerLayer = null;
+let mapRenderToken = 0;
+let mapFitSignature = '';
+let mapFitDone = false;
+let mapPointsStatus = '';
+let mapAvisoStatus = '';
 let editingAvisoId = null;
 let editingAvisoEstado = 'vigente';
 let avisoFormDirty = false;
@@ -22249,6 +22269,23 @@ function fmtFecha(value) {
 }
 function fmtCoord(value) {
   return typeof value === 'number' && Number.isFinite(value) ? value.toFixed(6) : '—';
+}
+function poAntiguedad(value) {
+  if (!value) return 'sin fecha';
+  const fecha = new Date(value);
+  if (Number.isNaN(fecha.getTime())) return 'sin fecha';
+  const diff = Date.now() - fecha.getTime();
+  if (diff < -60000) return 'fecha futura';
+  if (diff < 60000) return 'ahora mismo';
+  const minutos = Math.floor(diff / 60000);
+  if (minutos < 60) return 'hace ' + minutos + ' min';
+  const horas = Math.floor(minutos / 60);
+  if (horas < 24) {
+    const resto = minutos % 60;
+    return 'hace ' + horas + ' h' + (resto ? ' ' + resto + ' min' : '');
+  }
+  const dias = Math.floor(horas / 24);
+  return 'hace ' + dias + (dias === 1 ? ' día' : ' días');
 }
 function cell(text) {
   const td = document.createElement('td');
@@ -22846,7 +22883,8 @@ function renderDevices() {
       tdEstado.append(bajaInfo);
     }
     const ubicacion = typeof device.lat === 'number' && typeof device.lng === 'number'
-      ? fmtCoord(device.lat) + ', ' + fmtCoord(device.lng) + (device.locationFecha ? ' · ' + fmtFecha(device.locationFecha) : '')
+      ? fmtCoord(device.lat) + ', ' + fmtCoord(device.lng) +
+        (device.locationFecha ? ' · ' + fmtFecha(device.locationFecha) + ' (' + poAntiguedad(device.locationFecha) + ')' : '')
       : 'Sin ubicación';
     const payloadFicha = () => ({
       deviceId: device.id,
@@ -23064,19 +23102,27 @@ function mapPoints() {
   for (const pin of (data && data.pins) || []) {
     if (typeof pin.lat === 'number' && typeof pin.lng === 'number') {
       points.push({ tipo: 'Pin de área', nombre: pin.nombre, lat: pin.lat, lng: pin.lng, radio: pin.radio,
-        detalle: 'Radio ' + pin.radio + ' m · ' + (pin.personnelName || '') + ' · ' + fmtFecha(pin.fecha) });
+        fecha: pin.fecha || null,
+        detalle: (typeof pin.radio === 'number' ? 'Radio ' + pin.radio + ' m' : 'Sin radio registrado') +
+          (pin.personnelName ? ' · ' + pin.personnelName : '') +
+          ' · ' + fmtFecha(pin.fecha) + ' (' + poAntiguedad(pin.fecha) + ')' });
     }
   }
   for (const device of (data && data.devices) || []) {
     if (typeof device.lat === 'number' && typeof device.lng === 'number') {
-      points.push({ tipo: 'Ubicación', nombre: device.personnelName, lat: device.lat, lng: device.lng,
-        detalle: (device.areaName || '') + ' · ' + fmtFecha(device.locationFecha || device.lastSeen) });
+      const fecha = device.locationFecha || device.lastSeen || null;
+      points.push({ tipo: 'Ubicación del equipo', nombre: device.personnelName || 'Sin personal',
+        lat: device.lat, lng: device.lng, fecha,
+        detalle: (device.areaName ? device.areaName + ' · ' : '') +
+          'Última ubicación: ' + fmtFecha(fecha) + ' (' + poAntiguedad(fecha) + ')' });
     }
   }
   for (const item of (data && data.sos) || []) {
     if (typeof item.lat === 'number' && typeof item.lng === 'number') {
       points.push({ tipo: 'SOS', nombre: item.personnelName, lat: item.lat, lng: item.lng,
-        detalle: (item.ackAt ? 'Atendida' : 'Pendiente') + ' · ' + fmtFecha(item.fecha) });
+        fecha: item.fecha || null,
+        detalle: (item.ackAt ? 'Atendida' : 'Pendiente') + ' · ' + fmtFecha(item.fecha) +
+          ' (' + poAntiguedad(item.fecha) + ')' });
     }
   }
   return points;
@@ -23097,6 +23143,12 @@ function renderCoords(points) {
 const OSM_TILES = 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png';
 const LEAFLET_TILES = 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
 let baseRequest = 0;
+function pintarMapStatus() {
+  const el = $('poMapStatus');
+  if (el) el.textContent = [mapPointsStatus, mapAvisoStatus].filter(Boolean).join(' ');
+}
+function poMapStatusPuntos(texto) { mapPointsStatus = texto; pintarMapStatus(); }
+function poMapStatusAviso(texto) { mapAvisoStatus = texto; pintarMapStatus(); }
 function bringMarkersToFront() {
   if (!markerLayer) return;
   if (typeof markerLayer.bringToFront === 'function') { markerLayer.bringToFront(); return; }
@@ -23142,14 +23194,15 @@ async function cartoTilesUrl(style) {
 function applyBaseLayer(url, ticket, fallbackMessage) {
   const next = window.L.tileLayer(url, { maxZoom: 19, keepBuffer: 1, updateWhenIdle: true });
   let errors = 0;
+  poMapStatusAviso('');
   next.on('tileerror', () => {
     if (ticket !== baseRequest || baseLayer !== next) return;
     errors += 1;
     if (fallbackMessage && errors >= 3) {
       applyBaseLayer(OSM_TILES, ticket, '');
-      $('poMapStatus').textContent = fallbackMessage;
+      poMapStatusAviso(fallbackMessage);
     } else if (!fallbackMessage) {
-      $('poMapStatus').textContent = 'No se pudieron cargar algunos mosaicos del mapa base. Las coordenadas siguen listadas debajo.';
+      poMapStatusAviso('No se pudieron cargar algunos mosaicos del mapa base. Las coordenadas siguen listadas debajo.');
     }
   });
   next.addTo(map);
@@ -23174,15 +23227,42 @@ async function setBase() {
   } catch {
     if (ticket !== baseRequest || !map) return;
     applyBaseLayer(OSM_TILES, ticket, '');
-    $('poMapStatus').textContent =
-      'El mapa base configurado no está disponible; se muestra la base alternativa. Las coordenadas siguen listadas debajo.';
+    poMapStatusAviso(
+      'El mapa base configurado no está disponible; se muestra la base alternativa. Las coordenadas siguen listadas debajo.');
   }
+}
+const PO_MARCADORES = {
+  'Ubicación del equipo': { clase: 'equipo', color: '#7c3aed', glifoColor: '#fff', z: 800,
+    glifo: '<circle cx="23" cy="16" r="4.6" fill="#fff"/><path d="M14.5 31c1.8-4.2 5-6.3 8.5-6.3s6.7 2.1 8.5 6.3" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/>' },
+  'Pin de área': { clase: 'area', color: '#f59e0b', glifoColor: '#451a03', z: 600,
+    glifo: '<circle cx="23" cy="20" r="7.5" fill="none" stroke="#451a03" stroke-width="3"/><circle cx="23" cy="20" r="2.6" fill="#451a03"/>' },
+  SOS: { clase: 'sos', color: '#dc2626', glifoColor: '#fff', z: 1000,
+    glifo: '<path d="M23 10v12" fill="none" stroke="#fff" stroke-width="4.4" stroke-linecap="round"/><circle cx="23" cy="28.5" r="2.4" fill="#fff"/>' },
+};
+function poMarcadorEstilo(point) {
+  return PO_MARCADORES[point.tipo] || PO_MARCADORES['Ubicación del equipo'];
+}
+function poMarcadorIcono(point) {
+  const estilo = poMarcadorEstilo(point);
+  const forma = 'M23 52C23 52 6 36.5 6 21a17 17 0 1 1 34 0C40 36.5 23 52 23 52Z';
+  return window.L.divIcon({
+    className: 'po-marker-icon',
+    html: '<span class="po-marker po-marker-' + estilo.clase + '" aria-hidden="true">' +
+      '<svg viewBox="0 0 46 54" focusable="false">' +
+      '<path d="' + forma + '" fill="' + estilo.color + '" stroke="#111827" stroke-width="6" stroke-linejoin="round"/>' +
+      '<path d="' + forma + '" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"/>' +
+      estilo.glifo + '</svg></span>',
+    iconSize: [46, 54],
+    iconAnchor: [23, 52],
+    tooltipAnchor: [0, -54],
+    popupAnchor: [0, -50],
+  });
 }
 function renderMap() {
   const points = mapPoints();
   renderCoords(points);
   if (!window.L || typeof window.L.map !== 'function') {
-    $('poMapStatus').textContent = 'Leaflet no se cargó en este navegador; las coordenadas recibidas quedan listadas debajo.';
+    poMapStatusPuntos('Leaflet no se cargó en este navegador; las coordenadas recibidas quedan listadas debajo.');
     return;
   }
   try {
@@ -23193,35 +23273,77 @@ function renderMap() {
   }
   markerLayer.clearLayers();
   const bounds = [];
+  const equipos = points.filter((point) => point.tipo === 'Ubicación del equipo');
+  const pines = points.filter((point) => point.tipo === 'Pin de área').length;
+  const sos = points.filter((point) => point.tipo === 'SOS').length;
+  const ultima = [...equipos].sort((a, b) =>
+    (Date.parse(b.fecha) || 0) - (Date.parse(a.fecha) || 0))[0];
+  poMapStatusPuntos(points.length
+    ? points.length + ' punto(s) en el mapa: ' + equipos.length + ' ubicación(es) del equipo, ' +
+      pines + ' pin(es) de área y ' + sos + ' alerta(s) SOS.' +
+      (ultima ? ' Última ubicación del equipo: ' + (ultima.nombre || 'Sin personal') + ' · ' +
+        fmtCoord(ultima.lat) + ', ' + fmtCoord(ultima.lng) + ' · ' +
+        poAntiguedad(ultima.fecha) + ' (' + fmtFecha(ultima.fecha) + ').' : '')
+    : 'Sin pines ni ubicaciones todavía. El mapa queda centrado en el Puerto de Manzanillo.');
   for (const point of points) {
+    const estilo = poMarcadorEstilo(point);
+    const etiquetaTexto = point.tipo + (point.nombre ? ' · ' + point.nombre : '');
     const label = document.createElement('span');
-    label.textContent = point.tipo + ': ' + (point.nombre || '') + ' — ' + point.detalle;
-    if (point.tipo === 'Pin de área' && typeof point.radio === 'number') {
-      window.L.circle([point.lat, point.lng], { radius: point.radio }).addTo(markerLayer).bindPopup(label);
-    } else {
-      window.L.circleMarker([point.lat, point.lng], {
-        radius: point.tipo === 'SOS' ? 9 : 7,
-        color: point.tipo === 'SOS' ? '#c62828' : undefined,
-        fillOpacity: 0.85,
+    label.textContent = etiquetaTexto + ' — ' + point.detalle + ' — ' +
+      fmtCoord(point.lat) + ', ' + fmtCoord(point.lng);
+    if (point.tipo === 'Pin de área' && typeof point.radio === 'number' && point.radio > 0) {
+      window.L.circle([point.lat, point.lng], {
+        radius: point.radio, color: '#92400e', weight: 3, opacity: 1,
+        fillColor: '#f59e0b', fillOpacity: 0.2, dashArray: '6 4',
       }).addTo(markerLayer).bindPopup(label);
+    }
+    const marker = window.L.marker([point.lat, point.lng], {
+      icon: poMarcadorIcono(point), title: etiquetaTexto, alt: etiquetaTexto,
+      keyboard: true, zIndexOffset: estilo.z,
+    }).addTo(markerLayer);
+    marker.bindPopup(label);
+    if (typeof marker.bindTooltip === 'function') {
+      const etiqueta = document.createElement('span');
+      etiqueta.textContent = etiquetaTexto;
+      marker.bindTooltip(etiqueta, {
+        permanent: true, direction: 'top', offset: [0, -54], opacity: 1,
+        className: 'po-marker-label po-marker-label-' + estilo.clase,
+      });
     }
     bounds.push([point.lat, point.lng]);
   }
-  $('poMapStatus').textContent = points.length
-    ? points.length + ' punto(s) en el mapa: pines de área, ubicaciones y alertas SOS recibidas.'
-    : 'Sin pines ni ubicaciones todavía. El mapa queda centrado en el Puerto de Manzanillo.';
+  if (!bounds.length) { mapFitDone = false; mapFitSignature = ''; }
   bringMarkersToFront();
+  const token = ++mapRenderToken;
+  const signature = bounds.map((bound) => bound[0] + ',' + bound[1]).join('|');
   setTimeout(() => {
     try {
-      if (!map) return;
+      if (!map || token !== mapRenderToken) return;
       map.invalidateSize();
-      if (bounds.length) map.fitBounds(bounds, { padding: [30, 30], maxZoom: 16 });
+      const size = typeof map.getSize === 'function' ? map.getSize() : null;
+      if (size && (!size.x || !size.y)) return;
+      if (!bounds.length) return;
+      let incluir = !mapFitDone;
+      if (!incluir && signature !== mapFitSignature &&
+          typeof map.getBounds === 'function') {
+        const vista = map.getBounds();
+        incluir = bounds.some((bound) => !vista.contains(bound));
+      }
+      if (incluir) {
+        if (bounds.length === 1) map.setView(bounds[0], 16);
+        else map.fitBounds(bounds, {
+          paddingTopLeft: [64, 84], paddingBottomRight: [64, 56], maxZoom: 16,
+        });
+      }
+      mapFitSignature = signature;
+      mapFitDone = true;
     } catch {
-      $('poMapStatus').textContent = 'El mapa no pudo ajustar su vista. Las coordenadas recibidas siguen listadas debajo.';
+      mapFitDone = false;
+      poMapStatusAviso('El mapa no pudo ajustar su vista. Las coordenadas recibidas siguen listadas debajo.');
     }
   }, 80);
   } catch {
-    $('poMapStatus').textContent = 'El mapa no pudo dibujarse en este navegador. El aviso, los dispositivos, las alertas SOS y las coordenadas siguen disponibles.';
+    poMapStatusAviso('El mapa no pudo dibujarse en este navegador. El aviso, los dispositivos, las alertas SOS y las coordenadas siguen disponibles.');
   }
 }
 $('poMapBase').addEventListener('change', setBase);
