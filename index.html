@@ -3382,11 +3382,45 @@ html[data-cctt-scheme="dark"] #page-personalOperativo .po-app-disable-head .po-i
 #page-personalOperativo .po-gps-area-btn{white-space:nowrap}
 #page-personalOperativo .po-mini-acciones{display:flex;gap:6px;flex-wrap:wrap;align-items:center;justify-content:flex-end}
 @media(max-width:820px){#page-personalOperativo .po-area-def-form{grid-template-columns:1fr}#page-personalOperativo .po-area-def-form .po-span2{grid-column:span 1}}
+#page-personalOperativo .po-aviso-filtros{display:flex;flex-wrap:wrap;gap:8px;align-items:end;margin-bottom:10px}
+#page-personalOperativo .po-aviso-filtros .field{margin:0;flex:1 1 130px}
+#page-personalOperativo .po-aviso-filtros .field.po-filtro-texto{flex:2 1 200px}
+#page-personalOperativo .po-aviso-filtros label{font-size:12px;font-weight:700}
+#page-personalOperativo .po-aviso-filtros input,#page-personalOperativo .po-aviso-filtros select{width:100%}
+#page-personalOperativo .po-coincidencias{font-size:12px;font-weight:700;color:var(--po-muted);padding-bottom:9px;white-space:nowrap}
+#page-personalOperativo .po-presencia-botones{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+#page-personalOperativo .po-presencia-btn{display:inline-flex;align-items:center;gap:7px;min-height:38px;padding:8px 14px;border:2px solid var(--po-line);border-radius:999px;background:var(--po-surface-3);color:var(--po-text);font:inherit;font-size:13px;font-weight:800;cursor:pointer}
+#page-personalOperativo .po-presencia-btn:hover{border-color:var(--po-accent)}
+#page-personalOperativo .po-presencia-btn[data-po-presencia="pv"]{border-color:#1d4ed8}
+#page-personalOperativo .po-presencia-btn[data-po-presencia="gn"]{border-color:#166534}
+#page-personalOperativo .po-presencia-btn[data-po-presencia="ambulancia"]{border-color:#b91c1c}
+#page-personalOperativo .po-presencia-panel{border:1px solid var(--po-line);border-radius:12px;background:var(--po-surface-2);color:var(--po-text);padding:12px;margin-bottom:10px}
+#page-personalOperativo .po-presencia-panel[hidden]{display:none!important}
+#page-personalOperativo .po-presencia-panel h4{margin:0 0 8px}
+#page-personalOperativo .po-presencia-opciones{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:10px}
+#page-personalOperativo .po-presencia-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#page-personalOperativo .po-presencia-grid .field{margin:0}
+#page-personalOperativo .po-presencia-item{display:flex;justify-content:space-between;gap:10px;align-items:center;border-top:1px solid var(--po-line);padding:9px 0;font-size:13px}
+#page-personalOperativo .po-presencia-item:first-child{border-top:0}
+#page-personalOperativo .po-presencia-item small{display:block;color:var(--po-muted)}
+#page-personalOperativo .po-presencia-cerrado{opacity:.62}
+#page-personalOperativo .po-badge-solicitado{background:#92400e;color:#fef3c7;border-color:#92400e}
+#page-personalOperativo .po-badge-presencia{background:#065f46;color:#d1fae5;border-color:#065f46}
+#page-personalOperativo .po-marker-presencia-solicitado{position:relative}
+#page-personalOperativo .po-marker-presencia-solicitado:after{content:"";position:absolute;left:50%;top:21px;width:34px;height:34px;margin:-17px 0 0 -17px;border:3px solid #f59e0b;border-radius:50%;animation:po-presencia-pulso 1.4s ease-out infinite}
+#page-personalOperativo .po-marker-presencia-hace{position:relative}
+#page-personalOperativo .po-marker-presencia-hace:after{content:"\2713";position:absolute;right:-2px;top:-4px;width:18px;height:18px;border-radius:50%;background:#059669;color:#fff;border:2px solid #fff;font-size:12px;font-weight:900;line-height:15px;text-align:center}
+@keyframes po-presencia-pulso{0%{transform:scale(.65);opacity:1}100%{transform:scale(1.45);opacity:0}}
+#page-personalOperativo .po-map .leaflet-tooltip.po-marker-label-presencia{border-color:#92400e}
+#page-personalOperativo .po-map .leaflet-tooltip.po-marker-label-presencia-hace{border-color:#059669}
+#page-personalOperativo .po-map-full-body #poAreaMapWrap{flex:1;min-height:0;display:flex;flex-direction:column}
+#page-personalOperativo .po-map-full-body #poAreaMapMaximizar{display:none}
+@media(max-width:820px){#page-personalOperativo .po-presencia-grid{grid-template-columns:1fr}}
 </style>
 <div class="po-shell">
 <aside class="po-rail" aria-label="CCTT Operaciones">
 <div class="po-brand"><div class="po-brand-mark"><svg class="po-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/><circle cx="12" cy="10" r="2.4"/><path d="M8.5 17c1-1.6 2.2-2.4 3.5-2.4s2.5.8 3.5 2.4"/></svg></div><div><strong>CCTT Operaciones</strong><span>Panel APK integrado</span></div></div>
-<nav class="po-nav" aria-label="Vistas de CCTT Operaciones"><button type="button" data-po-view="resumen" aria-current="page"><span><svg class="po-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Centro de control</span></button><button type="button" data-po-view="equipos" aria-current="false"><span><svg class="po-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>Equipos</span><span class="po-count" id="poNavEquipos">0</span></button><button type="button" data-po-view="avisos" aria-current="false"><span><svg class="po-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 13-6v15L3 14zM16 8h5v7h-5M5 15l2 7h4l-2-6"/></svg>Avisos APK</span><span class="po-count" id="poNavAvisos">0</span></button><button type="button" data-po-view="bloqueos" aria-current="false"><span><svg class="po-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/><path d="m9 12 2 2 4-4"/></svg>Bloqueos y apps</span></button><button type="button" data-po-view="ayuda" aria-current="false"><span><svg class="po-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>Ayuda</span></button><button type="button" data-po-view="sos" aria-current="false"><span><svg class="po-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2.5 20h19z"/><path d="M12 9v5m0 3.2v.3"/></svg>Alertas SOS</span><span class="po-count po-count-sos" id="poNavSos">0</span></button></nav>
+<nav class="po-nav" aria-label="Vistas de CCTT Operaciones"><button type="button" data-po-view="resumen" aria-current="page"><span><svg class="po-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Centro de control</span></button><button type="button" data-po-view="ubicaciones" aria-current="false"><span><svg class="po-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.6-7-11a7 7 0 1 1 14 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>Ubicaciones</span><span class="po-count" id="poNavUbicaciones">0</span></button><button type="button" data-po-view="areas" aria-current="false"><span><svg class="po-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5" stroke-dasharray="4 3"/><circle cx="12" cy="12" r="1.8"/></svg>Áreas</span><span class="po-count" id="poNavAreas">0</span></button><button type="button" data-po-view="equipos" aria-current="false"><span><svg class="po-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>Equipos</span><span class="po-count" id="poNavEquipos">0</span></button><button type="button" data-po-view="avisos" aria-current="false"><span><svg class="po-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 13-6v15L3 14zM16 8h5v7h-5M5 15l2 7h4l-2-6"/></svg>Avisos APK</span><span class="po-count" id="poNavAvisos">0</span></button><button type="button" data-po-view="bloqueos" aria-current="false"><span><svg class="po-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/><path d="m9 12 2 2 4-4"/></svg>Bloqueos y apps</span></button><button type="button" data-po-view="ayuda" aria-current="false"><span><svg class="po-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>Ayuda</span></button><button type="button" data-po-view="sos" aria-current="false"><span><svg class="po-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2.5 20h19z"/><path d="M12 9v5m0 3.2v.3"/></svg>Alertas SOS</span><span class="po-count po-count-sos" id="poNavSos">0</span></button></nav>
 <div class="po-rail-foot"><div class="po-live"><span class="po-dot" aria-hidden="true"></span>Telemetría activa</div><span class="po-muted">Puerto de Manzanillo</span><span class="po-muted" id="poLastSync">Última sync: sin consultar</span></div>
 </aside>
 <div class="po-main">
@@ -3400,24 +3434,48 @@ html[data-cctt-scheme="dark"] #page-personalOperativo .po-app-disable-head .po-i
 <button type="button" class="po-kpi" data-po-go="avisos"><span class="po-kpi-head">Avisos vigentes <svg class="po-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 13-6v15L3 14zM16 8h5v7h-5M5 15l2 7h4l-2-6"/></svg></span><strong id="poKpiAvisos">0</strong><small>En APK</small></button>
 <button type="button" class="po-kpi" data-po-go="bloqueos"><span class="po-kpi-head">Intentos bloqueados <svg class="po-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M5.5 5.5l13 13"/></svg></span><strong id="poKpiIntentos">0</strong><small>Últimas 24 h</small></button>
 </div>
-<div class="po-overview"><div><div class="card po-card"><h3>Mapa de áreas definidas y ubicaciones</h3><p class="muted po-map-sub">Puerto de Manzanillo · áreas definidas en el sitio, ubicaciones y alertas SOS pendientes. Pulsa la ubicación de un equipo para definir un área desde su GPS, o haz clic en el mapa para colocar el pin de un área.</p>
-<div id="poMapWrap">
-<div class="po-map-tools"><div class="field"><label for="poMapBase">Mapa base</label><select id="poMapBase"><option value="principal">Principal</option><option value="leaflet">Leaflet</option><option value="osm">OpenStreetMap</option><option value="carto">Carto</option></select></div><button type="button" class="btn" id="poMapMaximizar" aria-haspopup="dialog"><svg class="po-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5"/></svg> Maximizar mapa</button></div>
-<div class="po-map" id="poMap" role="application" aria-label="Mapa de áreas definidas y ubicaciones de CCTT Operaciones. Pulsa la ubicación de un equipo para definir un área desde su GPS o haz clic en el mapa para colocar el pin de un área."></div>
-<p class="muted" id="poMapStatus" role="status">El mapa se dibuja con los pines y ubicaciones recibidas.</p>
+<div class="po-overview"><div class="po-side-stack">
+<div class="card po-card"><h3>Ubicaciones y presencia</h3><p class="muted po-map-sub" id="poResumenUbicaciones">Sin consultar todavía.</p><div class="po-mini" id="poOverviewPresencia"><p class="empty">Sin reportes de presencia activos.</p></div><div class="po-actions"><button type="button" class="btn" data-po-go="ubicaciones">Ver mapa de ubicaciones</button></div></div>
+<div class="card po-card"><h3>Áreas definidas</h3><p class="muted po-map-sub" id="poResumenAreas">Sin consultar todavía.</p><div class="po-mini" id="poOverviewAreas"><p class="empty">Sin áreas definidas todavía.</p></div><div class="po-actions"><button type="button" class="btn" data-po-go="areas">Gestionar áreas</button></div></div>
 </div>
-<h4>Coordenadas recibidas</h4>
-<div class="table-wrap po-coords"><table class="tbl"><thead><tr><th>Tipo</th><th>Nombre</th><th>Latitud</th><th>Longitud</th><th>Detalle</th><th>Acción</th></tr></thead><tbody id="poCoordsBody"><tr><td colspan="6" class="empty">Sin coordenadas todavía.</td></tr></tbody></table></div></div><div class="card po-card" style="margin-top:14px"><h3>Áreas definidas en el sitio</h3><p class="muted po-map-sub">El pin y el radio se definen aquí y se sincronizan a la APK; en el teléfono ya no se crean áreas, solo se ve la ubicación propia, las áreas aplicables y los demás usuarios activos. Haz clic en el mapa para colocar el pin.</p><div class="po-area-def-form"><label class="po-field po-span2"><span>Nombre del área</span><input id="poAreaDefNombre" maxlength="120" autocomplete="off" placeholder="Ej. Acceso norte"></label><label class="po-field"><span>Latitud</span><input id="poAreaDefLat" inputmode="decimal" autocomplete="off" placeholder="Clic en el mapa"></label><label class="po-field"><span>Longitud</span><input id="poAreaDefLng" inputmode="decimal" autocomplete="off" placeholder="Clic en el mapa"></label><label class="po-field"><span>Radio (metros)</span><input id="poAreaDefRadio" type="number" min="10" max="100000" step="10" value="200"></label><label class="po-field"><span>Alcance</span><select id="poAreaDefAlcance"><option value="all">Todos los equipos</option><option value="device">Solo un equipo</option></select></label><label class="po-field po-span2" id="poAreaDefEquipoWrap" hidden><span>Equipo</span><select id="poAreaDefEquipo"></select></label></div><div class="po-actions" style="margin-top:10px"><button type="button" class="po-btn po-btn-primary" id="poAreaDefGuardar"><svg class="po-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.6-7-11a7 7 0 1 1 14 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg><span id="poAreaDefGuardarTexto">Guardar área</span></button><button type="button" class="po-btn" id="poAreaDefCancelar" hidden>Cancelar edición</button></div><p class="po-area-def-status" id="poAreaDefStatus" role="status" aria-live="polite"></p><h4>Áreas guardadas</h4><div id="poAreaDefLista"><p class="empty">Sin áreas definidas todavía.</p></div></div></div>
 <div class="po-side-stack">
 <div class="card po-card"><h3>Alertas SOS activas</h3><div class="po-mini" id="poOverviewSos"><p class="empty">Sin alertas SOS pendientes.</p></div><div class="po-actions"><button type="button" class="btn" data-po-go="sos">Ver historial</button></div></div>
 <div class="card po-card"><h3>Equipos · Ficha rápida</h3><div class="po-mini" id="poOverviewDevices"><p class="empty">Sin equipos registrados.</p></div><div class="po-actions"><button type="button" class="btn" data-po-go="equipos">Administrar todos</button></div></div>
 <div class="card po-card"><h3>Intentos de apertura de apps</h3><div class="po-mini" id="poOverviewAttempts"><p class="empty">Sin intentos registrados.</p></div><div class="po-actions"><button type="button" class="btn" data-po-go="bloqueos">Ver reglas e intentos</button></div></div>
 </div></div>
-<div class="po-map-full" id="poMapFull" role="dialog" aria-modal="true" aria-label="Mapa de pines de área y ubicaciones en pantalla completa" hidden>
-<div class="po-map-full-head"><h3>Mapa de pines de área y ubicaciones</h3><button type="button" class="btn" id="poMapCerrar"><svg class="po-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></svg> Cerrar</button></div>
+</section>
+<section class="po-view" data-po-panel="ubicaciones" aria-label="Ubicaciones" hidden>
+<div class="card po-card"><h3>Mapa de ubicaciones, presencia y SOS</h3><p class="muted po-map-sub">Puerto de Manzanillo · ubicaciones de equipos, alertas SOS pendientes y reportes de presencia. Haz clic en el mapa o pulsa la ubicación de un equipo para elegir dónde se requiere o hace presencia; las áreas se gestionan en su vista aparte.</p>
+<div class="po-presencia-botones"><button type="button" class="po-presencia-btn" data-po-presencia="pv" title="Reportar presencia de PV en la ubicación elegida" aria-label="Presencia PV: reportar en la ubicación elegida"><svg class="po-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/><path d="m9 12 2 2 4-4"/></svg>Presencia PV</button><button type="button" class="po-presencia-btn" data-po-presencia="gn" title="Reportar presencia de GN en la ubicación elegida" aria-label="Presencia GN: reportar en la ubicación elegida"><svg class="po-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-3-5.4 3 1.1-6L3.2 9.4l6.1-.8z"/></svg>Presencia GN</button><button type="button" class="po-presencia-btn" data-po-presencia="ambulancia" title="Reportar presencia de ambulancia en la ubicación elegida" aria-label="Presencia Ambulancia: reportar en la ubicación elegida"><svg class="po-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/></svg>Presencia Ambulancia</button></div>
+<div class="po-presencia-panel" id="poPresenciaPanel" hidden><h4 id="poPresenciaTitulo">Presencia</h4>
+<div class="po-presencia-opciones"><label class="po-check"><input type="radio" name="poPresenciaEstado" id="poPresenciaSolicitado" value="solicitado" checked> Se requiere</label><label class="po-check"><input type="radio" name="poPresenciaEstado" id="poPresenciaHace" value="presencia"> Hace presencia</label></div>
+<div class="po-presencia-grid"><div class="field"><label for="poPresenciaUbicacion">Ubicación (clic en el mapa o seleccionada)</label><select id="poPresenciaUbicacion"><option value="">Haz clic en el mapa o elige una ubicación</option></select></div>
+<div class="field"><label for="poPresenciaNota">Nota (opcional)</label><input id="poPresenciaNota" maxlength="500" autocomplete="off" placeholder="Ej. Acceso norte, carril 3"></div></div>
+<p class="muted" id="poPresenciaUbicacionTexto">Sin ubicación elegida todavía.</p>
+<div class="po-actions"><button type="button" class="btn primary" id="poPresenciaEnviar">Enviar reporte</button><button type="button" class="btn" id="poPresenciaCancelar">Cancelar</button></div>
+<p class="muted" id="poPresenciaStatus" role="status" aria-live="polite"></p></div>
+<div id="poMapWrap">
+<div class="po-map-tools"><div class="field"><label for="poMapBase">Mapa base</label><select id="poMapBase"><option value="principal">Principal</option><option value="leaflet">Leaflet</option><option value="osm">OpenStreetMap</option><option value="carto">Carto</option></select></div><button type="button" class="btn" id="poMapMaximizar" aria-haspopup="dialog"><svg class="po-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5"/></svg> Maximizar mapa</button></div>
+<div class="po-map" id="poMap" role="application" aria-label="Mapa de ubicaciones de equipos, alertas SOS y reportes de presencia. Haz clic para elegir la ubicación de un reporte de presencia."></div>
+<p class="muted" id="poMapStatus" role="status">El mapa se dibuja con las ubicaciones recibidas.</p>
+</div>
+<h4>Coordenadas recibidas</h4>
+<div class="table-wrap po-coords"><table class="tbl"><thead><tr><th>Tipo</th><th>Nombre</th><th>Latitud</th><th>Longitud</th><th>Detalle</th><th>Acción</th></tr></thead><tbody id="poCoordsBody"><tr><td colspan="6" class="empty">Sin coordenadas todavía.</td></tr></tbody></table></div></div>
+<div class="card po-card"><h3>Reportes de presencia</h3><p class="muted po-map-sub">«Se requiere» marca la solicitud y «Hace presencia» confirma que ya están en el lugar. Al resolver o cerrar, el marcador sale del mapa.</p><div id="poPresenciaLista"><p class="empty">Sin reportes de presencia todavía.</p></div></div>
+</section>
+<section class="po-view" data-po-panel="areas" aria-label="Áreas" hidden>
+<div class="card po-card"><h3>Mapa de áreas definidas</h3><p class="muted po-map-sub">Solo áreas definidas y pines antiguos de la APK. Haz clic en este mapa para colocar el pin del área que vas a guardar; las ubicaciones de equipos, SOS y presencia están en la vista Ubicaciones.</p>
+<div id="poAreaMapWrap">
+<div class="po-map-tools"><div class="field"><label for="poAreaMapBase">Mapa base</label><select id="poAreaMapBase"><option value="principal">Principal</option><option value="leaflet">Leaflet</option><option value="osm">OpenStreetMap</option><option value="carto">Carto</option></select></div><button type="button" class="btn" id="poAreaMapMaximizar" aria-haspopup="dialog"><svg class="po-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5"/></svg> Maximizar mapa</button></div>
+<div class="po-map" id="poAreaMap" role="application" aria-label="Mapa de áreas definidas. Haz clic para colocar el pin de un área."></div>
+<p class="muted" id="poAreaMapStatus" role="status">El mapa de áreas se dibuja con las áreas guardadas.</p>
+</div></div>
+<div class="card po-card"><h3>Áreas definidas en el sitio</h3><p class="muted po-map-sub">El pin y el radio se definen aquí y se sincronizan a la APK; en el teléfono ya no se crean áreas, solo se ve la ubicación propia, las áreas aplicables y los demás usuarios activos. Haz clic en el mapa de áreas para colocar el pin.</p><div class="po-area-def-form"><label class="po-field po-span2"><span>Nombre del área</span><input id="poAreaDefNombre" maxlength="120" autocomplete="off" placeholder="Ej. Acceso norte"></label><label class="po-field"><span>Latitud</span><input id="poAreaDefLat" inputmode="decimal" autocomplete="off" placeholder="Clic en el mapa"></label><label class="po-field"><span>Longitud</span><input id="poAreaDefLng" inputmode="decimal" autocomplete="off" placeholder="Clic en el mapa"></label><label class="po-field"><span>Radio (metros)</span><input id="poAreaDefRadio" type="number" min="10" max="100000" step="10" value="200"></label><label class="po-field"><span>Alcance</span><select id="poAreaDefAlcance"><option value="all">Todos los equipos</option><option value="device">Solo un equipo</option></select></label><label class="po-field po-span2" id="poAreaDefEquipoWrap" hidden><span>Equipo</span><select id="poAreaDefEquipo"></select></label></div><div class="po-actions" style="margin-top:10px"><button type="button" class="po-btn po-btn-primary" id="poAreaDefGuardar"><svg class="po-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.6-7-11a7 7 0 1 1 14 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg><span id="poAreaDefGuardarTexto">Guardar área</span></button><button type="button" class="po-btn" id="poAreaDefCancelar" hidden>Cancelar edición</button></div><p class="po-area-def-status" id="poAreaDefStatus" role="status" aria-live="polite"></p><h4>Áreas guardadas</h4><div id="poAreaDefLista"><p class="empty">Sin áreas definidas todavía.</p></div></div>
+</section>
+<div class="po-map-full" id="poMapFull" role="dialog" aria-modal="true" aria-label="Mapa en pantalla completa" hidden>
+<div class="po-map-full-head"><h3 id="poMapFullTitulo">Mapa en pantalla completa</h3><button type="button" class="btn" id="poMapCerrar"><svg class="po-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></svg> Cerrar</button></div>
 <div class="po-map-full-body" id="poMapFullBody"></div>
 </div>
-</section>
 <section class="po-view" data-po-panel="equipos" aria-label="Equipos" hidden>
 <div class="po-fleet-bar">
 <div class="po-search"><svg class="po-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg><input id="poFleetSearch" type="search" autocomplete="off" placeholder="Personal, modelo, serie o teléfono..." aria-label="Buscar equipo"></div>
@@ -3473,14 +3531,15 @@ html[data-cctt-scheme="dark"] #page-personalOperativo .po-app-disable-head .po-i
 <div class="field"><label for="poAvisoPrioridad">Prioridad</label><select id="poAvisoPrioridad"><option value="normal">Normal</option><option value="alta">Alta</option><option value="urgente">Urgente</option></select></div>
 <div class="field"><label for="poAvisoAudiencia">Audiencia</label><select id="poAvisoAudiencia"><option value="">Todos los dispositivos</option></select></div>
 </div>
-<div class="field"><label for="poAvisoVigencia">Vigencia hasta (opcional)</label><input id="poAvisoVigencia" type="datetime-local"></div>
+<div class="field"><label for="poAvisoVigencia">Vigencia hasta (opcional, máximo 48 h)</label><input id="poAvisoVigencia" type="datetime-local"></div>
 <div class="row"><button type="button" class="btn primary" id="poAvisoPublicar"><svg class="po-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 13-6v15L3 14zM16 8h5v7h-5M5 15l2 7h4l-2-6"/></svg> <span id="poAvisoPublicarTexto">Publicar aviso</span></button><button type="button" class="btn" id="poAvisoCancelar" hidden><svg class="po-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></svg> Cancelar edición</button></div>
-<p class="muted">Puede haber varios avisos vigentes a la vez. Se entregan a cada dispositivo al vincularse y en cada sincronización, primero los urgentes, luego los de prioridad alta y después los normales. La audiencia limita el aviso a un solo dispositivo y la vigencia lo deja de entregar al vencerse.</p></div>
+<p class="muted">Puede haber varios avisos vigentes a la vez. Se entregan a cada dispositivo al vincularse y en cada sincronización, primero los urgentes, luego los de prioridad alta y después los normales. La audiencia limita el aviso a un solo dispositivo. Se elimina a las 48 h de su publicación o al vencer la vigencia, lo que ocurra primero; los avisos vencidos no se muestran.</p></div>
 <div class="card po-card"><h3>Vista previa del aviso</h3>
 <div class="po-preview" id="poAvisoPreview"><div class="po-preview-placeholder" id="poAvisoPreviewPlaceholder"><svg class="po-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m4 18 5-5 3 3 3-3 5 5"/></svg><span id="poAvisoPreviewPlaceholderTexto">Sin imagen</span></div><img id="poAvisoPreviewImg" alt="Imagen del aviso" hidden><h4 id="poAvisoPreviewTitulo">Sin aviso</h4><p id="poAvisoPreviewTexto">Escribe el título y el texto para ver cómo se mostrará en la APK.</p><p class="muted" id="poAvisoPreviewMeta"></p></div>
 <p class="muted" id="poAvisoFecha"></p></div>
 </div>
 <div class="card po-card"><h3>Avisos publicados</h3>
+<div class="po-aviso-filtros"><div class="field po-filtro-texto"><label for="poAvisoBuscar">Buscar texto</label><input id="poAvisoBuscar" type="search" autocomplete="off" placeholder="Título, texto o audiencia..."></div><div class="field"><label for="poAvisoFiltroFecha">Fecha</label><input id="poAvisoFiltroFecha" type="date"></div><div class="field"><label for="poAvisoFiltroHoraDesde">Hora desde</label><input id="poAvisoFiltroHoraDesde" type="time"></div><div class="field"><label for="poAvisoFiltroHoraHasta">Hora hasta</label><input id="poAvisoFiltroHoraHasta" type="time"></div><div class="field"><label for="poAvisoFiltroPrioridad">Prioridad</label><select id="poAvisoFiltroPrioridad"><option value="">Todas</option><option value="normal">Normal</option><option value="alta">Alta</option><option value="urgente">Urgente</option></select></div><div class="field"><label for="poAvisoFiltroEstado">Estado</label><select id="poAvisoFiltroEstado"><option value="">Todos</option><option value="vigente">Vigente</option><option value="pausado">Pausado</option><option value="archivado">Archivado</option></select></div><button type="button" class="btn" id="poAvisoFiltrosLimpiar">Limpiar</button><span class="po-coincidencias" id="poAvisoCoincidencias" role="status" aria-live="polite"></span></div>
 <div id="poAvisosList"><p class="empty">Sin avisos todavía.</p></div></div>
 </section>
 <section class="po-view" data-po-panel="bloqueos" aria-label="Bloqueos y apps" hidden>
@@ -22546,6 +22605,16 @@ let loading = false;
 let map = null;
 let baseLayer = null;
 let markerLayer = null;
+let areaMap = null;
+let areaBaseLayer = null;
+let areaMarkerLayer = null;
+let areaMapFitSignature = '';
+let areaMapFitDone = false;
+let poAreaMapCentroHasta = 0;
+let presenceData = [];
+let presenceError = '';
+let presenciaKind = null;
+let presenciaDraft = null;
 let mapRenderToken = 0;
 let mapFitSignature = '';
 let mapFitDone = false;
@@ -22628,6 +22697,9 @@ const PO_ICONOS = {
   reactivar: '<path d="M20 11a8 8 0 1 0-2.4 6M20 4v7h-7"/>',
   codigo: '<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>',
   pin: '<path d="M12 21s-7-5.6-7-11a7 7 0 1 1 14 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/>',
+  presencia: '<path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/><path d="m9 12 2 2 4-4"/>',
+  resolver: '<path d="m4 12.5 5 5L20 6.5"/>',
+  cerrar: '<path d="M6 6l12 12M18 6 6 18"/>',
 };
 function poBoton(texto, icono, clase) {
   const button = document.createElement('button');
@@ -22652,6 +22724,188 @@ async function poConfirmar(texto) {
 }
 const PO_PRIORIDAD = { normal: 'Normal', alta: 'Alta', urgente: 'Urgente' };
 const PO_ESTADO = { vigente: 'Vigente', pausado: 'Pausado', archivado: 'Archivado' };
+const PO_AVISO_48H_MS = 48 * 60 * 60 * 1000;
+function poAvisoPublicadoMs(aviso) {
+  const valor = aviso && (aviso.createdAt || aviso.publicadoEn || aviso.fecha);
+  const ms = valor ? Date.parse(valor) : NaN;
+  return Number.isFinite(ms) ? ms : null;
+}
+function poAvisoEliminaMs(aviso) {
+  const directo = aviso && (aviso.expiresAt || aviso.eliminaEn);
+  const directoMs = directo ? Date.parse(directo) : NaN;
+  if (Number.isFinite(directoMs)) return directoMs;
+  const limites = [];
+  const publicado = poAvisoPublicadoMs(aviso);
+  if (publicado !== null) limites.push(publicado + PO_AVISO_48H_MS);
+  const vigenciaMs = aviso && aviso.vigenciaHasta ? Date.parse(aviso.vigenciaHasta) : NaN;
+  if (Number.isFinite(vigenciaMs)) limites.push(vigenciaMs);
+  return limites.length ? Math.min(...limites) : null;
+}
+function poAvisoVencido(aviso) {
+  const elimina = poAvisoEliminaMs(aviso);
+  return elimina !== null && elimina <= Date.now();
+}
+const PO_PRESENCIA_KIND = {
+  pv: { etiqueta: 'PV', nombre: 'Presencia PV', color: '#1d4ed8',
+    glifo: '<path d="M23 9l8 3.4V19c0 5.6-3.4 9-8 11.4C18.4 28 15 24.6 15 19v-6.6z" fill="none" stroke="#fff" stroke-width="2.8" stroke-linejoin="round"/><path d="m19.5 19.5 2.6 2.6 4.6-5" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>' },
+  gn: { etiqueta: 'GN', nombre: 'Presencia GN', color: '#166534',
+    glifo: '<path d="m23 9 3 6.2 6.8.9-5 4.7 1.3 6.7L23 24.2l-6.1 3.3 1.3-6.7-5-4.7 6.8-.9z" fill="#fff"/>' },
+  ambulancia: { etiqueta: 'Ambulancia', nombre: 'Presencia Ambulancia', color: '#b91c1c',
+    glifo: '<path d="M19.5 11h7v6h6v7h-6v6h-7v-6h-6v-7h6z" fill="#fff"/>' },
+};
+const PO_PRESENCIA_ESTADO = {
+  solicitado: 'Se requiere', presencia: 'Hace presencia',
+  resuelto: 'Resuelto', cerrado: 'Cerrado',
+};
+function poPresenciaLista() {
+  const lista = Array.isArray(presenceData) && presenceData.length
+    ? presenceData
+    : ((data && (data.presenceReports || data.presence || data.reports)) || []);
+  return (Array.isArray(lista) ? lista : []).filter((item) => item &&
+    PO_PRESENCIA_KIND[item.kind] && PO_PRESENCIA_ESTADO[item.status] &&
+    !(item.expiresAt && Date.parse(item.expiresAt) <= Date.now()));
+}
+function poPresenciaActivos() {
+  return poPresenciaLista().filter((item) =>
+    item.status === 'solicitado' || item.status === 'presencia');
+}
+function poPresenciaQuien(item) {
+  return [item.personnel || item.personnelName || item.createdByName,
+    item.deviceName || item.areaName].filter(Boolean).join(' · ') ||
+    'Sin personal registrado';
+}
+function poPresenciaTitulo(item) {
+  return PO_PRESENCIA_ESTADO[item.status] + ' ' + PO_PRESENCIA_KIND[item.kind].etiqueta;
+}
+async function poCargarPresencia() {
+  try {
+    const resultado = await api('apk-presence-list');
+    const lista = resultado.presenceReports || resultado.presence || resultado.reports || resultado.items || [];
+    presenceData = Array.isArray(lista) ? lista : [];
+    presenceError = '';
+  } catch (error) {
+    presenceError = error.message;
+  }
+}
+async function poPresenciaCambiarEstado(item, status, button) {
+  if (button) button.disabled = true;
+  try {
+    await api('apk-presence-status', { id: item.id, status, note: item.note || '' });
+    await poCargarPresencia();
+    renderPresencia();
+    renderMap();
+    setStatus(poPresenciaTitulo({ ...item, status }) + ': ' +
+      PO_PRESENCIA_ESTADO[status] + '.');
+  } catch (error) {
+    setStatus(error.message);
+    if (button) button.disabled = false;
+  }
+}
+async function poPresenciaEliminar(item, button) {
+  const ok = await poConfirmar('¿Eliminar el reporte «' + poPresenciaTitulo(item) +
+    '» de ' + poPresenciaQuien(item) + '?');
+  if (!ok) return;
+  if (button) button.disabled = true;
+  try {
+    await api('apk-presence-delete', { id: item.id });
+    await poCargarPresencia();
+    renderPresencia();
+    renderMap();
+    setStatus('Reporte de presencia eliminado: ' + poPresenciaTitulo(item) + '.');
+  } catch (error) {
+    setStatus(error.message);
+    if (button) button.disabled = false;
+  }
+}
+function poPresenciaAcciones(item, clase) {
+  const acciones = document.createElement('div');
+  acciones.className = 'po-actions';
+  if (item.status === 'solicitado') {
+    const hace = poBoton('Hace presencia', 'presencia', clase);
+    hace.addEventListener('click', () => { void poPresenciaCambiarEstado(item, 'presencia', hace); });
+    acciones.append(hace);
+  }
+  if (item.status === 'solicitado' || item.status === 'presencia') {
+    const resolver = poBoton('Resolver', 'resolver', clase);
+    resolver.addEventListener('click', () => { void poPresenciaCambiarEstado(item, 'resuelto', resolver); });
+    const cerrar = poBoton('Cerrar', 'cerrar', clase);
+    cerrar.addEventListener('click', () => { void poPresenciaCambiarEstado(item, 'cerrado', cerrar); });
+    acciones.append(resolver, cerrar);
+  }
+  const eliminar = poBoton('Eliminar', 'eliminar', clase);
+  eliminar.addEventListener('click', () => { void poPresenciaEliminar(item, eliminar); });
+  acciones.append(eliminar);
+  return acciones;
+}
+function renderPresencia() {
+  const lista = poPresenciaLista();
+  const activos = poPresenciaActivos();
+  const nav = $('poNavUbicaciones');
+  if (nav) nav.textContent = activos.length;
+  const resumen = $('poResumenUbicaciones');
+  if (resumen) {
+    const conGps = ((data && data.devices) || [])
+      .filter((d) => typeof d.lat === 'number' && typeof d.lng === 'number').length;
+    const sos = poSosPendientes((data && data.sos) || []).length;
+    resumen.textContent = conGps + ' equipo(s) con ubicación · ' + sos +
+      ' SOS pendiente(s) · ' + activos.length + ' reporte(s) de presencia activo(s).';
+  }
+  const overview = $('poOverviewPresencia');
+  if (overview) {
+    overview.replaceChildren();
+    if (!activos.length) {
+      const p = document.createElement('p');
+      p.className = 'empty';
+      p.textContent = presenceError
+        ? 'Reportes de presencia aún no disponibles en el backend.'
+        : 'Sin reportes de presencia activos.';
+      overview.append(p);
+    }
+    for (const item of activos.slice(0, 3)) {
+      overview.append(poMiniItem(poPresenciaTitulo(item),
+        poAntiguedad(item.createdAt) + ' · ' + poPresenciaQuien(item) +
+        (item.note ? ' · ' + item.note : ''),
+        poBadge(PO_PRESENCIA_ESTADO[item.status],
+          item.status === 'solicitado' ? 'po-badge-solicitado' : 'po-badge-presencia')));
+    }
+  }
+  const contenedor = $('poPresenciaLista');
+  if (!contenedor) return;
+  contenedor.replaceChildren();
+  if (presenceError && !lista.length) {
+    const p = document.createElement('p');
+    p.className = 'empty';
+    p.textContent = 'Reportes de presencia aún no disponibles: ' + presenceError;
+    contenedor.append(p);
+    return;
+  }
+  if (!lista.length) {
+    const p = document.createElement('p');
+    p.className = 'empty';
+    p.textContent = 'Sin reportes de presencia todavía. Elige una ubicación en el mapa y pulsa Presencia PV, GN o Ambulancia.';
+    contenedor.append(p);
+    return;
+  }
+  const orden = { solicitado: 0, presencia: 1, resuelto: 2, cerrado: 3 };
+  const ordenada = [...lista].sort((a, b) =>
+    (orden[a.status] - orden[b.status]) ||
+    ((Date.parse(b.createdAt) || 0) - (Date.parse(a.createdAt) || 0)));
+  for (const item of ordenada) {
+    const fila = document.createElement('div');
+    fila.className = 'po-presencia-item' +
+      (item.status === 'resuelto' || item.status === 'cerrado' ? ' po-presencia-cerrado' : '');
+    const texto = document.createElement('div');
+    const strong = document.createElement('strong');
+    strong.textContent = poPresenciaTitulo(item);
+    const detalle = document.createElement('small');
+    detalle.textContent = poAntiguedad(item.createdAt) + ' (' + fmtFecha(item.createdAt) +
+      ') · ' + poPresenciaQuien(item) + ' · ' + fmtCoord(item.lat) + ', ' +
+      fmtCoord(item.lng) + (item.note ? ' · ' + item.note : '');
+    texto.append(strong, detalle);
+    fila.append(texto, poPresenciaAcciones(item, 'po-btn po-btn-sm'));
+    contenedor.append(fila);
+  }
+}
 const PO_ESTADO_EQUIPO = { activo: 'Activo', pausado: 'Pausado', baja: 'Baja' };
 const PO_SOS_ESTADO = {
   pendiente: 'Pendiente', atendido: 'Atendida',
@@ -22860,7 +23114,8 @@ function updatePreview() {
   $('poAvisoPreviewMeta').textContent =
     'Prioridad ' + (PO_PRIORIDAD[$('poAvisoPrioridad').value] || 'Normal').toLowerCase() +
     ' · ' + audienciaTexto +
-    (vigencia ? ' · Vigente hasta ' + fmtFecha(new Date(vigencia).toISOString()) : ' · Sin vencimiento') + '.';
+    (vigencia ? ' · Vigente hasta ' + fmtFecha(new Date(vigencia).toISOString()) : '') +
+    ' · Se elimina a las 48 h.';
 }
 $('poAvisoPreviewImg').addEventListener('load', () => {
   const img = $('poAvisoPreviewImg');
@@ -22974,9 +23229,66 @@ $('poAvisoImagen').addEventListener('input', () => {
   });
 
 function poAvisos() {
-  if (data && Array.isArray(data.avisos)) return data.avisos;
-  if (data && data.aviso) return [{ ...data.aviso, prioridad: 'normal', estado: 'vigente', lecturas: [] }];
-  return [];
+  let lista = [];
+  if (data && Array.isArray(data.avisos)) lista = data.avisos;
+  else if (data && data.aviso) {
+    lista = [{ ...data.aviso, prioridad: 'normal', estado: 'vigente', lecturas: [] }];
+  }
+  return lista.filter((aviso) => !poAvisoVencido(aviso));
+}
+function poAvisoPartesFecha(aviso) {
+  const ms = poAvisoPublicadoMs(aviso);
+  if (ms === null) return null;
+  try {
+    const partes = new Intl.DateTimeFormat('en-CA', {
+      timeZone: 'America/Mexico_City', year: 'numeric', month: '2-digit', day: '2-digit',
+      hour: '2-digit', minute: '2-digit', hourCycle: 'h23',
+    }).formatToParts(new Date(ms));
+    const valor = (tipo) => partes.find((parte) => parte.type === tipo).value;
+    return {
+      fecha: valor('year') + '-' + valor('month') + '-' + valor('day'),
+      hora: valor('hour') + ':' + valor('minute'),
+    };
+  } catch {
+    const fecha = new Date(ms);
+    const pad = (n) => String(n).padStart(2, '0');
+    return {
+      fecha: fecha.getFullYear() + '-' + pad(fecha.getMonth() + 1) + '-' + pad(fecha.getDate()),
+      hora: pad(fecha.getHours()) + ':' + pad(fecha.getMinutes()),
+    };
+  }
+}
+function poNormalizarTexto(valor) {
+  return String(valor || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+}
+function poAvisosFiltrados(avisos) {
+  const texto = poNormalizarTexto($('poAvisoBuscar') ? $('poAvisoBuscar').value.trim() : '');
+  const fecha = $('poAvisoFiltroFecha') ? $('poAvisoFiltroFecha').value : '';
+  const desde = $('poAvisoFiltroHoraDesde') ? $('poAvisoFiltroHoraDesde').value : '';
+  const hasta = $('poAvisoFiltroHoraHasta') ? $('poAvisoFiltroHoraHasta').value : '';
+  const prioridad = $('poAvisoFiltroPrioridad') ? $('poAvisoFiltroPrioridad').value : '';
+  const estado = $('poAvisoFiltroEstado') ? $('poAvisoFiltroEstado').value : '';
+  return avisos.filter((aviso) => {
+    if (prioridad && (aviso.prioridad || 'normal') !== prioridad) return false;
+    if (estado && (aviso.estado || 'vigente') !== estado) return false;
+    if (texto) {
+      const bolsa = poNormalizarTexto([aviso.titulo, aviso.texto, poAudienciaTexto(aviso),
+        PO_PRIORIDAD[aviso.prioridad] || '', PO_ESTADO[aviso.estado] || ''].join(' '));
+      if (!texto.split(/\s+/).every((palabra) => bolsa.includes(palabra))) return false;
+    }
+    if (fecha || desde || hasta) {
+      const partes = poAvisoPartesFecha(aviso);
+      if (!partes) return false;
+      if (fecha && partes.fecha !== fecha) return false;
+      if (desde && hasta && desde > hasta) {
+        if (partes.hora < desde && partes.hora > hasta) return false;
+      } else {
+        if (desde && partes.hora < desde) return false;
+        if (hasta && partes.hora > hasta) return false;
+      }
+    }
+    return true;
+  });
 }
 function poDispositivo(id) {
   return ((data && data.devices) || []).find((device) => device.id === id) || null;
@@ -22988,9 +23300,12 @@ function poAudienciaTexto(aviso) {
   return (device.personnelName || 'Sin personal') + ' · ' + (device.deviceName || 'Sin nombre');
 }
 function poVigenciaTexto(aviso) {
-  if (!aviso.vigenciaHasta) return 'Sin vencimiento';
-  const vencido = Date.parse(aviso.vigenciaHasta) <= Date.now();
-  return (vencido ? 'Vencido el ' : 'Vigente hasta ') + fmtFecha(aviso.vigenciaHasta);
+  const elimina = poAvisoEliminaMs(aviso);
+  const base = 'Se elimina a las 48 h' +
+    (elimina !== null ? ' (el ' + fmtFecha(new Date(elimina).toISOString()) + ')' : '');
+  return aviso.vigenciaHasta
+    ? 'Vigente hasta ' + fmtFecha(aviso.vigenciaHasta) + ' · ' + base
+    : base;
 }
 function poFechaLocalInput(value) {
   if (!value) return '';
@@ -23332,13 +23647,29 @@ async function eliminarAviso(aviso, button) {
 }
 function renderAvisos() {
   const contenedor = $('poAvisosList');
-  const avisos = poAvisos();
+  const todos = poAvisos();
+  const avisos = poAvisosFiltrados(todos);
+  const coincidencias = $('poAvisoCoincidencias');
+  if (coincidencias) {
+    coincidencias.textContent = avisos.length + ' coincidencia(s) de ' +
+      todos.length + ' aviso(s)';
+  }
   contenedor.replaceChildren();
-  if (!avisos.length) {
+  if (!todos.length) {
     const p = document.createElement('p');
     p.className = 'empty';
     p.textContent = 'Sin avisos todavía. Publica el primero con el formulario de arriba.';
     contenedor.append(p);
+    return;
+  }
+  if (!avisos.length) {
+    const p = document.createElement('p');
+    p.className = 'empty';
+    p.textContent = 'Sin coincidencias';
+    const detalle = document.createElement('p');
+    detalle.className = 'muted';
+    detalle.textContent = 'Ningún aviso cumple el buscador y los filtros. Pulsa «Limpiar» para verlos todos.';
+    contenedor.append(p, detalle);
     return;
   }
   for (const estado of ['vigente', 'pausado', 'archivado']) {
@@ -24412,7 +24743,7 @@ function poAreaDefDraftDesdeForm() {
 }
 function poAreaDefPintarDraft() {
   areaDraft = poAreaDefDraftDesdeForm();
-  renderMap();
+  renderAreaMap();
 }
 function poAreaDefLimpiarForm() {
   editingAreaId = null;
@@ -24445,12 +24776,12 @@ function poAreaDefEditar(area) {
   try { $('poAreaDefNombre').focus(); } catch {}
 }
 function poCentrarMapa(lat, lng) {
-  poMapCentroHasta = Date.now() + 300000;
+  poAreaMapCentroHasta = Date.now() + 300000;
   setTimeout(() => {
     try {
-      if (!map) return;
-      map.invalidateSize();
-      map.setView([lat, lng], 16);
+      if (!areaMap) return;
+      areaMap.invalidateSize();
+      areaMap.setView([lat, lng], 16);
     } catch {}
   }, 140);
 }
@@ -24461,7 +24792,7 @@ function poDefinirAreaDesdeGps(deviceId) {
     return;
   }
   if (poMapFullAbierto) poCerrarMapaFull();
-  poSwitchView('resumen');
+  poSwitchView('areas');
   poAreaDefLimpiarForm();
   renderAreasDefinidas();
   $('poAreaDefAlcance').value = 'device';
@@ -24474,7 +24805,7 @@ function poDefinirAreaDesdeGps(deviceId) {
   poAreaDefStatus('Área desde GPS de ' + (device.personnelName || 'este equipo') +
     ' (' + fmtCoord(device.lat) + ', ' + fmtCoord(device.lng) +
     '): pon nombre y radio, deja el alcance en este equipo o cámbialo a todos los equipos, y guarda. ' +
-    'Las áreas guardadas se pueden editar o eliminar en la lista de abajo.');
+    'Las áreas guardadas se pueden editar o eliminar en la lista de esta vista.');
   setStatus('Definir área desde GPS: ' + (device.personnelName || 'equipo') + '.');
   try { $('poAreaDefNombre').focus(); } catch {}
 }
@@ -24482,21 +24813,6 @@ function poDefinirAreaDesdeGps(deviceId) {
 function mapPoints() {
   const points = [];
   const devices = (data && data.devices) || [];
-  for (const area of poAreasDefinidas()) {
-    points.push({ tipo: 'Área definida', areaId: area.id, nombre: area.name, lat: area.lat, lng: area.lng,
-      radio: area.radius, fecha: area.updatedAt || null,
-      detalle: poAreaAlcanceTexto(area) + ' · Radio ' + area.radius + ' m · ' +
-        poAreaResumenTexto(poAreaResumenDentro(area, devices)) });
-  }
-  for (const pin of (data && data.pins) || []) {
-    if (typeof pin.lat === 'number' && typeof pin.lng === 'number') {
-      points.push({ tipo: 'Pin de área (APK)', nombre: pin.nombre, lat: pin.lat, lng: pin.lng, radio: pin.radio,
-        fecha: pin.fecha || null,
-        detalle: (typeof pin.radio === 'number' ? 'Radio ' + pin.radio + ' m' : 'Sin radio registrado') +
-          (pin.personnelName ? ' · ' + pin.personnelName : '') +
-          ' · ' + fmtFecha(pin.fecha) + ' (' + poAntiguedad(pin.fecha) + ')' });
-    }
-  }
   for (const device of devices) {
     if (typeof device.lat === 'number' && typeof device.lng === 'number') {
       const fecha = device.locationFecha || device.lastSeen || null;
@@ -24523,12 +24839,42 @@ function mapPoints() {
           ' (' + poAntiguedad(item.fecha) + ')' });
     }
   }
+  for (const item of poPresenciaActivos()) {
+    if (typeof item.lat === 'number' && typeof item.lng === 'number') {
+      points.push({ tipo: PO_PRESENCIA_KIND[item.kind].nombre, presencia: item,
+        nombre: poPresenciaQuien(item), lat: item.lat, lng: item.lng,
+        fecha: item.createdAt || null,
+        detalle: poPresenciaTitulo(item) + ' · ' + poAntiguedad(item.createdAt) +
+          ' (' + fmtFecha(item.createdAt) + ') · ' + poPresenciaQuien(item) +
+          (item.note ? ' · ' + item.note : '') });
+    }
+  }
+  return points;
+}
+function areaMapPoints() {
+  const points = [];
+  const devices = (data && data.devices) || [];
+  for (const area of poAreasDefinidas()) {
+    points.push({ tipo: 'Área definida', areaId: area.id, nombre: area.name, lat: area.lat, lng: area.lng,
+      radio: area.radius, fecha: area.updatedAt || null,
+      detalle: poAreaAlcanceTexto(area) + ' · Radio ' + area.radius + ' m · ' +
+        poAreaResumenTexto(poAreaResumenDentro(area, devices)) });
+  }
+  for (const pin of (data && data.pins) || []) {
+    if (typeof pin.lat === 'number' && typeof pin.lng === 'number') {
+      points.push({ tipo: 'Pin de área (APK)', nombre: pin.nombre, lat: pin.lat, lng: pin.lng, radio: pin.radio,
+        fecha: pin.fecha || null,
+        detalle: (typeof pin.radio === 'number' ? 'Radio ' + pin.radio + ' m' : 'Sin radio registrado') +
+          (pin.personnelName ? ' · ' + pin.personnelName : '') +
+          ' · ' + fmtFecha(pin.fecha) + ' (' + poAntiguedad(pin.fecha) + ')' });
+    }
+  }
   return points;
 }
 
 function renderCoords(points) {
   const body = $('poCoordsBody');
-  if (!points.length) { emptyRow(body, 6, 'Sin coordenadas todavía: aparecerán las áreas definidas, ubicaciones y alertas SOS pendientes recibidas.'); return; }
+  if (!points.length) { emptyRow(body, 6, 'Sin coordenadas todavía: aparecerán las ubicaciones de equipos, alertas SOS pendientes y reportes de presencia recibidos.'); return; }
   body.replaceChildren();
   for (const point of points) {
     const tr = document.createElement('tr');
@@ -24536,27 +24882,33 @@ function renderCoords(points) {
     if (point.tipo === 'Ubicación del equipo' && point.deviceId) {
       tr.className = 'po-coords-gps';
       tr.tabIndex = 0;
-      tr.title = 'Definir área desde GPS de ' + (point.nombre || 'este equipo');
+      tr.title = 'Usar la ubicación de ' + (point.nombre || 'este equipo') + ' para un reporte de presencia';
+      const acciones = document.createElement('div');
+      acciones.className = 'po-actions';
+      const usar = poBoton('Usar para presencia', 'presencia', 'po-btn po-btn-sm');
+      usar.addEventListener('click', (event) => {
+        event.stopPropagation();
+        poPresenciaElegirUbicacion(point.lat, point.lng,
+          'Ubicación de ' + (point.nombre || 'este equipo'));
+      });
       const button = poBoton('Definir área desde GPS', 'pin', 'po-btn po-btn-sm po-gps-area-btn');
       button.addEventListener('click', (event) => {
         event.stopPropagation();
         poDefinirAreaDesdeGps(point.deviceId);
       });
-      tdAccion.append(button);
-      tr.addEventListener('click', () => poDefinirAreaDesdeGps(point.deviceId));
+      acciones.append(usar, button);
+      tdAccion.append(acciones);
+      tr.addEventListener('click', () => poPresenciaElegirUbicacion(point.lat, point.lng,
+        'Ubicación de ' + (point.nombre || 'este equipo')));
       tr.addEventListener('keydown', (event) => {
         if (event.key === 'Enter' || event.key === ' ') {
           event.preventDefault();
-          poDefinirAreaDesdeGps(point.deviceId);
+          poPresenciaElegirUbicacion(point.lat, point.lng,
+            'Ubicación de ' + (point.nombre || 'este equipo'));
         }
       });
-    } else if (point.tipo === 'Área definida' && point.areaId) {
-      const button = poBoton('Editar área', 'editar', 'po-btn po-btn-sm');
-      button.addEventListener('click', () => {
-        const area = poAreasDefinidas().find((a) => String(a.id) === String(point.areaId));
-        if (area) poAreaDefEditar(area);
-      });
-      tdAccion.append(button);
+    } else if (point.presencia) {
+      tdAccion.append(poPresenciaAcciones(point.presencia, 'po-btn po-btn-sm'));
     } else if (point.tipo === 'SOS') {
       const button = document.createElement('button');
       button.type = 'button';
@@ -24580,18 +24932,20 @@ function renderCoords(points) {
 const OSM_TILES = 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png';
 const LEAFLET_TILES = 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
 let baseRequest = 0;
+let areaBaseRequest = 0;
 function pintarMapStatus() {
   const el = $('poMapStatus');
   if (el) el.textContent = [mapPointsStatus, mapAvisoStatus].filter(Boolean).join(' ');
 }
 function poMapStatusPuntos(texto) { mapPointsStatus = texto; pintarMapStatus(); }
 function poMapStatusAviso(texto) { mapAvisoStatus = texto; pintarMapStatus(); }
-function bringMarkersToFront() {
-  if (!markerLayer) return;
-  if (typeof markerLayer.bringToFront === 'function') { markerLayer.bringToFront(); return; }
-  if (typeof markerLayer.eachLayer === 'function') {
-    markerLayer.eachLayer((layer) => {
-      if (layer && typeof layer.bringToFront === 'function') layer.bringToFront();
+function bringMarkersToFront(capa) {
+  const layer = capa || markerLayer;
+  if (!layer) return;
+  if (typeof layer.bringToFront === 'function') { layer.bringToFront(); return; }
+  if (typeof layer.eachLayer === 'function') {
+    layer.eachLayer((item) => {
+      if (item && typeof item.bringToFront === 'function') item.bringToFront();
     });
   }
 }
@@ -24628,44 +24982,59 @@ async function cartoTilesUrl(style) {
   if (data.ready) return root + '{z}/{x}/{y}.png';
   throw new Error('El mapa base configurado no está disponible.');
 }
-function applyBaseLayer(url, ticket, fallbackMessage) {
+function poMapaDestino(cual) {
+  return cual === 'areas'
+    ? { mapa: areaMap, capa: areaMarkerLayer, base: areaBaseLayer }
+    : { mapa: map, capa: markerLayer, base: baseLayer };
+}
+function applyBaseLayer(url, ticket, fallbackMessage, cual) {
+  const destino = poMapaDestino(cual);
+  if (!destino.mapa) return;
   const next = window.L.tileLayer(url, { maxZoom: 19, keepBuffer: 1, updateWhenIdle: true });
   let errors = 0;
-  poMapStatusAviso('');
+  if (cual !== 'areas') poMapStatusAviso('');
   next.on('tileerror', () => {
-    if (ticket !== baseRequest || baseLayer !== next) return;
+    const actual = poMapaDestino(cual);
+    const vigente = cual === 'areas' ? areaBaseRequest : baseRequest;
+    if (ticket !== vigente || actual.base !== next) return;
     errors += 1;
     if (fallbackMessage && errors >= 3) {
-      applyBaseLayer(OSM_TILES, ticket, '');
-      poMapStatusAviso(fallbackMessage);
-    } else if (!fallbackMessage) {
+      applyBaseLayer(OSM_TILES, ticket, '', cual);
+      if (cual !== 'areas') poMapStatusAviso(fallbackMessage);
+    } else if (!fallbackMessage && cual !== 'areas') {
       poMapStatusAviso('No se pudieron cargar algunos mosaicos del mapa base. Las coordenadas siguen listadas debajo.');
     }
   });
-  next.addTo(map);
-  if (baseLayer && baseLayer !== next) map.removeLayer(baseLayer);
-  baseLayer = next;
-  bringMarkersToFront();
+  next.addTo(destino.mapa);
+  if (destino.base && destino.base !== next) destino.mapa.removeLayer(destino.base);
+  if (cual === 'areas') areaBaseLayer = next; else baseLayer = next;
+  bringMarkersToFront(destino.capa);
 }
-async function setBase() {
-  if (!map || !window.L) return;
-  const ticket = ++baseRequest;
-  const choice = $('poMapBase').value;
+async function setBase(cual) {
+  const destino = poMapaDestino(cual);
+  if (!destino.mapa || !window.L) return;
+  const ticket = cual === 'areas' ? ++areaBaseRequest : ++baseRequest;
+  const select = $(cual === 'areas' ? 'poAreaMapBase' : 'poMapBase');
+  const choice = select ? select.value : 'principal';
+  const vigente = () => ticket === (cual === 'areas' ? areaBaseRequest : baseRequest) &&
+    !!poMapaDestino(cual).mapa;
   try {
-    if (choice === 'leaflet') { applyBaseLayer(LEAFLET_TILES, ticket, ''); return; }
-    if (choice === 'osm') { applyBaseLayer(OSM_TILES, ticket, ''); return; }
+    if (choice === 'leaflet') { applyBaseLayer(LEAFLET_TILES, ticket, '', cual); return; }
+    if (choice === 'osm') { applyBaseLayer(OSM_TILES, ticket, '', cual); return; }
     const style = choice === 'carto'
       ? 'light_all'
       : (document.documentElement.dataset.ccttScheme === 'dark' ? 'dark_all' : 'voyager');
     const url = await cartoTilesUrl(style);
-    if (ticket !== baseRequest || !map) return;
+    if (!vigente()) return;
     applyBaseLayer(url, ticket,
-      'El mapa base configurado no cargó; se muestra la base alternativa. Las coordenadas siguen listadas debajo.');
+      'El mapa base configurado no cargó; se muestra la base alternativa. Las coordenadas siguen listadas debajo.', cual);
   } catch {
-    if (ticket !== baseRequest || !map) return;
-    applyBaseLayer(OSM_TILES, ticket, '');
-    poMapStatusAviso(
-      'El mapa base configurado no está disponible; se muestra la base alternativa. Las coordenadas siguen listadas debajo.');
+    if (!vigente()) return;
+    applyBaseLayer(OSM_TILES, ticket, '', cual);
+    if (cual !== 'areas') {
+      poMapStatusAviso(
+        'El mapa base configurado no está disponible; se muestra la base alternativa. Las coordenadas siguen listadas debajo.');
+    }
   }
 }
 const PO_MARCADORES = {
@@ -24679,8 +25048,19 @@ const PO_MARCADORES = {
     glifo: '<circle cx="23" cy="20" r="7.5" fill="none" stroke="#fff" stroke-width="3"/><circle cx="23" cy="20" r="2.6" fill="#fff"/>' },
   SOS: { clase: 'sos', color: '#dc2626', glifoColor: '#fff', z: 1000,
     glifo: '<path d="M23 10v12" fill="none" stroke="#fff" stroke-width="4.4" stroke-linecap="round"/><circle cx="23" cy="28.5" r="2.4" fill="#fff"/>' },
+  'Ubicación seleccionada': { clase: 'equipo', color: '#0f766e', glifoColor: '#fff', z: 950,
+    glifo: '<circle cx="23" cy="20" r="7.5" fill="none" stroke="#fff" stroke-width="3"/><circle cx="23" cy="20" r="2.6" fill="#fff"/>' },
 };
 function poMarcadorEstilo(point) {
+  if (point.presencia) {
+    const kind = PO_PRESENCIA_KIND[point.presencia.kind];
+    const hace = point.presencia.status === 'presencia';
+    return {
+      clase: hace ? 'presencia-hace' : 'presencia',
+      extra: hace ? ' po-marker-presencia-hace' : ' po-marker-presencia-solicitado',
+      color: kind.color, glifoColor: '#fff', z: hace ? 980 : 990, glifo: kind.glifo,
+    };
+  }
   return PO_MARCADORES[point.tipo] || PO_MARCADORES['Ubicación del equipo'];
 }
 function poMarcadorIcono(point) {
@@ -24688,7 +25068,7 @@ function poMarcadorIcono(point) {
   const forma = 'M23 52C23 52 6 36.5 6 21a17 17 0 1 1 34 0C40 36.5 23 52 23 52Z';
   return window.L.divIcon({
     className: 'po-marker-icon',
-    html: '<span class="po-marker po-marker-' + estilo.clase + '" aria-hidden="true">' +
+    html: '<span class="po-marker po-marker-' + estilo.clase + (estilo.extra || '') + '" aria-hidden="true">' +
       '<svg viewBox="0 0 46 54" focusable="false">' +
       '<path d="' + forma + '" fill="' + estilo.color + '" stroke="#111827" stroke-width="6" stroke-linejoin="round"/>' +
       '<path d="' + forma + '" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"/>' +
@@ -24713,11 +25093,8 @@ function renderMap() {
     if (typeof map.on === 'function') {
       map.on('click', (event) => {
         if (!event || !event.latlng) return;
-        $('poAreaDefLat').value = Number(event.latlng.lat).toFixed(6);
-        $('poAreaDefLng').value = Number(event.latlng.lng).toFixed(6);
-        poAreaDefStatus('Pin colocado en ' + $('poAreaDefLat').value + ', ' +
-          $('poAreaDefLng').value + '. Pon nombre, radio y alcance, y guarda el área.');
-        poAreaDefPintarDraft();
+        poPresenciaElegirUbicacion(Number(event.latlng.lat), Number(event.latlng.lng),
+          'Ubicación elegida con clic en el mapa');
       });
     }
     setBase();
@@ -24725,44 +25102,52 @@ function renderMap() {
   markerLayer.clearLayers();
   const bounds = [];
   const equipos = points.filter((point) => point.tipo === 'Ubicación del equipo');
-  const areasMapa = points.filter((point) => point.tipo === 'Área definida').length;
-  const pines = points.filter((point) => point.tipo === 'Pin de área (APK)').length;
+  const presencia = points.filter((point) => point.presencia).length;
   const sos = points.filter((point) => point.tipo === 'SOS').length;
   const ultima = [...equipos].sort((a, b) =>
     (Date.parse(b.fecha) || 0) - (Date.parse(a.fecha) || 0))[0];
   poMapStatusPuntos(points.length
     ? points.length + ' punto(s) en el mapa: ' + equipos.length + ' ubicación(es) del equipo, ' +
-      areasMapa + ' área(s) definida(s)' +
-      (pines ? ', ' + pines + ' pin(es) de área antiguos de la APK' : '') +
-      ' y ' + sos + ' alerta(s) SOS pendiente(s).' +
+      presencia + ' reporte(s) de presencia activo(s) y ' + sos +
+      ' alerta(s) SOS pendiente(s).' +
       (ultima ? ' Última ubicación del equipo: ' + (ultima.nombre || 'Sin personal') + ' · ' +
         fmtCoord(ultima.lat) + ', ' + fmtCoord(ultima.lng) + ' · ' +
-        poAntiguedad(ultima.fecha) + ' (' + fmtFecha(ultima.fecha) + ').' : '')
-    : 'Sin áreas ni ubicaciones todavía. El mapa queda centrado en el Puerto de Manzanillo; haz clic para colocar el pin de un área.');
+        poAntiguedad(ultima.fecha) + ' (' + fmtFecha(ultima.fecha) + ').' : '') +
+      ' Haz clic en el mapa para elegir la ubicación de un reporte de presencia.'
+    : 'Sin ubicaciones todavía. El mapa queda centrado en el Puerto de Manzanillo; haz clic para elegir la ubicación de un reporte de presencia.');
   for (const point of points) {
     const estilo = poMarcadorEstilo(point);
-    const etiquetaTexto = point.tipo + (point.nombre ? ' · ' + point.nombre : '');
+    const etiquetaTexto = point.presencia
+      ? poPresenciaTitulo(point.presencia) + ' · ' + poAntiguedad(point.fecha) +
+        ' · ' + poPresenciaQuien(point.presencia)
+      : point.tipo + (point.nombre ? ' · ' + point.nombre : '');
     const label = document.createElement('div');
     const labelTexto = document.createElement('span');
     labelTexto.textContent = etiquetaTexto + ' — ' + point.detalle + ' — ' +
       fmtCoord(point.lat) + ', ' + fmtCoord(point.lng);
     label.append(labelTexto);
     if (point.tipo === 'Ubicación del equipo' && point.deviceId) {
+      const usarBtn = document.createElement('button');
+      usarBtn.type = 'button';
+      usarBtn.className = 'btn primary';
+      usarBtn.textContent = 'Usar ubicación para presencia';
+      usarBtn.style.display = 'block';
+      usarBtn.style.marginTop = '8px';
+      usarBtn.addEventListener('click', () => poPresenciaElegirUbicacion(point.lat, point.lng,
+        'Ubicación de ' + (point.nombre || 'este equipo')));
       const gpsBtn = document.createElement('button');
       gpsBtn.type = 'button';
-      gpsBtn.className = 'btn primary';
+      gpsBtn.className = 'btn';
       gpsBtn.textContent = 'Definir área desde GPS';
       gpsBtn.style.display = 'block';
       gpsBtn.style.marginTop = '8px';
       gpsBtn.addEventListener('click', () => poDefinirAreaDesdeGps(point.deviceId));
-      label.append(gpsBtn);
+      label.append(usarBtn, gpsBtn);
     }
-    if ((point.tipo === 'Área definida' || point.tipo === 'Pin de área (APK)') &&
-        typeof point.radio === 'number' && point.radio > 0) {
-      window.L.circle([point.lat, point.lng], {
-        radius: point.radio, color: '#92400e', weight: 3, opacity: 1,
-        fillColor: '#f59e0b', fillOpacity: 0.2, dashArray: '6 4', interactive: false,
-      }).addTo(markerLayer);
+    if (point.presencia) {
+      const acciones = poPresenciaAcciones(point.presencia, 'po-btn po-btn-sm');
+      acciones.style.marginTop = '8px';
+      label.append(acciones);
     }
     const marker = window.L.marker([point.lat, point.lng], {
       icon: poMarcadorIcono(point), title: etiquetaTexto, alt: etiquetaTexto,
@@ -24771,7 +25156,8 @@ function renderMap() {
     marker.bindPopup(label);
     if (point.tipo === 'Ubicación del equipo' && point.deviceId &&
         typeof marker.on === 'function') {
-      marker.on('click', () => poDefinirAreaDesdeGps(point.deviceId));
+      marker.on('click', () => poPresenciaElegirUbicacion(point.lat, point.lng,
+        'Ubicación de ' + (point.nombre || 'este equipo'), false));
     }
     if (typeof marker.bindTooltip === 'function') {
       const etiqueta = document.createElement('span');
@@ -24783,19 +25169,24 @@ function renderMap() {
     }
     bounds.push([point.lat, point.lng]);
   }
-  if (areaDraft) {
-    window.L.circle([areaDraft.lat, areaDraft.lng], {
-      radius: areaDraft.radius, color: '#6d28d9', weight: 3, opacity: 1,
-      fillColor: '#7c3aed', fillOpacity: 0.18, dashArray: '4 4', interactive: false,
-    }).addTo(markerLayer);
+  if (presenciaDraft) {
     const draftLabel = document.createElement('span');
-    draftLabel.textContent = 'Pin en edición — ' + fmtCoord(areaDraft.lat) + ', ' +
-      fmtCoord(areaDraft.lng) + ' · Radio ' + areaDraft.radius + ' m';
-    const draftMarker = window.L.marker([areaDraft.lat, areaDraft.lng], {
-      icon: poMarcadorIcono({ tipo: 'Pin en edición' }), title: 'Pin en edición',
-      alt: 'Pin en edición', keyboard: true, zIndexOffset: 900,
+    draftLabel.textContent = 'Ubicación seleccionada — ' + presenciaDraft.origen + ' · ' +
+      fmtCoord(presenciaDraft.lat) + ', ' + fmtCoord(presenciaDraft.lng);
+    const draftMarker = window.L.marker([presenciaDraft.lat, presenciaDraft.lng], {
+      icon: poMarcadorIcono({ tipo: 'Ubicación seleccionada' }),
+      title: 'Ubicación seleccionada', alt: 'Ubicación seleccionada',
+      keyboard: true, zIndexOffset: 950,
     }).addTo(markerLayer);
     draftMarker.bindPopup(draftLabel);
+    if (typeof draftMarker.bindTooltip === 'function') {
+      const etiqueta = document.createElement('span');
+      etiqueta.textContent = 'Ubicación seleccionada';
+      draftMarker.bindTooltip(etiqueta, {
+        permanent: true, direction: 'top', offset: [0, -54], opacity: 1,
+        className: 'po-marker-label po-marker-label-equipo',
+      });
+    }
   }
   if (!bounds.length) { mapFitDone = false; mapFitSignature = ''; }
   bringMarkersToFront();
@@ -24832,25 +25223,278 @@ function renderMap() {
     poMapStatusAviso('El mapa no pudo dibujarse en este navegador. El aviso, los dispositivos, las alertas SOS y las coordenadas siguen disponibles.');
   }
 }
-$('poMapBase').addEventListener('change', setBase);
+
+function renderAreaMap() {
+  const points = areaMapPoints();
+  const status = $('poAreaMapStatus');
+  if (!window.L || typeof window.L.map !== 'function') {
+    if (status) {
+      status.textContent = 'Leaflet no se cargó en este navegador; las áreas guardadas quedan listadas abajo.';
+    }
+    return;
+  }
+  try {
+    if (!areaMap) {
+      areaMap = window.L.map('poAreaMap', { attributionControl: false }).setView([19.065, -104.31], 12);
+      areaMarkerLayer = (typeof window.L.featureGroup === 'function'
+        ? window.L.featureGroup() : window.L.layerGroup()).addTo(areaMap);
+      if (typeof areaMap.on === 'function') {
+        areaMap.on('click', (event) => {
+          if (!event || !event.latlng) return;
+          $('poAreaDefLat').value = Number(event.latlng.lat).toFixed(6);
+          $('poAreaDefLng').value = Number(event.latlng.lng).toFixed(6);
+          poAreaDefStatus('Pin colocado en ' + $('poAreaDefLat').value + ', ' +
+            $('poAreaDefLng').value + '. Pon nombre, radio y alcance, y guarda el área.');
+          poAreaDefPintarDraft();
+        });
+      }
+      setBase('areas');
+    }
+    areaMarkerLayer.clearLayers();
+    const bounds = [];
+    if (status) {
+      status.textContent = points.length
+        ? points.length + ' punto(s) en el mapa de áreas. Haz clic para colocar el pin de un área.'
+        : 'Sin áreas todavía. El mapa queda centrado en el Puerto de Manzanillo; haz clic para colocar el pin de un área.';
+    }
+    for (const point of points) {
+      const estilo = poMarcadorEstilo(point);
+      const etiquetaTexto = point.tipo + (point.nombre ? ' · ' + point.nombre : '');
+      const label = document.createElement('div');
+      const labelTexto = document.createElement('span');
+      labelTexto.textContent = etiquetaTexto + ' — ' + point.detalle + ' — ' +
+        fmtCoord(point.lat) + ', ' + fmtCoord(point.lng);
+      label.append(labelTexto);
+      if (point.tipo === 'Área definida' && point.areaId) {
+        const editarBtn = document.createElement('button');
+        editarBtn.type = 'button';
+        editarBtn.className = 'btn primary';
+        editarBtn.textContent = 'Editar área';
+        editarBtn.style.display = 'block';
+        editarBtn.style.marginTop = '8px';
+        editarBtn.addEventListener('click', () => {
+          const area = poAreasDefinidas().find((a) => String(a.id) === String(point.areaId));
+          if (area) poAreaDefEditar(area);
+        });
+        label.append(editarBtn);
+      }
+      if (typeof point.radio === 'number' && point.radio > 0) {
+        window.L.circle([point.lat, point.lng], {
+          radius: point.radio, color: '#92400e', weight: 3, opacity: 1,
+          fillColor: '#f59e0b', fillOpacity: 0.2, dashArray: '6 4', interactive: false,
+        }).addTo(areaMarkerLayer);
+      }
+      const marker = window.L.marker([point.lat, point.lng], {
+        icon: poMarcadorIcono(point), title: etiquetaTexto, alt: etiquetaTexto,
+        keyboard: true, zIndexOffset: estilo.z,
+      }).addTo(areaMarkerLayer);
+      marker.bindPopup(label);
+      if (typeof marker.bindTooltip === 'function') {
+        const etiqueta = document.createElement('span');
+        etiqueta.textContent = etiquetaTexto;
+        marker.bindTooltip(etiqueta, {
+          permanent: true, direction: 'top', offset: [0, -54], opacity: 1,
+          className: 'po-marker-label po-marker-label-' + estilo.clase,
+        });
+      }
+      bounds.push([point.lat, point.lng]);
+    }
+    if (areaDraft) {
+      window.L.circle([areaDraft.lat, areaDraft.lng], {
+        radius: areaDraft.radius, color: '#6d28d9', weight: 3, opacity: 1,
+        fillColor: '#7c3aed', fillOpacity: 0.18, dashArray: '4 4', interactive: false,
+      }).addTo(areaMarkerLayer);
+      const draftLabel = document.createElement('span');
+      draftLabel.textContent = 'Pin en edición — ' + fmtCoord(areaDraft.lat) + ', ' +
+        fmtCoord(areaDraft.lng) + ' · Radio ' + areaDraft.radius + ' m';
+      const draftMarker = window.L.marker([areaDraft.lat, areaDraft.lng], {
+        icon: poMarcadorIcono({ tipo: 'Pin en edición' }), title: 'Pin en edición',
+        alt: 'Pin en edición', keyboard: true, zIndexOffset: 900,
+      }).addTo(areaMarkerLayer);
+      draftMarker.bindPopup(draftLabel);
+      bounds.push([areaDraft.lat, areaDraft.lng]);
+    }
+    if (!bounds.length) { areaMapFitDone = false; areaMapFitSignature = ''; }
+    bringMarkersToFront(areaMarkerLayer);
+    const signature = bounds.map((bound) => bound[0] + ',' + bound[1]).join('|');
+    setTimeout(() => {
+      try {
+        if (!areaMap) return;
+        areaMap.invalidateSize();
+        if (Date.now() < poAreaMapCentroHasta) return;
+        const size = typeof areaMap.getSize === 'function' ? areaMap.getSize() : null;
+        if (size && (!size.x || !size.y)) return;
+        if (!bounds.length) return;
+        let incluir = !areaMapFitDone;
+        if (!incluir && signature !== areaMapFitSignature &&
+            typeof areaMap.getBounds === 'function') {
+          const vista = areaMap.getBounds();
+          incluir = bounds.some((bound) => !vista.contains(bound));
+        }
+        if (incluir) {
+          if (bounds.length === 1) areaMap.setView(bounds[0], 16);
+          else areaMap.fitBounds(bounds, {
+            paddingTopLeft: [64, 84], paddingBottomRight: [64, 56], maxZoom: 16,
+          });
+        }
+        areaMapFitSignature = signature;
+        areaMapFitDone = true;
+      } catch {
+        areaMapFitDone = false;
+      }
+    }, 80);
+  } catch {
+    if (status) {
+      status.textContent = 'El mapa de áreas no pudo dibujarse en este navegador. Las áreas guardadas siguen listadas abajo.';
+    }
+  }
+}
+function poPresenciaPintarUbicaciones() {
+  const select = $('poPresenciaUbicacion');
+  if (!select) return;
+  const valor = select.value;
+  select.replaceChildren();
+  const elegir = document.createElement('option');
+  elegir.value = '';
+  elegir.textContent = 'Haz clic en el mapa o elige una ubicación';
+  select.append(elegir);
+  if (presenciaDraft) {
+    const opcion = document.createElement('option');
+    opcion.value = 'seleccionada';
+    opcion.textContent = presenciaDraft.origen + ' (' + fmtCoord(presenciaDraft.lat) +
+      ', ' + fmtCoord(presenciaDraft.lng) + ')';
+    select.append(opcion);
+  }
+  for (const device of (data && data.devices) || []) {
+    if (typeof device.lat !== 'number' || typeof device.lng !== 'number') continue;
+    const opcion = document.createElement('option');
+    opcion.value = 'equipo:' + device.id;
+    opcion.textContent = 'Equipo · ' + (device.personnelName || 'Sin personal') +
+      ' (' + fmtCoord(device.lat) + ', ' + fmtCoord(device.lng) + ')';
+    select.append(opcion);
+  }
+  for (const item of poSosPendientes((data && data.sos) || [])) {
+    if (typeof item.lat !== 'number' || typeof item.lng !== 'number') continue;
+    const opcion = document.createElement('option');
+    opcion.value = 'sos:' + item.id;
+    opcion.textContent = 'SOS pendiente · ' + (item.personnelName || 'Sin personal') +
+      ' (' + fmtCoord(item.lat) + ', ' + fmtCoord(item.lng) + ')';
+    select.append(opcion);
+  }
+  select.value = presenciaDraft ? 'seleccionada'
+    : ([...select.options].some((opcion) => opcion.value === valor) ? valor : '');
+  const texto = $('poPresenciaUbicacionTexto');
+  if (texto) {
+    texto.textContent = presenciaDraft
+      ? presenciaDraft.origen + ': ' + fmtCoord(presenciaDraft.lat) + ', ' +
+        fmtCoord(presenciaDraft.lng) + '.'
+      : 'Sin ubicación elegida todavía. Haz clic en el mapa o elige una ubicación seleccionada.';
+  }
+}
+function poPresenciaElegirUbicacion(lat, lng, origen, repintar = true) {
+  if (!Number.isFinite(lat) || !Number.isFinite(lng)) return;
+  presenciaDraft = { lat, lng, origen: origen || 'Ubicación seleccionada' };
+  poPresenciaPintarUbicaciones();
+  const panel = $('poPresenciaPanel');
+  if (panel && panel.hidden) {
+    setStatus('Ubicación seleccionada: ' + fmtCoord(lat) + ', ' + fmtCoord(lng) +
+      '. Pulsa Presencia PV, GN o Ambulancia para reportarla.');
+  }
+  if (repintar) renderMap();
+}
+function poAbrirPresencia(kind) {
+  if (!PO_PRESENCIA_KIND[kind]) return;
+  presenciaKind = kind;
+  $('poPresenciaPanel').hidden = false;
+  $('poPresenciaTitulo').textContent = PO_PRESENCIA_KIND[kind].nombre;
+  $('poPresenciaStatus').textContent = '';
+  poPresenciaPintarUbicaciones();
+  try { $('poPresenciaPanel').scrollIntoView({ block: 'nearest' }); } catch {}
+}
+function poCerrarPresencia() {
+  presenciaKind = null;
+  $('poPresenciaPanel').hidden = true;
+  $('poPresenciaNota').value = '';
+  $('poPresenciaStatus').textContent = '';
+}
+async function poEnviarPresencia() {
+  if (!presenciaKind) return;
+  if (!presenciaDraft) {
+    $('poPresenciaStatus').textContent =
+      'Elige primero la ubicación: haz clic en el mapa o selecciona un equipo o SOS.';
+    return;
+  }
+  const status = $('poPresenciaHace').checked ? 'presencia' : 'solicitado';
+  const note = $('poPresenciaNota').value.trim();
+  const button = $('poPresenciaEnviar');
+  button.disabled = true;
+  try {
+    await api('apk-presence-save', {
+      kind: presenciaKind, status,
+      lat: presenciaDraft.lat, lng: presenciaDraft.lng, note,
+    });
+    const titulo = PO_PRESENCIA_ESTADO[status] + ' ' +
+      PO_PRESENCIA_KIND[presenciaKind].etiqueta;
+    poCerrarPresencia();
+    await poCargarPresencia();
+    renderPresencia();
+    renderMap();
+    setStatus('Reporte de presencia enviado: ' + titulo + ' en ' +
+      fmtCoord(presenciaDraft.lat) + ', ' + fmtCoord(presenciaDraft.lng) + '.');
+  } catch (error) {
+    $('poPresenciaStatus').textContent = error.message;
+    setStatus(error.message);
+  } finally {
+    button.disabled = false;
+  }
+}
+$('poMapBase').addEventListener('change', () => { void setBase(); });
+if ($('poAreaMapBase')) $('poAreaMapBase').addEventListener('change', () => { void setBase('areas'); });
+document.querySelectorAll('#page-personalOperativo [data-po-presencia]').forEach((button) => {
+  button.addEventListener('click', () => poAbrirPresencia(button.dataset.poPresencia));
+});
+if ($('poPresenciaCancelar')) $('poPresenciaCancelar').addEventListener('click', poCerrarPresencia);
+if ($('poPresenciaEnviar')) $('poPresenciaEnviar').addEventListener('click', () => { void poEnviarPresencia(); });
+if ($('poPresenciaUbicacion')) $('poPresenciaUbicacion').addEventListener('change', () => {
+  const valor = $('poPresenciaUbicacion').value;
+  if (valor.startsWith('equipo:')) {
+    const device = poDeviceById(valor.slice(7));
+    if (device) poPresenciaElegirUbicacion(device.lat, device.lng,
+      'Ubicación de ' + (device.personnelName || 'este equipo'));
+  } else if (valor.startsWith('sos:')) {
+    const item = ((data && data.sos) || []).find((sos) => String(sos.id) === valor.slice(4));
+    if (item) poPresenciaElegirUbicacion(item.lat, item.lng,
+      'SOS pendiente de ' + (item.personnelName || 'personal operativo'));
+  }
+});
 let poMapFullAbierto = false;
 let poMapWrapMarcador = null;
-function poMapRefrescarTamano() {
-  if (!map) { renderMap(); return; }
+let poMapFullCual = 'ubicaciones';
+function poMapRefrescarTamano(cual) {
+  const destino = poMapaDestino(cual || poMapFullCual);
+  if (!destino.mapa) {
+    if ((cual || poMapFullCual) === 'areas') renderAreaMap(); else renderMap();
+    return;
+  }
   [60, 320].forEach((ms) => setTimeout(() => {
-    try { if (map) map.invalidateSize(); } catch {}
+    try { if (destino.mapa) destino.mapa.invalidateSize(); } catch {}
   }, ms));
 }
-async function poAbrirMapaFull() {
+async function poAbrirMapaFull(cual = 'ubicaciones') {
   if (poMapFullAbierto) return;
-  const wrap = $('poMapWrap');
+  poMapFullCual = cual === 'areas' ? 'areas' : 'ubicaciones';
+  const wrap = $(poMapFullCual === 'areas' ? 'poAreaMapWrap' : 'poMapWrap');
   const full = $('poMapFull');
+  $('poMapFullTitulo').textContent = poMapFullCual === 'areas'
+    ? 'Mapa de áreas definidas' : 'Mapa de ubicaciones, presencia y SOS';
   poMapWrapMarcador = document.createComment('poMapWrap');
   wrap.before(poMapWrapMarcador);
   $('poMapFullBody').append(wrap);
   full.hidden = false;
   poMapFullAbierto = true;
-  if (!map) renderMap();
+  if (!poMapaDestino(poMapFullCual).mapa) {
+    if (poMapFullCual === 'areas') renderAreaMap(); else renderMap();
+  }
   poMapRefrescarTamano();
   try {
     if (typeof full.requestFullscreen === 'function') await full.requestFullscreen();
@@ -24861,7 +25505,7 @@ async function poAbrirMapaFull() {
 function poCerrarMapaFull(salirNativo = true) {
   if (!poMapFullAbierto) return;
   poMapFullAbierto = false;
-  const wrap = $('poMapWrap');
+  const wrap = $(poMapFullCual === 'areas' ? 'poAreaMapWrap' : 'poMapWrap');
   const full = $('poMapFull');
   if (poMapWrapMarcador && poMapWrapMarcador.parentNode) {
     poMapWrapMarcador.before(wrap);
@@ -24874,9 +25518,14 @@ function poCerrarMapaFull(salirNativo = true) {
     Promise.resolve(document.exitFullscreen()).catch(() => {});
   }
   poMapRefrescarTamano();
-  try { $('poMapMaximizar').focus(); } catch {}
+  try {
+    $(poMapFullCual === 'areas' ? 'poAreaMapMaximizar' : 'poMapMaximizar').focus();
+  } catch {}
 }
-$('poMapMaximizar').addEventListener('click', () => { void poAbrirMapaFull(); });
+$('poMapMaximizar').addEventListener('click', () => { void poAbrirMapaFull('ubicaciones'); });
+if ($('poAreaMapMaximizar')) {
+  $('poAreaMapMaximizar').addEventListener('click', () => { void poAbrirMapaFull('areas'); });
+}
 $('poMapCerrar').addEventListener('click', () => poCerrarMapaFull());
 document.addEventListener('fullscreenchange', () => {
   if (poMapFullAbierto && !document.fullscreenElement) poCerrarMapaFull(false);
@@ -24888,10 +25537,14 @@ document.addEventListener('keydown', (event) => {
 });
 new MutationObserver(() => {
   if (map && $('poMapBase').value === 'principal') void setBase();
+  if (areaMap && $('poAreaMapBase') && $('poAreaMapBase').value === 'principal') {
+    void setBase('areas');
+  }
 }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-cctt-scheme'] });
 
 function renderAll() {
   renderAreasDefinidas();
+  renderPresencia();
   renderResumen();
   renderAudienciaOptions();
   renderRules();
@@ -24902,20 +25555,22 @@ function renderAll() {
   renderSos();
   renderAttempts();
   renderMap();
+  renderAreaMap();
 }
 
 let loadQueued = false;
 async function load(force = false, silent = false) {
   if (loading) { loadQueued = true; return; }
-  if (loadedOk && !force) { renderMap(); return; }
+  if (loadedOk && !force) { renderMap(); renderAreaMap(); return; }
   if (typeof window.ccttCanAccess === 'function' && !window.ccttCanAccess('personalOperativo')) {
     setStatus('Sin permiso para CCTT Operaciones. Se requiere administración o el módulo Sesiones y seguridad.');
     return;
   }
   loading = true;
-  if (!silent) setStatus('Consultando dispositivos, avisos, alertas SOS, intentos, áreas y pines…');
+  if (!silent) setStatus('Consultando dispositivos, avisos, alertas SOS, intentos, áreas, pines y reportes de presencia…');
   try {
     data = await api('apk-admin-list');
+    await poCargarPresencia();
     loadedOk = true;
     renderAudienciaOptions();
     renderRules();
@@ -24928,16 +25583,21 @@ async function load(force = false, silent = false) {
     renderSos();
     renderAttempts();
     renderResumen();
+    renderPresencia();
+    poPresenciaPintarUbicaciones();
     renderMap();
+    renderAreaMap();
     const pendientes = poSosPendientes(data.sos || []).length;
     const vigentes = poAvisos().filter((aviso) => aviso.estado === 'vigente').length;
     setStatus('Datos actualizados: ' + (data.devices || []).length + ' dispositivo(s), ' +
       vigentes + ' aviso(s) vigente(s), ' + pendientes + ' alerta(s) SOS pendiente(s), ' +
       (data.attempts || []).length + ' intento(s), ' + poAreasDefinidas().length +
-      ' área(s) definida(s) y ' + (data.pins || []).length + ' pin(es) antiguos de la APK.');
+      ' área(s) definida(s), ' + (data.pins || []).length + ' pin(es) antiguos de la APK y ' +
+      poPresenciaActivos().length + ' reporte(s) de presencia activo(s).');
   } catch (error) {
     if (!silent) { loadedOk = false; setStatus(error.message); }
     renderMap();
+    renderAreaMap();
   } finally {
     loading = false;
     if (loadQueued) { loadQueued = false; void load(true, true); }
@@ -24967,7 +25627,7 @@ for (const id of ['poAreaDefLat', 'poAreaDefLng', 'poAreaDefRadio']) {
 $('poAreaDefCancelar').addEventListener('click', () => {
   poAreaDefLimpiarForm();
   poAreaDefStatus('Edición cancelada. El formulario quedó listo para definir un área nueva.');
-  renderMap();
+  renderAreaMap();
 });
 $('poAreaDefGuardar').addEventListener('click', async () => {
   const name = $('poAreaDefNombre').value.trim();
@@ -25036,6 +25696,17 @@ $('poAvisoPublicar').addEventListener('click', async () => {
   if (vigenciaValor) {
     const vigenciaFecha = new Date(vigenciaValor);
     if (Number.isNaN(vigenciaFecha.getTime())) { setStatus('La vigencia del aviso no es una fecha válida.'); return; }
+    if (vigenciaFecha.getTime() <= Date.now()) {
+      setStatus('La vigencia del aviso ya venció. Elige una fecha futura o déjala vacía: se elimina a las 48 h.');
+      return;
+    }
+    const avisoEditado = editingAvisoId
+      ? poAvisos().find((aviso) => String(aviso.id) === String(editingAvisoId)) : null;
+    const publicadoMs = avisoEditado ? poAvisoPublicadoMs(avisoEditado) : Date.now();
+    if (publicadoMs !== null && vigenciaFecha.getTime() > publicadoMs + PO_AVISO_48H_MS) {
+      setStatus('La vigencia no puede pasar de 48 h desde la publicación. Se elimina a las 48 h. Ajusta la vigencia o déjala vacía.');
+      return;
+    }
     vigenciaHasta = vigenciaFecha.toISOString();
   }
   const button = $('poAvisoPublicar');
@@ -25266,7 +25937,7 @@ function poXlsxHojas(datos) {
     ];
   });
   const avisos = [];
-  for (const aviso of (datos && datos.avisos) || []) {
+  for (const aviso of ((datos && datos.avisos) || []).filter((a) => !poAvisoVencido(a))) {
     const lecturas = Array.isArray(aviso.lecturas) ? aviso.lecturas : [];
     const audiencia = (aviso.audienciaDeviceId
       ? [porId.get(aviso.audienciaDeviceId)].filter(Boolean)
@@ -25279,7 +25950,10 @@ function poXlsxHojas(datos) {
       aviso.audienciaDeviceId
         ? ((porId.get(aviso.audienciaDeviceId)?.personnelName || 'Dispositivo eliminado'))
         : 'Todos los dispositivos',
-      poFechaExcel(aviso.vigenciaHasta), poFechaExcel(aviso.fecha),
+      poFechaExcel(aviso.vigenciaHasta),
+      poAvisoEliminaMs(aviso) !== null
+        ? poFechaExcel(new Date(poAvisoEliminaMs(aviso)).toISOString()) : '',
+      poFechaExcel(aviso.fecha),
     ];
     const cola = [
       typeof resumen.vistos === 'number' ? resumen.vistos : (aviso.vistos || 0),
@@ -25322,6 +25996,19 @@ function poXlsxHojas(datos) {
         .filter(Boolean).join(' · ')).join('\n'),
     item.deviceId || '', item.id || '',
   ]);
+  const presencia = (((datos && (datos.presenceReports || datos.presence || datos.reports)) || [])
+    .filter((item) => item && PO_PRESENCIA_KIND[item.kind] &&
+      PO_PRESENCIA_ESTADO[item.status] &&
+      !(item.expiresAt && Date.parse(item.expiresAt) <= Date.now())))
+    .map((item) => [
+      PO_PRESENCIA_KIND[item.kind].nombre, PO_PRESENCIA_ESTADO[item.status],
+      item.personnel || item.personnelName || item.createdByName || '',
+      item.deviceName || item.areaName || '',
+      typeof item.lat === 'number' ? item.lat : '',
+      typeof item.lng === 'number' ? item.lng : '',
+      item.note || '', poFechaExcel(item.createdAt), poFechaExcel(item.updatedAt),
+      poFechaExcel(item.expiresAt), item.id || '',
+    ]);
   const intentos = ((datos && datos.attempts) || []).map((item) => [
     poFechaExcel(item.fecha), item.personnelName || '', item.areaName || '', item.deviceName || '',
     item.aplicacion || '', item.paquete || '', item.evento || '', item.deviceId || '',
@@ -25407,10 +26094,10 @@ function poXlsxHojas(datos) {
     {
       name: 'Avisos y vistos', tableName: 'AvisosYVistos',
       headers: ['Título', 'Texto', 'Imagen', 'Prioridad', 'Estado', 'Audiencia',
-        'Vigencia hasta', 'Actualizado', 'Personal', 'Modelo', 'Recibido', 'Visto',
-        'Estado de lectura', 'Vistos (resumen)', 'Recibidos (resumen)', 'Total dispositivos',
-        'ID aviso', 'ID equipo'],
-      widths: [26, 44, 30, 12, 12, 24, 18, 18, 24, 20, 18, 18, 18, 14, 16, 16, 24, 24],
+        'Vigencia hasta', 'Se elimina a las 48 h', 'Actualizado', 'Personal', 'Modelo',
+        'Recibido', 'Visto', 'Estado de lectura', 'Vistos (resumen)',
+        'Recibidos (resumen)', 'Total dispositivos', 'ID aviso', 'ID equipo'],
+      widths: [26, 44, 30, 12, 12, 24, 18, 20, 18, 24, 20, 18, 18, 18, 14, 16, 16, 24, 24],
       rows: avisos,
     },
     {
@@ -25420,6 +26107,13 @@ function poXlsxHojas(datos) {
         'Historial', 'ID equipo', 'ID alerta'],
       widths: [18, 24, 16, 20, 14, 14, 14, 22, 18, 32, 22, 44, 24, 24],
       rows: sos,
+    },
+    {
+      name: 'Presencia', tableName: 'ReportesPresencia',
+      headers: ['Tipo', 'Estado', 'Personal', 'Modelo', 'Latitud', 'Longitud',
+        'Nota', 'Creado', 'Actualizado', 'Vence', 'ID reporte'],
+      widths: [24, 16, 24, 20, 14, 14, 36, 18, 18, 18, 24],
+      rows: presencia,
     },
     {
       name: 'Intentos', tableName: 'IntentosApertura',
@@ -25752,8 +26446,12 @@ $('poDescargarXlsx').addEventListener('click', async () => {
   const button = $('poDescargarXlsx');
   button.disabled = true;
   try {
-    setStatus('Preparando la descarga XLSX con equipos, avisos y vistos, alertas SOS, intentos, pines y ubicaciones y reglas de bloqueo…');
+    setStatus('Preparando la descarga XLSX con equipos, avisos y vistos, alertas SOS, reportes de presencia, intentos, pines y ubicaciones y reglas de bloqueo…');
     const datos = await api('apk-admin-export');
+    if (!Array.isArray(datos.presenceReports) && !Array.isArray(datos.presence) && !Array.isArray(datos.reports)) {
+      await poCargarPresencia();
+      datos.presence = presenceData;
+    }
     const bytes = poGenerarXlsx(datos);
     const nombre = poXlsxNombreArchivo();
     const url = URL.createObjectURL(new Blob([bytes], {
@@ -25767,7 +26465,9 @@ $('poDescargarXlsx').addEventListener('click', async () => {
     enlace.remove();
     setTimeout(() => URL.revokeObjectURL(url), 4000);
     setStatus('XLSX descargado: ' + nombre + ' con ' + (datos.devices || []).length + ' equipo(s), ' +
-      (datos.avisos || []).length + ' aviso(s), ' + (datos.sos || []).length + ' alerta(s) SOS, ' +
+      (datos.avisos || []).filter((a) => !poAvisoVencido(a)).length + ' aviso(s), ' +
+      (datos.sos || []).length + ' alerta(s) SOS, ' +
+      ((datos.presenceReports || datos.presence || datos.reports) || []).length + ' reporte(s) de presencia, ' +
       (datos.attempts || []).length + ' intento(s) y ' + (datos.pins || []).length +
       ' pin(es). Sin tokens ni códigos de vinculación.');
   } catch (error) {
@@ -25779,8 +26479,10 @@ $('poDescargarXlsx').addEventListener('click', async () => {
 
 const PO_VIEWS = {
   resumen: ['Centro de control operativo', 'CCTT Operaciones · monitoreo de flota APK, alertas SOS y ubicación en tiempo real'],
+  ubicaciones: ['Ubicaciones y presencia', 'Mapa de equipos, alertas SOS y reportes de presencia PV, GN y ambulancia'],
+  areas: ['Áreas definidas', 'Gestión de áreas en su propio mapa, separada de las ubicaciones'],
   equipos: ['Equipos · Ficha técnica', 'Inventario operativo, accesorios entregados, estado y códigos de vinculación'],
-  avisos: ['Avisos para la APK', 'Comunicados con vista previa en tiempo real, prioridad y vigencia'],
+  avisos: ['Avisos para la APK', 'Comunicados con buscador y filtros; se elimina a las 48 h'],
   bloqueos: ['Bloqueo de sitios y descargas', 'Reglas de navegación, restricción de tiendas e historial de intentos'],
   ayuda: ['Ayuda · Número predeterminado', 'Teléfono de ayuda para todos los equipos o solo los seleccionados'],
   sos: ['Alertas SOS', 'Pendientes activas, seguimiento, cierre e historial completo'],
@@ -25795,7 +26497,8 @@ function poSwitchView(view) {
   });
   $('poViewTitle').textContent = PO_VIEWS[view][0];
   $('poViewSubtitle').textContent = PO_VIEWS[view][1];
-  if (view === 'resumen') renderMap();
+  if (view === 'ubicaciones') { renderMap(); poMapRefrescarTamano('ubicaciones'); }
+  if (view === 'areas') { renderAreaMap(); poMapRefrescarTamano('areas'); }
 }
 function poMiniItem(titulo, detalle, extra) {
   const item = document.createElement('div');
@@ -25829,6 +26532,28 @@ function renderResumen() {
   const limite = Date.now() - 24 * 60 * 60 * 1000;
   const intentos24 = attempts.filter((x) => Date.parse(x.fecha) >= limite).length;
   $('poNavEquipos').textContent = devices.length;
+  if ($('poNavAreas')) $('poNavAreas').textContent = poAreasDefinidas().length;
+  const resumenAreas = $('poResumenAreas');
+  if (resumenAreas) {
+    resumenAreas.textContent = poAreasDefinidas().length +
+      ' área(s) definida(s) en el sitio, con su propio mapa de gestión.';
+  }
+  const overviewAreas = $('poOverviewAreas');
+  if (overviewAreas) {
+    overviewAreas.replaceChildren();
+    const areas = poAreasDefinidas();
+    if (!areas.length) {
+      const p = document.createElement('p');
+      p.className = 'empty';
+      p.textContent = 'Sin áreas definidas todavía.';
+      overviewAreas.append(p);
+    }
+    for (const area of areas.slice(0, 3)) {
+      overviewAreas.append(poMiniItem(area.name || 'Sin nombre',
+        poAreaAlcanceTexto(area) + ' · Radio ' + area.radius + ' m · ' +
+        poAreaResumenTexto(poAreaResumenDentro(area, devices))));
+    }
+  }
   $('poNavAvisos').textContent = vigentes;
   $('poNavSos').textContent = pendientes.length;
   $('poKpiEquipos').textContent = activos + ' / ' + devices.length;
@@ -25924,6 +26649,22 @@ $('poFleetArea').addEventListener('change', poApplyFleetFilter);
 if ($('poFleetEstado')) $('poFleetEstado').addEventListener('change', poApplyFleetFilter);
 if ($('poFleetContacto')) $('poFleetContacto').addEventListener('change', poApplyFleetFilter);
 if ($('poSosFiltroEstado')) $('poSosFiltroEstado').addEventListener('change', renderSos);
+for (const id of ['poAvisoBuscar', 'poAvisoFiltroFecha', 'poAvisoFiltroHoraDesde',
+  'poAvisoFiltroHoraHasta', 'poAvisoFiltroPrioridad', 'poAvisoFiltroEstado']) {
+  if ($(id)) {
+    $(id).addEventListener('input', renderAvisos);
+    $(id).addEventListener('change', renderAvisos);
+  }
+}
+if ($('poAvisoFiltrosLimpiar')) {
+  $('poAvisoFiltrosLimpiar').addEventListener('click', () => {
+    for (const id of ['poAvisoBuscar', 'poAvisoFiltroFecha', 'poAvisoFiltroHoraDesde',
+      'poAvisoFiltroHoraHasta', 'poAvisoFiltroPrioridad', 'poAvisoFiltroEstado']) {
+      if ($(id)) $(id).value = '';
+    }
+    renderAvisos();
+  });
+}
 for (const id of ['poInspPersonal', 'poInspArea', 'poInspModelo', 'poInspSerie', 'poInspTelefono', 'poInspCubo', 'poInspCable']) {
   $(id).addEventListener('input', () => { devicesDirty = true; });
   $(id).addEventListener('change', () => { devicesDirty = true; });
