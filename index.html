@@ -3067,40 +3067,133 @@ A continuación se anexa el estado de los cesionarios:</textarea></div><div clas
 
 <section class="page" id="page-personalOperativo">
 <style>
-#page-personalOperativo .po-card{margin-top:14px}
-#page-personalOperativo .po-status{border:1px solid var(--cctt-theme-line,var(--line));border-radius:10px;padding:10px 12px;background:var(--cctt-theme-card,var(--card));color:var(--cctt-theme-text,var(--text))}
-#page-personalOperativo .po-preview{border:1px solid var(--cctt-theme-line,var(--line));border-radius:12px;padding:14px;background:var(--cctt-theme-card,var(--card));color:var(--cctt-theme-text,var(--text))}
-#page-personalOperativo .po-preview img{display:block;max-width:100%;max-height:240px;object-fit:contain;margin:0 auto 10px;border-radius:8px}
+#page-personalOperativo{--po-accent:#7c3aed;--po-accent-soft:color-mix(in srgb,var(--po-accent) 18%,transparent);--po-surface:var(--cctt-theme-card,var(--card));--po-text:var(--cctt-theme-text,var(--text));--po-muted:color-mix(in srgb,var(--po-text) 72%,transparent);--po-line:var(--cctt-theme-line,var(--line))}
+#page-personalOperativo .po-shell{display:grid;grid-template-columns:232px minmax(0,1fr);gap:16px;align-items:start}
+#page-personalOperativo .po-rail{position:sticky;top:12px;border:1px solid var(--po-line);border-radius:12px;background:var(--po-surface);color:var(--po-text);padding:16px;display:flex;flex-direction:column;gap:20px;min-height:560px}
+#page-personalOperativo .po-brand{display:flex;gap:10px;align-items:center;padding:0 4px}
+#page-personalOperativo .po-brand-mark{width:36px;height:36px;border-radius:8px;background:var(--po-accent);color:#fff;display:flex;align-items:center;justify-content:center;flex:0 0 36px}
+#page-personalOperativo .po-brand-mark .po-icon{width:20px;height:20px}
+#page-personalOperativo .po-brand strong{display:block;font-size:15px;line-height:1.2}
+#page-personalOperativo .po-brand span,#page-personalOperativo .po-muted{color:var(--po-muted);font-size:12px}
+#page-personalOperativo .po-nav{display:flex;flex-direction:column;gap:4px}
+#page-personalOperativo .po-nav button{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;padding:8px 12px;border:0;border-radius:8px;background:transparent;color:var(--po-muted);font:inherit;font-size:13px;font-weight:600;text-align:left;cursor:pointer}
+#page-personalOperativo .po-nav button span:first-child{display:flex;align-items:center;gap:8px}
+#page-personalOperativo .po-nav button:hover{background:var(--po-accent-soft);color:var(--po-text)}
+#page-personalOperativo .po-nav button[aria-current="page"]{background:color-mix(in srgb,var(--po-accent) 32%,transparent);color:var(--po-text)}
+#page-personalOperativo .po-count{border-radius:999px;padding:1px 8px;background:color-mix(in srgb,var(--po-text) 12%,transparent);color:var(--po-text);font-size:12px;font-variant-numeric:tabular-nums}
+#page-personalOperativo .po-count.po-count-sos{background:#93000a;color:#ffdAD6}
+#page-personalOperativo .po-rail-foot{margin-top:auto;border:1px solid var(--po-line);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:4px;font-size:12px}
+#page-personalOperativo .po-live{display:flex;align-items:center;gap:8px;font-weight:700}
+#page-personalOperativo .po-dot{width:8px;height:8px;border-radius:50%;background:#059669;flex:0 0 8px}
+#page-personalOperativo .po-main{min-width:0;display:flex;flex-direction:column;gap:14px}
+#page-personalOperativo .po-top{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;border:1px solid var(--po-line);border-radius:12px;background:var(--po-surface);color:var(--po-text);padding:12px 16px}
+#page-personalOperativo .po-top h2{margin:0;font-size:18px;line-height:1.25}
+#page-personalOperativo .po-top p{margin:2px 0 0;color:var(--po-muted);font-size:12px}
+#page-personalOperativo .po-top-actions{display:flex;gap:8px;flex-wrap:wrap}
+#page-personalOperativo .po-top-actions .btn,#page-personalOperativo .po-actions .btn{display:inline-flex;align-items:center;gap:6px;min-height:36px}
+#page-personalOperativo .po-btn-primary{background:var(--po-accent)!important;color:#fff!important;border-color:var(--po-accent)!important}
+#page-personalOperativo .po-status{border:1px solid var(--po-line);border-radius:10px;padding:9px 12px;background:var(--po-surface);color:var(--po-text);margin:0;font-size:13px}
+#page-personalOperativo .po-view{display:flex;flex-direction:column;gap:14px}
+#page-personalOperativo .po-view[hidden]{display:none!important}
+#page-personalOperativo .po-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+#page-personalOperativo .po-kpi{border:1px solid var(--po-line);border-radius:12px;background:var(--po-surface);color:var(--po-text);padding:14px;display:flex;flex-direction:column;gap:8px;text-align:left;font:inherit;cursor:pointer}
+#page-personalOperativo .po-kpi:hover{border-color:var(--po-accent)}
+#page-personalOperativo .po-kpi-head{display:flex;justify-content:space-between;align-items:center;color:var(--po-muted);font-size:12px;font-weight:700}
+#page-personalOperativo .po-kpi strong{font-size:24px;line-height:1.1;font-variant-numeric:tabular-nums}
+#page-personalOperativo .po-kpi small{color:var(--po-muted);font-size:12px}
+#page-personalOperativo .po-kpi-sos strong{color:#c62828}
+#page-personalOperativo .po-overview{display:grid;grid-template-columns:minmax(0,7fr) minmax(280px,5fr);gap:14px;align-items:start}
+#page-personalOperativo .po-side-stack{display:flex;flex-direction:column;gap:14px;min-width:0}
+#page-personalOperativo .po-card{margin:0!important;padding:14px;border-radius:12px}
+#page-personalOperativo .po-card h3{margin:0 0 10px;font-size:15px}
+#page-personalOperativo .po-card h4{margin:12px 0 8px;font-size:13px}
+#page-personalOperativo .po-map{height:340px;border:1px solid var(--po-line);border-radius:12px;background:var(--po-surface);color:var(--po-text);z-index:0}
+#page-personalOperativo .po-map .leaflet-container{background:var(--po-surface);color:var(--po-text);font:inherit}
+#page-personalOperativo .po-map-sub{margin:-4px 0 10px}
+#page-personalOperativo .po-coords{max-height:200px;overflow:auto}
+#page-personalOperativo .po-mini{display:flex;flex-direction:column}
+#page-personalOperativo .po-mini-item{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:9px 0;border-top:1px solid var(--po-line);font-size:13px}
+#page-personalOperativo .po-mini-item:first-child{border-top:0}
+#page-personalOperativo .po-mini-item small{display:block;color:var(--po-muted)}
+#page-personalOperativo .po-badge{display:inline-block;border:1px solid currentColor;border-radius:999px;padding:2px 9px;font-weight:800;font-size:12px;color:var(--po-text);white-space:nowrap}
+#page-personalOperativo .po-badge-po-alta{background:color-mix(in srgb,var(--po-accent) 18%,transparent)}
+#page-personalOperativo .po-badge-po-urgente{background:#93000a;color:#ffdAD6;border-color:#93000a}
+#page-personalOperativo .po-preview{border:1px solid var(--po-line);border-radius:12px;padding:14px;background:var(--po-surface);color:var(--po-text)}
+#page-personalOperativo .po-preview img{display:block;max-width:100%;max-height:220px;object-fit:contain;margin:0 auto 10px;border-radius:8px}
 #page-personalOperativo .po-preview h4{margin:0 0 6px;font-size:18px}
-#page-personalOperativo .po-preview p{margin:0;white-space:pre-wrap;color:var(--cctt-theme-text,var(--text))}
-#page-personalOperativo .po-code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:34px;font-weight:900;letter-spacing:.18em;color:var(--cctt-theme-text,var(--text))}
-#page-personalOperativo .po-badge{display:inline-block;border:1px solid currentColor;border-radius:999px;padding:2px 9px;font-weight:800;font-size:12px;color:var(--cctt-theme-text,var(--text))}
-#page-personalOperativo .po-sos-pendiente td{background:color-mix(in srgb,var(--cctt-theme-accent,var(--blue)) 14%,transparent)}
-#page-personalOperativo .po-map{height:420px;border:1px solid var(--cctt-theme-line,var(--line));border-radius:12px;background:var(--cctt-theme-card,var(--card));color:var(--cctt-theme-text,var(--text));z-index:0}
-#page-personalOperativo .po-map .leaflet-container{background:var(--cctt-theme-card,var(--card));color:var(--cctt-theme-text,var(--text));font:inherit}
-#page-personalOperativo .po-coords{max-height:240px;overflow:auto}
-#page-personalOperativo input.po-inline{min-width:130px}
-#page-personalOperativo .po-icon{width:16px;height:16px;flex:0 0 16px}
-#page-personalOperativo .po-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-#page-personalOperativo .po-actions .btn{display:inline-flex;align-items:center;gap:6px}
-#page-personalOperativo .po-badge-po-alta{background:color-mix(in srgb,var(--cctt-theme-accent,var(--blue)) 14%,transparent)}
-#page-personalOperativo .po-badge-po-urgente{background:color-mix(in srgb,var(--cctt-theme-accent,var(--blue)) 28%,transparent);border-width:2px}
-#page-personalOperativo .po-aviso-item{border:1px solid var(--cctt-theme-line,var(--line));border-radius:12px;padding:14px;margin-top:12px;background:var(--cctt-theme-card,var(--card));color:var(--cctt-theme-text,var(--text))}
+#page-personalOperativo .po-preview p{margin:0;white-space:pre-wrap}
+#page-personalOperativo #poAvisosList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#page-personalOperativo .po-aviso-item{border:1px solid var(--po-line);border-radius:12px;padding:14px;background:var(--po-surface);color:var(--po-text)}
 #page-personalOperativo .po-aviso-item h4{margin:0;font-size:16px}
 #page-personalOperativo .po-aviso-item p{white-space:pre-wrap}
 #page-personalOperativo .po-aviso-head{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
-#page-personalOperativo .po-lecturas{margin:8px 0;padding-left:18px;color:var(--cctt-theme-text,var(--text))}
-#page-personalOperativo .po-duplicado{border:1px solid var(--cctt-theme-accent,var(--blue));border-radius:10px;padding:8px 10px;margin-top:8px;background:color-mix(in srgb,var(--cctt-theme-accent,var(--blue)) 14%,transparent);color:var(--cctt-theme-text,var(--text));white-space:normal;min-width:220px}
+#page-personalOperativo .po-lecturas{margin:8px 0;padding-left:18px}
+#page-personalOperativo .po-code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:32px;font-weight:900;letter-spacing:.16em;color:var(--po-text)}
+#page-personalOperativo .po-toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:end;border:1px solid var(--po-line);border-radius:12px;background:var(--po-surface);padding:12px 14px}
+#page-personalOperativo .po-toolbar .field{flex:1 1 220px;margin:0}
+#page-personalOperativo .po-toolbar .field.po-filter-area{flex:0 1 220px}
+#page-personalOperativo .field label{font-size:12px;font-weight:700}
+#page-personalOperativo input,#page-personalOperativo select,#page-personalOperativo textarea{min-height:36px}
+#page-personalOperativo input.po-inline{min-width:118px}
+#page-personalOperativo select.po-inline{min-width:104px}
+#page-personalOperativo .tbl{font-size:12.5px}
+#page-personalOperativo .tbl th,#page-personalOperativo .tbl td{padding:8px}
+#page-personalOperativo .po-sos-pendiente td{background:color-mix(in srgb,#c62828 12%,transparent)}
+#page-personalOperativo .po-duplicado{border:1px solid var(--po-accent);border-radius:10px;padding:8px 10px;margin-top:8px;background:var(--po-accent-soft);color:var(--po-text);white-space:normal;min-width:220px}
 #page-personalOperativo .po-historial{margin-top:6px;white-space:normal}
 #page-personalOperativo .po-check{display:flex;gap:10px;align-items:center;cursor:pointer}
 #page-personalOperativo .po-check input{width:20px;height:20px;flex:0 0 20px;margin:0}
-#page-personalOperativo select.po-inline{min-width:110px}
 #page-personalOperativo .po-baja-form{display:flex;flex-direction:column;gap:8px;min-width:220px;margin-top:8px}
 #page-personalOperativo .po-baja-form textarea{min-height:64px}
+#page-personalOperativo .po-icon{width:17px;height:17px;flex:0 0 17px}
+#page-personalOperativo .po-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#page-personalOperativo .po-drawer-backdrop{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.62);display:flex;justify-content:flex-end}
+#page-personalOperativo .po-drawer-backdrop[hidden]{display:none!important}
+#page-personalOperativo .po-drawer{width:min(540px,100%);height:100%;overflow:auto;background:var(--po-surface);color:var(--po-text);padding:16px;box-shadow:-12px 0 32px rgba(0,0,0,.35)}
+#page-personalOperativo .po-drawer-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
+#page-personalOperativo .po-drawer-head h3{margin:0;font-size:17px}
+#page-personalOperativo .po-drawer .po-card{border:0;padding:0}
+#page-personalOperativo .po-drawer .po-card>h3{display:none}
+@media(max-width:1180px){#page-personalOperativo .po-shell{grid-template-columns:1fr}#page-personalOperativo .po-rail{position:static;min-height:0}#page-personalOperativo .po-nav{flex-direction:row;flex-wrap:wrap}#page-personalOperativo .po-nav button{width:auto}#page-personalOperativo .po-rail-foot{margin-top:0}#page-personalOperativo .po-overview{grid-template-columns:1fr}}
+@media(max-width:820px){#page-personalOperativo .po-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}#page-personalOperativo #poAvisosList{grid-template-columns:1fr}#page-personalOperativo .po-map{height:300px}}
+@media(max-width:520px){#page-personalOperativo .po-kpis{grid-template-columns:1fr}#page-personalOperativo .po-top-actions{width:100%}#page-personalOperativo .po-top-actions .btn{flex:1;justify-content:center}}
 </style>
-<div class="section-title"><h2>Personal operativo · APK</h2><span class="module-tag">Avisos · Ficha técnica · Vinculación · Bloqueos · Ubicaciones · SOS</span></div>
+<div class="po-shell">
+<aside class="po-rail" aria-label="Personal operativo APK">
+<div class="po-brand"><div class="po-brand-mark"><svg class="po-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/><circle cx="12" cy="10" r="2.4"/><path d="M8.5 17c1-1.6 2.2-2.4 3.5-2.4s2.5.8 3.5 2.4"/></svg></div><div><strong>Personal operativo</strong><span>Panel APK integrado</span></div></div>
+<nav class="po-nav" aria-label="Vistas de Personal operativo"><button type="button" data-po-view="resumen" aria-current="page"><span><svg class="po-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Centro de control</span></button><button type="button" data-po-view="equipos" aria-current="false"><span><svg class="po-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>Equipos</span><span class="po-count" id="poNavEquipos">0</span></button><button type="button" data-po-view="avisos" aria-current="false"><span><svg class="po-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 13-6v15L3 14zM16 8h5v7h-5M5 15l2 7h4l-2-6"/></svg>Avisos APK</span><span class="po-count" id="poNavAvisos">0</span></button><button type="button" data-po-view="bloqueos" aria-current="false"><span><svg class="po-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/><path d="m9 12 2 2 4-4"/></svg>Bloqueos y apps</span></button><button type="button" data-po-view="sos" aria-current="false"><span><svg class="po-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2.5 20h19z"/><path d="M12 9v5m0 3.2v.3"/></svg>Alertas SOS</span><span class="po-count po-count-sos" id="poNavSos">0</span></button></nav>
+<div class="po-rail-foot"><div class="po-live"><span class="po-dot" aria-hidden="true"></span>Telemetría activa</div><span class="po-muted">Puerto de Manzanillo</span><span class="po-muted" id="poLastSync">Última sync: sin consultar</span></div>
+</aside>
+<div class="po-main">
+<header class="po-top"><div><h2 id="poViewTitle">Centro de control operativo</h2><p id="poViewSubtitle">Monitoreo de flota APK, alertas SOS y ubicación en tiempo real</p></div>
+<div class="po-top-actions"><button type="button" class="btn" id="poRefresh"><svg class="po-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.4 6M20 4v7h-7"/></svg> Actualizar</button><button type="button" class="btn" id="poDescargarXlsx"><svg class="po-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 17v3h16v-3"/></svg> Descargar XLSX de todo</button><button type="button" class="btn po-btn-primary" id="poOpenAlta"><svg class="po-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg> Alta de equipo</button></div></header>
 <p class="po-status" id="poStatus" role="status" aria-live="polite">Sin consultar todavía. Al abrir el módulo se consulta el backend APK; si aún no está desplegado, aquí se indicará sin afectar el resto del sitio.</p>
-<div class="row"><button type="button" class="btn" id="poRefresh"><svg class="po-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.4 6M20 4v7h-7"/></svg> Actualizar</button><button type="button" class="btn" id="poDescargarXlsx"><svg class="po-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 17v3h16v-3"/></svg> Descargar XLSX de todo</button></div>
+<section class="po-view" data-po-panel="resumen" aria-label="Centro de control">
+<div class="po-kpis">
+<button type="button" class="po-kpi" data-po-go="equipos"><span class="po-kpi-head">Equipos activos <svg class="po-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></span><strong id="poKpiEquipos">0 / 0</strong><small id="poKpiEquiposSub">Sin equipos registrados</small></button>
+<button type="button" class="po-kpi po-kpi-sos" data-po-go="sos"><span class="po-kpi-head">Alertas SOS <svg class="po-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2.5 20h19z"/><path d="M12 9v5m0 3.2v.3"/></svg></span><strong id="poKpiSos">0</strong><small id="poKpiSosSub">Sin pendientes</small></button>
+<button type="button" class="po-kpi" data-po-go="avisos"><span class="po-kpi-head">Avisos vigentes <svg class="po-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 13-6v15L3 14zM16 8h5v7h-5M5 15l2 7h4l-2-6"/></svg></span><strong id="poKpiAvisos">0</strong><small>En APK</small></button>
+<button type="button" class="po-kpi" data-po-go="bloqueos"><span class="po-kpi-head">Intentos bloqueados <svg class="po-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M5.5 5.5l13 13"/></svg></span><strong id="poKpiIntentos">0</strong><small>Últimas 24 h</small></button>
+</div>
+<div class="po-overview"><div><div class="card po-card"><h3>Mapa de pines de área y ubicaciones</h3><p class="muted po-map-sub">Puerto de Manzanillo · pines de área, ubicaciones y alertas SOS recibidas</p>
+<div class="row"><div class="field"><label for="poMapBase">Mapa base</label><select id="poMapBase"><option value="principal">Principal</option><option value="leaflet">Leaflet</option><option value="osm">OpenStreetMap</option><option value="carto">Carto</option></select></div></div>
+<div class="po-map" id="poMap" role="application" aria-label="Mapa de pines de área y ubicaciones del personal operativo"></div>
+<p class="muted" id="poMapStatus" role="status">El mapa se dibuja con los pines y ubicaciones recibidas.</p>
+<h4>Coordenadas recibidas</h4>
+<div class="table-wrap po-coords"><table class="tbl"><thead><tr><th>Tipo</th><th>Nombre</th><th>Latitud</th><th>Longitud</th><th>Detalle</th></tr></thead><tbody id="poCoordsBody"><tr><td colspan="5" class="empty">Sin coordenadas todavía.</td></tr></tbody></table></div></div></div>
+<div class="po-side-stack">
+<div class="card po-card"><h3>Alertas SOS activas</h3><div class="po-mini" id="poOverviewSos"><p class="empty">Sin alertas SOS pendientes.</p></div><div class="po-actions"><button type="button" class="btn" data-po-go="sos">Ver historial</button></div></div>
+<div class="card po-card"><h3>Equipos · Ficha rápida</h3><div class="po-mini" id="poOverviewDevices"><p class="empty">Sin equipos registrados.</p></div><div class="po-actions"><button type="button" class="btn" data-po-go="equipos">Administrar todos</button></div></div>
+<div class="card po-card"><h3>Intentos de apertura de apps</h3><div class="po-mini" id="poOverviewAttempts"><p class="empty">Sin intentos registrados.</p></div><div class="po-actions"><button type="button" class="btn" data-po-go="bloqueos">Ver reglas e intentos</button></div></div>
+</div></div>
+</section>
+<section class="po-view" data-po-panel="equipos" aria-label="Equipos" hidden>
+<div class="po-toolbar"><div class="field"><label for="poFleetSearch">Buscar equipo</label><input id="poFleetSearch" type="search" autocomplete="off" placeholder="Personal, modelo, serie o teléfono"></div><div class="field po-filter-area"><label for="poFleetArea">Área</label><select id="poFleetArea"><option value="">Todas las áreas</option></select></div><button type="button" class="btn po-btn-primary" id="poOpenAlta2"><svg class="po-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg> Alta y código ligado</button></div>
+<div class="card po-card"><h3>Equipos · Ficha técnica</h3>
+<div class="table-wrap"><table class="tbl"><thead><tr><th>Personal</th><th>Área</th><th>Modelo</th><th>Número de serie</th><th>Número de teléfono</th><th>Cubo cargador</th><th>Cable</th><th>Estado</th><th>Última conexión</th><th>Ubicación recibida</th><th>Acción</th></tr></thead><tbody id="poDevicesBody"><tr><td colspan="11" class="empty">Sin datos todavía.</td></tr></tbody></table></div>
+<p class="muted">La ficha (personal, área, modelo, serie, teléfono, cubo y cable) se edita en la fila y se guarda con «Guardar ficha». Pausar se informa a la APK en su siguiente sincronización y puede reanudarse; la baja es formal, pide motivo, guarda fecha y motivo, y el equipo deja de sincronizar como activo y de recibir avisos hasta reactivarlo. Eliminar borra el equipo y todo su historial de forma irreversible. Si dos registros comparten personal y modelo, se marcan como posible duplicado sin borrar nada automáticamente.</p></div>
+</section>
+<section class="po-view" data-po-panel="avisos" aria-label="Avisos APK" hidden>
 <div class="grid g2">
 <div class="card po-card"><h3 id="poAvisoFormTitulo">Publicar aviso para la APK</h3>
 <div class="field"><label for="poAvisoTitulo">Título (máximo 120 caracteres)</label><input id="poAvisoTitulo" maxlength="120" autocomplete="off"></div>
@@ -3119,6 +3212,29 @@ A continuación se anexa el estado de los cesionarios:</textarea></div><div clas
 </div>
 <div class="card po-card"><h3>Avisos publicados</h3>
 <div id="poAvisosList"><p class="empty">Sin avisos todavía.</p></div></div>
+</section>
+<section class="po-view" data-po-panel="bloqueos" aria-label="Bloqueos y apps" hidden>
+<div class="card po-card"><h3>Bloqueo de sitios y descargas</h3>
+<div class="grid g2">
+<div class="field"><label for="poRulesScope">Alcance de la regla</label><select id="poRulesScope"><option value="">Todos los dispositivos</option></select></div>
+<div class="field"><label class="po-check"><input type="checkbox" id="poRulesBlockDownloads"> Evitar descargar otras apps (Play Store, tiendas e instaladores)</label></div>
+</div>
+<div class="field"><label for="poRulesDomains">Dominios bloqueados (uno por línea, máximo 200)</label><textarea id="poRulesDomains" rows="6" maxlength="20000" autocomplete="off" spellcheck="false" placeholder="facebook.com&#10;youtube.com"></textarea></div>
+<p class="muted" id="poRulesScopeNote">Regla general para los dispositivos sin regla propia. Un dispositivo con regla propia usa la suya en lugar de la general.</p>
+<div class="row"><button type="button" class="btn primary" id="poRulesSave"><svg class="po-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h11l3 3v15H5zM8 3v5h7V3M8 21v-7h8v7"/></svg> Guardar reglas de bloqueo</button></div>
+<p class="muted" id="poRulesStatus" role="status" aria-live="polite">Al abrir el módulo se cargan las reglas guardadas.</p>
+<p class="muted">Con la protección activa, la APK bloquea estos sitios y, si el interruptor está encendido, la descarga de otras apps; cada intento se registra y aparecerá en «Intentos de apertura de aplicaciones». Sin Device Owner no es un bloqueo total: depende de que la protección de la APK siga activa en el equipo.</p></div>
+<div class="card po-card"><h3>Intentos de apertura de aplicaciones</h3>
+<div class="table-wrap"><table class="tbl"><thead><tr><th>Fecha</th><th>Personal</th><th>Aplicación</th><th>Paquete</th><th>Evento</th></tr></thead><tbody id="poAttemptsBody"><tr><td colspan="5" class="empty">Sin intentos todavía.</td></tr></tbody></table></div></div>
+<
+</section>
+<section class="po-view" data-po-panel="sos" aria-label="Alertas SOS" hidden>
+<div class="card po-card"><h3>Alertas SOS</h3>
+<div class="table-wrap"><table class="tbl"><thead><tr><th>Fecha</th><th>Personal</th><th>Área</th><th>Coordenadas</th><th>Estado</th><th>Acción</th></tr></thead><tbody id="poSosBody"><tr><td colspan="6" class="empty">Sin alertas todavía.</td></tr></tbody></table></div></div>
+</section>
+</div>
+<div class="po-drawer-backdrop" id="poAltaDrawer" hidden><div class="po-drawer" role="dialog" aria-modal="true" aria-labelledby="poAltaDrawerTitle">
+<div class="po-drawer-head"><div><h3 id="poAltaDrawerTitle">Alta de equipo y vinculación</h3><span class="po-muted">Ficha técnica y código de un solo uso (24 h)</span></div><button type="button" class="btn" id="poCloseAlta" aria-label="Cerrar alta de equipo"><svg class="po-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
 <div class="card po-card"><h3>Alta de equipo · Ficha técnica y código de vinculación</h3>
 <div class="grid g2">
 <div class="field"><label for="poCodigoPersonal">Nombre del personal</label><input id="poCodigoPersonal" maxlength="120" autocomplete="off"></div>
@@ -3132,31 +3248,9 @@ A continuación se anexa el estado de los cesionarios:</textarea></div><div clas
 <div class="row"><button type="button" class="btn" id="poAltaEquipo"><svg class="po-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg> Dar de alta equipo</button><button type="button" class="btn primary" id="poCodigoGenerar"><svg class="po-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg> Dar de alta y generar código ligado</button></div>
 <div id="poCodigoResultado" hidden><p class="muted">Código de un solo uso para capturar en la APK:</p><p class="po-code" id="poCodigoValor"></p><p class="muted" id="poCodigoCaduca"></p><button type="button" class="btn" id="poCodigoCopiar">Copiar código</button></div>
 <p class="muted">El alta previa crea la ficha del equipo (personal, área, modelo, serie, teléfono, cubo y cable) antes de vincularlo. El código ligado asocia la APK a esa ficha al capturarlo, sin crear un registro duplicado sin ficha. Cada código sirve para un solo uso y caduca en 24 horas; para un equipo ya registrado, usa «Generar código» en su fila de la tabla de abajo.</p></div>
-<div class="card po-card"><h3>Equipos · Ficha técnica</h3>
-<div class="table-wrap"><table class="tbl"><thead><tr><th>Personal</th><th>Área</th><th>Modelo</th><th>Número de serie</th><th>Número de teléfono</th><th>Cubo cargador</th><th>Cable</th><th>Estado</th><th>Última conexión</th><th>Ubicación recibida</th><th>Acción</th></tr></thead><tbody id="poDevicesBody"><tr><td colspan="11" class="empty">Sin datos todavía.</td></tr></tbody></table></div>
-<p class="muted">La ficha (personal, área, modelo, serie, teléfono, cubo y cable) se edita en la fila y se guarda con «Guardar ficha». Pausar se informa a la APK en su siguiente sincronización y puede reanudarse; la baja es formal, pide motivo, guarda fecha y motivo, y el equipo deja de sincronizar como activo y de recibir avisos hasta reactivarlo. Eliminar borra el equipo y todo su historial de forma irreversible. Si dos registros comparten personal y modelo, se marcan como posible duplicado sin borrar nada automáticamente.</p></div>
-<div class="card po-card"><h3>Bloqueo de sitios y descargas</h3>
-<div class="grid g2">
-<div class="field"><label for="poRulesScope">Alcance de la regla</label><select id="poRulesScope"><option value="">Todos los dispositivos</option></select></div>
-<div class="field"><label class="po-check"><input type="checkbox" id="poRulesBlockDownloads"> Evitar descargar otras apps (Play Store, tiendas e instaladores)</label></div>
+</div></div>
 </div>
-<div class="field"><label for="poRulesDomains">Dominios bloqueados (uno por línea, máximo 200)</label><textarea id="poRulesDomains" rows="6" maxlength="20000" autocomplete="off" spellcheck="false" placeholder="facebook.com&#10;youtube.com"></textarea></div>
-<p class="muted" id="poRulesScopeNote">Regla general para los dispositivos sin regla propia. Un dispositivo con regla propia usa la suya en lugar de la general.</p>
-<div class="row"><button type="button" class="btn primary" id="poRulesSave"><svg class="po-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h11l3 3v15H5zM8 3v5h7V3M8 21v-7h8v7"/></svg> Guardar reglas de bloqueo</button></div>
-<p class="muted" id="poRulesStatus" role="status" aria-live="polite">Al abrir el módulo se cargan las reglas guardadas.</p>
-<p class="muted">Con la protección activa, la APK bloquea estos sitios y, si el interruptor está encendido, la descarga de otras apps; cada intento se registra y aparecerá en «Intentos de apertura de aplicaciones». Sin Device Owner no es un bloqueo total: depende de que la protección de la APK siga activa en el equipo.</p></div>
-<div class="card po-card"><h3>Alertas SOS</h3>
-<div class="table-wrap"><table class="tbl"><thead><tr><th>Fecha</th><th>Personal</th><th>Área</th><th>Coordenadas</th><th>Estado</th><th>Acción</th></tr></thead><tbody id="poSosBody"><tr><td colspan="6" class="empty">Sin alertas todavía.</td></tr></tbody></table></div></div>
-<div class="card po-card"><h3>Mapa de pines de área y ubicaciones</h3>
-<div class="row"><div class="field"><label for="poMapBase">Mapa base</label><select id="poMapBase"><option value="principal">Principal</option><option value="leaflet">Leaflet</option><option value="osm">OpenStreetMap</option><option value="carto">Carto</option></select></div></div>
-<div class="po-map" id="poMap" role="application" aria-label="Mapa de pines de área y ubicaciones del personal operativo"></div>
-<p class="muted" id="poMapStatus" role="status">El mapa se dibuja con los pines y ubicaciones recibidas.</p>
-<h4>Coordenadas recibidas</h4>
-<div class="table-wrap po-coords"><table class="tbl"><thead><tr><th>Tipo</th><th>Nombre</th><th>Latitud</th><th>Longitud</th><th>Detalle</th></tr></thead><tbody id="poCoordsBody"><tr><td colspan="5" class="empty">Sin coordenadas todavía.</td></tr></tbody></table></div></div>
-<div class="card po-card"><h3>Intentos de apertura de aplicaciones</h3>
-<div class="table-wrap"><table class="tbl"><thead><tr><th>Fecha</th><th>Personal</th><th>Aplicación</th><th>Paquete</th><th>Evento</th></tr></thead><tbody id="poAttemptsBody"><tr><td colspan="5" class="empty">Sin intentos todavía.</td></tr></tbody></table></div></div>
 </section>
-
 
 <section class="page" id="page-consignas"><div class="section-title con-page-heading"><h2>Consignas <span class="con-heading-sub">OPERACIONES · seguimiento y trazabilidad</span></h2><button type="button" class="btn primary" id="conNewFast" data-iconized="1"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>Nueva consigna</button></div><div class="con-command-header"><div class="con-command-brand"><span class="con-brand-badge"><svg class="cctt-ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg></span><span><strong>Centro de seguimiento</strong><span class="muted">Registro, vínculos y trazabilidad</span></span></div><div class="con-command-tabs" id="conCommandTabs"><button class="btn" type="button" data-con-view="list">Lista de Consignas</button><button class="btn" type="button" data-con-view="new">Nueva consigna</button><button class="btn" type="button" data-con-view="detail">Detalle y Trazabilidad</button><button class="btn" type="button" data-con-view="map">Mapa de relaciones</button></div></div><div id="conCommandList" class="card con-command-list"><div class="row" style="justify-content:space-between"><h3>Consignas registradas</h3><span id="conCommandSummary" class="muted"></span></div><div class="con-command-filters"><input id="conCommandSearch" placeholder="Buscar título, contexto o responsable" aria-label="Buscar consignas"><select id="conCommandStatus"><option value="">Todos los estados</option><option value="vigente">Vigentes</option><option value="atendida">Atendidas</option></select><select id="conCommandPriority"><option value="">Todas las prioridades</option><option value="alta">Alta</option><option value="media">Media</option><option value="baja">Baja</option></select></div><div class="con-reference-alert" id="conReferenceAlert" hidden><strong><svg class="cctt-ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 10 18H2L12 3Z"/><path d="M12 10v5"/><path d="M12 18.5v.01"/></svg> Atención requerida</strong><span id="conReferenceAlertText"></span><button type="button" class="btn" id="conReferenceAlertGo">Ver pendientes</button><button type="button" class="con-reference-x" id="conReferenceAlertClose" aria-label="Cerrar aviso"><svg class="cctt-ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><div class="con-reference-toolbar"><div class="con-ref-search-wrap"><span aria-hidden="true"><svg class="cctt-ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg></span></div><label class="con-reference-date">Filtrar fecha <input type="date" id="conReferenceDate"></label><span id="conReferenceChips" class="con-reference-chips"></span></div><div class="con-reference-subtabs" id="conReferenceSubtabs"><button type="button" class="active" data-ref-tab="urgent">Hoy / Vencidas <span id="conRefUrgentCount">0</span></button><button type="button" data-ref-tab="upcoming">Próximas <span id="conRefUpcomingCount">0</span></button><button type="button" data-ref-tab="closed">Cerradas <span id="conRefClosedCount">0</span></button><small><svg class="cctt-ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg> Prioridad por vencimiento</small></div><div id="conCommandItems" class="con-command-items"></div></div>
  <div class="card" id="conCommandForm"><div class="con-form-title"><div><h3>Nueva Consigna</h3><p class="muted">Registra una tarea pendiente o asunto recurrente para seguimiento operativo continuo.</p></div><span class="con-quick-badge">MODO RÁPIDO</span></div><div class="con-form-layout"><div class="con-form-fields"><div class="grid g3 con-command-meta"><div class="field"><label>Responsable</label><input id="conResponsible" maxlength="120" placeholder="Persona o equipo responsable"></div><div class="field"><label>Prioridad</label><select id="conPriority"><option value="media">Media</option><option value="alta">Alta</option><option value="baja">Baja</option></select></div><div class="field"><label>Recurrencia</label><select id="conRecurrence"><option value="ninguna">Sin recurrencia</option><option value="diaria">Diaria</option><option value="semanal">Semanal</option><option value="mensual">Mensual</option></select></div></div><div class="grid g3"><div class="field"><label>Título</label><input id="conTitle" maxlength="160"></div><div class="field"><label>Fecha de vencimiento</label><input id="conDate" type="date"></div><div class="field"><label>Hora de vencimiento</label><input id="conTime" type="time"></div></div><label class="row" style="margin:10px 0 0;font-size:13px;font-weight:700"><input type="checkbox" id="conDeadlineIndefinite"> Sin fecha ni hora de vencimiento (indefinida)</label><div class="field" style="margin-top:10px"><label>Contexto e instrucciones</label><textarea id="conContext" rows="4"></textarea></div><div class="con-reference-extra"><div class="con-ref-shortcuts">Atajos: <button type="button" data-con-shortcut="today">Hoy</button><button type="button" data-con-shortcut="tomorrow">Mañana</button><button type="button" data-con-shortcut="3days">+3 días</button><button type="button" data-con-shortcut="monday">Próx. lunes</button></div><div class="field"><label>Área operativa / Sitio (opcional)</label><div class="con-ref-site-row"><input id="conReferenceSite" placeholder="Escribe o selecciona un sitio frecuente"><select id="conReferenceSavedSites"><option value="">Sitios guardados...</option></select><button class="btn" type="button" id="conReferenceSaveSite">+ Guardar sitio</button></div><div class="con-ref-site-chips" id="conReferenceSiteChips"></div></div></div><div class="field" style="margin-top:10px"><label>Relacionar con otras consignas</label><div id="conLinks" class="con-link-list"></div></div><div class="row" style="margin-top:12px"><button class="btn primary" id="conSave">Guardar consigna</button><button class="btn" id="conReset">Limpiar formulario</button><span id="conEditLabel" class="muted"></span></div></div><aside class="con-live-side"><div class="con-live-label"><svg class="cctt-ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="9" fill="none"/></svg> VISTA PREVIA EN VIVO</div><article class="con-live-card"><span class="con-live-code">C-NUEVA</span><span class="con-live-status"><span class="cctt-dot" aria-hidden="true"></span>Pendiente</span><h4 id="conLiveTitle">(Escribe un título para la consigna...)</h4><p id="conLiveResponsible">Sin responsable</p><small id="conLiveDeadline">Sin vencimiento definido</small></article><div class="con-live-tip"><strong>REGLA DE DESPACHO</strong><p>Las consignas se supervisan desde la lista y pueden relacionarse con otros asuntos.</p></div></aside></div></div>
@@ -22467,6 +22561,7 @@ function renderAviso() {
   if (!editingAvisoId && !avisoFormDirty) updatePreview();
 }
 function editarAviso(aviso) {
+  poSwitchView('avisos');
   editingAvisoId = aviso.id;
   editingAvisoEstado = aviso.estado || 'vigente';
   avisoFormDirty = false;
@@ -23135,6 +23230,7 @@ new MutationObserver(() => {
 }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-cctt-scheme'] });
 
 function renderAll() {
+  renderResumen();
   renderAudienciaOptions();
   renderRules();
   renderAviso();
@@ -23165,6 +23261,7 @@ async function load(force = false, silent = false) {
     if (!devicesDirty) renderDevices();
     renderSos();
     renderAttempts();
+    renderResumen();
     renderMap();
     const pendientes = ((data.sos || []).filter((x) => !x.ackAt)).length;
     const vigentes = poAvisos().filter((aviso) => aviso.estado === 'vigente').length;
@@ -23795,6 +23892,164 @@ $('poDescargarXlsx').addEventListener('click', async () => {
     button.disabled = false;
   }
 });
+
+const PO_VIEWS = {
+  resumen: ['Centro de control operativo', 'Monitoreo de flota APK, alertas SOS y ubicación en tiempo real'],
+  equipos: ['Equipos · Ficha técnica', 'Inventario operativo, accesorios entregados y códigos de vinculación'],
+  avisos: ['Avisos para la APK', 'Comunicados con vista previa en tiempo real, prioridad y vigencia'],
+  bloqueos: ['Bloqueo de sitios y descargas', 'Reglas de navegación, restricción de tiendas e historial de intentos'],
+  sos: ['Alertas SOS', 'Atención prioritaria de emergencias reportadas desde campo'],
+};
+function poSwitchView(view) {
+  if (!PO_VIEWS[view]) view = 'resumen';
+  document.querySelectorAll('#page-personalOperativo [data-po-panel]').forEach((panel) => {
+    panel.hidden = panel.dataset.poPanel !== view;
+  });
+  document.querySelectorAll('#page-personalOperativo [data-po-view]').forEach((button) => {
+    button.setAttribute('aria-current', button.dataset.poView === view ? 'page' : 'false');
+  });
+  $('poViewTitle').textContent = PO_VIEWS[view][0];
+  $('poViewSubtitle').textContent = PO_VIEWS[view][1];
+  if (view === 'resumen') renderMap();
+}
+function poMiniItem(titulo, detalle, extra) {
+  const item = document.createElement('div');
+  item.className = 'po-mini-item';
+  const texto = document.createElement('div');
+  const strong = document.createElement('strong');
+  strong.textContent = titulo || 'Sin nombre';
+  const small = document.createElement('small');
+  small.textContent = detalle || '';
+  texto.append(strong, small);
+  item.append(texto);
+  if (extra) item.append(extra);
+  return item;
+}
+function poBadge(texto, clase) {
+  const badge = document.createElement('span');
+  badge.className = 'po-badge' + (clase ? ' ' + clase : '');
+  badge.textContent = texto;
+  return badge;
+}
+function poApplyFleetFilter() {
+  const q = ($('poFleetSearch').value || '').trim().toLowerCase();
+  const area = $('poFleetArea').value || '';
+  document.querySelectorAll('#poDevicesBody > tr').forEach((tr) => {
+    const valores = [...tr.querySelectorAll('input, select')].map((el) => el.value || '').join(' ');
+    const texto = (tr.textContent + ' ' + valores).toLowerCase();
+    const areaInput = tr.querySelectorAll('input')[1];
+    const coincideArea = !area || (areaInput && areaInput.value === area);
+    tr.hidden = !!((q && !texto.includes(q)) || !coincideArea);
+  });
+}
+function renderResumen() {
+  const devices = (data && data.devices) || [];
+  const sos = (data && data.sos) || [];
+  const attempts = (data && data.attempts) || [];
+  const activos = devices.filter((d) => poEstadoEquipo(d) === 'activo').length;
+  const pendientes = sos.filter((x) => !x.ackAt);
+  const vigentes = poAvisos().filter((a) => a.estado === 'vigente').length;
+  const limite = Date.now() - 24 * 60 * 60 * 1000;
+  const intentos24 = attempts.filter((x) => Date.parse(x.fecha) >= limite).length;
+  $('poNavEquipos').textContent = devices.length;
+  $('poNavAvisos').textContent = vigentes;
+  $('poNavSos').textContent = pendientes.length;
+  $('poKpiEquipos').textContent = activos + ' / ' + devices.length;
+  $('poKpiEquiposSub').textContent = devices.length
+    ? Math.round((activos / devices.length) * 100) + '% activos'
+    : 'Sin equipos registrados';
+  $('poKpiSos').textContent = pendientes.length;
+  $('poKpiSosSub').textContent = pendientes.length ? 'Pendientes de atender' : 'Sin pendientes';
+  $('poKpiAvisos').textContent = vigentes;
+  $('poKpiIntentos').textContent = intentos24;
+  if (data) {
+    $('poLastSync').textContent = 'Última sync: ' + new Intl.DateTimeFormat('es-MX', {
+      timeZone: 'America/Mexico_City', hour: '2-digit', minute: '2-digit',
+    }).format(new Date());
+  }
+  const overviewSos = $('poOverviewSos');
+  overviewSos.replaceChildren();
+  if (!pendientes.length) {
+    const p = document.createElement('p'); p.className = 'empty';
+    p.textContent = 'Sin alertas SOS pendientes.'; overviewSos.append(p);
+  }
+  for (const item of pendientes.slice(0, 3)) {
+    const button = document.createElement('button');
+    button.type = 'button'; button.className = 'btn primary'; button.textContent = 'Marcar atendida';
+    button.addEventListener('click', async () => {
+      button.disabled = true;
+      try {
+        await api('apk-sos-ack', { id: item.id });
+        setStatus('Alerta SOS atendida: ' + (item.personnelName || 'personal operativo') + '.');
+        await load(true);
+      } catch (error) { setStatus(error.message); button.disabled = false; }
+    });
+    overviewSos.append(poMiniItem(
+      (item.personnelName || 'Personal operativo') + (item.areaName ? ' · ' + item.areaName : ''),
+      fmtFecha(item.fecha) + ' · ' + fmtCoord(item.lat) + ', ' + fmtCoord(item.lng), button));
+  }
+  const overviewDevices = $('poOverviewDevices');
+  overviewDevices.replaceChildren();
+  if (!devices.length) {
+    const p = document.createElement('p'); p.className = 'empty';
+    p.textContent = 'Sin equipos registrados.'; overviewDevices.append(p);
+  }
+  for (const device of devices.slice(0, 5)) {
+    const estado = poEstadoEquipo(device);
+    overviewDevices.append(poMiniItem(device.personnelName || 'Sin personal',
+      [device.deviceName, device.areaName, device.lastSeen ? fmtFecha(device.lastSeen) : 'Sin conexión']
+        .filter(Boolean).join(' · '),
+      poBadge(estado === 'activo' ? 'Activo' : estado === 'baja' ? 'Baja' : 'Pausado')));
+  }
+  const overviewAttempts = $('poOverviewAttempts');
+  overviewAttempts.replaceChildren();
+  if (!attempts.length) {
+    const p = document.createElement('p'); p.className = 'empty';
+    p.textContent = 'Sin intentos registrados.'; overviewAttempts.append(p);
+  }
+  for (const item of attempts.slice(0, 5)) {
+    overviewAttempts.append(poMiniItem(
+      (item.personnelName || 'Personal operativo') + ' · ' + (item.aplicacion || 'Aplicación'),
+      [item.paquete, fmtFecha(item.fecha)].filter(Boolean).join(' · '),
+      poBadge(item.evento || 'Registrado')));
+  }
+  const areaSelect = $('poFleetArea');
+  const areaActual = areaSelect.value;
+  const areas = [...new Set(devices.map((d) => d.areaName).filter(Boolean))].sort();
+  areaSelect.replaceChildren();
+  const todas = document.createElement('option');
+  todas.value = ''; todas.textContent = 'Todas las áreas'; areaSelect.append(todas);
+  for (const area of areas) {
+    const option = document.createElement('option');
+    option.value = area; option.textContent = area; areaSelect.append(option);
+  }
+  areaSelect.value = areas.includes(areaActual) ? areaActual : '';
+  poApplyFleetFilter();
+}
+document.querySelectorAll('#page-personalOperativo [data-po-view]').forEach((button) => {
+  button.addEventListener('click', () => poSwitchView(button.dataset.poView));
+});
+document.querySelectorAll('#page-personalOperativo [data-po-go]').forEach((button) => {
+  button.addEventListener('click', () => poSwitchView(button.dataset.poGo));
+});
+$('poFleetSearch').addEventListener('input', poApplyFleetFilter);
+$('poFleetArea').addEventListener('change', poApplyFleetFilter);
+function poOpenAltaDrawer() {
+  $('poAltaDrawer').hidden = false;
+  $('poCodigoPersonal').focus();
+}
+function poCloseAltaDrawer() { $('poAltaDrawer').hidden = true; }
+$('poOpenAlta').addEventListener('click', poOpenAltaDrawer);
+$('poOpenAlta2').addEventListener('click', poOpenAltaDrawer);
+$('poCloseAlta').addEventListener('click', poCloseAltaDrawer);
+$('poAltaDrawer').addEventListener('click', (event) => {
+  if (event.target === $('poAltaDrawer')) poCloseAltaDrawer();
+});
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && !$('poAltaDrawer').hidden) poCloseAltaDrawer();
+});
+renderResumen();
+
 updatePreview();
 })();
 </script>
