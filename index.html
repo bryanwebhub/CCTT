@@ -3299,6 +3299,14 @@ html[data-cctt-scheme="dark"] #page-personalOperativo .po-codigo-estado.po-estad
 #page-personalOperativo .po-baja-panel p{margin:0;color:var(--po-muted);font-size:13px}
 #page-personalOperativo .po-baja-panel input{width:100%;padding:9px 12px;border:1px solid var(--po-line);border-radius:6px;background:var(--po-input);color:var(--po-input-text);font:inherit;font-size:14px}
 #page-personalOperativo .po-baja-actions{display:flex;justify-content:flex-end;gap:8px}
+#page-personalOperativo .po-app-disable{border:1px solid var(--po-line);border-radius:10px;background:var(--po-surface-2);color:var(--po-text);padding:12px;display:flex;flex-direction:column;gap:8px}
+#page-personalOperativo .po-app-disable.po-app-desactivada{border-color:#92400e;background:color-mix(in srgb,#92400e 14%,var(--po-surface))}
+#page-personalOperativo .po-app-disable-head{display:flex;align-items:center;gap:8px}
+#page-personalOperativo .po-app-disable-head .po-icon{color:#92400e}
+html[data-cctt-scheme="dark"] #page-personalOperativo .po-app-disable-head .po-icon,html.dark #page-personalOperativo .po-app-disable-head .po-icon{color:#fbbf24}
+#page-personalOperativo .po-app-disable p{margin:0;color:var(--po-text);font-size:12.5px}
+#page-personalOperativo .po-app-disable-actions{display:flex;flex-wrap:wrap;gap:8px}
+#page-personalOperativo .po-app-disabled-badge{display:inline-block;margin-top:4px;border-radius:999px;padding:2px 8px;background:#92400e;color:#fef3c7;font-size:11px;font-weight:800}
 @media(max-width:1180px){#page-personalOperativo .po-master-detail{grid-template-columns:1fr}}
 @media(max-width:900px){#page-personalOperativo .po-alta-grid{grid-template-columns:1fr}#page-personalOperativo .po-codigo-card{border-left:0;border-top:1px solid var(--po-line)}#page-personalOperativo .po-fleet-resumen{margin-left:0}}
 @media(max-width:560px){#page-personalOperativo .po-form-grid{grid-template-columns:1fr}#page-personalOperativo .po-form-grid .po-span2,#page-personalOperativo .po-area-sugerencias{grid-column:span 1}#page-personalOperativo .po-alta-form,#page-personalOperativo .po-codigo-card{padding:16px}#page-personalOperativo .po-alta-head{padding:14px 16px}#page-personalOperativo .po-code-tile{height:42px}#page-personalOperativo .po-code-tile span{font-size:16px}#page-personalOperativo .po-fleet-table th:nth-child(3),#page-personalOperativo .po-fleet-table td:nth-child(3){display:none}}
@@ -3368,8 +3376,9 @@ html[data-cctt-scheme="dark"] #page-personalOperativo .po-codigo-estado.po-estad
 <button type="button" class="po-btn" id="poInspCodigoCopiar"><svg class="po-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><span id="poInspCodigoCopiarLabel">Copiar código</span></button>
 </div>
 <div class="po-insp-lifecycle" style="margin-top:14px"><div class="po-life-left"><button type="button" class="po-btn po-btn-sm" id="poInspPausa">Pausar</button><button type="button" class="po-btn po-btn-sm po-btn-warn" id="poInspBaja">Dar de baja</button><button type="button" class="po-btn po-btn-sm" id="poInspReactivar" hidden>Reactivar</button></div><button type="button" class="po-btn po-btn-sm po-btn-bad" id="poInspEliminar">Eliminar</button></div>
+<div class="po-app-disable" id="poInspAppDisableBox" style="margin-top:14px"><div class="po-app-disable-head"><svg class="po-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v8"/><path d="M6.3 6.3a8 8 0 1 0 11.4 0"/></svg><strong id="poInspAppDisableTitulo">Desactivación remota de la app</strong></div><p id="poInspAppDisableEstado">Método secundario de rescate, distinto de Pausar y de Dar de baja.</p><div class="po-app-disable-actions"><button type="button" class="po-btn po-btn-sm po-btn-warn" id="poInspAppDesactivar"><svg class="po-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v8"/><path d="M6.3 6.3a8 8 0 1 0 11.4 0"/></svg>Desactivar app en el teléfono</button><button type="button" class="po-btn po-btn-sm" id="poInspAppReactivar" hidden><svg class="po-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.4 6M20 4v7h-7"/></svg>Reactivar app</button></div></div>
 </div>
-<p class="po-insp-nota">Selecciona una fila para editar su ficha. Pausar se informa a la APK en su siguiente sincronización y puede reanudarse; la baja es formal, pide motivo, guarda fecha y motivo, y el equipo deja de sincronizar como activo y de recibir avisos hasta reactivarlo. Eliminar borra el equipo y todo su historial de forma irreversible. Si dos registros comparten personal y modelo, se marcan como posible duplicado sin borrar nada automáticamente.</p>
+<p class="po-insp-nota">Selecciona una fila para editar su ficha. Pausar se informa a la APK en su siguiente sincronización y puede reanudarse; la baja es formal, pide motivo, guarda fecha y motivo, y el equipo deja de sincronizar como activo y de recibir avisos hasta reactivarlo. Desactivar app en el teléfono es el método secundario de rescate: apaga la protección de la APK en su siguiente sincronización o vinculación (también si el equipo está pausado o dado de baja) para poder quitarla como principal o desinstalarla, sin borrar historial ni token y sin cambiar Pausar/Baja; Reactivar app vuelve a encenderla. Eliminar borra el equipo y todo su historial de forma irreversible. Si dos registros comparten personal y modelo, se marcan como posible duplicado sin borrar nada automáticamente.</p>
 </aside>
 </div>
 </section>
@@ -3455,6 +3464,12 @@ html[data-cctt-scheme="dark"] #page-personalOperativo .po-codigo-estado.po-estad
 <p id="poBajaTexto">El equipo dejará de sincronizar como activo y de recibir avisos hasta reactivarlo. Indica el motivo de baja:</p>
 <input id="poBajaMotivo" maxlength="500" autocomplete="off" placeholder="Ej. Cambio de turno / Equipo en reparación" aria-label="Motivo de la baja">
 <div class="po-baja-actions"><button type="button" class="po-btn" id="poBajaCancelar">Cancelar</button><button type="button" class="po-btn po-btn-warn" id="poBajaConfirmar">Confirmar baja</button></div>
+</div></div>
+<div class="po-baja-backdrop" id="poAppDisableModal" hidden><div class="po-baja-panel" role="dialog" aria-modal="true" aria-labelledby="poAppDisableTitulo">
+<h3 id="poAppDisableTitulo">Desactivar app en el teléfono</h3>
+<p id="poAppDisableTexto">Se apagará la protección de la app CCTT en el teléfono.</p>
+<input id="poAppDisableMotivo" maxlength="500" autocomplete="off" placeholder="Motivo (opcional). Ej. Bucle al quitar principal" aria-label="Motivo de la desactivación de la app (opcional)">
+<div class="po-baja-actions"><button type="button" class="po-btn" id="poAppDisableCancelar">Cancelar</button><button type="button" class="po-btn po-btn-warn" id="poAppDisableConfirmar"><svg class="po-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v8"/><path d="M6.3 6.3a8 8 0 1 0 11.4 0"/></svg>Confirmar desactivación</button></div>
 </div></div>
 </section>
 
@@ -22447,6 +22462,7 @@ let devicesDirty = false;
 let rulesDirty = false;
 let selectedDeviceId = null;
 let inspectorDeviceId = null;
+let appDisableDeviceId = null;
 let altaDeviceId = null;
 let altaCreada = false;
 
@@ -22546,6 +22562,15 @@ function poFicha(device) {
   };
 }
 function poVinculado(device) { return !device || device.vinculado !== false; }
+function poAppDisabled(device) {
+  const estado = device && device.appDisabled && typeof device.appDisabled === 'object'
+    ? device.appDisabled : {};
+  return {
+    disabled: estado.disabled === true,
+    reason: typeof estado.reason === 'string' ? estado.reason : '',
+    updatedAt: typeof estado.updatedAt === 'string' ? estado.updatedAt : '',
+  };
+}
 function poAccesorioValor(select) {
   return select.value === 'si' ? true : (select.value === 'no' ? false : null);
 }
@@ -23422,6 +23447,12 @@ function renderFleetTable() {
     vinculo.className = 'po-cell-sub';
     vinculo.textContent = poVinculado(device) ? 'Vinculado' : 'Pendiente de vincular';
     tdEstado.append(badge, vinculo);
+    if (poAppDisabled(device).disabled) {
+      const badgeApp = document.createElement('span');
+      badgeApp.className = 'po-app-disabled-badge';
+      badgeApp.textContent = 'App desactivada remotamente';
+      tdEstado.append(document.createElement('br'), badgeApp);
+    }
     tr.append(tdPersonal, tdEquipo, tdAccesorios, tdEstado);
     tr.addEventListener('click', () => { void poSeleccionarEquipo(device.id); });
     tr.addEventListener('keydown', (event) => {
@@ -23521,6 +23552,21 @@ function renderInspector() {
   pausa.textContent = estado === 'pausado' ? 'Reanudar' : 'Pausar';
   $('poInspBaja').hidden = estado === 'baja';
   $('poInspReactivar').hidden = estado !== 'baja';
+  const appDisabled = poAppDisabled(device);
+  $('poInspAppDisableBox').classList.toggle('po-app-desactivada', appDisabled.disabled);
+  $('poInspAppDisableTitulo').textContent = appDisabled.disabled
+    ? 'App desactivada remotamente' : 'Desactivación remota de la app';
+  $('poInspAppDisableEstado').textContent = appDisabled.disabled
+    ? 'Desactivada el ' + fmtFecha(appDisabled.updatedAt) +
+      (appDisabled.reason ? ' · Motivo: ' + appDisabled.reason : ' · Sin motivo') +
+      '. La orden se entrega en cada sincronización o vinculación, también pausado o dado de baja, ' +
+      'para apagar la protección y poder quitar la app como principal o desinstalarla. ' +
+      'No borra historial ni token y no cambia el estado Pausar/Baja.'
+    : 'Método secundario de rescate, distinto de Pausar y de Dar de baja: apaga la protección ' +
+      'de la APK en su siguiente sincronización o vinculación para poder quitarla como principal ' +
+      'o desinstalarla, sin borrar historial ni token.';
+  $('poInspAppDesactivar').hidden = appDisabled.disabled;
+  $('poInspAppReactivar').hidden = !appDisabled.disabled;
   const codigoBtn = $('poInspCodigoBtn');
   const nota = $('poInspCodigoNota');
   if (estado === 'baja') {
@@ -24880,6 +24926,72 @@ $('poInspReactivar').addEventListener('click', async () => {
     button.disabled = false;
   }
 });
+function poCerrarAppDisableModal() {
+  $('poAppDisableModal').hidden = true;
+  $('poAppDisableMotivo').value = '';
+  appDisableDeviceId = null;
+}
+$('poInspAppDesactivar').addEventListener('click', () => {
+  const device = poDeviceById(selectedDeviceId);
+  if (!device) return;
+  appDisableDeviceId = device.id;
+  $('poAppDisableTexto').textContent = 'Se desactivará remotamente la app CCTT del equipo de ' +
+    (device.personnelName || 'personal operativo') + ': en su siguiente sincronización o vinculación ' +
+    '(también si está pausado o dado de baja) se apagará su protección y se podrá quitar como ' +
+    'principal o desinstalar. Es distinto de Pausar y de Dar de baja: no cambia ese estado, ' +
+    'no borra el historial y no invalida el token. Podrás reactivarla desde aquí. ' +
+    'Motivo opcional:';
+  $('poAppDisableMotivo').value = '';
+  $('poAppDisableModal').hidden = false;
+  try { $('poAppDisableMotivo').focus(); } catch { /* sin foco */ }
+});
+$('poAppDisableCancelar').addEventListener('click', poCerrarAppDisableModal);
+$('poAppDisableModal').addEventListener('click', (event) => {
+  if (event.target === $('poAppDisableModal')) poCerrarAppDisableModal();
+});
+$('poAppDisableConfirmar').addEventListener('click', async () => {
+  const device = poDeviceById(appDisableDeviceId) || poDeviceById(selectedDeviceId);
+  if (!device) { poCerrarAppDisableModal(); return; }
+  const reason = $('poAppDisableMotivo').value.trim();
+  const button = $('poAppDisableConfirmar');
+  button.disabled = true;
+  try {
+    const resultado = await api('apk-device-app-disable',
+      { deviceId: device.id, disabled: true, reason });
+    const appDisabled = resultado.appDisabled || {};
+    poCerrarAppDisableModal();
+    await load(true, true);
+    setStatus('App desactivada remotamente: ' + (device.personnelName || 'personal operativo') +
+      ' el ' + fmtFecha(appDisabled.updatedAt) + (reason ? '. Motivo: ' + reason : '') +
+      '. Se entregará en su siguiente sincronización o vinculación para apagar la protección ' +
+      'y poder quitarla como principal o desinstalarla.');
+  } catch (error) {
+    setStatus(error.message);
+  } finally {
+    button.disabled = false;
+  }
+});
+$('poInspAppReactivar').addEventListener('click', async () => {
+  const device = poDeviceById(selectedDeviceId);
+  if (!device) return;
+  const ok = await poConfirmar('¿Reactivar la app CCTT en el teléfono de ' +
+    (device.personnelName || 'personal operativo') + '? En su siguiente sincronización o ' +
+    'vinculación volverá a encenderse su protección. No cambia el estado del equipo ' +
+    '(activo, pausado o baja se conserva).');
+  if (!ok) return;
+  const button = $('poInspAppReactivar');
+  button.disabled = true;
+  try {
+    await api('apk-device-app-disable', { deviceId: device.id, disabled: false });
+    await load(true, true);
+    setStatus('App reactivada: ' + (device.personnelName || 'personal operativo') +
+      '. Su protección volverá en la siguiente sincronización o vinculación.');
+  } catch (error) {
+    setStatus(error.message);
+  } finally {
+    button.disabled = false;
+  }
+});
 $('poInspEliminar').addEventListener('click', async () => {
   const device = poDeviceById(selectedDeviceId);
   if (!device) return;
@@ -24936,6 +25048,7 @@ $('poAltaDrawer').addEventListener('click', (event) => {
 });
 document.addEventListener('keydown', (event) => {
   if (event.key !== 'Escape') return;
+  if (!$('poAppDisableModal').hidden) { poCerrarAppDisableModal(); return; }
   if (!$('poBajaModal').hidden) { poCerrarBajaModal(); return; }
   if (!$('poAltaDrawer').hidden) poCloseAltaDrawer();
 });
