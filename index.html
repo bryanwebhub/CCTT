@@ -3307,6 +3307,23 @@ html[data-cctt-scheme="dark"] #page-personalOperativo .po-app-disable-head .po-i
 #page-personalOperativo .po-app-disable p{margin:0;color:var(--po-text);font-size:12.5px}
 #page-personalOperativo .po-app-disable-actions{display:flex;flex-wrap:wrap;gap:8px}
 #page-personalOperativo .po-app-disabled-badge{display:inline-block;margin-top:4px;border-radius:999px;padding:2px 8px;background:#92400e;color:#fef3c7;font-size:11px;font-weight:800}
+#page-personalOperativo .po-contact-badge{display:inline-block;margin-top:4px;border-radius:999px;padding:2px 8px;font-size:11px;font-weight:800;white-space:nowrap}
+#page-personalOperativo .po-contact-en-contacto{background:#065f46;color:#d1fae5}
+#page-personalOperativo .po-contact-sin-contacto{background:#92400e;color:#fef3c7}
+#page-personalOperativo .po-contact-posible-desinstalacion{background:#93000a;color:#ffdad6}
+#page-personalOperativo .po-contact-nunca-sincronizo,#page-personalOperativo .po-contact-sin-vincular{border:1px solid var(--po-line);background:var(--po-surface-2);color:var(--po-text)}
+#page-personalOperativo .po-contacto{border:1px solid var(--po-line);border-radius:10px;background:var(--po-surface-2);color:var(--po-text);padding:12px;display:flex;gap:8px;align-items:flex-start;font-size:12.5px}
+#page-personalOperativo .po-contacto .po-icon{color:var(--po-accent-text);margin-top:1px;flex:0 0 auto}
+#page-personalOperativo .po-contacto.po-contacto-alerta{border-color:#92400e;background:color-mix(in srgb,#92400e 14%,var(--po-surface))}
+#page-personalOperativo .po-contacto.po-contacto-critico{border-color:#93000a;background:color-mix(in srgb,#93000a 14%,var(--po-surface))}
+#page-personalOperativo .po-help-current{border:1px solid var(--po-line);border-radius:10px;background:var(--po-surface-2);color:var(--po-text);padding:12px;display:flex;gap:8px;align-items:flex-start;font-size:13px}
+#page-personalOperativo .po-help-current .po-icon{color:var(--po-accent-text);margin-top:1px;flex:0 0 auto}
+#page-personalOperativo .po-help-scope{display:flex;gap:16px;flex-wrap:wrap}
+#page-personalOperativo .po-help-devices{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:8px;border:1px solid var(--po-line);border-radius:10px;background:var(--po-surface);color:var(--po-text);padding:12px}
+#page-personalOperativo .po-help-devices[hidden]{display:none!important}
+#page-personalOperativo .po-help-device{display:flex;gap:8px;align-items:flex-start;cursor:pointer;font-size:13px;color:var(--po-text)}
+#page-personalOperativo .po-help-device input{width:18px;height:18px;flex:0 0 18px;margin:1px 0 0}
+#page-personalOperativo .po-help-device small{display:block;color:var(--po-muted);font-size:12px}
 @media(max-width:1180px){#page-personalOperativo .po-master-detail{grid-template-columns:1fr}}
 @media(max-width:900px){#page-personalOperativo .po-alta-grid{grid-template-columns:1fr}#page-personalOperativo .po-codigo-card{border-left:0;border-top:1px solid var(--po-line)}#page-personalOperativo .po-fleet-resumen{margin-left:0}}
 @media(max-width:560px){#page-personalOperativo .po-form-grid{grid-template-columns:1fr}#page-personalOperativo .po-form-grid .po-span2,#page-personalOperativo .po-area-sugerencias{grid-column:span 1}#page-personalOperativo .po-alta-form,#page-personalOperativo .po-codigo-card{padding:16px}#page-personalOperativo .po-alta-head{padding:14px 16px}#page-personalOperativo .po-code-tile{height:42px}#page-personalOperativo .po-code-tile span{font-size:16px}#page-personalOperativo .po-fleet-table th:nth-child(3),#page-personalOperativo .po-fleet-table td:nth-child(3){display:none}}
@@ -3315,7 +3332,7 @@ html[data-cctt-scheme="dark"] #page-personalOperativo .po-app-disable-head .po-i
 <div class="po-shell">
 <aside class="po-rail" aria-label="Personal operativo APK">
 <div class="po-brand"><div class="po-brand-mark"><svg class="po-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/><circle cx="12" cy="10" r="2.4"/><path d="M8.5 17c1-1.6 2.2-2.4 3.5-2.4s2.5.8 3.5 2.4"/></svg></div><div><strong>Personal operativo</strong><span>Panel APK integrado</span></div></div>
-<nav class="po-nav" aria-label="Vistas de Personal operativo"><button type="button" data-po-view="resumen" aria-current="page"><span><svg class="po-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Centro de control</span></button><button type="button" data-po-view="equipos" aria-current="false"><span><svg class="po-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>Equipos</span><span class="po-count" id="poNavEquipos">0</span></button><button type="button" data-po-view="avisos" aria-current="false"><span><svg class="po-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 13-6v15L3 14zM16 8h5v7h-5M5 15l2 7h4l-2-6"/></svg>Avisos APK</span><span class="po-count" id="poNavAvisos">0</span></button><button type="button" data-po-view="bloqueos" aria-current="false"><span><svg class="po-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/><path d="m9 12 2 2 4-4"/></svg>Bloqueos y apps</span></button><button type="button" data-po-view="sos" aria-current="false"><span><svg class="po-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2.5 20h19z"/><path d="M12 9v5m0 3.2v.3"/></svg>Alertas SOS</span><span class="po-count po-count-sos" id="poNavSos">0</span></button></nav>
+<nav class="po-nav" aria-label="Vistas de Personal operativo"><button type="button" data-po-view="resumen" aria-current="page"><span><svg class="po-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Centro de control</span></button><button type="button" data-po-view="equipos" aria-current="false"><span><svg class="po-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>Equipos</span><span class="po-count" id="poNavEquipos">0</span></button><button type="button" data-po-view="avisos" aria-current="false"><span><svg class="po-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 13-6v15L3 14zM16 8h5v7h-5M5 15l2 7h4l-2-6"/></svg>Avisos APK</span><span class="po-count" id="poNavAvisos">0</span></button><button type="button" data-po-view="bloqueos" aria-current="false"><span><svg class="po-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/><path d="m9 12 2 2 4-4"/></svg>Bloqueos y apps</span></button><button type="button" data-po-view="ayuda" aria-current="false"><span><svg class="po-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>Ayuda</span></button><button type="button" data-po-view="sos" aria-current="false"><span><svg class="po-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2.5 20h19z"/><path d="M12 9v5m0 3.2v.3"/></svg>Alertas SOS</span><span class="po-count po-count-sos" id="poNavSos">0</span></button></nav>
 <div class="po-rail-foot"><div class="po-live"><span class="po-dot" aria-hidden="true"></span>Telemetría activa</div><span class="po-muted">Puerto de Manzanillo</span><span class="po-muted" id="poLastSync">Última sync: sin consultar</span></div>
 </aside>
 <div class="po-main">
@@ -3346,6 +3363,7 @@ html[data-cctt-scheme="dark"] #page-personalOperativo .po-app-disable-head .po-i
 <div class="po-search"><svg class="po-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg><input id="poFleetSearch" type="search" autocomplete="off" placeholder="Personal, modelo, serie o teléfono..." aria-label="Buscar equipo"></div>
 <select id="poFleetArea" aria-label="Filtrar por área"><option value="">Todas las áreas</option></select>
 <select id="poFleetEstado" aria-label="Filtrar por estado"><option value="">Todos los estados</option><option value="activo">Activos</option><option value="pausado">Pausados</option><option value="baja">Dados de baja</option></select>
+<select id="poFleetContacto" aria-label="Filtrar por estado de contacto"><option value="">Todos los contactos</option><option value="en-contacto">En contacto (24 h o menos)</option><option value="sin-contacto">Sin contacto (más de 24 h)</option><option value="posible-desinstalacion">Posible desinstalación (más de 72 h, sin confirmar)</option><option value="nunca-sincronizo">Nunca sincronizó</option><option value="sin-vincular">Sin vincular</option></select>
 <span class="po-fleet-resumen" id="poFleetResumen">0 dispositivos • 0 SOS • 0 intentos</span>
 </div>
 <div class="po-master-detail">
@@ -3365,6 +3383,7 @@ html[data-cctt-scheme="dark"] #page-personalOperativo .po-app-disable-head .po-i
 </div>
 <div class="po-duplicado" id="poInspDuplicado" role="note" hidden></div>
 <div class="po-gps-strip" style="margin-top:12px"><span class="po-gps-label"><svg class="po-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.6-7-11a7 7 0 1 1 14 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>Ubicación GPS:</span><span class="po-gps-coords"><span id="poInspCoords">Sin ubicación</span><small id="poInspUbicacionFecha"></small></span></div>
+<div class="po-contacto" id="poInspContacto" style="margin-top:12px"><svg class="po-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12a7 7 0 0 1 14 0M8.5 15.5a3.5 3.5 0 0 1 7 0"/><circle cx="12" cy="19" r="1" fill="currentColor"/></svg><span id="poInspContactoTexto">Estado de contacto: sin datos todavía.</span></div>
 <div class="po-insp-actions" style="margin-top:12px"><button type="button" class="po-btn po-btn-primary" id="poInspGuardar"><svg class="po-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h11l3 3v15H5zM8 3v5h7V3M8 21v-7h8v7"/></svg>Guardar ficha</button><button type="button" class="po-btn po-btn-accent" id="poInspCodigoBtn"><svg class="po-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM21 14v.01M14 21v.01M18 18h3v3h-3z"/></svg>Código</button></div>
 <p class="po-insp-nota" id="poInspCodigoNota" style="margin-top:8px"></p>
 <div class="po-codigo-box" id="poInspCodigoBox" style="margin-top:12px" hidden>
@@ -3416,6 +3435,19 @@ html[data-cctt-scheme="dark"] #page-personalOperativo .po-app-disable-head .po-i
 <div class="card po-card"><h3>Intentos de apertura de aplicaciones</h3>
 <div class="table-wrap"><table class="tbl"><thead><tr><th>Fecha</th><th>Personal</th><th>Aplicación</th><th>Paquete</th><th>Evento</th></tr></thead><tbody id="poAttemptsBody"><tr><td colspan="5" class="empty">Sin intentos todavía.</td></tr></tbody></table></div></div>
 <
+</section>
+<section class="po-view" data-po-panel="ayuda" aria-label="Ayuda" hidden>
+<div class="card po-card"><h3>Ayuda · Número predeterminado para la APK</h3>
+<div class="po-help-current" id="poHelpCurrent"><svg class="po-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg><span id="poHelpCurrentTexto">Sin consultar todavía: al abrir el módulo se muestra la configuración actual de ayuda.</span></div>
+<div class="grid g2" style="margin-top:12px">
+<div class="field"><label for="poHelpPhone">Número de ayuda predeterminado</label><input id="poHelpPhone" maxlength="32" inputmode="tel" autocomplete="off" placeholder="Ej. 314 102 4490"></div>
+<div class="field"><label for="poHelpLabel">Etiqueta (máximo 80 caracteres)</label><input id="poHelpLabel" maxlength="80" autocomplete="off" placeholder="Ej. Centro de control"></div>
+</div>
+<div class="field"><label>Alcance</label><div class="po-help-scope"><label class="po-check"><input type="radio" name="poHelpScope" id="poHelpScopeAll" value="all" checked> Todos los equipos</label><label class="po-check"><input type="radio" name="poHelpScope" id="poHelpScopeSelected" value="selected"> Solo equipos seleccionados</label></div></div>
+<div class="po-help-devices" id="poHelpDevices" hidden><p class="empty">Sin equipos vinculados todavía.</p></div>
+<div class="row" style="margin-top:12px"><button type="button" class="btn primary" id="poHelpSave"><svg class="po-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h11l3 3v15H5zM8 3v5h7V3M8 21v-7h8v7"/></svg> Guardar ayuda</button><button type="button" class="btn" id="poHelpClear"><svg class="po-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></svg> Limpiar ayuda</button></div>
+<p class="muted" id="poHelpStatus" role="status" aria-live="polite">Al abrir el módulo se carga la ayuda guardada.</p>
+<p class="muted">El número se entrega a la APK al vincularse y en cada sincronización solo a los equipos dentro del alcance elegido. Dejar el número vacío y guardar (o pulsar «Limpiar ayuda») quita la ayuda de todos los equipos. Los equipos sin contacto por más de 72 horas se marcan como posible desinstalación sin afirmarla: también pueden estar apagados o sin red; revísalos en Equipos y, si corresponde, usa Eliminar en su ficha.</p></div>
 </section>
 <section class="po-view" data-po-panel="sos" aria-label="Alertas SOS" hidden>
 <div class="card po-card"><h3>Alertas SOS</h3>
@@ -22460,6 +22492,7 @@ let editingAvisoEstado = 'vigente';
 let avisoFormDirty = false;
 let devicesDirty = false;
 let rulesDirty = false;
+let helpDirty = false;
 let selectedDeviceId = null;
 let inspectorDeviceId = null;
 let appDisableDeviceId = null;
@@ -22570,6 +22603,66 @@ function poAppDisabled(device) {
     reason: typeof estado.reason === 'string' ? estado.reason : '',
     updatedAt: typeof estado.updatedAt === 'string' ? estado.updatedAt : '',
   };
+}
+const PO_CONTACTO = {
+  'en-contacto': 'En contacto',
+  'sin-contacto': 'Sin contacto',
+  'posible-desinstalacion': 'Posible desinstalación',
+  'nunca-sincronizo': 'Nunca sincronizó',
+  'sin-vincular': 'Sin vincular',
+};
+function poContacto(device) {
+  // El backend manda contactState/contactAgeHours; el cálculo local solo
+  // respalda si aún responde un Worker anterior sin esos campos.
+  let estado = device && PO_CONTACTO[device.contactState] ? device.contactState : null;
+  let horas = device && typeof device.contactAgeHours === 'number' &&
+    Number.isFinite(device.contactAgeHours) ? device.contactAgeHours : null;
+  if (!estado) {
+    if (!poVinculado(device)) estado = 'sin-vincular';
+    else if (!device || !device.lastSeen || Number.isNaN(Date.parse(device.lastSeen))) {
+      estado = 'nunca-sincronizo';
+    } else {
+      horas = Math.max(0, (Date.now() - Date.parse(device.lastSeen)) / 3600000);
+      estado = horas > 72 ? 'posible-desinstalacion' : (horas > 24 ? 'sin-contacto' : 'en-contacto');
+    }
+  }
+  if (horas === null && device && device.lastSeen &&
+      estado !== 'nunca-sincronizo' && estado !== 'sin-vincular') {
+    const ms = Date.parse(device.lastSeen);
+    if (Number.isFinite(ms)) horas = Math.max(0, (Date.now() - ms) / 3600000);
+  }
+  return { estado, horas, etiqueta: PO_CONTACTO[estado] || estado };
+}
+function poContactoAntiguedad(device, contacto) {
+  if (contacto.estado === 'sin-vincular') return 'pendiente de vincular';
+  if (contacto.estado === 'nunca-sincronizo') return 'vinculado, sin sincronización registrada';
+  const base = device && device.lastSeen ? poAntiguedad(device.lastSeen) : 'sin fecha';
+  if (contacto.horas === null) return base;
+  const horas = contacto.horas >= 48
+    ? Math.round(contacto.horas / 24 * 10) / 10 + ' días sin contacto'
+    : Math.round(contacto.horas * 10) / 10 + ' h sin contacto';
+  return base + ' · ' + horas;
+}
+function poHelp(datos) {
+  const help = datos && datos.help && typeof datos.help === 'object' ? datos.help : {};
+  return {
+    phone: typeof help.phone === 'string' ? help.phone : '',
+    label: typeof help.label === 'string' ? help.label : '',
+    scope: help.scope === 'selected' ? 'selected' : 'all',
+    deviceIds: Array.isArray(help.deviceIds)
+      ? help.deviceIds.filter((id) => typeof id === 'string') : [],
+    updatedAt: typeof help.updatedAt === 'string' ? help.updatedAt : null,
+  };
+}
+function poHelpParaEquipo(device, datos) {
+  if (device && device.help && typeof device.help === 'object' && device.help.phone) {
+    return device.help;
+  }
+  if (device && 'help' in device && device.help === null && datos === undefined) return null;
+  const help = poHelp(datos === undefined ? data : datos);
+  if (!help.phone) return null;
+  if (help.scope === 'selected' && !(device && help.deviceIds.includes(device.id))) return null;
+  return { phone: help.phone, label: help.label, updatedAt: help.updatedAt };
 }
 function poAccesorioValor(select) {
   return select.value === 'si' ? true : (select.value === 'no' ? false : null);
@@ -22762,6 +22855,137 @@ $('poRulesScope').addEventListener('change', () => { rulesDirty = false; renderR
   $(id).addEventListener('input', () => { rulesDirty = true; });
   $(id).addEventListener('change', () => { rulesDirty = true; });
 });
+function poHelpScopeValor() {
+  const marcado = document.querySelector('input[name="poHelpScope"]:checked');
+  return marcado && marcado.value === 'selected' ? 'selected' : 'all';
+}
+function renderHelp() {
+  const current = $('poHelpCurrentTexto');
+  if (!current) return;
+  const help = poHelp(data);
+  const devices = (data && data.devices) || [];
+  if (!help.phone) {
+    current.textContent = 'Configuración actual: sin número de ayuda. La APK no recibe número predeterminado.' +
+      (help.updatedAt ? ' Última actualización: ' + fmtFecha(help.updatedAt) + '.' : '');
+  } else if (help.scope === 'all') {
+    current.textContent = 'Configuración actual: ' + (help.label ? help.label + ' · ' : '') +
+      help.phone + ' para todos los equipos.' +
+      (help.updatedAt ? ' Actualizada el ' + fmtFecha(help.updatedAt) + '.' : '');
+  } else {
+    const nombres = help.deviceIds.map((id) => {
+      const device = devices.find((d) => String(d.id) === String(id));
+      return device ? (device.personnelName || 'Sin personal') : 'equipo eliminado';
+    });
+    current.textContent = 'Configuración actual: ' + (help.label ? help.label + ' · ' : '') +
+      help.phone + ' solo para ' + help.deviceIds.length + ' equipo(s) seleccionado(s)' +
+      (nombres.length ? ': ' + nombres.join(', ') : '') + '.' +
+      (help.updatedAt ? ' Actualizada el ' + fmtFecha(help.updatedAt) + '.' : '');
+  }
+  // La actualización automática no pisa la ayuda en edición.
+  const seleccionados = helpDirty
+    ? [...document.querySelectorAll('#poHelpDevices input[type="checkbox"]:checked')]
+        .map((input) => input.value)
+    : help.deviceIds;
+  if (!helpDirty) {
+    $('poHelpPhone').value = help.phone;
+    $('poHelpLabel').value = help.label;
+    $('poHelpScopeAll').checked = help.scope !== 'selected';
+    $('poHelpScopeSelected').checked = help.scope === 'selected';
+  }
+  const caja = $('poHelpDevices');
+  caja.replaceChildren();
+  const vinculados = devices.filter((device) => poVinculado(device));
+  if (!vinculados.length) {
+    const p = document.createElement('p');
+    p.className = 'empty';
+    p.textContent = 'Sin equipos vinculados todavía: vincula un equipo para poder seleccionarlo.';
+    caja.append(p);
+  }
+  for (const device of vinculados) {
+    const contacto = poContacto(device);
+    const label = document.createElement('label');
+    label.className = 'po-help-device';
+    const input = document.createElement('input');
+    input.type = 'checkbox';
+    input.value = device.id;
+    input.checked = seleccionados.map(String).includes(String(device.id));
+    input.addEventListener('change', () => { helpDirty = true; });
+    const texto = document.createElement('span');
+    texto.textContent = (device.personnelName || 'Sin personal') + ' · ' +
+      (device.deviceName || 'Sin modelo');
+    const small = document.createElement('small');
+    small.textContent = (device.areaName || 'Sin asignar') + ' · ' + contacto.etiqueta +
+      ' (' + poContactoAntiguedad(device, contacto) + ')';
+    texto.append(small);
+    label.append(input, texto);
+    caja.append(label);
+  }
+  caja.hidden = poHelpScopeValor() !== 'selected';
+}
+async function poHelpGuardar(limpiar, button) {
+  const phone = limpiar ? '' : $('poHelpPhone').value.trim().replace(/\s+/g, ' ');
+  const label = limpiar ? '' : $('poHelpLabel').value.trim();
+  const scope = limpiar ? 'all' : poHelpScopeValor();
+  const deviceIds = !limpiar && scope === 'selected'
+    ? [...document.querySelectorAll('#poHelpDevices input[type="checkbox"]:checked')]
+        .map((input) => input.value)
+    : [];
+  if (phone) {
+    const digitos = phone.replace(/\D/g, '');
+    if (!/^\+?[0-9\s().-]+$/.test(phone) || digitos.length < 7 || digitos.length > 15) {
+      $('poHelpStatus').textContent =
+        'Número de ayuda inválido: escribe de 7 a 15 dígitos (puede llevar +, espacios, guiones o paréntesis) o déjalo vacío para limpiar la ayuda.';
+      return;
+    }
+  }
+  if (phone && scope === 'selected' && !deviceIds.length) {
+    $('poHelpStatus').textContent =
+      'Selecciona al menos un equipo vinculado para la ayuda, o cambia el alcance a todos los equipos.';
+    return;
+  }
+  const resumen = !phone
+    ? '¿Limpiar la ayuda? La APK dejará de recibir número predeterminado en todos los equipos en su siguiente sincronización.'
+    : '¿Guardar la ayuda ' + (label ? '«' + label + '» ' : '') + phone + ' para ' +
+      (scope === 'all' ? 'todos los equipos' : deviceIds.length + ' equipo(s) seleccionado(s)') +
+      '? Se entregará al vincularse y en cada sincronización solo dentro de ese alcance.';
+  if (!(await poConfirmar(resumen))) return;
+  button.disabled = true;
+  try {
+    const resultado = await api('apk-help-save', { phone, label, scope, deviceIds });
+    if (data && resultado.help) data.help = resultado.help;
+    // Los equipos traen su help por alcance: se recalcula al recargar.
+    if (data && Array.isArray(data.devices)) {
+      for (const device of data.devices) delete device.help;
+    }
+    helpDirty = false;
+    renderHelp();
+    renderDevices();
+    const mensaje = !phone
+      ? 'Ayuda limpiada: la APK ya no recibirá número predeterminado.'
+      : 'Ayuda guardada: ' + (label ? label + ' · ' : '') + phone + ' para ' +
+        (scope === 'all' ? 'todos los equipos' : deviceIds.length + ' equipo(s) seleccionado(s)') +
+        '. Se aplica en la siguiente sincronización de la APK.';
+    $('poHelpStatus').textContent = mensaje;
+    setStatus(mensaje);
+    await load(true, true);
+  } catch (error) {
+    $('poHelpStatus').textContent = 'No se pudo guardar la ayuda: ' + error.message;
+    setStatus(error.message);
+  } finally {
+    button.disabled = false;
+  }
+}
+['poHelpPhone', 'poHelpLabel'].forEach((id) => {
+  $(id).addEventListener('input', () => { helpDirty = true; });
+});
+['poHelpScopeAll', 'poHelpScopeSelected'].forEach((id) => {
+  $(id).addEventListener('change', () => {
+    helpDirty = true;
+    $('poHelpDevices').hidden = poHelpScopeValor() !== 'selected';
+  });
+});
+$('poHelpSave').addEventListener('click', () => { void poHelpGuardar(false, $('poHelpSave')); });
+$('poHelpClear').addEventListener('click', () => { void poHelpGuardar(true, $('poHelpClear')); });
 $('poRulesSave').addEventListener('click', async () => {
   const scope = $('poRulesScope').value;
   const button = $('poRulesSave');
@@ -23362,6 +23586,7 @@ function poFleetFiltrados(devices) {
   const q = ($('poFleetSearch').value || '').trim().toLowerCase();
   const area = $('poFleetArea').value || '';
   const estadoFiltro = $('poFleetEstado') ? $('poFleetEstado').value || '' : '';
+  const contactoFiltro = $('poFleetContacto') ? $('poFleetContacto').value || '' : '';
   return devices.filter((device) => {
     const ficha = poFicha(device);
     const texto = [device.personnelName, device.areaName, device.deviceName,
@@ -23370,6 +23595,7 @@ function poFleetFiltrados(devices) {
     if (area === '__sin_asignar__') { if (device.areaName) return false; }
     else if (area && device.areaName !== area) return false;
     if (estadoFiltro && poEstadoEquipo(device) !== estadoFiltro) return false;
+    if (contactoFiltro && poContacto(device).estado !== contactoFiltro) return false;
     return true;
   });
 }
@@ -23392,7 +23618,7 @@ function renderFleetTable() {
     return;
   }
   if (!filtrados.length) {
-    emptyRow(body, 4, 'Sin equipos con esos filtros. Ajusta la búsqueda, el área o el estado.');
+    emptyRow(body, 4, 'Sin equipos con esos filtros. Ajusta la búsqueda, el área, el estado o el contacto.');
     return;
   }
   const duplicados = poDuplicados(devices);
@@ -23439,6 +23665,14 @@ function renderFleetTable() {
     vinculo.className = 'po-cell-sub';
     vinculo.textContent = poVinculado(device) ? 'Vinculado' : 'Pendiente de vincular';
     tdEstado.append(badge, vinculo);
+    const contacto = poContacto(device);
+    const badgeContacto = document.createElement('span');
+    badgeContacto.className = 'po-contact-badge po-contact-' + contacto.estado;
+    badgeContacto.textContent = contacto.etiqueta;
+    const contactoSub = document.createElement('span');
+    contactoSub.className = 'po-cell-sub';
+    contactoSub.textContent = poContactoAntiguedad(device, contacto);
+    tdEstado.append(document.createElement('br'), badgeContacto, contactoSub);
     if (poAppDisabled(device).disabled) {
       const badgeApp = document.createElement('span');
       badgeApp.className = 'po-app-disabled-badge';
@@ -23505,6 +23739,21 @@ function renderInspector() {
     (estado === 'baja'
       ? ' • Baja: ' + fmtFecha(device.bajaAt) + (device.bajaMotivo ? ' · ' + device.bajaMotivo : '')
       : '');
+  const contactoInsp = poContacto(device);
+  const ayudaInsp = poHelpParaEquipo(device);
+  $('poInspContacto').className = 'po-contacto' +
+    (contactoInsp.estado === 'posible-desinstalacion' ? ' po-contacto-critico'
+      : contactoInsp.estado === 'sin-contacto' ? ' po-contacto-alerta' : '');
+  $('poInspContactoTexto').textContent =
+    'Estado de contacto: ' + contactoInsp.etiqueta + ' · ' +
+    poContactoAntiguedad(device, contactoInsp) +
+    (device.lastSeen ? ' · Última conexión: ' + fmtFecha(device.lastSeen) : '') +
+    (contactoInsp.estado === 'posible-desinstalacion'
+      ? '. Sin afirmar desinstalación: puede estar apagado o sin red; si ya no existe, Eliminar sigue disponible abajo.'
+      : '') +
+    ' Ayuda: ' + (ayudaInsp
+      ? (ayudaInsp.label ? ayudaInsp.label + ' · ' : '') + ayudaInsp.phone
+      : 'sin número para este equipo') + '.';
   $('poInspHistorial').textContent = 'SOS ' + (device.sosCount || 0) +
     ' · Int ' + (device.attemptsCount || 0) + ' · Pin ' + (device.pinsCount || 0);
   // El auto-refresh no pisa la ficha en edición del mismo equipo.
@@ -23921,6 +24170,7 @@ function renderAll() {
   renderResumen();
   renderAudienciaOptions();
   renderRules();
+  renderHelp();
   renderAviso();
   renderAvisos();
   renderDevices();
@@ -23944,6 +24194,7 @@ async function load(force = false, silent = false) {
     loadedOk = true;
     renderAudienciaOptions();
     renderRules();
+    renderHelp();
     renderAviso();
     renderAvisos();
     poCodigoRevisarVinculo();
@@ -24219,6 +24470,10 @@ function poXlsxHojas(datos) {
       PO_ESTADO_EQUIPO[poEstadoEquipo(d)] || poEstadoEquipo(d),
       poVinculado(d) ? 'Vinculado' : 'Pendiente de vincular',
       poFechaExcel(d.lastSeen),
+      poContacto(d).etiqueta,
+      poContacto(d).horas === null ? '' : Math.round(poContacto(d).horas * 10) / 10,
+      poHelpParaEquipo(d, datos)?.label || '',
+      poHelpParaEquipo(d, datos)?.phone || '',
       typeof d.lat === 'number' ? d.lat : '', typeof d.lng === 'number' ? d.lng : '',
       typeof d.precision === 'number' ? d.precision : '', poFechaExcel(d.locationFecha),
       poFechaExcel(d.bajaAt), d.bajaMotivo || '',
@@ -24307,6 +24562,26 @@ function poXlsxHojas(datos) {
     poFechaExcel(regla?.updatedAt),
     device ? (device.id || '') : '',
   ];
+  const ayudaDatos = poHelp(datos);
+  const ayuda = [];
+  if (!ayudaDatos.phone) {
+    ayuda.push(['Sin ayuda configurada', '', '', '', '', poFechaExcel(ayudaDatos.updatedAt), '']);
+  } else if (ayudaDatos.scope === 'all') {
+    ayuda.push(['Todos los equipos', ayudaDatos.label, ayudaDatos.phone, '', '',
+      poFechaExcel(ayudaDatos.updatedAt), '']);
+  } else {
+    for (const deviceId of ayudaDatos.deviceIds) {
+      const device = porId.get(deviceId);
+      ayuda.push(['Equipo seleccionado', ayudaDatos.label, ayudaDatos.phone,
+        device ? (device.personnelName || '') : 'Equipo eliminado',
+        device ? (device.deviceName || '') : '',
+        poFechaExcel(ayudaDatos.updatedAt), deviceId]);
+    }
+    if (!ayudaDatos.deviceIds.length) {
+      ayuda.push(['Equipos seleccionados (ninguno)', ayudaDatos.label, ayudaDatos.phone, '', '',
+        poFechaExcel(ayudaDatos.updatedAt), '']);
+    }
+  }
   reglas.push(filaRegla('Todos los dispositivos (regla general)', reglasDatos.general || {}, null));
   for (const [deviceId, regla] of Object.entries(reglasDatos.byDevice || {})) {
     reglas.push(filaRegla('Equipo con regla propia', regla, porId.get(deviceId) || { id: deviceId }));
@@ -24316,10 +24591,11 @@ function poXlsxHojas(datos) {
       name: 'Equipos', tableName: 'EquiposPersonalOperativo',
       headers: ['Personal', 'Área', 'Modelo', 'Número de serie', 'Número de teléfono',
         'Cubo cargador', 'Cable', 'Estado', 'Vinculación', 'Última conexión',
+        'Estado de contacto', 'Horas sin contacto', 'Ayuda (etiqueta)', 'Ayuda (teléfono)',
         'Latitud', 'Longitud', 'Precisión ubicación (m)', 'Fecha ubicación',
         'Fecha de baja', 'Motivo de baja', 'Alertas SOS', 'Intentos', 'Pines',
         'Fecha de alta', 'Fecha de vinculación', 'Última actualización', 'ID equipo'],
-      widths: [24, 16, 20, 20, 18, 14, 14, 12, 20, 18, 14, 14, 16, 18, 18, 32, 12, 12, 10, 18, 20, 20, 24],
+      widths: [24, 16, 20, 20, 18, 14, 14, 12, 20, 18, 22, 16, 20, 18, 14, 14, 16, 18, 18, 32, 12, 12, 10, 18, 20, 20, 24],
       rows: equipos,
     },
     {
@@ -24357,6 +24633,13 @@ function poXlsxHojas(datos) {
         'Evitar descargar otras apps', 'Actualizada', 'ID equipo'],
       widths: [36, 24, 20, 44, 14, 24, 18, 24],
       rows: reglas,
+    },
+    {
+      name: 'Ayuda', tableName: 'AyudaAPK',
+      headers: ['Alcance', 'Etiqueta', 'Teléfono de ayuda', 'Personal', 'Modelo',
+        'Actualizada', 'ID equipo'],
+      widths: [32, 24, 20, 24, 20, 18, 24],
+      rows: ayuda,
     },
   ];
 }
@@ -24684,6 +24967,7 @@ const PO_VIEWS = {
   equipos: ['Equipos · Ficha técnica', 'Inventario operativo, accesorios entregados, estado y códigos de vinculación'],
   avisos: ['Avisos para la APK', 'Comunicados con vista previa en tiempo real, prioridad y vigencia'],
   bloqueos: ['Bloqueo de sitios y descargas', 'Reglas de navegación, restricción de tiendas e historial de intentos'],
+  ayuda: ['Ayuda · Número predeterminado', 'Teléfono de ayuda para todos los equipos o solo los seleccionados'],
   sos: ['Alertas SOS', 'Atención prioritaria de emergencias reportadas desde campo'],
 };
 function poSwitchView(view) {
@@ -24820,6 +25104,7 @@ document.querySelectorAll('#page-personalOperativo [data-po-go]').forEach((butto
 $('poFleetSearch').addEventListener('input', poApplyFleetFilter);
 $('poFleetArea').addEventListener('change', poApplyFleetFilter);
 if ($('poFleetEstado')) $('poFleetEstado').addEventListener('change', poApplyFleetFilter);
+if ($('poFleetContacto')) $('poFleetContacto').addEventListener('change', poApplyFleetFilter);
 for (const id of ['poInspPersonal', 'poInspArea', 'poInspModelo', 'poInspSerie', 'poInspTelefono', 'poInspCubo', 'poInspCable']) {
   $(id).addEventListener('input', () => { devicesDirty = true; });
   $(id).addEventListener('change', () => { devicesDirty = true; });
@@ -25045,6 +25330,7 @@ document.addEventListener('keydown', (event) => {
   if (!$('poAltaDrawer').hidden) poCloseAltaDrawer();
 });
 renderResumen();
+renderHelp();
 renderDevices();
 renderAreaSugerencias();
 poCodigoPintar(false);
