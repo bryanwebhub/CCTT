@@ -23258,21 +23258,13 @@ function poCodigoArrancarTimer() {
 // sin usar en el backend. Devuelve el resultado o null si no se pudo.
 async function poGenerarCodigo(device, button) {
   if (!device || device.id === null || device.id === undefined) return null;
-  if (device.vinculado === true) {
-    poCodigoActivo = {
-      deviceId: device.id, code: (poCodigoActivo && String(poCodigoActivo.deviceId) === String(device.id))
-        ? poCodigoActivo.code : '',
-      expiresAt: 0, ttlSeconds: 600, estado: 'vinculado',
-      personal: device.personnelName || '', area: device.areaName || '',
-    };
-    poCodigoPintar(false);
-    setStatus('El equipo de ' + (device.personnelName || 'personal operativo') +
-      ' ya está vinculado: no se genera otro código para esta ficha.');
+  const revincular = device.vinculado === true;
+  if (revincular && !window.confirm('Este equipo ya está vinculado. Generar un código de revinculación invalidará el vínculo anterior cuando se use el código nuevo (10 minutos, un solo uso). ¿Continuar?')) {
     return null;
   }
   if (button) button.disabled = true;
   try {
-    const result = await api('apk-code-create', { deviceId: device.id });
+    const result = await api('apk-code-create', { deviceId: device.id, revincular });
     if (!result || !result.code) throw new Error('El backend no devolvió un código de vinculación.');
     const ttlSeconds = Number(result.ttlSeconds) > 0 ? Number(result.ttlSeconds) : 600;
     const expiresAt = Date.parse(result.expiresAt);
