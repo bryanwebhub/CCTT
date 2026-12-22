@@ -3345,6 +3345,24 @@ html[data-cctt-scheme="dark"] #page-personalOperativo .po-app-disable-head .po-i
 #page-personalOperativo .po-map-full-body #poMapWrap{flex:1;min-height:0;display:flex;flex-direction:column}
 #page-personalOperativo .po-map-full-body .po-map{flex:1;height:auto;min-height:0}
 #page-personalOperativo .po-map-full-body #poMapMaximizar{display:none}
+#page-personalOperativo .po-area-def-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#page-personalOperativo .po-area-def-form .po-span2{grid-column:span 2}
+#page-personalOperativo .po-area-def-status{margin:10px 0 0;color:var(--po-muted);font-size:12px}
+#page-personalOperativo .po-area-def-status:empty{display:none}
+#page-personalOperativo .po-area-def-item{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;padding:9px 0;border-top:1px solid var(--po-line);font-size:13px}
+#page-personalOperativo .po-area-def-item:first-child{border-top:0}
+#page-personalOperativo .po-area-def-item small{display:block;color:var(--po-muted)}
+#page-personalOperativo .po-area-def-actions{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+#page-personalOperativo .po-dentro-badge{display:inline-block;border-radius:999px;padding:2px 9px;font-size:11px;font-weight:800;white-space:nowrap}
+#page-personalOperativo .po-dentro-si{background:#065f46;color:#d1fae5}
+#page-personalOperativo .po-dentro-no{background:#92400e;color:#fef3c7}
+#page-personalOperativo .po-dentro-sin{border:1px solid var(--po-line);background:var(--po-surface-2);color:var(--po-text)}
+#page-personalOperativo .po-insp-areas{border:1px solid var(--po-line);border-radius:10px;background:var(--po-surface-2);color:var(--po-text);padding:12px}
+#page-personalOperativo .po-insp-areas-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+#page-personalOperativo .po-insp-area-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:7px 0;border-top:1px solid var(--po-line);font-size:13px}
+#page-personalOperativo .po-insp-area-row:first-child{border-top:0}
+#page-personalOperativo .po-insp-area-row small{display:block;color:var(--po-muted)}
+@media(max-width:820px){#page-personalOperativo .po-area-def-form{grid-template-columns:1fr}#page-personalOperativo .po-area-def-form .po-span2{grid-column:span 1}}
 </style>
 <div class="po-shell">
 <aside class="po-rail" aria-label="Personal operativo APK">
@@ -3363,14 +3381,14 @@ html[data-cctt-scheme="dark"] #page-personalOperativo .po-app-disable-head .po-i
 <button type="button" class="po-kpi" data-po-go="avisos"><span class="po-kpi-head">Avisos vigentes <svg class="po-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 13-6v15L3 14zM16 8h5v7h-5M5 15l2 7h4l-2-6"/></svg></span><strong id="poKpiAvisos">0</strong><small>En APK</small></button>
 <button type="button" class="po-kpi" data-po-go="bloqueos"><span class="po-kpi-head">Intentos bloqueados <svg class="po-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M5.5 5.5l13 13"/></svg></span><strong id="poKpiIntentos">0</strong><small>Últimas 24 h</small></button>
 </div>
-<div class="po-overview"><div><div class="card po-card"><h3>Mapa de pines de área y ubicaciones</h3><p class="muted po-map-sub">Puerto de Manzanillo · pines de área, ubicaciones y alertas SOS recibidas</p>
+<div class="po-overview"><div><div class="card po-card"><h3>Mapa de áreas definidas y ubicaciones</h3><p class="muted po-map-sub">Puerto de Manzanillo · áreas definidas en el sitio, ubicaciones y alertas SOS. Haz clic en el mapa para colocar el pin de un área.</p>
 <div id="poMapWrap">
 <div class="po-map-tools"><div class="field"><label for="poMapBase">Mapa base</label><select id="poMapBase"><option value="principal">Principal</option><option value="leaflet">Leaflet</option><option value="osm">OpenStreetMap</option><option value="carto">Carto</option></select></div><button type="button" class="btn" id="poMapMaximizar" aria-haspopup="dialog"><svg class="po-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5"/></svg> Maximizar mapa</button></div>
-<div class="po-map" id="poMap" role="application" aria-label="Mapa de pines de área y ubicaciones del personal operativo"></div>
+<div class="po-map" id="poMap" role="application" aria-label="Mapa de áreas definidas y ubicaciones del personal operativo. Haz clic para colocar el pin de un área."></div>
 <p class="muted" id="poMapStatus" role="status">El mapa se dibuja con los pines y ubicaciones recibidas.</p>
 </div>
 <h4>Coordenadas recibidas</h4>
-<div class="table-wrap po-coords"><table class="tbl"><thead><tr><th>Tipo</th><th>Nombre</th><th>Latitud</th><th>Longitud</th><th>Detalle</th></tr></thead><tbody id="poCoordsBody"><tr><td colspan="5" class="empty">Sin coordenadas todavía.</td></tr></tbody></table></div></div></div>
+<div class="table-wrap po-coords"><table class="tbl"><thead><tr><th>Tipo</th><th>Nombre</th><th>Latitud</th><th>Longitud</th><th>Detalle</th></tr></thead><tbody id="poCoordsBody"><tr><td colspan="5" class="empty">Sin coordenadas todavía.</td></tr></tbody></table></div></div><div class="card po-card" style="margin-top:14px"><h3>Áreas definidas en el sitio</h3><p class="muted po-map-sub">El pin y el radio se definen aquí y se sincronizan a la APK; en el teléfono ya no se crean áreas, solo se ve la ubicación propia, las áreas aplicables y los demás usuarios activos. Haz clic en el mapa para colocar el pin.</p><div class="po-area-def-form"><label class="po-field po-span2"><span>Nombre del área</span><input id="poAreaDefNombre" maxlength="120" autocomplete="off" placeholder="Ej. Acceso norte"></label><label class="po-field"><span>Latitud</span><input id="poAreaDefLat" inputmode="decimal" autocomplete="off" placeholder="Clic en el mapa"></label><label class="po-field"><span>Longitud</span><input id="poAreaDefLng" inputmode="decimal" autocomplete="off" placeholder="Clic en el mapa"></label><label class="po-field"><span>Radio (metros)</span><input id="poAreaDefRadio" type="number" min="10" max="100000" step="10" value="200"></label><label class="po-field"><span>Alcance</span><select id="poAreaDefAlcance"><option value="all">Todos los equipos</option><option value="device">Solo un equipo</option></select></label><label class="po-field po-span2" id="poAreaDefEquipoWrap" hidden><span>Equipo</span><select id="poAreaDefEquipo"></select></label></div><div class="po-actions" style="margin-top:10px"><button type="button" class="po-btn po-btn-primary" id="poAreaDefGuardar"><svg class="po-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.6-7-11a7 7 0 1 1 14 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg><span id="poAreaDefGuardarTexto">Guardar área</span></button><button type="button" class="po-btn" id="poAreaDefCancelar" hidden>Cancelar edición</button></div><p class="po-area-def-status" id="poAreaDefStatus" role="status" aria-live="polite"></p><h4>Áreas guardadas</h4><div id="poAreaDefLista"><p class="empty">Sin áreas definidas todavía.</p></div></div></div>
 <div class="po-side-stack">
 <div class="card po-card"><h3>Alertas SOS activas</h3><div class="po-mini" id="poOverviewSos"><p class="empty">Sin alertas SOS pendientes.</p></div><div class="po-actions"><button type="button" class="btn" data-po-go="sos">Ver historial</button></div></div>
 <div class="card po-card"><h3>Equipos · Ficha rápida</h3><div class="po-mini" id="poOverviewDevices"><p class="empty">Sin equipos registrados.</p></div><div class="po-actions"><button type="button" class="btn" data-po-go="equipos">Administrar todos</button></div></div>
@@ -3407,6 +3425,7 @@ html[data-cctt-scheme="dark"] #page-personalOperativo .po-app-disable-head .po-i
 <div class="po-duplicado" id="poInspDuplicado" role="note" hidden></div>
 <div class="po-gps-strip" style="margin-top:12px"><span class="po-gps-label"><svg class="po-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.6-7-11a7 7 0 1 1 14 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>Ubicación GPS:</span><span class="po-gps-coords"><span id="poInspCoords">Sin ubicación</span><small id="poInspUbicacionFecha"></small></span></div>
 <div class="po-contacto" id="poInspContacto" style="margin-top:12px"><svg class="po-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12a7 7 0 0 1 14 0M8.5 15.5a3.5 3.5 0 0 1 7 0"/><circle cx="12" cy="19" r="1" fill="currentColor"/></svg><span id="poInspContactoTexto">Estado de contacto: sin datos todavía.</span></div>
+<div class="po-insp-areas" style="margin-top:12px"><div class="po-insp-areas-head"><strong>Áreas definidas</strong><button type="button" class="po-link-btn" id="poInspAreaDefinir"><svg class="po-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.6-7-11a7 7 0 1 1 14 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>Definir área para este equipo</button></div><div id="poInspAreas"><p class="empty">Sin áreas aplicables a este equipo.</p></div></div>
 <div class="po-insp-actions" style="margin-top:12px"><button type="button" class="po-btn po-btn-primary" id="poInspGuardar"><svg class="po-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h11l3 3v15H5zM8 3v5h7V3M8 21v-7h8v7"/></svg>Guardar ficha</button><button type="button" class="po-btn po-btn-accent" id="poInspCodigoBtn"><svg class="po-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM21 14v.01M14 21v.01M18 18h3v3h-3z"/></svg>Código</button></div>
 <p class="po-insp-nota" id="poInspCodigoNota" style="margin-top:8px"></p>
 <div class="po-codigo-box" id="poInspCodigoBox" style="margin-top:12px" hidden>
@@ -5108,7 +5127,7 @@ function ccttRestorePhoto(session){const uid=session?.user?.id||'';if(window.__c
 function ccttCompletePhoto(){window.__ccttPhotoPending=false;const av=document.getElementById('miniAvatar');if(av)delete av.dataset.ccttPhotoPending;renderProfile()}
 function renderProfile(){let p=state.profile||baseState.profile;for(const [id,v] of [['profName',p.name],['profRole',p.role],['profEntity',p.entity]])document.getElementById(id).value=v||'';document.getElementById('miniName').textContent=p.name||'Operador CCTT';document.getElementById('miniRole').textContent=p.role||'Control operativo';let av=document.getElementById('miniAvatar'); let photo=p.photo||(window.__ccttPhotoPending?window.__ccttPhotoCached:'');if(p.photo&&window.__ccttPhotoUser){window.__ccttPhotoCached=p.photo;try{sessionStorage.setItem('cctt_profile_photo_'+window.__ccttPhotoUser,p.photo)}catch(_e){}}if(!window.__ccttPhotoPending&&window.__ccttPhotoUser&&!p.photo){window.__ccttPhotoCached='';try{sessionStorage.removeItem('cctt_profile_photo_'+window.__ccttPhotoUser)}catch(_e){}}if(photo){const img=av.querySelector('img');if(!img||img.getAttribute('src')!==photo){av.replaceChildren();const next=document.createElement('img');next.src=photo;next.alt='Fotografía de perfil';next.onload=()=>{if(window.__ccttPhotoCached===photo)delete av.dataset.ccttPhotoPending};av.appendChild(next)}if(!window.__ccttPhotoPending)delete av.dataset.ccttPhotoPending;}else if(window.__ccttPhotoPending){av.dataset.ccttPhotoPending='true';av.replaceChildren()}else{delete av.dataset.ccttPhotoPending;av.textContent=esc((p.name||'CC').split(/\s+/).map(x=>x[0]).join('').slice(0,2).toUpperCase())}let pp=document.getElementById('profilePreview');pp.src=p.photo||'data:image/svg+xml;charset=utf8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100"><rect width="100" height="100" rx="50" fill="#dce8f5"/><text x="50" y="58" text-anchor="middle" font-size="28">CCTT</text></svg>');let lp=document.getElementById('logoPreview');lp.src=window.CCTT_SHARED_LOGO||'data:image/svg+xml;charset=utf8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120"><rect width="120" height="120" rx="16" fill="#10233f"/><text x="60" y="70" fill="white" text-anchor="middle" font-size="26" font-family="Arial" font-weight="700">CCTT</text></svg>');let sl=document.getElementById('sideLogo');sl.innerHTML=window.CCTT_SHARED_LOGO?`<img src="${window.CCTT_SHARED_LOGO}" alt="Logo CCTT">`:'<span data-brand-icon="traffic"></span>';decorateNavIcons()}
 function readImg(input,cb){let f=input.files[0];if(!f)return;let r=new FileReader();r.onload=()=>cb(r.result);r.readAsDataURL(f)}
-function renderHome(){const pisTotal=Object.values(state.pis).reduce((a,b)=>a+b.length,0);const cmp=state.cmp?.length||0;const msgs=state.messages?.length||0;document.getElementById('homeKpis').innerHTML=kpi('Registros PIS',pisTotal)+kpi('Accidentes',state.accidents?.length||0)+kpi('Citas procesadas',cmp)+kpi('Comunicados',msgs+(state.pdfHistory?.length||0));const mods=[['matrizEspacios','Matriz de espacios por cesionario','Importar, revisar y enviar espacios a la extensión.'], ['recordatorioCumpleanos','Recordatorio de cumpleaños','Calendario mensual y anual con cumpleaños y edades calculadas.'], ['ruletaDecisiones','Ruleta de decisiones','Sorteo aleatorio de nombres, números y opciones mediante ruleta animada.'], ['simuladorTransito','Simulador de tránsito','Movimientos ilustrativos de peatones, ligeros y pesados sobre croquis y mapas.'], ['verificacionCitas','Verificación de citas','Lectura DEC, revisión visual y consulta del sitio PIS.'], ['conteos','Conteos','Captura diaria, gráficas, cierres de carriles y consolidado histórico.'],['bibliotecaOperativa','Biblioteca operativa','Catálogos institucionales, claves y referencias operativas.'],['mapaUbicaciones','Mapa de ubicaciones','Consulta de trazos, polígonos, puntos y grupos geográficos.'], ['mapasCroquis','Mapas y croquis','Editor profesional de rutas, flechas, símbolos, polígonos y leyendas.'], ['buquesManzanillo','Buques activos · Manzanillo','Visualizar el mapa AIS del puerto de Manzanillo en MarineTraffic.'], ['climaManzanillo','Clima y alertas · Manzanillo','Avisos oficiales y pronóstico meteorológico para Manzanillo.'],['pis','Bitácoras PIS','Carga DEI/DEV/DEC/DEO/DEA/DEP, consolidación y exportación.'],['accidentes','Accidentes CCTT','Registro con ID y turno automáticos; estadísticas mensual/anual.'],['comparador','Comparación terminales','Procesamiento de consultas Impo/Expo y estadísticas diaria/horaria.'],['reporte','Generador de estatus terminales','Estatus operativo por terminal y zona, con leyenda y reporte imprimible/PDF.'],['balance','Balance de citas','Comparación antes/después del incremento por terminal y día.'], ['analisisPis','Análisis PIS · Citas e ingresos','Lecturas de Monitor de accesos, Monitor de citas y Resumen estadístico enviadas desde la extensión, en tablas tipo matriz.'], ['personalOperativo','Personal operativo · APK','Aviso para la APK, códigos de vinculación por dispositivo, ubicaciones, pines de área, alertas SOS e intentos.'], ['cumplimientoCitas','Cumplimiento de citas','Programación semanal y seguimiento horario por terminal.'],['comunicadosPdf','Registro comunicados','Registro de PDF o múltiples imágenes y generación de PDF.'],['mensajes','Generador de textos','Guardar, buscar por palabra/ID/etiqueta y deshacer.'],  ['diccionarioProcesos','Diccionario de procesos','Folios operativos y procedimientos autorizados paso a paso.'],['consignas','Consignas','Seguimiento de consignas relacionadas y vencimientos.'],['turnos','Turnos','Calendario de grupos A–D con exportación anual.'],['controlCitas','Control citas portuarias','Resumen, No Show, cumplidas/no cumplidas y tipo de operación.'],['inc35macro','Generador de incidentes','Replica la hoja MACRO: plantillas, normalización de datos y salida lista para comunicación.'],['inc35copoma','Generador de Comunicados','Editor de comunicados con fecha/hora y formato institucional.'],['inc35vial','Reporte de vialidades','Estatus de vialidades internas/externas y texto listo para WhatsApp.'], ['editorImagenes','Editor de imágenes','Anota fotografías con rutas, flechas, rótulos y etiquetas; exporta PNG, JPEG, WebP y PDF.'], ['sobrevueloDron','Sobrevuelo de dron','Captura y copia de información de sobrevuelos.'], ['atencionAmbulancia','Atención por ambulancia','Reporte para solicitar atención médica y copiar a WhatsApp.'],['inc35bolet','Boletinados','Registro de conductas e incidencias con formato automático.'],['inc35redes','Reporte de redes sociales','Composición de imágenes, logo, texto y exportación PNG.'],['inc35pisrep','PIS-REP','Catálogo de códigos, prioridad, tiempo de respuesta e historial.']];document.getElementById('moduleCards').innerHTML=mods.map(([id,t,d])=>`<!-- MODIFICADO: tarjeta identificable para aplicar permisos. --><div class="card" data-page="${id}"><h3>${t}</h3><p class="muted">${d}</p><!-- MODIFICADO: el acceso conserva su chevrón y no repite el documento genérico. --><button class="btn" data-iconized="1" onclick="go('${id}')">Abrir módulo</button></div>`).join('');window.ccttCompleteAdminCatalog?.();if(window.ccttRenderIconHome)window.ccttRenderIconHome()}
+function renderHome(){const pisTotal=Object.values(state.pis).reduce((a,b)=>a+b.length,0);const cmp=state.cmp?.length||0;const msgs=state.messages?.length||0;document.getElementById('homeKpis').innerHTML=kpi('Registros PIS',pisTotal)+kpi('Accidentes',state.accidents?.length||0)+kpi('Citas procesadas',cmp)+kpi('Comunicados',msgs+(state.pdfHistory?.length||0));const mods=[['matrizEspacios','Matriz de espacios por cesionario','Importar, revisar y enviar espacios a la extensión.'], ['recordatorioCumpleanos','Recordatorio de cumpleaños','Calendario mensual y anual con cumpleaños y edades calculadas.'], ['ruletaDecisiones','Ruleta de decisiones','Sorteo aleatorio de nombres, números y opciones mediante ruleta animada.'], ['simuladorTransito','Simulador de tránsito','Movimientos ilustrativos de peatones, ligeros y pesados sobre croquis y mapas.'], ['verificacionCitas','Verificación de citas','Lectura DEC, revisión visual y consulta del sitio PIS.'], ['conteos','Conteos','Captura diaria, gráficas, cierres de carriles y consolidado histórico.'],['bibliotecaOperativa','Biblioteca operativa','Catálogos institucionales, claves y referencias operativas.'],['mapaUbicaciones','Mapa de ubicaciones','Consulta de trazos, polígonos, puntos y grupos geográficos.'], ['mapasCroquis','Mapas y croquis','Editor profesional de rutas, flechas, símbolos, polígonos y leyendas.'], ['buquesManzanillo','Buques activos · Manzanillo','Visualizar el mapa AIS del puerto de Manzanillo en MarineTraffic.'], ['climaManzanillo','Clima y alertas · Manzanillo','Avisos oficiales y pronóstico meteorológico para Manzanillo.'],['pis','Bitácoras PIS','Carga DEI/DEV/DEC/DEO/DEA/DEP, consolidación y exportación.'],['accidentes','Accidentes CCTT','Registro con ID y turno automáticos; estadísticas mensual/anual.'],['comparador','Comparación terminales','Procesamiento de consultas Impo/Expo y estadísticas diaria/horaria.'],['reporte','Generador de estatus terminales','Estatus operativo por terminal y zona, con leyenda y reporte imprimible/PDF.'],['balance','Balance de citas','Comparación antes/después del incremento por terminal y día.'], ['analisisPis','Análisis PIS · Citas e ingresos','Lecturas de Monitor de accesos, Monitor de citas y Resumen estadístico enviadas desde la extensión, en tablas tipo matriz.'], ['personalOperativo','Personal operativo · APK','Aviso para la APK, códigos de vinculación por dispositivo, ubicaciones, pines de área, alertas SOS e intentos.'], ['cumplimientoCitas','Cumplimiento de citas','Programación semanal y seguimiento horario por terminal.'],['comunicadosPdf','Registro comunicados','Registro de PDF o múltiples imágenes y generación de PDF.'],['mensajes','Generador de textos','Guardar, buscar por palabra/ID/etiqueta y deshacer.'],  ['diccionarioProcesos','Diccionario de procesos','Folios operativos y procedimientos autorizados paso a paso.'],['consignas','Consignas','Seguimiento de consignas relacionadas y vencimientos.'],['turnos','Turnos','Calendario de grupos A–D con exportación anual.'],['controlCitas','Control citas portuarias','Resumen, No Show, cumplidas/no cumplidas y tipo de operación.'],['inc35macro','Generador de incidentes','Replica la hoja MACRO: plantillas, normalización de datos y salida lista para comunicación.'],['inc35copoma','Generador de Comunicados','Editor de comunicados con fecha/hora y formato institucional.'],['inc35vial','Reporte de vialidades','Estatus de vialidades internas/externas y texto listo para WhatsApp.'], ['editorImagenes','Editor de imágenes','Anota fotografías con rutas, flechas, rótulos y etiquetas; exporta PNG, JPEG, WebP y PDF.'], ['sobrevueloDron','Sobrevuelo de dron','Captura y copia de información de sobrevuelos.'], ['atencionAmbulancia','Atención por ambulancia','Reporte para solicitar atención médica y copiar a WhatsApp.'],['inc35bolet','Boletinados','Registro de conductas e incidencias con formato automático.'],['inc35redes','Reporte de redes sociales','Composición de imágenes, logo, texto y exportación PNG.'],['inc35pisrep','PIS-REP','Catálogo de códigos, prioridad, tiempo de respuesta e historial.']];document.getElementById('moduleCards').innerHTML=mods.map(([id,t,d])=>`<div class="card" data-page="${id}"><h3>${t}</h3><p class="muted">${d}</p><button class="btn" data-iconized="1" onclick="go('${id}')">Abrir módulo</button></div>`).join('');window.ccttCompleteAdminCatalog?.();if(window.ccttRenderIconHome)window.ccttRenderIconHome()}
  function go(id){
  window.dispatchEvent(new Event('cctt:draft-leave'));
  if(id==='conteos' && window.ccttCanAccess && !window.ccttCanAccess(id) && window.ccttCanAccess('controlTerminales'))id='controlTerminales';
@@ -5523,7 +5542,7 @@ async function imagesToPdf(files){let imgs=[];for(const f of files){let data=awa
 function renderPdfHist(){document.getElementById('pdfTable').innerHTML=(state.pdfHistory||[]).slice().reverse().map(x=>`<tr><td>${x.id}</td><td>${esc(x.date)}</td><td>${esc(x.entity)}</td><td>${esc(x.user)}</td><td>${esc(x.file)}</td></tr>`).join('')}
 document.getElementById('pdfProcess').onclick=async()=>{let fs=[...document.getElementById('pdfFiles').files],entity=document.getElementById('pdfEntity').value.trim(),user=document.getElementById('pdfUser').value.trim(),date=document.getElementById('pdfDate').value;if(!entity||!user||!date)return toast('Complete Entidad, fecha y nombre antes de procesar.',true);if(!fs.length)return toast('Seleccione un PDF o una o varias imágenes.',true);let pdfs=fs.filter(f=>f.type==='application/pdf'||f.name.toLowerCase().endsWith('.pdf')),imgs=fs.filter(f=>f.type.startsWith('image/'));if((pdfs.length&&imgs.length)||pdfs.length>1)return toast('Seleccione un solo PDF, o bien una o varias imágenes.',true);let id=(state.pdfHistory.at(-1)?.id||0)+1,name;if(pdfs.length){name=pdfs[0].name;downloadBlob(pdfs[0],name)}else{let b=await imagesToPdf(imgs),stamp=new Date().toISOString().replace(/[-:T]/g,'').slice(0,14);name=`PDF_Procesado_${stamp}.pdf`;downloadBlob(b,name)} try{if(typeof window.ccttSharedPublishDocument!=='function')throw Error('Almacenamiento compartido no disponible.');await window.ccttSharedPublishDocument({date,entity,user,name,files:fs});}catch(err){return toast('El documento no se publicó: '+err.message,true)}document.getElementById('pdfLatest').innerHTML=`<span class="pill ok">Proceso exitoso</span><p>${esc(name)}</p>`;toast('Registro completado con éxito.')};document.getElementById('pdfUndo').onclick=async()=>{if(state.pdfHistory.length&&await ccttSiteConfirm('¿Eliminar el último registro procesado?')){state.pdfHistory.pop();save();renderPdfHist();renderHome();toast('Se ha deshecho el último cambio correctamente.')}};
  
-function renderMsgs(){let a=state.messages||[];document.getElementById('msgTable').innerHTML=a.slice().reverse().map(x=>`<tr><td>${x.id}</td><td>${esc(x.entity)} - ${esc(x.date)}</td><td>${esc(x.tag)}</td><td>${esc(x.user)}</td><td style="white-space:normal;min-width:300px">${esc(x.text)}</td><td>${esc(x.created)}</td><!-- NUEVO: copiar texto del mensaje. --><td><button type="button" class="btn" data-cctt-copy-msg="${x.id}">Copiar texto</button></td></tr>`).join('')}
+function renderMsgs(){let a=state.messages||[];document.getElementById('msgTable').innerHTML=a.slice().reverse().map(x=>`<tr><td>${x.id}</td><td>${esc(x.entity)} - ${esc(x.date)}</td><td>${esc(x.tag)}</td><td>${esc(x.user)}</td><td style="white-space:normal;min-width:300px">${esc(x.text)}</td><td>${esc(x.created)}</td><td><button type="button" class="btn" data-cctt-copy-msg="${x.id}">Copiar texto</button></td></tr>`).join('')}
  
 document.getElementById('msgSave').onclick=async()=>{ const choice=document.getElementById('ccttMsgChoice').value;const text=(choice==='short'?document.getElementById('ccttMsgShort').value:choice==='long'?document.getElementById('ccttMsgLong').value:'').trim();if(!text){toast('Genera las versiones y selecciona la opción que deseas guardar.',true);return;}const x={entity:document.getElementById('msgEntity').value.trim(),date:document.getElementById('msgDate').value,user:document.getElementById('msgUser').value.trim(),tag:document.getElementById('msgTag').value.trim(),text};try{if(typeof window.ccttSharedPublishMessage!=='function')throw Error('Almacenamiento compartido no disponible.');await window.ccttSharedPublishMessage(x); document.getElementById('ccttMsgChoice').value='';toast('Versión seleccionada publicada globalmente.')}catch(err){toast('No se guardó el mensaje: '+err.message,true)}};
 document.getElementById('msgUndo').onclick=()=>toast('Los registros globales se conservan; no se eliminan desde el historial local.');
@@ -7410,7 +7429,7 @@ window.addEventListener('DOMContentLoaded',()=>{initGlobalEnhancements();ccttEna
     if(document.getElementById('ccttLoginGate'))return;
     const gate=document.createElement('div');gate.id='ccttLoginGate';gate.innerHTML=`<div class="cctt-login-card">
       <div class="cctt-login-brand"><div class="cctt-login-mark">CCTT</div><div><div class="cctt-login-title">Centro de Control de Tráfico Terrestre</div><div class="cctt-login-sub">Acceso al panel operativo</div></div></div>
-      <form id="ccttLoginForm" autocomplete="on"><div class="field"><label>Correo electrónico</label><input id="ccttLoginEmail" type="email" autocomplete="username" required></div><div class="field"><label>Contraseña</label><input id="ccttLoginPassword" type="password" autocomplete="current-password" required></div><!-- MODIFICADO: icono de ingreso mediante puerta y flecha, sin documento ni palomita. --><button class="btn primary cctt-login-btn" type="submit"><svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h5"/><path d="m14 8 4 4-4 4M8 12h10"/></svg>Iniciar sesión</button><div id="ccttAuthMsg" role="status" aria-live="polite" class="cctt-auth-msg"></div></form>
+      <form id="ccttLoginForm" autocomplete="on"><div class="field"><label>Correo electrónico</label><input id="ccttLoginEmail" type="email" autocomplete="username" required></div><div class="field"><label>Contraseña</label><input id="ccttLoginPassword" type="password" autocomplete="current-password" required></div><button class="btn primary cctt-login-btn" type="submit"><svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h5"/><path d="m14 8 4 4-4 4M8 12h10"/></svg>Iniciar sesión</button><div id="ccttAuthMsg" role="status" aria-live="polite" class="cctt-auth-msg"></div></form>
     </div>`;document.body.appendChild(gate);
      
     document.getElementById('ccttLoginForm').onsubmit=async ev=>{
@@ -8068,7 +8087,7 @@ let permissionRevision=0;
 async function refreshPermissions(revision){try{ const result=await Promise.race([invoke('my-access'),new Promise((_,reject)=>setTimeout(()=>reject(new Error('La verificación de permisos tardó demasiado.')),12000))]);if(revision!==permissionRevision)return;permissions=Array.isArray(result.modules)?result.modules:[];applyAccess()}catch(e){if(revision!==permissionRevision)return;permissions=['inicio'];applyAccess();console.warn('Permisos no disponibles:',e.message)}}
 function createAdminUI(){if($('page-adminUsuarios'))return;
  const nav=document.createElement('button');nav.type='button';nav.className='navbtn cctt-admin-nav';nav.dataset.page='adminUsuarios';nav.innerHTML='<span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 2h6l1 4 4 1 2 5-3 3v5l-5 2-3-3H6l-4-5 3-3V6zM12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8"/></svg></span><span class="lbl">Administrar accesos</span>'; nav.hidden=true;nav.style.display='none';document.querySelector('.sidebar')?.append(nav);
- const page=document.createElement('section');page.className='page';page.id='page-adminUsuarios';page.innerHTML=`<div class="section-title"><h2>Administración de usuarios y formatos</h2></div><div class="card cctt-admin-card"><h3>Verificación adicional</h3><p class="muted">Esta sección no crea cuentas ni modifica contraseñas de usuarios. Registra cada cuenta desde el sistema de usuarios y pega aquí su identificador para asignar módulos.</p><div class="row"><div class="field" style="flex:1;min-width:250px"><label>Contraseña administrativa adicional</label><input type="password" id="ccttSecondaryPassword" autocomplete="off" placeholder="Contraseña adicional"></div><button type="button" class="btn primary" id="ccttUnlockAdmin">Desbloquear</button><button type="button" class="btn" id="ccttLockAdmin">Bloquear</button></div><p id="ccttAdminMsg" class="cctt-admin-log" role="status"></p><div id="ccttAdminPanel" class="cctt-admin-panel"><div class="section-title"><h2>Asignar módulos a un usuario</h2></div><div class="grid g2"><div class="field"><label>Identificador (UUID) del usuario</label><input id="ccttTargetUser" type="text" spellcheck="false" placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"></div><div class="field"><label>Nombre de referencia (opcional)</label><input id="ccttTargetName" placeholder="Ej. Operador zona norte"></div></div><div class="row" style="margin-top:12px"><button class="btn" id="ccttFindUser">Consultar permisos</button><button class="btn" id="ccttAllModules">Seleccionar todos</button><button class="btn" id="ccttNoModules">Desmarcar todos</button></div><!-- MODIFICADO: Biblioteca operativa y Mapa de ubicaciones están incluidos en los permisos individuales. --><p class="muted" id="boPermissionHelp">Biblioteca operativa y Mapa de ubicaciones se asignan individualmente. Si el servidor rechaza su verificación, actualiza los módulos permitidos en la función administrativa antes de volver a guardar.</p><div class="cctt-permission-grid" id="ccttPermGrid">${modules.filter(m=>m[0]!=='inicio').map(([id,name])=>`<label class="cctt-perm-option"><input type="checkbox" value="${id}"><span>${escapeHtml(name)}</span></label>`).join('')}</div><!-- NUEVO: autorizaciones de destinatarios por creador. --><div class="card" style="margin:12px 0"><h3>Destinatarios permitidos para crear avisos</h3><label class="cctt-perm-option"><input type="checkbox" id="ccttCanCreateAvisos"><span>Autorizar a este usuario a crear avisos</span></label><p class="muted">Configure primero el usuario de arriba. Solo podrá dirigir avisos a los destinatarios seleccionados.</p><div id="ccttReminderScope" class="cctt-permission-grid"></div></div><!-- NUEVO: delegación individual de gestión total de Registro comunicados. --><div class="field" style="margin:12px 0"><label style="display:flex;align-items:center;gap:9px"><input id="ccttManageAllDocuments" type="checkbox"> Permitir editar y eliminar cualquier comunicado compartido</label><span class="muted">El administrador/creador tiene esta facultad automáticamente. Para otros usuarios requiere también acceso a Registro comunicados.</span></div><div class="row"><button class="btn primary" id="ccttSaveUser">Guardar permisos</button><span class="muted">Inicio permanece disponible para todos.</span></div><div class="section-title"><h2>Usuarios configurados</h2></div><div id="ccttUsersList" class="table-wrap"></div><div class="section-title"><h2>Formatos institucionales por módulo</h2></div><p class="muted">Sube un PDF, DOCX o imagen y compártelo con los usuarios que tengan acceso al módulo. El formato estará disponible para los usuarios autorizados.</p><div class="grid g2"><div class="field"><label>Módulo</label><select id="ccttTemplateModule">${modules.filter(m=>m[0]!=='inicio').map(([id,name])=>`<option value="${id}">${escapeHtml(name)}</option>`).join('')}</select></div><div class="field"><label>Nombre del formato</label><input id="ccttTemplateName" placeholder="Ej. Reporte oficial 2026"></div><div class="field"><label>Archivo</label><input id="ccttTemplateFile" type="file" accept=".pdf,.docx,.png,.jpg,.jpeg,.webp"></div></div><div class="row" style="margin-top:12px"><button class="btn primary" id="ccttUploadTemplate">Publicar formato</button></div><div id="ccttTemplatesList" class="table-wrap" style="margin-top:12px"></div></div></div>`;
+ const page=document.createElement('section');page.className='page';page.id='page-adminUsuarios';page.innerHTML=`<div class="section-title"><h2>Administración de usuarios y formatos</h2></div><div class="card cctt-admin-card"><h3>Verificación adicional</h3><p class="muted">Esta sección no crea cuentas ni modifica contraseñas de usuarios. Registra cada cuenta desde el sistema de usuarios y pega aquí su identificador para asignar módulos.</p><div class="row"><div class="field" style="flex:1;min-width:250px"><label>Contraseña administrativa adicional</label><input type="password" id="ccttSecondaryPassword" autocomplete="off" placeholder="Contraseña adicional"></div><button type="button" class="btn primary" id="ccttUnlockAdmin">Desbloquear</button><button type="button" class="btn" id="ccttLockAdmin">Bloquear</button></div><p id="ccttAdminMsg" class="cctt-admin-log" role="status"></p><div id="ccttAdminPanel" class="cctt-admin-panel"><div class="section-title"><h2>Asignar módulos a un usuario</h2></div><div class="grid g2"><div class="field"><label>Identificador (UUID) del usuario</label><input id="ccttTargetUser" type="text" spellcheck="false" placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"></div><div class="field"><label>Nombre de referencia (opcional)</label><input id="ccttTargetName" placeholder="Ej. Operador zona norte"></div></div><div class="row" style="margin-top:12px"><button class="btn" id="ccttFindUser">Consultar permisos</button><button class="btn" id="ccttAllModules">Seleccionar todos</button><button class="btn" id="ccttNoModules">Desmarcar todos</button></div><p class="muted" id="boPermissionHelp">Biblioteca operativa y Mapa de ubicaciones se asignan individualmente. Si el servidor rechaza su verificación, actualiza los módulos permitidos en la función administrativa antes de volver a guardar.</p><div class="cctt-permission-grid" id="ccttPermGrid">${modules.filter(m=>m[0]!=='inicio').map(([id,name])=>`<label class="cctt-perm-option"><input type="checkbox" value="${id}"><span>${escapeHtml(name)}</span></label>`).join('')}</div><div class="card" style="margin:12px 0"><h3>Destinatarios permitidos para crear avisos</h3><label class="cctt-perm-option"><input type="checkbox" id="ccttCanCreateAvisos"><span>Autorizar a este usuario a crear avisos</span></label><p class="muted">Configure primero el usuario de arriba. Solo podrá dirigir avisos a los destinatarios seleccionados.</p><div id="ccttReminderScope" class="cctt-permission-grid"></div></div><div class="field" style="margin:12px 0"><label style="display:flex;align-items:center;gap:9px"><input id="ccttManageAllDocuments" type="checkbox"> Permitir editar y eliminar cualquier comunicado compartido</label><span class="muted">El administrador/creador tiene esta facultad automáticamente. Para otros usuarios requiere también acceso a Registro comunicados.</span></div><div class="row"><button class="btn primary" id="ccttSaveUser">Guardar permisos</button><span class="muted">Inicio permanece disponible para todos.</span></div><div class="section-title"><h2>Usuarios configurados</h2></div><div id="ccttUsersList" class="table-wrap"></div><div class="section-title"><h2>Formatos institucionales por módulo</h2></div><p class="muted">Sube un PDF, DOCX o imagen y compártelo con los usuarios que tengan acceso al módulo. El formato estará disponible para los usuarios autorizados.</p><div class="grid g2"><div class="field"><label>Módulo</label><select id="ccttTemplateModule">${modules.filter(m=>m[0]!=='inicio').map(([id,name])=>`<option value="${id}">${escapeHtml(name)}</option>`).join('')}</select></div><div class="field"><label>Nombre del formato</label><input id="ccttTemplateName" placeholder="Ej. Reporte oficial 2026"></div><div class="field"><label>Archivo</label><input id="ccttTemplateFile" type="file" accept=".pdf,.docx,.png,.jpg,.jpeg,.webp"></div></div><div class="row" style="margin-top:12px"><button class="btn primary" id="ccttUploadTemplate">Publicar formato</button></div><div id="ccttTemplatesList" class="table-wrap" style="margin-top:12px"></div></div></div>`;
  document.querySelector('.content')?.append(page);
  nav.addEventListener('click',()=>{if(!admin)return;document.querySelectorAll('.navbtn').forEach(b=>b.classList.remove('active'));nav.classList.add('active');document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));page.classList.add('active');page.style.removeProperty('display');if($('pageTitle'))$('pageTitle').textContent='Administración de accesos';if(adminReady)loadAdminData()});
  $('ccttUnlockAdmin').onclick=async()=>{const pwd=$('ccttSecondaryPassword').value;if(!pwd)return notify('Ingresa la contraseña adicional.',true);try{await invoke('unlock',{},pwd);secret=pwd;adminReady=true; window.ccttSecuritySetAdminUnlock?.(pwd);$('ccttSecondaryPassword').value='';$('ccttAdminPanel').classList.add('unlocked'); window.ccttAccessLayout?.refreshLock();notify('Acceso administrativo verificado.');await loadAdminData()}catch(e){notify(e.message,true)}};
@@ -8106,7 +8125,7 @@ function createAdminUI(){if($('page-adminUsuarios'))return;
  if(removed){if(!await ccttSiteConfirm('¿Eliminar el registro de permisos de este usuario? No se eliminará su cuenta de autenticación.'))return;try{const id=removed.dataset.removeUserAccess;const sb=window.ccttSupabaseClient; if(document.documentElement.classList.contains('cctt-cloud-home')){const removedAccess=await invoke('delete-user-access',{userId:id},secret);if(removedAccess.deleted!==true)throw Error('No se confirmó la eliminación.')}else{const {data,error}=await sb.rpc('cctt_delete_user_access',{target_user_id:id});if(error)throw error;if(data!==true)throw Error('No se confirmó la eliminación.');} if(document.documentElement.classList.contains('cctt-cloud-home')){await invoke('document-manager-set',{userId:id,enabled:false},secret)}else{const revoke=await window.ccttSupabaseClient.rpc('cctt_set_document_manager',{target_user_id:id,enabled:false});if(revoke.error)throw revoke.error;}notify('Registro de acceso eliminado.');await loadAdminData()}catch(err){notify('Es necesario ejecutar el SQL de administración: '+err.message,true)}return}
  const edit=e.target.closest('[data-edit-user]');if(edit){$('ccttTargetUser').value=edit.dataset.editUser;$('ccttFindUser').click();return}const del=e.target.closest('[data-remove-template]');if(del&&await ccttSiteConfirm('¿Eliminar este formato compartido?')){try{await invoke('delete-template',{id:del.dataset.removeTemplate},secret);await loadAdminData()}catch(err){notify(err.message,true)}}});
 }
-async function loadAdminData(){if(!adminReady)return;try{const [u,t]=await Promise.all([invoke('list-users',{},secret),invoke('list-templates',{},secret)]);window.ccttAdminReferenceUsers=u.users||[]; const reminderScope=[...document.querySelectorAll('#ccttReminderScope input:checked')].map(input=>input.value);window.ccttLoadReminderScope?.($('ccttTargetUser').value.trim(),reminderScope);$('ccttUsersList').innerHTML=`<table class="tbl"><thead><tr><th>Referencia</th><th>UUID</th><th>Módulos</th><th>Acción</th></tr></thead><tbody>${(u.users||[]).map(x=>`<tr><td>${escapeHtml(x.name||'Sin nombre')}</td><td>${escapeHtml(x.user_id)}</td><!-- MODIFICADO: iconos consultables de los módulos realmente asignados, conservando su orden y datos. --><td>${window.ccttAccessModuleBadges?.(x.modules||[],modules)||'Sin módulos asignados'}</td><td><button class="btn" data-edit-user="${escapeHtml(x.user_id)}">Editar</button> <!-- NUEVO: administración individual del acceso. --><button class="btn warn" data-disable-user="${escapeHtml(x.user_id)}">Inhabilitar</button> <button class="btn bad" data-remove-user-access="${escapeHtml(x.user_id)}">Eliminar acceso</button></td></tr>`).join('')||'<tr><td colspan="4">Aún no hay usuarios configurados.</td></tr>'}</tbody></table>`;$('ccttTemplatesList').innerHTML=`<table class="tbl"><thead><tr><th>Módulo</th><th>Formato</th><th>Acción</th></tr></thead><tbody>${(t.templates||[]).map(x=>`<tr><td>${escapeHtml(modules.find(m=>m[0]===x.module_id)?.[1]||x.module_id)}</td><td>${escapeHtml(x.name)}</td><td><button class="btn" data-edit-template="${escapeHtml(x.id)}" data-template-name="${escapeHtml(x.name)}" data-template-module="${escapeHtml(x.module_id)}">Editar</button> <button class="btn bad" data-remove-template="${escapeHtml(x.id)}">Eliminar</button></td></tr>`).join('')||'<tr><td colspan="3">No hay formatos publicados.</td></tr>'}</tbody></table>`}catch(e){notify(e.message,true)}}
+async function loadAdminData(){if(!adminReady)return;try{const [u,t]=await Promise.all([invoke('list-users',{},secret),invoke('list-templates',{},secret)]);window.ccttAdminReferenceUsers=u.users||[]; const reminderScope=[...document.querySelectorAll('#ccttReminderScope input:checked')].map(input=>input.value);window.ccttLoadReminderScope?.($('ccttTargetUser').value.trim(),reminderScope);$('ccttUsersList').innerHTML=`<table class="tbl"><thead><tr><th>Referencia</th><th>UUID</th><th>Módulos</th><th>Acción</th></tr></thead><tbody>${(u.users||[]).map(x=>`<tr><td>${escapeHtml(x.name||'Sin nombre')}</td><td>${escapeHtml(x.user_id)}</td><td>${window.ccttAccessModuleBadges?.(x.modules||[],modules)||'Sin módulos asignados'}</td><td><button class="btn" data-edit-user="${escapeHtml(x.user_id)}">Editar</button> <button class="btn warn" data-disable-user="${escapeHtml(x.user_id)}">Inhabilitar</button> <button class="btn bad" data-remove-user-access="${escapeHtml(x.user_id)}">Eliminar acceso</button></td></tr>`).join('')||'<tr><td colspan="4">Aún no hay usuarios configurados.</td></tr>'}</tbody></table>`;$('ccttTemplatesList').innerHTML=`<table class="tbl"><thead><tr><th>Módulo</th><th>Formato</th><th>Acción</th></tr></thead><tbody>${(t.templates||[]).map(x=>`<tr><td>${escapeHtml(modules.find(m=>m[0]===x.module_id)?.[1]||x.module_id)}</td><td>${escapeHtml(x.name)}</td><td><button class="btn" data-edit-template="${escapeHtml(x.id)}" data-template-name="${escapeHtml(x.name)}" data-template-module="${escapeHtml(x.module_id)}">Editar</button> <button class="btn bad" data-remove-template="${escapeHtml(x.id)}">Eliminar</button></td></tr>`).join('')||'<tr><td colspan="3">No hay formatos publicados.</td></tr>'}</tbody></table>`}catch(e){notify(e.message,true)}}
 async function showSharedFormats(){
   
  if(!session&&!cloudModules)return;
@@ -9854,13 +9873,13 @@ function menuLink(){const menu=$('ccttProfileMenu');if(!menu||$('ccttOpenProfile
 btn.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24" style="width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"><circle cx="9" cy="8" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2"/><rect x="16" y="3" width="5" height="7" rx="1"/><path d="M16 13h5m-5 4h5"/></svg><span>Perfil y logo</span>';btn.dataset.iconized='1';btn.onclick=()=>{menu.hidden=true;$('ccttProfileTrigger')?.setAttribute('aria-expanded','false');go('perfil')};const logout=menu.querySelector('.cctt-profile-menu-logout');menu.insertBefore(btn,logout)}
 const menuObserver=new MutationObserver(()=>{if($('ccttProfileMenu')&&!$('ccttOpenProfile'))menuLink()});menuObserver.observe(document.querySelector('.profile-mini')||document.body,{childList:true,subtree:true});menuLink();
  
-const content=document.querySelector('.content');const section=document.createElement('section');section.id='page-recuerdo';section.className='page';section.innerHTML=`<div class="section-title"><h2>El Recuerdo</h2><button type="button" class="btn" id="ccttRecuerdoRefresh">Actualizar fotografías</button></div><div class="card"><h3>Galería de recuerdos</h3><p class="muted">Fotografías compartidas. El carrusel avanza automáticamente hacia la izquierda; selecciona una fotografía para verla individualmente.</p><div id="ccttRecuerdoViewport"><div id="ccttRecuerdoTrack"></div></div><p class="muted" id="ccttRecuerdoStatus">Consultando fotografías…</p></div><div class="card" id="ccttRecuerdoAdmin" hidden style="margin-top:16px"><h3>Publicar fotografías</h3><p class="muted">Solo administración puede añadir imágenes para todos los usuarios.</p><!-- NUEVO: datos y presentación de cada fotografía antes de publicarla. --><div class="field"><label>Fotografías JPG, PNG o WEBP</label><input type="file" accept="image/jpeg,image/png,image/webp" multiple id="ccttRecuerdoFiles"></div><div class="cctt-recuerdo-editor"><div class="field"><label>Orientación de la fotografía</label><select id="ccttRecuerdoOrientation"><option value="auto">Automática (según imagen)</option><option value="horizontal">Horizontal</option><option value="vertical">Vertical</option></select></div><div class="field"><label>Diseño del marco</label><select id="ccttRecuerdoFrame"><option value="simple">Sencillo</option><option value="clasico">Clásico</option><option value="polaroid">Polaroid</option><option value="elegante">Elegante</option><option value="madera">Madera tallada</option><option value="museo">Museo</option><option value="minimalista">Minimalista</option><option value="doble">Doble moldura</option><option value="galeria">Galería / paspartú</option></select><!-- NUEVO: biblioteca de marcos verticales y horizontales. --></div><div class="field"><label>Color del marco</label><input id="ccttRecuerdoFrameColor" type="color" value="#b99159"></div><div class="field"><label>Fecha de la fotografía</label><input id="ccttRecuerdoDate" type="date"></div><!-- NUEVO: álbum manual opcional. --><div class="field"><label>Álbum</label><select id="ccttRecuerdoAlbumOnUpload"><option value="">Sin álbum</option></select></div><div class="field" style="grid-column:1/-1"><label>Descripción de las fotografías</label><textarea id="ccttRecuerdoDescription" maxlength="500" placeholder="Describe el recuerdo (máximo 500 caracteres)"></textarea></div></div><div id="ccttRecuerdoPreview" class="muted" aria-live="polite">Selecciona una fotografía para previsualizar el marco.</div><button type="button" class="btn primary" id="ccttRecuerdoUpload">Publicar fotografías</button></div>`;content.append(section);
+const content=document.querySelector('.content');const section=document.createElement('section');section.id='page-recuerdo';section.className='page';section.innerHTML=`<div class="section-title"><h2>El Recuerdo</h2><button type="button" class="btn" id="ccttRecuerdoRefresh">Actualizar fotografías</button></div><div class="card"><h3>Galería de recuerdos</h3><p class="muted">Fotografías compartidas. El carrusel avanza automáticamente hacia la izquierda; selecciona una fotografía para verla individualmente.</p><div id="ccttRecuerdoViewport"><div id="ccttRecuerdoTrack"></div></div><p class="muted" id="ccttRecuerdoStatus">Consultando fotografías…</p></div><div class="card" id="ccttRecuerdoAdmin" hidden style="margin-top:16px"><h3>Publicar fotografías</h3><p class="muted">Solo administración puede añadir imágenes para todos los usuarios.</p><div class="field"><label>Fotografías JPG, PNG o WEBP</label><input type="file" accept="image/jpeg,image/png,image/webp" multiple id="ccttRecuerdoFiles"></div><div class="cctt-recuerdo-editor"><div class="field"><label>Orientación de la fotografía</label><select id="ccttRecuerdoOrientation"><option value="auto">Automática (según imagen)</option><option value="horizontal">Horizontal</option><option value="vertical">Vertical</option></select></div><div class="field"><label>Diseño del marco</label><select id="ccttRecuerdoFrame"><option value="simple">Sencillo</option><option value="clasico">Clásico</option><option value="polaroid">Polaroid</option><option value="elegante">Elegante</option><option value="madera">Madera tallada</option><option value="museo">Museo</option><option value="minimalista">Minimalista</option><option value="doble">Doble moldura</option><option value="galeria">Galería / paspartú</option></select></div><div class="field"><label>Color del marco</label><input id="ccttRecuerdoFrameColor" type="color" value="#b99159"></div><div class="field"><label>Fecha de la fotografía</label><input id="ccttRecuerdoDate" type="date"></div><div class="field"><label>Álbum</label><select id="ccttRecuerdoAlbumOnUpload"><option value="">Sin álbum</option></select></div><div class="field" style="grid-column:1/-1"><label>Descripción de las fotografías</label><textarea id="ccttRecuerdoDescription" maxlength="500" placeholder="Describe el recuerdo (máximo 500 caracteres)"></textarea></div></div><div id="ccttRecuerdoPreview" class="muted" aria-live="polite">Selecciona una fotografía para previsualizar el marco.</div><button type="button" class="btn primary" id="ccttRecuerdoUpload">Publicar fotografías</button></div>`;content.append(section);
  
 const galleryCard=$('ccttRecuerdoViewport')?.closest('.card');if(galleryCard){const magazine=document.createElement('div');magazine.className='card';magazine.style.marginTop='16px';magazine.innerHTML='<h3>Collage de recuerdos</h3><p class="muted">Una revista visual de las fotografías publicadas.</p><div id="ccttRecuerdoCollage"></div>';galleryCard.after(magazine)}
 const adminBox=$('ccttRecuerdoAdmin');if(adminBox){const management=document.createElement('div');management.className='card';management.id='ccttRecuerdoManagementPanel';management.innerHTML='<h3>Administrar fotografías publicadas</h3><div id="ccttRecuerdoManage"></div>';adminBox.after(management);management.hidden=true}
  
 const adminOverlay=document.createElement('div');adminOverlay.id='ccttRecuerdoPanelOverlay';adminOverlay.hidden=true;adminOverlay.setAttribute('role','presentation');document.body.append(adminOverlay);
-const adminActions=document.createElement('div');adminActions.id='ccttRecuerdoPanelButtons';adminActions.className='row';adminActions.hidden=true;adminActions.innerHTML='<button type="button" class="btn primary" id="ccttRecuerdoOpenPublish">Publicar fotografías</button><button type="button" class="btn" id="ccttRecuerdoOpenManage">Administrar fotografías</button><!-- NUEVO: panel de álbumes administrados manualmente. --><button type="button" class="btn" id="ccttRecuerdoOpenAlbums">Gestionar álbumes</button>';
+const adminActions=document.createElement('div');adminActions.id='ccttRecuerdoPanelButtons';adminActions.className='row';adminActions.hidden=true;adminActions.innerHTML='<button type="button" class="btn primary" id="ccttRecuerdoOpenPublish">Publicar fotografías</button><button type="button" class="btn" id="ccttRecuerdoOpenManage">Administrar fotografías</button><button type="button" class="btn" id="ccttRecuerdoOpenAlbums">Gestionar álbumes</button>';
 const recuerdoHeader=section.querySelector('.section-title');recuerdoHeader?.append(adminActions);
 const publishHeading=adminBox.querySelector('h3');if(publishHeading){const head=document.createElement('div');head.className='cctt-recuerdo-panel-heading';publishHeading.replaceWith(head);head.append(publishHeading);const close=document.createElement('button');close.type='button';close.className='btn';close.innerHTML='Cerrar <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></svg>';close.onclick=closeAdminPanel;head.append(close)}
 const management=$('ccttRecuerdoManagementPanel');const manageHeading=management?.querySelector('h3');if(manageHeading){const head=document.createElement('div');head.className='cctt-recuerdo-panel-heading';manageHeading.replaceWith(head);head.append(manageHeading);const close=document.createElement('button');close.type='button';close.className='btn';close.innerHTML='Cerrar <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></svg>';close.onclick=closeAdminPanel;head.append(close)}
@@ -9877,7 +9896,7 @@ const library=document.createElement('div');library.className='cctt-recuerdo-fra
 for(const [style,label] of frameChoices){const button=document.createElement('button');button.type='button';button.className='cctt-recuerdo-frame-sample';button.dataset.style=style;button.innerHTML='<i aria-hidden="true"></i><span></span>';button.querySelector('span').textContent=label;button.onclick=()=>{$('ccttRecuerdoFrame').value=style;syncFrameLibrary()};library.append(button)}
 function syncFrameLibrary(){for(const button of library.children){const active=button.dataset.style===$('ccttRecuerdoFrame').value;button.setAttribute('aria-pressed',String(active));button.querySelector('i').style.borderColor=$('ccttRecuerdoFrameColor').value}}
 $('ccttRecuerdoFrame').addEventListener('change',syncFrameLibrary);$('ccttRecuerdoFrameColor').addEventListener('input',syncFrameLibrary);syncFrameLibrary();
-const editDialog=document.createElement('div');editDialog.id='ccttRecuerdoEditDialog';editDialog.hidden=true;editDialog.innerHTML='<div class="cctt-recuerdo-edit-panel" role="dialog" aria-modal="true" aria-label="Editar fotografía"><h3>Editar fotografía</h3><div class="field"><label>Descripción</label><textarea id="ccttRecuerdoEditDescription" maxlength="500"></textarea></div><div class="cctt-recuerdo-editor"><div class="field"><label>Fecha</label><input type="date" id="ccttRecuerdoEditDate"></div><div class="field"><label>Orientación</label><select id="ccttRecuerdoEditOrientation"><option value="horizontal">Horizontal</option><option value="vertical">Vertical</option></select></div><div class="field"><label>Marco</label><select id="ccttRecuerdoEditFrame"><option value="simple">Sencillo</option><option value="clasico">Clásico</option><option value="polaroid">Polaroid</option><option value="elegante">Elegante</option><option value="madera">Madera tallada</option><option value="museo">Museo</option><option value="minimalista">Minimalista</option><option value="doble">Doble moldura</option><option value="galeria">Galería / paspartú</option></select><!-- NUEVO: biblioteca de marcos verticales y horizontales. --></div><div class="field"><label>Color</label><input type="color" id="ccttRecuerdoEditColor"></div></div><div class="row"><button class="btn primary" type="button" id="ccttRecuerdoEditSave">Guardar cambios</button><button class="btn" type="button" id="ccttRecuerdoEditCancel">Cancelar</button></div><p class="muted" id="ccttRecuerdoEditStatus"></p></div>';document.body.append(editDialog);
+const editDialog=document.createElement('div');editDialog.id='ccttRecuerdoEditDialog';editDialog.hidden=true;editDialog.innerHTML='<div class="cctt-recuerdo-edit-panel" role="dialog" aria-modal="true" aria-label="Editar fotografía"><h3>Editar fotografía</h3><div class="field"><label>Descripción</label><textarea id="ccttRecuerdoEditDescription" maxlength="500"></textarea></div><div class="cctt-recuerdo-editor"><div class="field"><label>Fecha</label><input type="date" id="ccttRecuerdoEditDate"></div><div class="field"><label>Orientación</label><select id="ccttRecuerdoEditOrientation"><option value="horizontal">Horizontal</option><option value="vertical">Vertical</option></select></div><div class="field"><label>Marco</label><select id="ccttRecuerdoEditFrame"><option value="simple">Sencillo</option><option value="clasico">Clásico</option><option value="polaroid">Polaroid</option><option value="elegante">Elegante</option><option value="madera">Madera tallada</option><option value="museo">Museo</option><option value="minimalista">Minimalista</option><option value="doble">Doble moldura</option><option value="galeria">Galería / paspartú</option></select></div><div class="field"><label>Color</label><input type="color" id="ccttRecuerdoEditColor"></div></div><div class="row"><button class="btn primary" type="button" id="ccttRecuerdoEditSave">Guardar cambios</button><button class="btn" type="button" id="ccttRecuerdoEditCancel">Cancelar</button></div><p class="muted" id="ccttRecuerdoEditStatus"></p></div>';document.body.append(editDialog);
  
 const recEditAlbumField=document.createElement('div');recEditAlbumField.className='field';recEditAlbumField.innerHTML='<label for="ccttRecuerdoEditAlbum">Álbum</label><select id="ccttRecuerdoEditAlbum"><option value="">Sin álbum</option></select>';editDialog.querySelector('.cctt-recuerdo-editor')?.append(recEditAlbumField);
 const lb=document.createElement('div');lb.id='ccttRecuerdoLightbox';lb.hidden=true;lb.setAttribute('role','dialog');lb.setAttribute('aria-modal','true'); lb.innerHTML='<div class="cctt-recuerdo-light-frame" id="ccttRecuerdoLightFrame" title="Doble clic o pulsación prolongada para ampliar"><img alt="Fotografía ampliada"></div><div id="ccttRecuerdoDetails"></div><div class="row"><button type="button" data-lb="prev" aria-label="Fotografía anterior">'+'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>'+'</button><span id="ccttRecuerdoCounter"></span><button type="button" data-lb="next" aria-label="Fotografía siguiente">'+'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>'+'</button><button type="button" data-lb="zoom" aria-label="Ampliar fotografía">'+'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6M10 7v6"/></svg>'+'</button><button type="button" data-lb="close" aria-label="Cerrar visualizador">'+'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>'+'</button></div>';document.body.append(lb);
@@ -10757,7 +10776,7 @@ const aiStatus=document.createElement('p');aiStatus.id='ccttAiConfigStatus';aiSt
 const aiRow=document.createElement('div');aiRow.className='row';
 const aiBtn=document.createElement('button');aiBtn.type='button';aiBtn.className='btn';aiBtn.id='ccttAiConfigRefresh';aiBtn.textContent='Consultar estado de IA';
 aiRow.append(aiBtn);aiBox.append(aiTitle,aiHint,aiStatus,aiRow);panel.append(aiBox);
-async function loadAiConfig(){const st=document.getElementById('ccttAiConfigStatus');if(!st)return;if(!document.documentElement.classList.contains('cctt-cloud-home')){st.textContent='Modo Supabase: el estado de claves de IA se consulta en el servidor de funciones.';return}st.textContent='Consultando estado de IA…';try{/* ENDPOINT PENDIENTE: ruta esperada */const d=await apiCloudEdgeAction('ai-config');const p=d&&d.providers?d.providers:{};const names={gemini:'Gemini',claude:'Muse',openai:'OpenAI',deepseek:'DeepSeek'};st.textContent=Object.keys(names).map(k=>names[k]+(p[k]?' configurado':' sin configurar')).join(' · ');}catch(e){st.textContent='Estado de IA no disponible en el servidor (acción ai-config pendiente). Sin clave, el sitio usa variantes locales.';}}
+async function loadAiConfig(){const st=document.getElementById('ccttAiConfigStatus');if(!st)return;if(!document.documentElement.classList.contains('cctt-cloud-home')){st.textContent='Modo Supabase: el estado de claves de IA se consulta en el servidor de funciones.';return}st.textContent='Consultando estado de IA…';try{const d=await apiCloudEdgeAction('ai-config');const p=d&&d.providers?d.providers:{};const names={gemini:'Gemini',claude:'Muse',openai:'OpenAI',deepseek:'DeepSeek'};st.textContent=Object.keys(names).map(k=>names[k]+(p[k]?' configurado':' sin configurar')).join(' · ');}catch(e){st.textContent='Estado de IA no disponible en el servidor (acción ai-config pendiente). Sin clave, el sitio usa variantes locales.';}}
 aiBtn.addEventListener('click',loadAiConfig);
 const url=panel.querySelector('#muCartoTileUrl'),key=panel.querySelector('#muCartoApiKey'),status=panel.querySelector('#muCartoStatus');const unlocked=()=>!!document.querySelector('#ccttAdminPanel.unlocked');
 const valid=(value)=>{try{const u=new URL(value);return u.protocol==='https:'&&['{z}','{x}','{y}'].every(t=>value.includes(t))&&!/[<>]/.test(value)}catch(_){return false}};
@@ -11138,7 +11157,7 @@ window.ccttLocalVariants=function(text,options){
     working=true;generate.disabled=true;results.hidden=true;status.textContent='Preparando las versiones corta y larga…';
     try{
       let data,error;
-      if(cloud){/* ENDPOINT PENDIENTE: ruta esperada */data=await apiCloudEdgeAction('copoma-gemini',{idea});}
+      if(cloud){data=await apiCloudEdgeAction('copoma-gemini',{idea});}
       else{({data,error}=await client.functions.invoke('cctt-copoma-gemini',{body:{idea}}));}
        
       if(error||data?.error){let detail=data?.error; if(!detail&&error?.context&&typeof error.context.json==='function'){try{detail=(await error.context.json())?.error;}catch{}}throw new Error(String(detail||error?.message||'No se pudo generar el texto.').replace(/Gemini/gi,'el servicio principal').replace(/DeepSeek/gi,'el servicio de respaldo'));}
@@ -11561,7 +11580,7 @@ try{const u=new URL(location.href);if(u.searchParams.has('cctt_version')||u.sear
    let data,error;
    if(cloud){
     const token=await window.ccttCloudGetToken();
-    /* ENDPOINT PENDIENTE: ruta esperada */const response=await fetch('https://cctt-admin.bryanwebhub.workers.dev/',{method:'POST',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify({action:'generate-message',idea}),cache:'no-store'});
+    const response=await fetch('https://cctt-admin.bryanwebhub.workers.dev/',{method:'POST',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify({action:'generate-message',idea}),cache:'no-store'});
     data=await response.json();if(!response.ok)throw Error(data?.error||'Servicio de redacción no disponible');
    }else{({data,error}=await client.functions.invoke('cctt-copoma-gemini',{body:{idea}}))}
    if(el('msgText').value.trim()!==idea)return;
@@ -11780,7 +11799,7 @@ function render(data,stale){content.textContent=String(data.summary||'No hay res
 function cached(){try{const x=JSON.parse(localStorage.getItem(KEY)||'null');if(x&&typeof x.summary==='string'&&x.checkedAt)return x}catch(_){}return null}
 function save(x){try{localStorage.setItem(KEY,JSON.stringify(x))}catch(_){}}
 async function run(force=false){if(running||(!force&&!auto.checked)||!document.documentElement.classList.contains('cctt-access-ready')||!root.classList.contains('active'))return;if(!force&&Date.now()-lastAttempt<INTERVAL)return;running=true;lastAttempt=Date.now();btn.disabled=true;status.textContent='Buscando información reciente con IA. Las fuentes oficiales siguen funcionando de forma independiente…';
-try{const sb=window.ccttSupabaseClient||null;let client=sb;if(typeof client==='function'&&typeof client.functions?.invoke!=='function')client=client();if(!client?.functions?.invoke)throw Error('No está disponible el cliente Supabase de CCTT');const result=await Promise.race([/* ENDPOINT PENDIENTE: ruta esperada */client.functions.invoke('cctt-clima-ia',{body:{action:'research'}}),new Promise((_,reject)=>setTimeout(()=>reject(Error('Tiempo de espera agotado (25 s)')),25000))]);if(result.error)throw Error(result.error.message||'No fue posible invocar la función');const data=result.data;if(!data?.ok||typeof data.summary!=='string')throw Error(String(data?.message||'Respuesta de IA inválida'));render(data,false);save(data)}catch(e){const previous=cached();if(previous)render(previous,true);else{content.textContent='No se dispone todavía de una investigación almacenada. Consulta los enlaces oficiales de SMN, NHC y Protección Civil.';links.replaceChildren();meta.textContent='Sin fuentes confirmadas';}status.textContent='Investigación IA no disponible: '+String(e?.message||'error de comunicación')+(previous?' · Mostrando copia guardada.':' · No hay copia guardada.')}finally{running=false;btn.disabled=false}}
+try{const sb=window.ccttSupabaseClient||null;let client=sb;if(typeof client==='function'&&typeof client.functions?.invoke!=='function')client=client();if(!client?.functions?.invoke)throw Error('No está disponible el cliente Supabase de CCTT');const result=await Promise.race([client.functions.invoke('cctt-clima-ia',{body:{action:'research'}}),new Promise((_,reject)=>setTimeout(()=>reject(Error('Tiempo de espera agotado (25 s)')),25000))]);if(result.error)throw Error(result.error.message||'No fue posible invocar la función');const data=result.data;if(!data?.ok||typeof data.summary!=='string')throw Error(String(data?.message||'Respuesta de IA inválida'));render(data,false);save(data)}catch(e){const previous=cached();if(previous)render(previous,true);else{content.textContent='No se dispone todavía de una investigación almacenada. Consulta los enlaces oficiales de SMN, NHC y Protección Civil.';links.replaceChildren();meta.textContent='Sin fuentes confirmadas';}status.textContent='Investigación IA no disponible: '+String(e?.message||'error de comunicación')+(previous?' · Mostrando copia guardada.':' · No hay copia guardada.')}finally{running=false;btn.disabled=false}}
 btn.addEventListener('click',()=>run(true));const existing=cached();if(existing)render(existing,true);setInterval(()=>run(false),60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)run(false)});setTimeout(()=>run(false),3000);
 })();</script>
 
@@ -12439,7 +12458,7 @@ $('ccttDecExtract').addEventListener('click',async()=>{
  const f=file.files?.[0];if(!f||!selectedImage){imageStatus.textContent='Adjunta una imagen antes de iniciar el reconocimiento.';return}
  if(f.size>5*1024*1024){imageStatus.textContent='Para OCR el archivo debe medir como máximo 5 MB. Reduce la imagen y vuelve a adjuntarla.';return}
  const client=window.ccttSupabaseClient;
- /* ENDPOINT PENDIENTE: ruta esperada */ if(!client?.functions?.invoke){imageStatus.textContent='No está disponible la conexión autenticada con Supabase. No se ha realizado OCR.';return}
+  if(!client?.functions?.invoke){imageStatus.textContent='No está disponible la conexión autenticada con Supabase. No se ha realizado OCR.';return}
  decOcrBusy=true;const btn=$('ccttDecExtract');btn.disabled=true;imageStatus.textContent='Analizando la imagen en el servidor…';
  try{
    
@@ -12448,7 +12467,7 @@ $('ccttDecExtract').addEventListener('click',async()=>{
   const controller=new AbortController();
   const timeout=setTimeout(()=>controller.abort(),55000);
   let response;
-  try{response=await /* ENDPOINT PENDIENTE: ruta esperada */client.functions.invoke('cctt-dec-ocr',{body:{image:dataUrl},signal:controller.signal})}
+  try{response=await client.functions.invoke('cctt-dec-ocr',{body:{image:dataUrl},signal:controller.signal})}
   finally{clearTimeout(timeout)}
   const {data,error}=response;
    
@@ -12680,7 +12699,7 @@ function estimate(im){const c=document.createElement('canvas'),w=128,h=Math.max(
 file.addEventListener('change',async()=>{snapshot=null;ocrAttempted=false;save.disabled=true;consent.checked=false;feedback.textContent='';qualityGrade='unknown';qualityStats=null;quality.textContent='Calidad de imagen: pendiente de analizar.';const f=file.files?.[0];if(!f)return;try{const im=await loadBitmap(f);if(file.files?.[0]!==f)return;const q=estimate(im);qualityStats=q;qualityGrade=q.low?'low':'normal';quality.textContent='Resolución: '+q.dimensions.join(' × ')+' px. '+(q.low?'Posible calidad limitada: revisa legibilidad.':'Resolución y contraste generales sin alertas preliminares.')+' La mejora visual no recupera texto originalmente ilegible.';}catch{quality.textContent='No fue posible medir la calidad de esta fotografía.';}},true);
 window.ccttDecAdaptivePrepare=async f=>{if(!enhance.checked)return readOriginal(f);try{const im=await loadBitmap(f);const target=Math.min(2400,Math.max(im.naturalWidth,Math.min(1600,im.naturalWidth*1.5)));const scale=target/im.naturalWidth;let w=Math.round(im.naturalWidth*scale),h=Math.round(im.naturalHeight*scale);if(Math.max(w,h)>3000){const factor=3000/Math.max(w,h);w=Math.round(w*factor);h=Math.round(h*factor)}const c=document.createElement('canvas');c.width=w;c.height=h;const ctx=c.getContext('2d',{willReadFrequently:true});if(!ctx)return readOriginal(f);ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';ctx.drawImage(im,0,0,w,h);const pix=ctx.getImageData(0,0,w,h),a=pix.data;for(let i=0;i<a.length;i+=4){for(let k=0;k<3;k++){const v=a[i+k];a[i+k]=Math.min(255,Math.max(0,128+1.22*(v-128)))}}ctx.putImageData(pix,0,0);const data=c.toDataURL('image/jpeg',.86);if(data.length>6_700_000)throw new Error('La copia mejorada excede el tamaño permitido');return data;}catch(err){quality.textContent='No fue posible mejorar la copia: se utilizará la imagen original. '+String(err?.message||'');return readOriginal(f)}};
 const observer=new MutationObserver(()=>{const v=status.textContent||'';if(/Analizando la imagen en el servidor/.test(v)){ocrAttempted=true;save.disabled=true;snapshot=null;return}if(ocrAttempted&&/^(DEC sugerido por OCR:|El OCR no pudo identificar)/.test(v)){snapshot={dec:number.value.trim(),ocr:text.value};save.disabled=!consent.checked;ocrAttempted=false;}else if(/No se completó el OCR/.test(v)){ocrAttempted=false;snapshot=null;save.disabled=true}});observer.observe(status,{childList:true,subtree:true,characterData:true});consent.addEventListener('change',()=>{save.disabled=!consent.checked||!snapshot});
-save.addEventListener('click',async()=>{if(!snapshot||!consent.checked)return;const client=window.ccttSupabaseClient;if(!client?.functions?.invoke){feedback.textContent='La conexión con Supabase no está disponible.';return}save.disabled=true;feedback.textContent='Guardando únicamente indicadores de corrección…';try{const original=snapshot.dec;const corrected=number.value.trim();const payload={action:'record_correction',quality_grade:qualityGrade,enhanced:enhance.checked,dec_corrected:!!original&&/^[0-9]{5,15}$/.test(corrected)&&original!==corrected,ocr_text_edited:snapshot.ocr!==text.value,operator_confirmed:true};const {data,error}=await /* ENDPOINT PENDIENTE: ruta esperada */client.functions.invoke('cctt-dec-feedback',{body:payload});if(error||data?.ok!==true)throw new Error('No se pudo guardar la confirmación.');feedback.textContent='Indicadores registrados sin conservar la imagen ni números del documento.';snapshot=null;}catch{feedback.textContent='No se guardó la corrección. Verifica que cctt-dec-feedback y su tabla estén desplegados.';save.disabled=false}});
+save.addEventListener('click',async()=>{if(!snapshot||!consent.checked)return;const client=window.ccttSupabaseClient;if(!client?.functions?.invoke){feedback.textContent='La conexión con Supabase no está disponible.';return}save.disabled=true;feedback.textContent='Guardando únicamente indicadores de corrección…';try{const original=snapshot.dec;const corrected=number.value.trim();const payload={action:'record_correction',quality_grade:qualityGrade,enhanced:enhance.checked,dec_corrected:!!original&&/^[0-9]{5,15}$/.test(corrected)&&original!==corrected,ocr_text_edited:snapshot.ocr!==text.value,operator_confirmed:true};const {data,error}=await client.functions.invoke('cctt-dec-feedback',{body:payload});if(error||data?.ok!==true)throw new Error('No se pudo guardar la confirmación.');feedback.textContent='Indicadores registrados sin conservar la imagen ni números del documento.';snapshot=null;}catch{feedback.textContent='No se guardó la corrección. Verifica que cctt-dec-feedback y su tabla estén desplegados.';save.disabled=false}});
 })();</script>
 
 
@@ -14906,7 +14925,7 @@ async function submit(e){e.preventDefault();if(busy||!allowed())return;busy=true
 function access(){ const isAdmin=current?.user?.app_metadata?.role==='admin';Q('cmTargetsLabel').textContent=isAdmin?'Usuarios':'Destinatarios autorizados';Q('cmRecipientHelp').textContent=(isAdmin?'Puedes enviar a cualquier usuario registrado, a uno o a varios. Actualizar incorpora los nuevos usuarios.':'Puedes enviar a los destinatarios autorizados para tu cuenta.')+' Horarios de Manzanillo. Los avisos llegan mientras el sitio esté abierto.';homeCard();const nav=document.querySelector('[data-page="'+ID+'"]');if(nav){nav.hidden=!allowed();nav.style.display=allowed()?'':'none'}Q('cmSend').disabled=!allowed();if(!allowed()){targets=[];sent=[];inbox=[];Q('cmTargets').replaceChildren();Q('cmInbox').replaceChildren();Q('cmSent').replaceChildren()}}
 function homeCard(){const host=Q('moduleCards');if(!host)return;const existing=host.querySelector('[data-page="'+ID+'"]');if(!allowed()){existing?.remove();return}if(existing)return;const b=document.createElement('div');b.className='card';b.dataset.page=ID;b.innerHTML='<h3>Mensajes con personajes</h3><p class="muted">Mensajes con personajes y guías para comunicados institucionales.</p><button type="button" class="btn" data-iconized="1">Abrir módulo</button>';b.querySelector('button').onclick=()=>document.querySelector('.sidebar [data-page="'+ID+'"]').click();host.append(b)}
 function scope(){const panel=Q('ccttAdminPanel');if(!panel||Q('cmScope'))return;const s=document.createElement('section');s.id='cmScope';s.className='card';s.innerHTML='<h3>Destinatarios de Mensajes con personajes</h3><p class="muted">Selecciona el UUID del remitente. Su módulo se habilita en la lista de permisos; aquí defines a quién puede enviar mensajes. El administrador puede enviar a todos los usuarios configurados.</p><div class="cm-actions"><button type="button" class="btn" id="cmScopeLoad">'+svg('load')+'Consultar destinatarios</button><button type="button" class="btn" id="cmScopeAll">'+svg('all')+'Seleccionar todos</button><button type="button" class="btn" id="cmScopeNone">'+svg('none')+'Desmarcar todos</button></div><div id="cmScopeTargets" class="cm-targets"></div><div class="cm-actions"><button type="button" class="btn" id="cmScopeSave" disabled>'+svg('scope')+'Guardar destinatarios</button></div><p id="cmScopeStatus" role="status"></p>';(Q('ccttAccessEditor')||panel).append(s);let loaded='',scopeGeneration=0;const target=()=>Q('ccttTargetUser')?.value.trim()||'',invalidate=()=>{scopeGeneration++;loaded='';Q('cmScopeTargets').replaceChildren();Q('cmScopeSave').disabled=true;Q('cmScopeStatus').textContent='Consulta los destinatarios del usuario seleccionado.'};Q('ccttTargetUser').addEventListener('input',invalidate);Q('ccttTargetUser').addEventListener('change',invalidate);Q('cmScopeAll').onclick=()=>selectAll('cmScopeTargets',true);Q('cmScopeNone').onclick=()=>selectAll('cmScopeTargets',false);Q('cmScopeLoad').onclick=async()=>{const id=target(),stamp=++scopeGeneration;loaded='';Q('cmScopeSave').disabled=true;try{const r=await window.ccttCharacterScopeInvoke('character-scope-get',{userId:id});if(target()!==id||stamp!==scopeGeneration)return;checkList(Q('cmScopeTargets'),r.users||[],r.targets||[]);loaded=id;Q('cmScopeSave').disabled=false;Q('cmScopeStatus').textContent='Destinatarios consultados.'}catch(e){Q('cmScopeStatus').textContent=e.message}};Q('cmScopeSave').onclick=async()=>{const id=target();if(!loaded||loaded!==id){invalidate();return}const selected=checked('cmScopeTargets');Q('cmScopeSave').disabled=true;try{const r=await window.ccttCharacterScopeInvoke('character-scope-save',{userId:id,targets:selected});if(target()===id){checkList(Q('cmScopeTargets'),r.users||[],r.targets||[]);Q('cmScopeStatus').textContent='Destinatarios guardados y confirmados.'}}catch(e){Q('cmScopeStatus').textContent='No se confirmó el guardado: '+e.message}finally{Q('cmScopeSave').disabled=target()!==loaded}}}
-function boot(){const nav=document.createElement('button');nav.type='button';nav.className='navbtn';nav.dataset.page=ID;nav.innerHTML='<span class="ico">'+svg('module')+'</span><span class="lbl">Mensajes con personajes</span>';nav.onclick=()=>{if(typeof window.go==='function')window.go(ID);else{document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id==='page-'+ID));}};document.querySelector('.sidebar')?.append(nav);const page=document.createElement('section');page.className='page';page.id='page-'+ID;page.innerHTML=`<div class="section-title"><h2>Mensajes con personajes</h2></div><!-- MODIFICADO --><p class="muted" id="cmRecipientHelp">Horarios de Manzanillo. Los avisos llegan mientras el sitio esté abierto.</p><div class="cm-tabs" role="tablist" aria-label="Mensajería"><button type="button" class="btn" role="tab" data-cm-tab="compose">${svg('compose')}Redactar</button><button type="button" class="btn" role="tab" data-cm-tab="inbox">${svg('inbox')}Recibidos</button><button type="button" class="btn" role="tab" data-cm-tab="sent">${svg('sent')}Enviados y programados</button><button type="button" class="btn" id="cmRefresh">${svg('refresh')}Actualizar</button></div><p id="cmStatus" class="cm-status" role="status"></p><div class="cm-panel" data-cm-panel="compose"><div class="cm-grid"><form id="cmForm" class="card cm-form"><!-- MODIFICADO: sin campo de título; ID conservado para compatibilidad. --><input id="cmTitle" type="hidden" value="Mensaje"><label>Mensaje<textarea id="cmBody" maxlength="4000" required></textarea></label><div><span>Personaje</span><div class="cm-actor-options"><!-- MODIFICADO: SVG propio de cada guía. --><button class="btn" type="button" data-cm-actor="0">${svg('guideOne')}Guía 1</button><button class="btn" type="button" data-cm-actor="1">${svg('guideTwo')}Guía 2</button></div></div><div><!-- MODIFICADO: etiqueta según rol. --><strong id="cmTargetsLabel">Destinatarios autorizados</strong><div class="cm-actions"><button type="button" class="btn" id="cmAll">${svg('all')}Todos</button><button type="button" class="btn" id="cmNone">${svg('none')}Ninguno</button></div><div class="cm-targets" id="cmTargets"></div></div><details id="cmSchedule"><summary>Programación y recurrencia</summary><label>Frecuencia<select id="cmRecurrence"><option value="once">Una sola vez</option><option value="daily">Diaria</option><option value="weekly">Semanal</option><option value="interval">Por intervalo</option></select></label><label>Inicio · Manzanillo<input id="cmStart" type="datetime-local"></label><small>Vacío: ahora, para un envío único.</small><label>Fin opcional · Manzanillo<input id="cmEnd" type="datetime-local"></label><div id="cmDaysBox"><label><input type="checkbox" id="cmWeek" checked>Toda la semana</label><div class="cm-days" id="cmDays">${['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'].map((d,i)=>'<label><input type="checkbox" value="'+i+'" checked>'+d+'</label>').join('')}</div></div><label id="cmIntervalBox">Intervalo en minutos<input id="cmInterval" type="number" min="5" max="525600" value="60"></label><p class="muted">Al regresar al sitio se entrega la última ocurrencia vencida, sin acumular los periodos ausentes. Una pausa detiene futuros avisos; el historial se conserva.</p></details><div class="cm-actions"><button type="submit" class="btn primary" id="cmSend">${svg('save')}Guardar mensaje</button><button type="button" class="btn" id="cmNew">${svg('new')}Nuevo</button></div></form><aside class="card cm-preview"><h3>Vista previa del aviso</h3><div class="cm-message-visual"><div id="cmPreviewCharacter"></div><div><h3 id="cmPreviewTitle"></h3><p id="cmPreviewBody"></p><span>${svg('open')}Abrir &nbsp; ${svg('close')}Cerrar</span></div></div><p class="muted">El aviso aparece abajo a la derecha. Abrir confirma lectura; cerrar oculta esa ocurrencia.</p></aside></div></div><div class="cm-panel card" data-cm-panel="inbox" hidden><h3>Recibidos</h3><div id="cmInbox"></div></div><div class="cm-panel card" data-cm-panel="sent" hidden><h3>Enviados y programados</h3><p class="muted">Hasta 100 mensajes recientes. Una entrega pendiente no equivale a una lectura.</p><div id="cmSent"></div></div>`;document.querySelector('.content')?.append(page);const dialog=document.createElement('dialog');dialog.id='cmMessageDialog';dialog.innerHTML='<div id="cmDialogCharacter"></div><h2 id="cmDialogTitle"></h2><p id="cmDialogBody"></p><button type="button" class="btn" id="cmDialogClose">'+svg('close')+'Cerrar</button>';document.body.append(dialog);Q('cmDialogClose').onclick=()=>dialog.close();document.querySelectorAll('[data-cm-tab]').forEach(b=>b.onclick=()=>tab(b.dataset.cmTab));document.querySelectorAll('[data-cm-actor]').forEach(b=>b.onclick=()=>{actor=Number(b.dataset.cmActor);preview()});Q('cmTitle').oninput=preview;Q('cmBody').oninput=preview;Q('cmRecurrence').onchange=schedule;Q('cmWeek').onchange=e=>selectAll('cmDays',e.target.checked);Q('cmDays').onchange=()=>{const n=checked('cmDays').length;Q('cmWeek').checked=n===7;Q('cmWeek').indeterminate=n>0&&n<7};Q('cmAll').onclick=()=>selectAll('cmTargets',true);Q('cmNone').onclick=()=>selectAll('cmTargets',false);Q('cmNew').onclick=reset;Q('cmRefresh').onclick=refresh;Q('cmForm').onsubmit=submit;schedule();preview();tab('compose');scope();access(); new MutationObserver(()=>{if(allowed()&&page.classList.contains('active'))void refresh()}).observe(page,{attributes:true,attributeFilter:['class']});const cards=Q('moduleCards');if(cards)new MutationObserver(homeCard).observe(cards,{childList:true}); window.ccttLearning?.register(ID,{version:'3',purpose:'Enviar mensajes con los guías a destinatarios autorizados, consultar entregas y programar recurrencias.',steps:[{title:'Destinatarios',body:'El administrador puede seleccionar cualquier usuario registrado, aunque aún no tenga módulos asignados. Actualizar incorpora los usuarios nuevos. Puede marcar uno específico o usar Todos. Los demás usuarios solo ven sus destinatarios autorizados. Todos marca los disponibles y Ninguno los desmarca.',controlId:'cmTargets'},{title:'Redactar y elegir guía',body:'Escribe el mensaje sin título y elige al guía; la vista previa cambia al instante.',controlId:'cmBody'},{title:'Programar',body:'Selecciona un envío único o recurrente, sus días y horarios de Manzanillo.',controlId:'cmSchedule'},{title:'Guardar',body:'El servidor confirma el mensaje y verifica tus destinatarios. No se envía desde la vista previa.',controlId:'cmSend'},{title:'Avisos y lectura',body:'Los avisos aparecen abajo a la derecha mientras el sitio está abierto. Abrir confirma lectura; cerrar oculta esa ocurrencia.'},{title:'Controlar los envíos',body:'En Enviados y programados puedes editar, pausar y cancelar futuros envíos sin borrar el historial.'}]});window.ccttLearning?.refresh();}
+function boot(){const nav=document.createElement('button');nav.type='button';nav.className='navbtn';nav.dataset.page=ID;nav.innerHTML='<span class="ico">'+svg('module')+'</span><span class="lbl">Mensajes con personajes</span>';nav.onclick=()=>{if(typeof window.go==='function')window.go(ID);else{document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id==='page-'+ID));}};document.querySelector('.sidebar')?.append(nav);const page=document.createElement('section');page.className='page';page.id='page-'+ID;page.innerHTML=`<div class="section-title"><h2>Mensajes con personajes</h2></div><p class="muted" id="cmRecipientHelp">Horarios de Manzanillo. Los avisos llegan mientras el sitio esté abierto.</p><div class="cm-tabs" role="tablist" aria-label="Mensajería"><button type="button" class="btn" role="tab" data-cm-tab="compose">${svg('compose')}Redactar</button><button type="button" class="btn" role="tab" data-cm-tab="inbox">${svg('inbox')}Recibidos</button><button type="button" class="btn" role="tab" data-cm-tab="sent">${svg('sent')}Enviados y programados</button><button type="button" class="btn" id="cmRefresh">${svg('refresh')}Actualizar</button></div><p id="cmStatus" class="cm-status" role="status"></p><div class="cm-panel" data-cm-panel="compose"><div class="cm-grid"><form id="cmForm" class="card cm-form"><input id="cmTitle" type="hidden" value="Mensaje"><label>Mensaje<textarea id="cmBody" maxlength="4000" required></textarea></label><div><span>Personaje</span><div class="cm-actor-options"><button class="btn" type="button" data-cm-actor="0">${svg('guideOne')}Guía 1</button><button class="btn" type="button" data-cm-actor="1">${svg('guideTwo')}Guía 2</button></div></div><div><strong id="cmTargetsLabel">Destinatarios autorizados</strong><div class="cm-actions"><button type="button" class="btn" id="cmAll">${svg('all')}Todos</button><button type="button" class="btn" id="cmNone">${svg('none')}Ninguno</button></div><div class="cm-targets" id="cmTargets"></div></div><details id="cmSchedule"><summary>Programación y recurrencia</summary><label>Frecuencia<select id="cmRecurrence"><option value="once">Una sola vez</option><option value="daily">Diaria</option><option value="weekly">Semanal</option><option value="interval">Por intervalo</option></select></label><label>Inicio · Manzanillo<input id="cmStart" type="datetime-local"></label><small>Vacío: ahora, para un envío único.</small><label>Fin opcional · Manzanillo<input id="cmEnd" type="datetime-local"></label><div id="cmDaysBox"><label><input type="checkbox" id="cmWeek" checked>Toda la semana</label><div class="cm-days" id="cmDays">${['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'].map((d,i)=>'<label><input type="checkbox" value="'+i+'" checked>'+d+'</label>').join('')}</div></div><label id="cmIntervalBox">Intervalo en minutos<input id="cmInterval" type="number" min="5" max="525600" value="60"></label><p class="muted">Al regresar al sitio se entrega la última ocurrencia vencida, sin acumular los periodos ausentes. Una pausa detiene futuros avisos; el historial se conserva.</p></details><div class="cm-actions"><button type="submit" class="btn primary" id="cmSend">${svg('save')}Guardar mensaje</button><button type="button" class="btn" id="cmNew">${svg('new')}Nuevo</button></div></form><aside class="card cm-preview"><h3>Vista previa del aviso</h3><div class="cm-message-visual"><div id="cmPreviewCharacter"></div><div><h3 id="cmPreviewTitle"></h3><p id="cmPreviewBody"></p><span>${svg('open')}Abrir &nbsp; ${svg('close')}Cerrar</span></div></div><p class="muted">El aviso aparece abajo a la derecha. Abrir confirma lectura; cerrar oculta esa ocurrencia.</p></aside></div></div><div class="cm-panel card" data-cm-panel="inbox" hidden><h3>Recibidos</h3><div id="cmInbox"></div></div><div class="cm-panel card" data-cm-panel="sent" hidden><h3>Enviados y programados</h3><p class="muted">Hasta 100 mensajes recientes. Una entrega pendiente no equivale a una lectura.</p><div id="cmSent"></div></div>`;document.querySelector('.content')?.append(page);const dialog=document.createElement('dialog');dialog.id='cmMessageDialog';dialog.innerHTML='<div id="cmDialogCharacter"></div><h2 id="cmDialogTitle"></h2><p id="cmDialogBody"></p><button type="button" class="btn" id="cmDialogClose">'+svg('close')+'Cerrar</button>';document.body.append(dialog);Q('cmDialogClose').onclick=()=>dialog.close();document.querySelectorAll('[data-cm-tab]').forEach(b=>b.onclick=()=>tab(b.dataset.cmTab));document.querySelectorAll('[data-cm-actor]').forEach(b=>b.onclick=()=>{actor=Number(b.dataset.cmActor);preview()});Q('cmTitle').oninput=preview;Q('cmBody').oninput=preview;Q('cmRecurrence').onchange=schedule;Q('cmWeek').onchange=e=>selectAll('cmDays',e.target.checked);Q('cmDays').onchange=()=>{const n=checked('cmDays').length;Q('cmWeek').checked=n===7;Q('cmWeek').indeterminate=n>0&&n<7};Q('cmAll').onclick=()=>selectAll('cmTargets',true);Q('cmNone').onclick=()=>selectAll('cmTargets',false);Q('cmNew').onclick=reset;Q('cmRefresh').onclick=refresh;Q('cmForm').onsubmit=submit;schedule();preview();tab('compose');scope();access(); new MutationObserver(()=>{if(allowed()&&page.classList.contains('active'))void refresh()}).observe(page,{attributes:true,attributeFilter:['class']});const cards=Q('moduleCards');if(cards)new MutationObserver(homeCard).observe(cards,{childList:true}); window.ccttLearning?.register(ID,{version:'3',purpose:'Enviar mensajes con los guías a destinatarios autorizados, consultar entregas y programar recurrencias.',steps:[{title:'Destinatarios',body:'El administrador puede seleccionar cualquier usuario registrado, aunque aún no tenga módulos asignados. Actualizar incorpora los usuarios nuevos. Puede marcar uno específico o usar Todos. Los demás usuarios solo ven sus destinatarios autorizados. Todos marca los disponibles y Ninguno los desmarca.',controlId:'cmTargets'},{title:'Redactar y elegir guía',body:'Escribe el mensaje sin título y elige al guía; la vista previa cambia al instante.',controlId:'cmBody'},{title:'Programar',body:'Selecciona un envío único o recurrente, sus días y horarios de Manzanillo.',controlId:'cmSchedule'},{title:'Guardar',body:'El servidor confirma el mensaje y verifica tus destinatarios. No se envía desde la vista previa.',controlId:'cmSend'},{title:'Avisos y lectura',body:'Los avisos aparecen abajo a la derecha mientras el sitio está abierto. Abrir confirma lectura; cerrar oculta esa ocurrencia.'},{title:'Controlar los envíos',body:'En Enviados y programados puedes editar, pausar y cancelar futuros envíos sin borrar el historial.'}]});window.ccttLearning?.refresh();}
 function session(s){const old=current?.user?.id;current=s||null;if(old!==current?.user?.id){generation++;editing='';targets=[];sent=[];inbox=[];if(Q('cmForm'))reset();if(Q('cmMessageDialog')?.open)Q('cmMessageDialog').close();Q('cmScopeTargets')?.replaceChildren();if(Q('cmScopeSave'))Q('cmScopeSave').disabled=true;}if(Q('cmSend'))access()}
 window.addEventListener('cctt:session',e=>session(e.detail?.session));window.addEventListener('cctt:logout',()=>session(null));window.addEventListener('cctt:access-updated',()=>{if(Q('cmSend')){access();if(allowed()&&Q('page-'+ID)?.classList.contains('active'))void refresh()}});if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot,{once:true});else boot();
 const sb=window.ccttSupabaseClient;if(sb?.auth)sb.auth.getSession().then(r=>{if(!current&&r.data?.session&&document.documentElement.classList.contains('cctt-access-ready'))session(r.data.session)}).catch(()=>{});
@@ -15007,14 +15026,14 @@ html[data-cctt-scheme="dark"] #ccttSessionExit{color:var(--cctt-theme-text,#f2f6
     <div class="card">
       <h2>Generador de correos</h2>
       <p class="muted">Describe qué deseas solicitar. Puedes añadir contexto para el borrador largo.</p>
-      <!-- NUEVO: plantillas de introducción de la cuenta activa. -->
+
       <div id="correoPlantillas" class="field">
         <label for="correoPlantilla">Plantilla de introducción</label>
         <select id="correoPlantilla"><option value="">Introducción institucional</option></select>
         <div class="correo-actions">
           <button class="btn" type="button" id="correoNuevaPlantilla">${icon('M4 5h10v14H4zM17 10h6m-3-3v6')}Nueva plantilla</button>
         </div>
-        <!-- MODIFICADO: las acciones pertenecen a la ficha de la introducción seleccionada. -->
+
         <div id="correoFichaPlantilla">
           <p id="correoVistaPlantilla"></p>
           <div class="correo-actions">
@@ -15030,12 +15049,12 @@ html[data-cctt-scheme="dark"] #ccttSessionExit{color:var(--cctt-theme-text,#f2f6
           <div class="field"><label for="correoInicioPlantilla">Texto de introducción</label><textarea id="correoInicioPlantilla" maxlength="2000"></textarea></div>
           <div class="correo-actions">
             <button class="btn" type="button" id="correoGuardarPlantilla">${icon('M4 3h11l5 5v13H4zM8 3v6h7M8 21v-8h8v8')}Guardar plantilla</button>
-            <!-- NUEVO -->
+
             <button class="btn" type="button" id="correoCancelarPlantilla">${icon('M12 4a8 8 0 1 1-7 4M4 4v5h5')}Cancelar</button>
           </div>
         </div>
         <p id="correoEstadoPlantilla" class="muted" role="status"></p>
-        <!-- NUEVO (2026-11-26): mensaje de grúas con campos y claves de despacho. -->
+
         <div id="correoGruasForm" hidden>
           <div class="field"><label for="correoGruasUnidad">Unidad</label><input id="correoGruasUnidad" maxlength="120" placeholder="Número o descripción de la unidad"></div>
           <div class="field"><label for="correoGruasPlacas">Placas</label><input id="correoGruasPlacas" maxlength="40" placeholder="Placas de la unidad"></div>
@@ -15061,14 +15080,14 @@ html[data-cctt-scheme="dark"] #ccttSessionExit{color:var(--cctt-theme-text,#f2f6
       <div class="field"><label for="correoContexto">Contexto para la versión larga (opcional)</label><textarea id="correoContexto" maxlength="5000" placeholder="Añade solo antecedentes o datos confirmados"></textarea></div>
       <div class="correo-actions">
         <button class="btn primary" type="button" id="correoCorto">${icon('M3 5h18M3 10h12M3 15h7M3 20h4')}Generar opción corta</button>
-        <button class="btn primary" type="button" id="correoLargo"><!-- MODIFICADO -->${icon('M3 4h12M3 9h9M3 14h7M3 19h10M19 10v11m-4-4 4 4 4-4')}Generar opción larga</button>
+        <button class="btn primary" type="button" id="correoLargo">${icon('M3 4h12M3 9h9M3 14h7M3 19h10M19 10v11m-4-4 4 4 4-4')}Generar opción larga</button>
       </div>
       <div class="field"><label for="correoBorrador">Borrador editable</label><textarea id="correoBorrador" rows="10"></textarea></div>
       <div class="correo-actions"><button class="btn" type="button" id="correoCopiar">${icon('M8 8h12v13H8zM16 8V3H3v13h5')}Copiar borrador</button>
-        <!-- NUEVO: limpiar los campos del generador. -->
+
         <button class="btn" type="button" id="correoLimpiar">${icon('M4 8h16M9 8V4h6v4M6 8l1 13h10l1-13M10 12v5m4-5v5')}Limpiar</button>
       </div>
-      <!-- NUEVO: conservar la nota y señalarla para revisión. -->
+
       <p id="correoPendiente" class="muted" role="status" hidden>Pendiente de revisión: emparejamiento por confirmar.</p>
       <p id="correoEstado" class="muted" role="status"></p>
     </div>`;
@@ -15618,11 +15637,11 @@ html[data-cctt-scheme=dark] #page-traficoTerrestre{--tr-float-bg:color-mix(in sr
    ${button('trReload','Actualizar tráfico','refresh',true)}
    ${button('trLocate','Mi ubicación','location')}
    ${button('trManzanillo','Centrar Manzanillo','focus')}
-   <!-- NUEVO -->
+
    ${button('trPinToggle','Colocar pin','pin')}
   </div>
  </div>
- <!-- NUEVO: enlace del punto seleccionado, disponible para compartir fuera del sitio. -->
+
  <p class="tr-help" id="trPinStatus" role="status" aria-live="polite"></p>
  <div class="tr-pin-panel" id="trPinPanel" hidden>
   <strong>Ubicación para compartir</strong>
@@ -15657,13 +15676,13 @@ html[data-cctt-scheme=dark] #page-traficoTerrestre{--tr-float-bg:color-mix(in sr
  </div>
  <div class="tr-legend" id="trLegend" aria-label="Leyenda del proveedor"></div>
  <p class="tr-help" id="trCoverage">Una vía sin líneas de tráfico puede carecer de cobertura. La ausencia de color no confirma circulación fluida. La hora indicada corresponde a la consulta, no a la medición de cada vía.</p>
- <!-- NUEVO: consulta complementaria de Google Maps; URL proporcionada por el usuario. -->
+
  <section class="tr-google-embed" aria-labelledby="trGoogleTitle">
   <div class="tr-google-heading"><h3 id="trGoogleTitle">Google Maps · Manzanillo</h3><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Manzanillo%2C%20Colima" target="_blank" rel="noopener noreferrer" data-iconized="1" data-cctt-icon-fixed="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3h7v7m0-7L10 14M10 4H4v16h16v-6"/></svg><span>Abrir Google Maps</span></a></div>
   <p class="tr-help" id="trGoogleHelp">Consulta complementaria. Si el mapa no muestra colores de tráfico, abre Google Maps y activa Capas → Tráfico. La ausencia de colores no confirma circulación fluida.</p>
   <iframe credentialless id="trGoogleMap" title="Google Maps de Manzanillo, Colima" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d30165.05564323889!2d-104.30303953766622!3d19.07991283323929!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8424d43417bb3e19%3A0xddb3e9aae7750d4b!2sManzanillo%2C%20Col.!5e0!3m2!1ses-419!2smx!4v1795030918095!5m2!1ses-419!2smx" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" aria-describedby="trGoogleHelp"></iframe>
  </section>
- <!-- MODIFICADO: el acceso se asigna desde Administrar accesos. -->
+
  `;
   
  const trGoogleFrame=page.querySelector('#trGoogleMap');
@@ -16916,7 +16935,7 @@ page.innerHTML=`
  </aside>
  <section class="ds-map-stage" aria-label="Mapa y sitio seleccionado">
   <div id="dsMap" role="region" aria-label="Mapa del directorio"></div>
-  <!-- NUEVO: barra flotante de búsqueda, capa y acciones sobre el mapa. -->
+
   <div class="ds-floatbar" role="group" aria-label="Buscar y acciones del mapa">
    <label class="ds-search-field" for="dsSearch"><span class="ds-sr">Buscar sitio, área o piso</span>${icon('search')}<input id="dsSearch" type="search" placeholder="Buscar sitio, piso o área…"></label>
    <label class="ds-layer-field" for="dsBase"><span class="ds-sr">Capa del mapa</span><select id="dsBase"><option value="auto">Mapa automático</option><option value="voyager">CARTO Voyager</option><option value="light_all">CARTO Positron</option><option value="dark_all">CARTO Dark Matter</option><option value="osm">OpenStreetMap</option><option value="satellite">Satélite Esri</option></select></label>
@@ -20642,13 +20661,13 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
   const data=await r.json();if(!r.ok||data.error)throw Error(data.error||'No se completó la operación.');return data;
  }
  form.onsubmit=async e=>{e.preventDefault();const version=++generation,pwd=password.value;try{
-  /* ENDPOINT PENDIENTE: ruta esperada */const data=await request('spaces-grant-users',{secondaryPassword:pwd});if(version!==generation)return;
+  const data=await request('spaces-grant-users',{secondaryPassword:pwd});if(version!==generation)return;
   select.replaceChildren(new Option('Selecciona un usuario',''));for(const u of data.users){const option=new Option(u.name?u.name+' · '+u.id:u.id,u.id);option.dataset.enabled=String(u.enabled);select.add(option)}
   secret=pwd;password.value='';form.hidden=true;users.hidden=false;select.onchange();status.textContent='Acceso verificado.';
  }catch(e){if(version===generation)status.textContent=e.message}};
  select.onchange=()=>{checkbox.disabled=save.disabled=!select.value;checkbox.checked=select.selectedOptions[0]?.dataset.enabled==='true'};
  save.onclick=async()=>{const option=select.selectedOptions[0],enabled=checkbox.checked,v=generation;if(!option?.value)return;save.disabled=select.disabled=checkbox.disabled=true;try{
-  /* ENDPOINT PENDIENTE: ruta esperada */await request('spaces-grant-save',{userId:option.value,enabled,secondaryPassword:secret});if(v===generation){option.dataset.enabled=String(enabled);status.textContent='Permisos guardados.'}
+  await request('spaces-grant-save',{userId:option.value,enabled,secondaryPassword:secret});if(v===generation){option.dataset.enabled=String(enabled);status.textContent='Permisos guardados.'}
  }catch(e){if(v===generation)status.textContent=e.message}finally{if(v===generation){select.disabled=false;select.onchange()}}};
  lock.onclick=reset;window.addEventListener('cctt:logout',reset);window.addEventListener('cctt:cloud-account',reset);
  new MutationObserver(()=>{if(!page.classList.contains('active')){reset();select.disabled=false}}).observe(page,{attributes:true,attributeFilter:['class']});
@@ -22512,6 +22531,8 @@ let mapFitDone = false;
 let mapPointsStatus = '';
 let mapAvisoStatus = '';
 let editingAvisoId = null;
+let editingAreaId = null;
+let areaDraft = null;
 let editingAvisoEstado = 'vigente';
 let avisoFormDirty = false;
 let avisoImagenAdjunta = null;
@@ -22582,6 +22603,7 @@ const PO_ICONOS = {
   baja: '<path d="M5 21V4m0 1h11l-2 4 2 4H5"/>',
   reactivar: '<path d="M20 11a8 8 0 1 0-2.4 6M20 4v7h-7"/>',
   codigo: '<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>',
+  pin: '<path d="M12 21s-7-5.6-7-11a7 7 0 1 1 14 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/>',
 };
 function poBoton(texto, icono, clase) {
   const button = document.createElement('button');
@@ -22638,8 +22660,6 @@ const PO_CONTACTO = {
   'sin-vincular': 'Sin vincular',
 };
 function poContacto(device) {
-  // El backend manda contactState/contactAgeHours; el cálculo local solo
-  // respalda si aún responde un Worker anterior sin esos campos.
   let estado = device && PO_CONTACTO[device.contactState] ? device.contactState : null;
   let horas = device && typeof device.contactAgeHours === 'number' &&
     Number.isFinite(device.contactAgeHours) ? device.contactAgeHours : null;
@@ -22722,7 +22742,6 @@ async function api(action, extra = {}) {
   const token = await window.ccttCloudGetToken();
   let response;
   try {
-    /* ENDPOINT PENDIENTE: ruta esperada */
     response = await fetch('https://cctt-apk.bryanwebhub.workers.dev/', {
       method: 'POST',
       headers: { Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' },
@@ -23038,7 +23057,6 @@ function renderHelp() {
       (nombres.length ? ': ' + nombres.join(', ') : '') + '.' +
       (help.updatedAt ? ' Actualizada el ' + fmtFecha(help.updatedAt) + '.' : '');
   }
-  // La actualización automática no pisa la ayuda en edición.
   const seleccionados = helpDirty
     ? [...document.querySelectorAll('#poHelpDevices input[type="checkbox"]:checked')]
         .map((input) => input.value)
@@ -23110,7 +23128,6 @@ async function poHelpGuardar(limpiar, button) {
   try {
     const resultado = await api('apk-help-save', { phone, label, scope, deviceIds });
     if (data && resultado.help) data.help = resultado.help;
-    // Los equipos traen su help por alcance: se recalcula al recargar.
     if (data && Array.isArray(data.devices)) {
       for (const device of data.devices) delete device.help;
     }
@@ -23226,8 +23243,8 @@ function editarAviso(aviso) {
   updatePreview();
   setStatus('Editando el aviso «' + (aviso.titulo || 'Sin título') + '» (' +
     (PO_ESTADO[editingAvisoEstado] || editingAvisoEstado) + '). La actualización automática no pisará el formulario.');
-  try { $('poAvisoFormTitulo').scrollIntoView({ block: 'start' }); } catch { /* sin desplazamiento */ }
-  try { $('poAvisoTitulo').focus(); } catch { /* sin foco */ }
+  try { $('poAvisoFormTitulo').scrollIntoView({ block: 'start' }); } catch {}
+  try { $('poAvisoTitulo').focus(); } catch {}
 }
 async function cambiarEstadoAviso(aviso, estado, button) {
   button.disabled = true;
@@ -23434,11 +23451,6 @@ function poDeviceById(id) {
   return ((data && data.devices) || []).find((device) => String(device.id) === String(id)) || null;
 }
 
-// Código de vinculación: un solo estado compartido por la tarjeta de Alta y
-// el inspector de Equipos, para que regenerar en una superficie se refleje en
-// la otra. Contrato backend: apk-code-create devuelve code, expiresAt y
-// ttlSeconds (600); regenerar invalida el anterior sin usar y un equipo ya
-// vinculado se rechaza con error.
 let poCodigoActivo = null;
 let poCodigoTimer = null;
 const poCodigoAnimTimers = {};
@@ -23519,8 +23531,6 @@ function poCodigoEstadoHtml(el, tipo, texto) {
   }
   el.textContent = texto;
 }
-// Pinta una tarjeta de código (Alta o inspector) desde poCodigoActivo.
-// `aplica` indica si el código activo pertenece a esa superficie.
 function poCodigoPintarTarjeta(ids, aplica, animar) {
   const badge = $(ids.badge);
   const regen = $(ids.regen);
@@ -23637,8 +23647,6 @@ function poCodigoArrancarTimer() {
   if (poCodigoTimer) clearInterval(poCodigoTimer);
   poCodigoTimer = setInterval(poCodigoTick, 250);
 }
-// Genera (o regenera) el código de una ficha. Regenerar invalida el anterior
-// sin usar en el backend. Devuelve el resultado o null si no se pudo.
 async function poGenerarCodigo(device, button) {
   if (!device || device.id === null || device.id === undefined) return null;
   const revincular = device.vinculado === true;
@@ -23690,8 +23698,6 @@ async function poGenerarCodigo(device, button) {
     if (button) button.disabled = false;
   }
 }
-// Detecta la vinculación con los datos frescos del auto-refresh, sin tocar
-// ningún formulario en edición.
 function poCodigoRevisarVinculo() {
   if (!poCodigoActivo || poCodigoActivo.estado === 'vinculado' || poCodigoActivo.estado === 'error') return;
   const device = poDeviceById(poCodigoActivo.deviceId);
@@ -23915,7 +23921,6 @@ function renderInspector() {
       : 'sin número para este equipo') + '.';
   $('poInspHistorial').textContent = 'SOS ' + (device.sosCount || 0) +
     ' · Int ' + (device.attemptsCount || 0) + ' · Pin ' + (device.pinsCount || 0);
-  // El auto-refresh no pisa la ficha en edición del mismo equipo.
   if (!devicesDirty || String(inspectorDeviceId) !== String(device.id)) {
     $('poInspPersonal').value = device.personnelName || '';
     $('poInspArea').value = device.areaName || '';
@@ -23947,6 +23952,7 @@ function renderInspector() {
   $('poInspUbicacionFecha').textContent = tieneUbicacion && device.locationFecha
     ? fmtFecha(device.locationFecha) + ' (' + poAntiguedad(device.locationFecha) + ')'
     : '';
+  renderInspectorAreas(device);
   const pausa = $('poInspPausa');
   pausa.hidden = estado === 'baja';
   pausa.textContent = estado === 'pausado' ? 'Reanudar' : 'Pausar';
@@ -24071,24 +24077,267 @@ function renderAttempts() {
   }
 }
 
+function poAreasDefinidas(datos) {
+  const areas = (datos === undefined ? data : datos)?.areas;
+  return Array.isArray(areas)
+    ? areas.filter((area) => area && typeof area.lat === 'number' &&
+        typeof area.lng === 'number' && typeof area.radius === 'number')
+    : [];
+}
+function poAreaAplica(area, device) {
+  return area.scope !== 'device' ||
+    (device && String(area.deviceId) === String(device.id));
+}
+function poDistanciaM(lat1, lng1, lat2, lng2) {
+  const rad = (grados) => grados * Math.PI / 180;
+  const dLat = rad(lat2 - lat1);
+  const dLng = rad(lng2 - lng1);
+  const a = Math.sin(dLat / 2) ** 2 +
+    Math.cos(rad(lat1)) * Math.cos(rad(lat2)) * Math.sin(dLng / 2) ** 2;
+  return 6371000 * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+}
+function poAreaEstadoEquipo(area, device) {
+  if (!device || typeof device.lat !== 'number' || typeof device.lng !== 'number') {
+    return { estado: 'sin-ubicacion', distancia: null };
+  }
+  const distancia = poDistanciaM(area.lat, area.lng, device.lat, device.lng);
+  return { estado: distancia <= area.radius ? 'dentro' : 'fuera', distancia };
+}
+function poFmtDistancia(metros) {
+  if (typeof metros !== 'number' || !Number.isFinite(metros)) return '—';
+  return metros < 1000 ? Math.round(metros) + ' m'
+    : (Math.round(metros / 100) / 10) + ' km';
+}
+function poAreaAlcanceTexto(area) {
+  if (area.scope !== 'device') return 'Todos los equipos';
+  const device = poDeviceById(area.deviceId);
+  return 'Solo ' + (device ? (device.personnelName || 'Sin personal') : 'equipo eliminado');
+}
+function poAreaResumenDentro(area, devices) {
+  const dentro = [];
+  const fuera = [];
+  const sinUbicacion = [];
+  for (const device of devices) {
+    if (!poAreaAplica(area, device)) continue;
+    const estado = poAreaEstadoEquipo(area, device).estado;
+    const nombre = device.personnelName || 'Sin personal';
+    if (estado === 'dentro') dentro.push(nombre);
+    else if (estado === 'fuera') fuera.push(nombre);
+    else sinUbicacion.push(nombre);
+  }
+  return { dentro, fuera, sinUbicacion };
+}
+function poAreaResumenTexto(resumen) {
+  const partes = [];
+  partes.push('Dentro: ' + (resumen.dentro.length ? resumen.dentro.join(', ') : 'nadie'));
+  if (resumen.fuera.length) partes.push('Fuera: ' + resumen.fuera.join(', '));
+  if (resumen.sinUbicacion.length) {
+    partes.push('Sin ubicación: ' + resumen.sinUbicacion.join(', '));
+  }
+  return partes.join(' · ');
+}
+function poAreaDefStatus(texto) {
+  const el = $('poAreaDefStatus');
+  if (el) el.textContent = texto;
+}
+function renderAreasDefinidas() {
+  const devices = (data && data.devices) || [];
+  const select = $('poAreaDefEquipo');
+  if (select) {
+    const valor = select.value;
+    select.replaceChildren();
+    if (!devices.length) {
+      const option = document.createElement('option');
+      option.value = '';
+      option.textContent = 'Sin equipos registrados';
+      select.append(option);
+    }
+    for (const device of devices) {
+      const option = document.createElement('option');
+      option.value = device.id;
+      option.textContent = (device.personnelName || 'Sin personal') + poEstadoSufijo(device);
+      select.append(option);
+    }
+    if ([...select.options].some((option) => option.value === valor)) select.value = valor;
+  }
+  const wrap = $('poAreaDefEquipoWrap');
+  if (wrap) wrap.hidden = $('poAreaDefAlcance').value !== 'device';
+  const lista = $('poAreaDefLista');
+  if (!lista) return;
+  lista.replaceChildren();
+  if (data && !Array.isArray(data.areas)) {
+    const p = document.createElement('p');
+    p.className = 'empty';
+    p.textContent = 'El backend APK aún no entrega áreas: despliega el Worker cctt-apk ' +
+      'actualizado y el SQL de áreas, y pulsa «Actualizar».';
+    lista.append(p);
+    return;
+  }
+  const areas = poAreasDefinidas();
+  if (!areas.length) {
+    const p = document.createElement('p');
+    p.className = 'empty';
+    p.textContent = 'Sin áreas definidas todavía. Haz clic en el mapa, pon nombre y radio, y guarda.';
+    lista.append(p);
+    return;
+  }
+  for (const area of areas) {
+    const item = document.createElement('div');
+    item.className = 'po-area-def-item';
+    const texto = document.createElement('div');
+    const strong = document.createElement('strong');
+    strong.textContent = area.name || 'Sin nombre';
+    const detalle = document.createElement('small');
+    detalle.textContent = poAreaAlcanceTexto(area) + ' · Radio ' + area.radius + ' m · ' +
+      fmtCoord(area.lat) + ', ' + fmtCoord(area.lng);
+    const resumen = document.createElement('small');
+    resumen.textContent = poAreaResumenTexto(poAreaResumenDentro(area, devices)) +
+      ' (según la última ubicación recibida)';
+    texto.append(strong, detalle, resumen);
+    const acciones = document.createElement('div');
+    acciones.className = 'po-area-def-actions';
+    const editar = poBoton('Editar', 'editar', 'po-btn po-btn-sm');
+    editar.addEventListener('click', () => poAreaDefEditar(area));
+    const eliminar = poBoton('Eliminar', 'eliminar', 'po-btn po-btn-sm po-btn-bad');
+    eliminar.addEventListener('click', async () => {
+      const ok = await poConfirmar('¿Eliminar el área «' + (area.name || 'Sin nombre') +
+        '»? Dejará de sincronizarse a la APK en su siguiente sincronización.');
+      if (!ok) return;
+      eliminar.disabled = true;
+      try {
+        const resultado = await api('apk-area-delete', { id: area.id });
+        if (data && Array.isArray(resultado.areas)) data.areas = resultado.areas;
+        if (editingAreaId !== null && String(editingAreaId) === String(area.id)) {
+          poAreaDefLimpiarForm();
+        }
+        await load(true, true);
+        poAreaDefStatus('Área eliminada: ' + (area.name || 'Sin nombre') + '.');
+        setStatus('Área eliminada: ' + (area.name || 'Sin nombre') + '.');
+      } catch (error) {
+        poAreaDefStatus(error.message);
+        eliminar.disabled = false;
+      }
+    });
+    acciones.append(editar, eliminar);
+    item.append(texto, acciones);
+    lista.append(item);
+  }
+}
+function renderInspectorAreas(device) {
+  const contenedor = $('poInspAreas');
+  if (!contenedor) return;
+  contenedor.replaceChildren();
+  const areas = poAreasDefinidas().filter((area) => poAreaAplica(area, device));
+  if (!areas.length) {
+    const p = document.createElement('p');
+    p.className = 'empty';
+    p.textContent = data && !Array.isArray(data.areas)
+      ? 'El backend APK aún no entrega áreas.'
+      : 'Sin áreas aplicables a este equipo.';
+    contenedor.append(p);
+    return;
+  }
+  for (const area of areas) {
+    const resultado = poAreaEstadoEquipo(area, device);
+    const row = document.createElement('div');
+    row.className = 'po-insp-area-row';
+    const texto = document.createElement('div');
+    const strong = document.createElement('strong');
+    strong.textContent = area.name || 'Sin nombre';
+    const detalle = document.createElement('small');
+    const fecha = device.locationFecha || device.lastSeen || null;
+    detalle.textContent = poAreaAlcanceTexto(area) + ' · Radio ' + area.radius + ' m' +
+      (resultado.distancia !== null
+        ? ' · a ' + poFmtDistancia(resultado.distancia) + ' del pin' : '') +
+      (fecha && resultado.estado !== 'sin-ubicacion'
+        ? ' · Última ubicación: ' + poAntiguedad(fecha) : '');
+    texto.append(strong, detalle);
+    const badge = document.createElement('span');
+    badge.className = 'po-dentro-badge ' +
+      (resultado.estado === 'dentro' ? 'po-dentro-si'
+        : resultado.estado === 'fuera' ? 'po-dentro-no' : 'po-dentro-sin');
+    badge.textContent = resultado.estado === 'dentro' ? 'Dentro'
+      : resultado.estado === 'fuera' ? 'Fuera' : 'Sin ubicación';
+    row.append(texto, badge);
+    contenedor.append(row);
+  }
+}
+function poAreaDefDraftDesdeForm() {
+  const lat = parseFloat($('poAreaDefLat').value);
+  const lng = parseFloat($('poAreaDefLng').value);
+  const radio = parseFloat($('poAreaDefRadio').value);
+  if (!Number.isFinite(lat) || lat < -90 || lat > 90 ||
+      !Number.isFinite(lng) || lng < -180 || lng > 180) return null;
+  return { lat, lng, radius: Number.isFinite(radio) && radio > 0 ? radio : 200 };
+}
+function poAreaDefPintarDraft() {
+  areaDraft = poAreaDefDraftDesdeForm();
+  renderMap();
+}
+function poAreaDefLimpiarForm() {
+  editingAreaId = null;
+  areaDraft = null;
+  $('poAreaDefNombre').value = '';
+  $('poAreaDefLat').value = '';
+  $('poAreaDefLng').value = '';
+  $('poAreaDefRadio').value = '200';
+  $('poAreaDefAlcance').value = 'all';
+  $('poAreaDefEquipoWrap').hidden = true;
+  $('poAreaDefCancelar').hidden = true;
+  $('poAreaDefGuardarTexto').textContent = 'Guardar área';
+}
+function poAreaDefEditar(area) {
+  editingAreaId = area.id;
+  $('poAreaDefNombre').value = area.name || '';
+  $('poAreaDefLat').value = area.lat;
+  $('poAreaDefLng').value = area.lng;
+  $('poAreaDefRadio').value = area.radius;
+  $('poAreaDefAlcance').value = area.scope === 'device' ? 'device' : 'all';
+  renderAreasDefinidas();
+  if (area.scope === 'device') $('poAreaDefEquipo').value = area.deviceId || '';
+  $('poAreaDefEquipoWrap').hidden = area.scope !== 'device';
+  $('poAreaDefCancelar').hidden = false;
+  $('poAreaDefGuardarTexto').textContent = 'Guardar cambios';
+  poAreaDefStatus('Editando el área «' + (area.name || 'Sin nombre') +
+    '»: ajusta el pin en el mapa o los campos y guarda.');
+  poAreaDefPintarDraft();
+  try { $('poAreaDefNombre').focus(); } catch {}
+}
+
 function mapPoints() {
   const points = [];
+  const devices = (data && data.devices) || [];
+  for (const area of poAreasDefinidas()) {
+    points.push({ tipo: 'Área definida', nombre: area.name, lat: area.lat, lng: area.lng,
+      radio: area.radius, fecha: area.updatedAt || null,
+      detalle: poAreaAlcanceTexto(area) + ' · Radio ' + area.radius + ' m · ' +
+        poAreaResumenTexto(poAreaResumenDentro(area, devices)) });
+  }
   for (const pin of (data && data.pins) || []) {
     if (typeof pin.lat === 'number' && typeof pin.lng === 'number') {
-      points.push({ tipo: 'Pin de área', nombre: pin.nombre, lat: pin.lat, lng: pin.lng, radio: pin.radio,
+      points.push({ tipo: 'Pin de área (APK)', nombre: pin.nombre, lat: pin.lat, lng: pin.lng, radio: pin.radio,
         fecha: pin.fecha || null,
         detalle: (typeof pin.radio === 'number' ? 'Radio ' + pin.radio + ' m' : 'Sin radio registrado') +
           (pin.personnelName ? ' · ' + pin.personnelName : '') +
           ' · ' + fmtFecha(pin.fecha) + ' (' + poAntiguedad(pin.fecha) + ')' });
     }
   }
-  for (const device of (data && data.devices) || []) {
+  for (const device of devices) {
     if (typeof device.lat === 'number' && typeof device.lng === 'number') {
       const fecha = device.locationFecha || device.lastSeen || null;
+      const aplicables = poAreasDefinidas().filter((area) => poAreaAplica(area, device));
+      const dentro = aplicables
+        .filter((area) => poAreaEstadoEquipo(area, device).estado === 'dentro')
+        .map((area) => area.name);
+      const fuera = aplicables
+        .filter((area) => poAreaEstadoEquipo(area, device).estado === 'fuera')
+        .map((area) => area.name);
       points.push({ tipo: 'Ubicación del equipo', nombre: device.personnelName || 'Sin personal',
         lat: device.lat, lng: device.lng, fecha,
         detalle: (device.areaName ? device.areaName + ' · ' : '') +
-          'Última ubicación: ' + fmtFecha(fecha) + ' (' + poAntiguedad(fecha) + ')' });
+          'Última ubicación: ' + fmtFecha(fecha) + ' (' + poAntiguedad(fecha) + ')' +
+          (dentro.length ? ' · Dentro de: ' + dentro.join(', ') : '') +
+          (fuera.length ? ' · Fuera de: ' + fuera.join(', ') : '') });
     }
   }
   for (const item of (data && data.sos) || []) {
@@ -24104,7 +24353,7 @@ function mapPoints() {
 
 function renderCoords(points) {
   const body = $('poCoordsBody');
-  if (!points.length) { emptyRow(body, 5, 'Sin coordenadas todavía: aparecerán los pines de área, ubicaciones y alertas SOS recibidas.'); return; }
+  if (!points.length) { emptyRow(body, 5, 'Sin coordenadas todavía: aparecerán las áreas definidas, ubicaciones y alertas SOS recibidas.'); return; }
   body.replaceChildren();
   for (const point of points) {
     const tr = document.createElement('tr');
@@ -24208,8 +24457,12 @@ async function setBase() {
 const PO_MARCADORES = {
   'Ubicación del equipo': { clase: 'equipo', color: '#7c3aed', glifoColor: '#fff', z: 800,
     glifo: '<circle cx="23" cy="16" r="4.6" fill="#fff"/><path d="M14.5 31c1.8-4.2 5-6.3 8.5-6.3s6.7 2.1 8.5 6.3" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/>' },
-  'Pin de área': { clase: 'area', color: '#f59e0b', glifoColor: '#451a03', z: 600,
+  'Área definida': { clase: 'area', color: '#f59e0b', glifoColor: '#451a03', z: 600,
     glifo: '<circle cx="23" cy="20" r="7.5" fill="none" stroke="#451a03" stroke-width="3"/><circle cx="23" cy="20" r="2.6" fill="#451a03"/>' },
+  'Pin de área (APK)': { clase: 'area', color: '#f59e0b', glifoColor: '#451a03', z: 590,
+    glifo: '<circle cx="23" cy="20" r="7.5" fill="none" stroke="#451a03" stroke-width="3"/><circle cx="23" cy="20" r="2.6" fill="#451a03"/>' },
+  'Pin en edición': { clase: 'equipo', color: '#7c3aed', glifoColor: '#fff', z: 900,
+    glifo: '<circle cx="23" cy="20" r="7.5" fill="none" stroke="#fff" stroke-width="3"/><circle cx="23" cy="20" r="2.6" fill="#fff"/>' },
   SOS: { clase: 'sos', color: '#dc2626', glifoColor: '#fff', z: 1000,
     glifo: '<path d="M23 10v12" fill="none" stroke="#fff" stroke-width="4.4" stroke-linecap="round"/><circle cx="23" cy="28.5" r="2.4" fill="#fff"/>' },
 };
@@ -24243,33 +24496,47 @@ function renderMap() {
   if (!map) {
     map = window.L.map('poMap', { attributionControl: false }).setView([19.065, -104.31], 12);
     markerLayer = (typeof window.L.featureGroup === 'function' ? window.L.featureGroup() : window.L.layerGroup()).addTo(map);
+    if (typeof map.on === 'function') {
+      map.on('click', (event) => {
+        if (!event || !event.latlng) return;
+        $('poAreaDefLat').value = Number(event.latlng.lat).toFixed(6);
+        $('poAreaDefLng').value = Number(event.latlng.lng).toFixed(6);
+        poAreaDefStatus('Pin colocado en ' + $('poAreaDefLat').value + ', ' +
+          $('poAreaDefLng').value + '. Pon nombre, radio y alcance, y guarda el área.');
+        poAreaDefPintarDraft();
+      });
+    }
     setBase();
   }
   markerLayer.clearLayers();
   const bounds = [];
   const equipos = points.filter((point) => point.tipo === 'Ubicación del equipo');
-  const pines = points.filter((point) => point.tipo === 'Pin de área').length;
+  const areasMapa = points.filter((point) => point.tipo === 'Área definida').length;
+  const pines = points.filter((point) => point.tipo === 'Pin de área (APK)').length;
   const sos = points.filter((point) => point.tipo === 'SOS').length;
   const ultima = [...equipos].sort((a, b) =>
     (Date.parse(b.fecha) || 0) - (Date.parse(a.fecha) || 0))[0];
   poMapStatusPuntos(points.length
     ? points.length + ' punto(s) en el mapa: ' + equipos.length + ' ubicación(es) del equipo, ' +
-      pines + ' pin(es) de área y ' + sos + ' alerta(s) SOS.' +
+      areasMapa + ' área(s) definida(s)' +
+      (pines ? ', ' + pines + ' pin(es) de área antiguos de la APK' : '') +
+      ' y ' + sos + ' alerta(s) SOS.' +
       (ultima ? ' Última ubicación del equipo: ' + (ultima.nombre || 'Sin personal') + ' · ' +
         fmtCoord(ultima.lat) + ', ' + fmtCoord(ultima.lng) + ' · ' +
         poAntiguedad(ultima.fecha) + ' (' + fmtFecha(ultima.fecha) + ').' : '')
-    : 'Sin pines ni ubicaciones todavía. El mapa queda centrado en el Puerto de Manzanillo.');
+    : 'Sin áreas ni ubicaciones todavía. El mapa queda centrado en el Puerto de Manzanillo; haz clic para colocar el pin de un área.');
   for (const point of points) {
     const estilo = poMarcadorEstilo(point);
     const etiquetaTexto = point.tipo + (point.nombre ? ' · ' + point.nombre : '');
     const label = document.createElement('span');
     label.textContent = etiquetaTexto + ' — ' + point.detalle + ' — ' +
       fmtCoord(point.lat) + ', ' + fmtCoord(point.lng);
-    if (point.tipo === 'Pin de área' && typeof point.radio === 'number' && point.radio > 0) {
+    if ((point.tipo === 'Área definida' || point.tipo === 'Pin de área (APK)') &&
+        typeof point.radio === 'number' && point.radio > 0) {
       window.L.circle([point.lat, point.lng], {
         radius: point.radio, color: '#92400e', weight: 3, opacity: 1,
-        fillColor: '#f59e0b', fillOpacity: 0.2, dashArray: '6 4',
-      }).addTo(markerLayer).bindPopup(label);
+        fillColor: '#f59e0b', fillOpacity: 0.2, dashArray: '6 4', interactive: false,
+      }).addTo(markerLayer);
     }
     const marker = window.L.marker([point.lat, point.lng], {
       icon: poMarcadorIcono(point), title: etiquetaTexto, alt: etiquetaTexto,
@@ -24285,6 +24552,20 @@ function renderMap() {
       });
     }
     bounds.push([point.lat, point.lng]);
+  }
+  if (areaDraft) {
+    window.L.circle([areaDraft.lat, areaDraft.lng], {
+      radius: areaDraft.radius, color: '#6d28d9', weight: 3, opacity: 1,
+      fillColor: '#7c3aed', fillOpacity: 0.18, dashArray: '4 4', interactive: false,
+    }).addTo(markerLayer);
+    const draftLabel = document.createElement('span');
+    draftLabel.textContent = 'Pin en edición — ' + fmtCoord(areaDraft.lat) + ', ' +
+      fmtCoord(areaDraft.lng) + ' · Radio ' + areaDraft.radius + ' m';
+    const draftMarker = window.L.marker([areaDraft.lat, areaDraft.lng], {
+      icon: poMarcadorIcono({ tipo: 'Pin en edición' }), title: 'Pin en edición',
+      alt: 'Pin en edición', keyboard: true, zIndexOffset: 900,
+    }).addTo(markerLayer);
+    draftMarker.bindPopup(draftLabel);
   }
   if (!bounds.length) { mapFitDone = false; mapFitSignature = ''; }
   bringMarkersToFront();
@@ -24326,7 +24607,7 @@ let poMapWrapMarcador = null;
 function poMapRefrescarTamano() {
   if (!map) { renderMap(); return; }
   [60, 320].forEach((ms) => setTimeout(() => {
-    try { if (map) map.invalidateSize(); } catch { /* el mapa sigue en su sitio */ }
+    try { if (map) map.invalidateSize(); } catch {}
   }, ms));
 }
 async function poAbrirMapaFull() {
@@ -24342,9 +24623,9 @@ async function poAbrirMapaFull() {
   poMapRefrescarTamano();
   try {
     if (typeof full.requestFullscreen === 'function') await full.requestFullscreen();
-  } catch { /* sin pantalla completa nativa: queda el overlay a ventana completa */ }
+  } catch {}
   poMapRefrescarTamano();
-  try { $('poMapCerrar').focus(); } catch { /* sin foco */ }
+  try { $('poMapCerrar').focus(); } catch {}
 }
 function poCerrarMapaFull(salirNativo = true) {
   if (!poMapFullAbierto) return;
@@ -24362,7 +24643,7 @@ function poCerrarMapaFull(salirNativo = true) {
     Promise.resolve(document.exitFullscreen()).catch(() => {});
   }
   poMapRefrescarTamano();
-  try { $('poMapMaximizar').focus(); } catch { /* sin foco */ }
+  try { $('poMapMaximizar').focus(); } catch {}
 }
 $('poMapMaximizar').addEventListener('click', () => { void poAbrirMapaFull(); });
 $('poMapCerrar').addEventListener('click', () => poCerrarMapaFull());
@@ -24379,6 +24660,7 @@ new MutationObserver(() => {
 }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-cctt-scheme'] });
 
 function renderAll() {
+  renderAreasDefinidas();
   renderResumen();
   renderAudienciaOptions();
   renderRules();
@@ -24400,7 +24682,7 @@ async function load(force = false, silent = false) {
     return;
   }
   loading = true;
-  if (!silent) setStatus('Consultando dispositivos, avisos, alertas SOS, intentos y pines…');
+  if (!silent) setStatus('Consultando dispositivos, avisos, alertas SOS, intentos, áreas y pines…');
   try {
     data = await api('apk-admin-list');
     loadedOk = true;
@@ -24409,6 +24691,7 @@ async function load(force = false, silent = false) {
     renderHelp();
     renderAviso();
     renderAvisos();
+    renderAreasDefinidas();
     poCodigoRevisarVinculo();
     renderDevices();
     renderSos();
@@ -24419,7 +24702,8 @@ async function load(force = false, silent = false) {
     const vigentes = poAvisos().filter((aviso) => aviso.estado === 'vigente').length;
     setStatus('Datos actualizados: ' + (data.devices || []).length + ' dispositivo(s), ' +
       vigentes + ' aviso(s) vigente(s), ' + pendientes + ' alerta(s) SOS pendiente(s), ' +
-      (data.attempts || []).length + ' intento(s) y ' + (data.pins || []).length + ' pin(es) de área.');
+      (data.attempts || []).length + ' intento(s), ' + poAreasDefinidas().length +
+      ' área(s) definida(s) y ' + (data.pins || []).length + ' pin(es) antiguos de la APK.');
   } catch (error) {
     if (!silent) { loadedOk = false; setStatus(error.message); }
     renderMap();
@@ -24428,11 +24712,7 @@ async function load(force = false, silent = false) {
     if (loadQueued) { loadQueued = false; void load(true, true); }
   }
 }
-// Al volver al módulo siempre se vuelve a consultar: un dispositivo recién
-// vinculado desde la APK debe aparecer sin recargar la página.
 window.renderPersonalOperativo = () => { void load(true, loadedOk); };
-// Actualización automática mientras el módulo está abierto y visible, para
-// ver vinculaciones, SOS e intentos en cuanto llegan desde la APK.
 setInterval(() => {
   const page = $('page-personalOperativo');
   if (page && page.classList.contains('active') && !document.hidden) void load(true, true);
@@ -24447,6 +24727,74 @@ window.addEventListener('focus', () => {
 });
 
 $('poRefresh').addEventListener('click', () => { void load(true); });
+$('poAreaDefAlcance').addEventListener('change', () => {
+  $('poAreaDefEquipoWrap').hidden = $('poAreaDefAlcance').value !== 'device';
+});
+for (const id of ['poAreaDefLat', 'poAreaDefLng', 'poAreaDefRadio']) {
+  $(id).addEventListener('change', poAreaDefPintarDraft);
+}
+$('poAreaDefCancelar').addEventListener('click', () => {
+  poAreaDefLimpiarForm();
+  poAreaDefStatus('Edición cancelada. El formulario quedó listo para definir un área nueva.');
+  renderMap();
+});
+$('poAreaDefGuardar').addEventListener('click', async () => {
+  const name = $('poAreaDefNombre').value.trim();
+  const draft = poAreaDefDraftDesdeForm();
+  const radius = parseFloat($('poAreaDefRadio').value);
+  const scope = $('poAreaDefAlcance').value === 'device' ? 'device' : 'all';
+  const deviceId = scope === 'device' ? $('poAreaDefEquipo').value : null;
+  if (!name) { poAreaDefStatus('Escribe el nombre del área.'); return; }
+  if (!draft) {
+    poAreaDefStatus('Coloca el pin con un clic en el mapa o escribe latitud y longitud válidas.');
+    return;
+  }
+  if (!Number.isFinite(radius) || radius < 10 || radius > 100000) {
+    poAreaDefStatus('El radio del área debe estar entre 10 y 100000 metros.');
+    return;
+  }
+  if (scope === 'device' && !deviceId) {
+    poAreaDefStatus('Selecciona el equipo al que aplica esta área.');
+    return;
+  }
+  const button = $('poAreaDefGuardar');
+  button.disabled = true;
+  try {
+    const payload = { name, lat: draft.lat, lng: draft.lng, radius, scope, deviceId };
+    if (editingAreaId !== null) payload.id = editingAreaId;
+    const resultado = await api('apk-area-save', payload);
+    if (data && Array.isArray(resultado.areas)) data.areas = resultado.areas;
+    const guardada = resultado.area || {};
+    poAreaDefLimpiarForm();
+    await load(true, true);
+    poAreaDefStatus('Área guardada: ' + (guardada.name || name) + ' (' +
+      (scope === 'device' ? 'solo un equipo' : 'todos los equipos') +
+      '). Se sincroniza a la APK en su siguiente sincronización.');
+    setStatus('Área guardada: ' + (guardada.name || name) + '.');
+  } catch (error) {
+    poAreaDefStatus(error.message);
+  } finally {
+    button.disabled = false;
+  }
+});
+$('poInspAreaDefinir').addEventListener('click', () => {
+  const device = poDeviceById(selectedDeviceId);
+  if (!device) return;
+  poSwitchView('resumen');
+  poAreaDefLimpiarForm();
+  renderAreasDefinidas();
+  $('poAreaDefAlcance').value = 'device';
+  $('poAreaDefEquipo').value = device.id;
+  $('poAreaDefEquipoWrap').hidden = false;
+  if (typeof device.lat === 'number' && typeof device.lng === 'number') {
+    $('poAreaDefLat').value = device.lat.toFixed(6);
+    $('poAreaDefLng').value = device.lng.toFixed(6);
+    poAreaDefPintarDraft();
+  }
+  poAreaDefStatus('Define el área para ' + (device.personnelName || 'este equipo') +
+    ': ajusta el pin con un clic en el mapa, pon nombre y radio, y guarda.');
+  try { $('poAreaDefNombre').focus(); } catch {}
+});
 $('poAvisoPublicar').addEventListener('click', async () => {
   const titulo = $('poAvisoTitulo').value.trim();
   const texto = $('poAvisoTexto').value.trim();
@@ -24652,7 +25000,7 @@ $('poAreaGuardarSug').addEventListener('click', () => {
     const lista = Array.isArray(guardadas) ? guardadas.filter(Boolean) : [];
     if (!lista.includes(area)) lista.unshift(area);
     window.localStorage.setItem('cctt-po-area-sugerencias', JSON.stringify(lista.slice(0, 12)));
-  } catch { /* sin almacenamiento local */ }
+  } catch {}
   renderAreaSugerencias();
   setStatus('Área «' + area + '» guardada en sugerencias frecuentes.');
 });
@@ -24661,10 +25009,6 @@ $('poAreaToggleSug').addEventListener('click', () => {
   bar.hidden = !bar.hidden;
 });
 
-// Descarga XLSX de todo Personal operativo · APK. Mismo patrón que la
-// consulta PIS: ZIP almacenado sin librerías nuevas, tablas reales de
-// Excel (tableParts), marcos en cada celda y fuente Noto Sans. No incluye
-// tokens ni códigos de vinculación.
 function poFechaExcel(value) {
   if (!value) return '';
   const date = new Date(value);
@@ -24692,6 +25036,13 @@ function poXlsxHojas(datos) {
       typeof d.precision === 'number' ? d.precision : '', poFechaExcel(d.locationFecha),
       poFechaExcel(d.bajaAt), d.bajaMotivo || '',
       d.sosCount || 0, d.attemptsCount || 0, d.pinsCount || 0,
+      poAreasDefinidas(datos).filter((area) => poAreaAplica(area, d))
+        .map((area) => {
+          const resultado = poAreaEstadoEquipo(area, d);
+          return (area.name || 'Sin nombre') + ': ' +
+            (resultado.estado === 'sin-ubicacion' ? 'sin ubicación'
+              : resultado.estado + ' (' + poFmtDistancia(resultado.distancia) + ')');
+        }).join('\n') || 'Sin áreas aplicables',
       poFechaExcel(d.createdAt), poFechaExcel(d.linkedAt), poFechaExcel(d.updatedAt), d.id || '',
     ];
   });
@@ -24764,6 +25115,21 @@ function poXlsxHojas(datos) {
         poFechaExcel(d.locationFecha || d.lastSeen), d.id || '']);
     }
   }
+  const areasDefinidas = poAreasDefinidas(datos).map((area) => {
+    const resumen = poAreaResumenDentro(area, devices);
+    const equipo = area.scope === 'device' ? porId.get(area.deviceId) : null;
+    return [
+      area.name || '',
+      area.scope === 'device' ? 'Solo un equipo' : 'Todos los equipos',
+      area.scope === 'device'
+        ? (equipo ? (equipo.personnelName || '') : (area.devicePersonnelName || 'Equipo eliminado'))
+        : '',
+      area.lat, area.lng, area.radius,
+      resumen.dentro.join(', '), resumen.fuera.join(', '), resumen.sinUbicacion.join(', '),
+      poFechaExcel(area.createdAt), poFechaExcel(area.updatedAt),
+      area.id || '', area.deviceId || '',
+    ];
+  });
   const reglasDatos = (datos && datos.rules) || {};
   const reglas = [];
   const filaRegla = (alcance, regla, device) => [
@@ -24808,8 +25174,9 @@ function poXlsxHojas(datos) {
         'Estado de contacto', 'Horas sin contacto', 'Ayuda (etiqueta)', 'Ayuda (teléfono)',
         'Latitud', 'Longitud', 'Precisión ubicación (m)', 'Fecha ubicación',
         'Fecha de baja', 'Motivo de baja', 'Alertas SOS', 'Intentos', 'Pines',
+        'Áreas definidas (dentro/fuera)',
         'Fecha de alta', 'Fecha de vinculación', 'Última actualización', 'ID equipo'],
-      widths: [24, 16, 20, 20, 18, 14, 14, 12, 20, 18, 22, 16, 20, 18, 14, 14, 16, 18, 18, 32, 12, 12, 10, 18, 20, 20, 24],
+      widths: [24, 16, 20, 20, 18, 14, 14, 12, 20, 18, 22, 16, 20, 18, 14, 14, 16, 18, 18, 32, 12, 12, 10, 36, 18, 20, 20, 24],
       rows: equipos,
     },
     {
@@ -24840,6 +25207,14 @@ function poXlsxHojas(datos) {
         'Radio (m)', 'Precisión (m)', 'Fecha', 'ID equipo'],
       widths: [18, 26, 24, 16, 20, 14, 14, 12, 14, 18, 24],
       rows: pines,
+    },
+    {
+      name: 'Áreas', tableName: 'AreasDefinidas',
+      headers: ['Nombre', 'Alcance', 'Equipo', 'Latitud', 'Longitud', 'Radio (m)',
+        'Dentro (última ubicación)', 'Fuera (última ubicación)', 'Sin ubicación',
+        'Creada', 'Actualizada', 'ID área', 'ID equipo'],
+      widths: [26, 18, 24, 14, 14, 12, 36, 36, 36, 18, 18, 24, 24],
+      rows: areasDefinidas,
     },
     {
       name: 'Reglas de bloqueo', tableName: 'ReglasDeBloqueo',
@@ -25341,7 +25716,7 @@ $('poInspCodigoBtn').addEventListener('click', async () => {
   if (poCodigoActivo && String(poCodigoActivo.deviceId) === String(device.id) &&
       poCodigoActivo.estado === 'esperando' && poCodigoRestanteMs() > 0) {
     poCodigoPintar(false);
-    try { $('poInspCodigoBox').scrollIntoView({ block: 'center' }); } catch { /* sin desplazamiento */ }
+    try { $('poInspCodigoBox').scrollIntoView({ block: 'center' }); } catch {}
     return;
   }
   await poGenerarCodigo(device, $('poInspCodigoBtn'));
@@ -25367,7 +25742,7 @@ $('poInspBaja').addEventListener('click', () => {
     ' dejará de sincronizar como activo y de recibir avisos hasta reactivarlo. ' +
     'Quedará registrado con fecha y motivo; su historial no se borra. Indica el motivo de baja:';
   $('poBajaModal').hidden = false;
-  try { $('poBajaMotivo').focus(); } catch { /* sin foco */ }
+  try { $('poBajaMotivo').focus(); } catch {}
 });
 $('poBajaCancelar').addEventListener('click', poCerrarBajaModal);
 $('poBajaModal').addEventListener('click', (event) => {
@@ -25379,7 +25754,7 @@ $('poBajaConfirmar').addEventListener('click', async () => {
   const motivo = $('poBajaMotivo').value.trim();
   if (!motivo) {
     setStatus('Escribe el motivo de la baja antes de confirmarla.');
-    try { $('poBajaMotivo').focus(); } catch { /* sin foco */ }
+    try { $('poBajaMotivo').focus(); } catch {}
     return;
   }
   const button = $('poBajaConfirmar');
@@ -25434,7 +25809,7 @@ $('poInspAppDesactivar').addEventListener('click', () => {
     'Motivo opcional:';
   $('poAppDisableMotivo').value = '';
   $('poAppDisableModal').hidden = false;
-  try { $('poAppDisableMotivo').focus(); } catch { /* sin foco */ }
+  try { $('poAppDisableMotivo').focus(); } catch {}
 });
 $('poAppDisableCancelar').addEventListener('click', poCerrarAppDisableModal);
 $('poAppDisableModal').addEventListener('click', (event) => {
@@ -25529,7 +25904,7 @@ function poOpenAltaDrawer() {
   renderAreaSugerencias();
   poCodigoPintar(false);
   $('poAltaDrawer').hidden = false;
-  try { $('poCodigoPersonal').focus(); } catch { /* sin foco */ }
+  try { $('poCodigoPersonal').focus(); } catch {}
 }
 function poCloseAltaDrawer() { $('poAltaDrawer').hidden = true; }
 $('poOpenAlta').addEventListener('click', poOpenAltaDrawer);
