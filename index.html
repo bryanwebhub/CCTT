@@ -3328,6 +3328,23 @@ html[data-cctt-scheme="dark"] #page-personalOperativo .po-app-disable-head .po-i
 @media(max-width:900px){#page-personalOperativo .po-alta-grid{grid-template-columns:1fr}#page-personalOperativo .po-codigo-card{border-left:0;border-top:1px solid var(--po-line)}#page-personalOperativo .po-fleet-resumen{margin-left:0}}
 @media(max-width:560px){#page-personalOperativo .po-form-grid{grid-template-columns:1fr}#page-personalOperativo .po-form-grid .po-span2,#page-personalOperativo .po-area-sugerencias{grid-column:span 1}#page-personalOperativo .po-alta-form,#page-personalOperativo .po-codigo-card{padding:16px}#page-personalOperativo .po-alta-head{padding:14px 16px}#page-personalOperativo .po-code-tile{height:42px}#page-personalOperativo .po-code-tile span{font-size:16px}#page-personalOperativo .po-fleet-table th:nth-child(3),#page-personalOperativo .po-fleet-table td:nth-child(3){display:none}}
 @media(prefers-reduced-motion:reduce){#page-personalOperativo .po-char-locked,#page-personalOperativo .po-alta-panel,#page-personalOperativo .po-baja-panel,#page-personalOperativo .po-espera-dot{animation:none}}
+#page-personalOperativo .po-preview img[hidden]{display:none!important}
+#page-personalOperativo .po-preview-placeholder{border:1px dashed var(--po-line);border-radius:8px;background:var(--po-surface-2);color:var(--po-muted);min-height:140px;display:flex;flex-direction:column;gap:8px;align-items:center;justify-content:center;text-align:center;padding:16px;margin-bottom:10px}
+#page-personalOperativo .po-preview-placeholder[hidden]{display:none!important}
+#page-personalOperativo .po-preview-placeholder .po-icon{width:40px;height:40px;color:var(--po-muted)}
+#page-personalOperativo #poAvisoImagenArchivo{color:var(--po-text)}
+#page-personalOperativo .po-map-tools{display:flex;gap:10px;flex-wrap:wrap;align-items:end;justify-content:space-between;margin-bottom:10px}
+#page-personalOperativo .po-map-tools .field{margin:0;flex:0 1 240px}
+#page-personalOperativo #poMapMaximizar,#page-personalOperativo #poMapCerrar{display:inline-flex;align-items:center;gap:6px;min-height:36px}
+#page-personalOperativo .po-map-full{position:fixed;inset:0;z-index:90;background:var(--po-surface);color:var(--po-text);display:flex;flex-direction:column;padding:14px;gap:10px}
+#page-personalOperativo .po-map-full[hidden]{display:none!important}
+#page-personalOperativo .po-map-full:fullscreen{width:100%;height:100%}
+#page-personalOperativo .po-map-full-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+#page-personalOperativo .po-map-full-head h3{margin:0;font-size:16px}
+#page-personalOperativo .po-map-full-body{flex:1;min-height:0;display:flex}
+#page-personalOperativo .po-map-full-body #poMapWrap{flex:1;min-height:0;display:flex;flex-direction:column}
+#page-personalOperativo .po-map-full-body .po-map{flex:1;height:auto;min-height:0}
+#page-personalOperativo .po-map-full-body #poMapMaximizar{display:none}
 </style>
 <div class="po-shell">
 <aside class="po-rail" aria-label="Personal operativo APK">
@@ -3347,9 +3364,11 @@ html[data-cctt-scheme="dark"] #page-personalOperativo .po-app-disable-head .po-i
 <button type="button" class="po-kpi" data-po-go="bloqueos"><span class="po-kpi-head">Intentos bloqueados <svg class="po-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M5.5 5.5l13 13"/></svg></span><strong id="poKpiIntentos">0</strong><small>Últimas 24 h</small></button>
 </div>
 <div class="po-overview"><div><div class="card po-card"><h3>Mapa de pines de área y ubicaciones</h3><p class="muted po-map-sub">Puerto de Manzanillo · pines de área, ubicaciones y alertas SOS recibidas</p>
-<div class="row"><div class="field"><label for="poMapBase">Mapa base</label><select id="poMapBase"><option value="principal">Principal</option><option value="leaflet">Leaflet</option><option value="osm">OpenStreetMap</option><option value="carto">Carto</option></select></div></div>
+<div id="poMapWrap">
+<div class="po-map-tools"><div class="field"><label for="poMapBase">Mapa base</label><select id="poMapBase"><option value="principal">Principal</option><option value="leaflet">Leaflet</option><option value="osm">OpenStreetMap</option><option value="carto">Carto</option></select></div><button type="button" class="btn" id="poMapMaximizar" aria-haspopup="dialog"><svg class="po-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5"/></svg> Maximizar mapa</button></div>
 <div class="po-map" id="poMap" role="application" aria-label="Mapa de pines de área y ubicaciones del personal operativo"></div>
 <p class="muted" id="poMapStatus" role="status">El mapa se dibuja con los pines y ubicaciones recibidas.</p>
+</div>
 <h4>Coordenadas recibidas</h4>
 <div class="table-wrap po-coords"><table class="tbl"><thead><tr><th>Tipo</th><th>Nombre</th><th>Latitud</th><th>Longitud</th><th>Detalle</th></tr></thead><tbody id="poCoordsBody"><tr><td colspan="5" class="empty">Sin coordenadas todavía.</td></tr></tbody></table></div></div></div>
 <div class="po-side-stack">
@@ -3357,6 +3376,10 @@ html[data-cctt-scheme="dark"] #page-personalOperativo .po-app-disable-head .po-i
 <div class="card po-card"><h3>Equipos · Ficha rápida</h3><div class="po-mini" id="poOverviewDevices"><p class="empty">Sin equipos registrados.</p></div><div class="po-actions"><button type="button" class="btn" data-po-go="equipos">Administrar todos</button></div></div>
 <div class="card po-card"><h3>Intentos de apertura de apps</h3><div class="po-mini" id="poOverviewAttempts"><p class="empty">Sin intentos registrados.</p></div><div class="po-actions"><button type="button" class="btn" data-po-go="bloqueos">Ver reglas e intentos</button></div></div>
 </div></div>
+<div class="po-map-full" id="poMapFull" role="dialog" aria-modal="true" aria-label="Mapa de pines de área y ubicaciones en pantalla completa" hidden>
+<div class="po-map-full-head"><h3>Mapa de pines de área y ubicaciones</h3><button type="button" class="btn" id="poMapCerrar"><svg class="po-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></svg> Cerrar</button></div>
+<div class="po-map-full-body" id="poMapFullBody"></div>
+</div>
 </section>
 <section class="po-view" data-po-panel="equipos" aria-label="Equipos" hidden>
 <div class="po-fleet-bar">
@@ -3407,6 +3430,7 @@ html[data-cctt-scheme="dark"] #page-personalOperativo .po-app-disable-head .po-i
 <div class="field"><label for="poAvisoTitulo">Título (máximo 120 caracteres)</label><input id="poAvisoTitulo" maxlength="120" autocomplete="off"></div>
 <div class="field"><label for="poAvisoTexto">Texto (máximo 2000 caracteres)</label><textarea id="poAvisoTexto" maxlength="2000" rows="5"></textarea></div>
 <div class="field"><label for="poAvisoImagen">Imagen (URL HTTPS, opcional)</label><input id="poAvisoImagen" maxlength="2048" inputmode="url" autocomplete="off" placeholder="https://…"></div>
+<div class="field"><label for="poAvisoImagenArchivo">O adjuntar imagen desde el equipo (JPG, PNG, WebP o GIF, máximo 8 MB; si pesa más de 1,4 MB se reduce antes de subir)</label><input id="poAvisoImagenArchivo" type="file" accept="image/jpeg,image/png,image/webp,image/gif"><div class="po-actions"><button type="button" class="btn" id="poAvisoImagenQuitar" hidden><svg class="po-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></svg> Quitar imagen adjunta</button><span class="muted" id="poAvisoImagenArchivoInfo" role="status" aria-live="polite"></span></div></div>
 <div class="grid g2">
 <div class="field"><label for="poAvisoPrioridad">Prioridad</label><select id="poAvisoPrioridad"><option value="normal">Normal</option><option value="alta">Alta</option><option value="urgente">Urgente</option></select></div>
 <div class="field"><label for="poAvisoAudiencia">Audiencia</label><select id="poAvisoAudiencia"><option value="">Todos los dispositivos</option></select></div>
@@ -3415,7 +3439,7 @@ html[data-cctt-scheme="dark"] #page-personalOperativo .po-app-disable-head .po-i
 <div class="row"><button type="button" class="btn primary" id="poAvisoPublicar"><svg class="po-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 13-6v15L3 14zM16 8h5v7h-5M5 15l2 7h4l-2-6"/></svg> <span id="poAvisoPublicarTexto">Publicar aviso</span></button><button type="button" class="btn" id="poAvisoCancelar" hidden><svg class="po-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></svg> Cancelar edición</button></div>
 <p class="muted">Puede haber varios avisos vigentes a la vez. Se entregan a cada dispositivo al vincularse y en cada sincronización, primero los urgentes, luego los de prioridad alta y después los normales. La audiencia limita el aviso a un solo dispositivo y la vigencia lo deja de entregar al vencerse.</p></div>
 <div class="card po-card"><h3>Vista previa del aviso</h3>
-<div class="po-preview" id="poAvisoPreview"><img id="poAvisoPreviewImg" alt="Imagen del aviso" hidden><h4 id="poAvisoPreviewTitulo">Sin aviso</h4><p id="poAvisoPreviewTexto">Escribe el título y el texto para ver cómo se mostrará en la APK.</p><p class="muted" id="poAvisoPreviewMeta"></p></div>
+<div class="po-preview" id="poAvisoPreview"><div class="po-preview-placeholder" id="poAvisoPreviewPlaceholder"><svg class="po-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m4 18 5-5 3 3 3-3 5 5"/></svg><span id="poAvisoPreviewPlaceholderTexto">Sin imagen</span></div><img id="poAvisoPreviewImg" alt="Imagen del aviso" hidden><h4 id="poAvisoPreviewTitulo">Sin aviso</h4><p id="poAvisoPreviewTexto">Escribe el título y el texto para ver cómo se mostrará en la APK.</p><p class="muted" id="poAvisoPreviewMeta"></p></div>
 <p class="muted" id="poAvisoFecha"></p></div>
 </div>
 <div class="card po-card"><h3>Avisos publicados</h3>
@@ -22490,6 +22514,8 @@ let mapAvisoStatus = '';
 let editingAvisoId = null;
 let editingAvisoEstado = 'vigente';
 let avisoFormDirty = false;
+let avisoImagenAdjunta = null;
+let avisoPreviewSrc = '';
 let devicesDirty = false;
 let rulesDirty = false;
 let helpDirty = false;
@@ -22713,21 +22739,48 @@ async function api(action, extra = {}) {
   return result;
 }
 
+function poPreviewPlaceholder(texto) {
+  const img = $('poAvisoPreviewImg');
+  img.hidden = true;
+  img.removeAttribute('src');
+  avisoPreviewSrc = '';
+  $('poAvisoPreviewPlaceholderTexto').textContent = texto;
+  $('poAvisoPreviewPlaceholder').hidden = false;
+}
+function poPreviewImagen(src) {
+  const img = $('poAvisoPreviewImg');
+  if (avisoPreviewSrc === src && !img.hidden) return;
+  avisoPreviewSrc = src;
+  img.hidden = true;
+  $('poAvisoPreviewPlaceholderTexto').textContent = 'Cargando imagen…';
+  $('poAvisoPreviewPlaceholder').hidden = false;
+  if (img.getAttribute('src') !== src) img.src = src;
+  if (img.complete && img.naturalWidth > 0) {
+    img.hidden = false;
+    $('poAvisoPreviewPlaceholder').hidden = true;
+  }
+}
 function updatePreview() {
   const titulo = $('poAvisoTitulo').value.trim();
   const texto = $('poAvisoTexto').value.trim();
   const imagen = $('poAvisoImagen').value.trim();
   $('poAvisoPreviewTitulo').textContent = titulo || 'Sin título';
   $('poAvisoPreviewTexto').textContent = texto || 'Sin texto.';
-  const img = $('poAvisoPreviewImg');
-  let valid = false;
-  try { valid = !!imagen && new URL(imagen).protocol === 'https:'; } catch { valid = false; }
-  if (valid) {
-    if (img.getAttribute('src') !== imagen) img.src = imagen;
-    img.hidden = false;
+  if (avisoImagenAdjunta) {
+    poPreviewImagen(avisoImagenAdjunta.previewUrl);
+  } else if (!imagen) {
+    poPreviewPlaceholder('Sin imagen');
   } else {
-    img.hidden = true;
-    img.removeAttribute('src');
+    let valid = false;
+    try { valid = new URL(imagen).protocol === 'https:'; } catch { valid = false; }
+    if (valid) poPreviewImagen(imagen);
+    else poPreviewPlaceholder('La URL de imagen no es HTTPS válida.');
+  }
+  const info = $('poAvisoImagenArchivoInfo');
+  if (!avisoImagenAdjunta && imagen.includes('/aviso-imagen/')) {
+    info.textContent = 'Imagen adjunta ya guardada. Adjunta otra para reemplazarla o borra la URL para quitarla.';
+  } else if (!avisoImagenAdjunta && info.textContent.startsWith('Imagen adjunta ya guardada')) {
+    info.textContent = '';
   }
   const audiencia = $('poAvisoAudiencia');
   const audienciaTexto = audiencia && audiencia.selectedOptions && audiencia.selectedOptions[0]
@@ -22738,7 +22791,111 @@ function updatePreview() {
     ' · ' + audienciaTexto +
     (vigencia ? ' · Vigente hasta ' + fmtFecha(new Date(vigencia).toISOString()) : ' · Sin vencimiento') + '.';
 }
-$('poAvisoPreviewImg').addEventListener('error', () => { $('poAvisoPreviewImg').hidden = true; });
+$('poAvisoPreviewImg').addEventListener('load', () => {
+  const img = $('poAvisoPreviewImg');
+  if (!avisoPreviewSrc || img.getAttribute('src') !== avisoPreviewSrc) return;
+  img.hidden = false;
+  $('poAvisoPreviewPlaceholder').hidden = true;
+});
+$('poAvisoPreviewImg').addEventListener('error', () => {
+  if (!avisoPreviewSrc) return;
+  poPreviewPlaceholder('No se pudo cargar la imagen indicada.');
+});
+const PO_IMAGEN_TIPOS = ['image/jpeg', 'image/png', 'image/webp', 'image/gif'];
+const PO_IMAGEN_MAX_ORIGINAL = 8 * 1024 * 1024;
+const PO_IMAGEN_MAX_SUBIDA = 1400000;
+function poFormatoBytes(bytes) {
+  if (bytes < 1024) return bytes + ' B';
+  if (bytes < 1024 * 1024) return Math.round(bytes / 1024) + ' KB';
+  return (Math.round(bytes / 104857.6) / 10) + ' MB';
+}
+function poLeerDataUrl(blob) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(String(reader.result || ''));
+    reader.onerror = () => reject(new Error('No se pudo leer el archivo de imagen.'));
+    reader.readAsDataURL(blob);
+  });
+}
+async function poProcesarImagenArchivo(file) {
+  if (!PO_IMAGEN_TIPOS.includes(file.type)) {
+    throw new Error('Tipo de imagen no admitido: usa JPG, PNG, WebP o GIF.');
+  }
+  if (!file.size) throw new Error('El archivo de imagen está vacío.');
+  if (file.size > PO_IMAGEN_MAX_ORIGINAL) {
+    throw new Error('La imagen supera el máximo de 8 MB (' + poFormatoBytes(file.size) + '). Elige una más ligera.');
+  }
+  if (file.size <= PO_IMAGEN_MAX_SUBIDA) {
+    const dataUrl = await poLeerDataUrl(file);
+    return { mime: file.type, dataBase64: dataUrl.split(',')[1] || '', previewUrl: dataUrl,
+      nombre: file.name, bytes: file.size, reducida: false };
+  }
+  const objectUrl = URL.createObjectURL(file);
+  try {
+    const img = new Image();
+    await new Promise((resolve, reject) => {
+      img.onload = resolve;
+      img.onerror = () => reject(new Error('No se pudo abrir la imagen para reducirla.'));
+      img.src = objectUrl;
+    });
+    for (const [maxDim, calidad] of [[1600, 0.82], [1280, 0.72], [1024, 0.62]]) {
+      const escala = Math.min(1, maxDim / Math.max(img.naturalWidth, img.naturalHeight));
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.max(1, Math.round(img.naturalWidth * escala));
+      canvas.height = Math.max(1, Math.round(img.naturalHeight * escala));
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+      const blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/jpeg', calidad));
+      if (blob && blob.size <= PO_IMAGEN_MAX_SUBIDA) {
+        const dataUrl = await poLeerDataUrl(blob);
+        return { mime: 'image/jpeg', dataBase64: dataUrl.split(',')[1] || '', previewUrl: dataUrl,
+          nombre: file.name, bytes: blob.size, reducida: true };
+      }
+    }
+    throw new Error('No se pudo reducir la imagen a 1,4 MB. Elige una imagen más ligera.');
+  } finally {
+    URL.revokeObjectURL(objectUrl);
+  }
+}
+function poLimpiarAdjunta(actualizar = true) {
+  avisoImagenAdjunta = null;
+  const input = $('poAvisoImagenArchivo');
+  if (input) input.value = '';
+  $('poAvisoImagenQuitar').hidden = true;
+  $('poAvisoImagenArchivoInfo').textContent = '';
+  if (actualizar) updatePreview();
+}
+$('poAvisoImagenArchivo').addEventListener('change', async () => {
+  const input = $('poAvisoImagenArchivo');
+  const file = input.files && input.files[0];
+  if (!file) return;
+  const info = $('poAvisoImagenArchivoInfo');
+  info.textContent = 'Procesando imagen…';
+  try {
+    avisoImagenAdjunta = await poProcesarImagenArchivo(file);
+    $('poAvisoImagen').value = '';
+    avisoFormDirty = true;
+    $('poAvisoImagenQuitar').hidden = false;
+    info.textContent = 'Adjunta: ' + avisoImagenAdjunta.nombre + ' (' +
+      poFormatoBytes(avisoImagenAdjunta.bytes) + (avisoImagenAdjunta.reducida ? ', reducida' : '') +
+      '). Se subirá al publicar o guardar el aviso.';
+    updatePreview();
+  } catch (error) {
+    input.value = '';
+    info.textContent = error.message;
+    setStatus(error.message);
+  }
+});
+$('poAvisoImagenQuitar').addEventListener('click', () => {
+  poLimpiarAdjunta();
+  avisoFormDirty = true;
+  setStatus('Imagen adjunta retirada. El aviso se guardará sin esa imagen.');
+});
+$('poAvisoImagen').addEventListener('input', () => {
+  if (avisoImagenAdjunta && $('poAvisoImagen').value.trim()) poLimpiarAdjunta(false);
+});
 ['poAvisoTitulo', 'poAvisoTexto', 'poAvisoImagen', 'poAvisoPrioridad', 'poAvisoAudiencia', 'poAvisoVigencia']
   .forEach((id) => {
     $(id).addEventListener('input', () => { avisoFormDirty = true; updatePreview(); });
@@ -23023,6 +23180,7 @@ function resetAvisoForm() {
   $('poAvisoTitulo').value = '';
   $('poAvisoTexto').value = '';
   $('poAvisoImagen').value = '';
+  poLimpiarAdjunta(false);
   $('poAvisoPrioridad').value = 'normal';
   $('poAvisoAudiencia').value = '';
   $('poAvisoVigencia').value = '';
@@ -23046,6 +23204,7 @@ function editarAviso(aviso) {
   editingAvisoId = aviso.id;
   editingAvisoEstado = aviso.estado || 'vigente';
   avisoFormDirty = false;
+  poLimpiarAdjunta(false);
   $('poAvisoTitulo').value = aviso.titulo || '';
   $('poAvisoTexto').value = aviso.texto || '';
   $('poAvisoImagen').value = aviso.imagen || '';
@@ -23089,7 +23248,7 @@ async function cambiarEstadoAviso(aviso, estado, button) {
 }
 async function eliminarAviso(aviso, button) {
   const ok = await poConfirmar('¿Eliminar definitivamente el aviso «' + (aviso.titulo || 'Sin título') +
-    '»? Se borrará también su registro de lecturas (recibidos y vistos). Esta acción no se puede deshacer.');
+    '»? Se borrará también su registro de lecturas (recibidos y vistos) y su imagen adjunta si la tiene. Esta acción no se puede deshacer.');
   if (!ok) return;
   button.disabled = true;
   try {
@@ -24162,6 +24321,59 @@ function renderMap() {
   }
 }
 $('poMapBase').addEventListener('change', setBase);
+let poMapFullAbierto = false;
+let poMapWrapMarcador = null;
+function poMapRefrescarTamano() {
+  if (!map) { renderMap(); return; }
+  [60, 320].forEach((ms) => setTimeout(() => {
+    try { if (map) map.invalidateSize(); } catch { /* el mapa sigue en su sitio */ }
+  }, ms));
+}
+async function poAbrirMapaFull() {
+  if (poMapFullAbierto) return;
+  const wrap = $('poMapWrap');
+  const full = $('poMapFull');
+  poMapWrapMarcador = document.createComment('poMapWrap');
+  wrap.before(poMapWrapMarcador);
+  $('poMapFullBody').append(wrap);
+  full.hidden = false;
+  poMapFullAbierto = true;
+  if (!map) renderMap();
+  poMapRefrescarTamano();
+  try {
+    if (typeof full.requestFullscreen === 'function') await full.requestFullscreen();
+  } catch { /* sin pantalla completa nativa: queda el overlay a ventana completa */ }
+  poMapRefrescarTamano();
+  try { $('poMapCerrar').focus(); } catch { /* sin foco */ }
+}
+function poCerrarMapaFull(salirNativo = true) {
+  if (!poMapFullAbierto) return;
+  poMapFullAbierto = false;
+  const wrap = $('poMapWrap');
+  const full = $('poMapFull');
+  if (poMapWrapMarcador && poMapWrapMarcador.parentNode) {
+    poMapWrapMarcador.before(wrap);
+    poMapWrapMarcador.remove();
+  }
+  poMapWrapMarcador = null;
+  full.hidden = true;
+  if (salirNativo && document.fullscreenElement === full &&
+      typeof document.exitFullscreen === 'function') {
+    Promise.resolve(document.exitFullscreen()).catch(() => {});
+  }
+  poMapRefrescarTamano();
+  try { $('poMapMaximizar').focus(); } catch { /* sin foco */ }
+}
+$('poMapMaximizar').addEventListener('click', () => { void poAbrirMapaFull(); });
+$('poMapCerrar').addEventListener('click', () => poCerrarMapaFull());
+document.addEventListener('fullscreenchange', () => {
+  if (poMapFullAbierto && !document.fullscreenElement) poCerrarMapaFull(false);
+});
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && poMapFullAbierto && !document.fullscreenElement) {
+    poCerrarMapaFull(false);
+  }
+});
 new MutationObserver(() => {
   if (map && $('poMapBase').value === 'principal') void setBase();
 }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-cctt-scheme'] });
@@ -24239,7 +24451,8 @@ $('poAvisoPublicar').addEventListener('click', async () => {
   const titulo = $('poAvisoTitulo').value.trim();
   const texto = $('poAvisoTexto').value.trim();
   const imagen = $('poAvisoImagen').value.trim();
-  if (!titulo && !texto && !imagen) { setStatus('Escribe el título o el texto del aviso, o indica una imagen HTTPS.'); return; }
+  const adjunta = avisoImagenAdjunta;
+  if (!titulo && !texto && !imagen && !adjunta) { setStatus('Escribe el título o el texto del aviso, indica una imagen HTTPS o adjunta una imagen.'); return; }
   if (imagen) {
     let valid = false;
     try { valid = new URL(imagen).protocol === 'https:'; } catch { valid = false; }
@@ -24262,12 +24475,13 @@ $('poAvisoPublicar').addEventListener('click', async () => {
   button.disabled = true;
   try {
     const payload = {
-      titulo, texto, imagen,
+      titulo, texto, imagen: adjunta ? '' : imagen,
       prioridad: $('poAvisoPrioridad').value,
       estado: editingAvisoId ? editingAvisoEstado : 'vigente',
       vigenciaHasta,
       audienciaDeviceId: audienciaSelect.value || null,
     };
+    if (adjunta) payload.imagenAdjunta = { mime: adjunta.mime, dataBase64: adjunta.dataBase64 };
     if (editingAvisoId) payload.id = editingAvisoId;
     const resultado = await api('apk-aviso-save', payload);
     const guardado = resultado.aviso || {};
