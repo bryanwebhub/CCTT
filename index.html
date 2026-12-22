@@ -3333,9 +3333,6 @@ html[data-cctt-scheme="dark"] #page-personalOperativo .po-app-disable-head .po-i
 #page-personalOperativo .po-preview-placeholder[hidden]{display:none!important}
 #page-personalOperativo .po-preview-placeholder .po-icon{width:40px;height:40px;color:var(--po-muted)}
 #page-personalOperativo #poAvisoImagenArchivo{color:var(--po-text)}
-#page-personalOperativo .po-map-tools{display:flex;gap:10px;flex-wrap:wrap;align-items:end;justify-content:space-between;margin-bottom:10px}
-#page-personalOperativo .po-map-tools .field{margin:0;flex:0 1 240px}
-#page-personalOperativo #poMapMaximizar,#page-personalOperativo #poMapCerrar{display:inline-flex;align-items:center;gap:6px;min-height:36px}
 #page-personalOperativo .po-map-full{position:fixed;inset:0;z-index:90;background:var(--po-surface);color:var(--po-text);display:flex;flex-direction:column;padding:14px;gap:10px}
 #page-personalOperativo .po-map-full[hidden]{display:none!important}
 #page-personalOperativo .po-map-full:fullscreen{width:100%;height:100%}
@@ -3344,7 +3341,6 @@ html[data-cctt-scheme="dark"] #page-personalOperativo .po-app-disable-head .po-i
 #page-personalOperativo .po-map-full-body{flex:1;min-height:0;display:flex}
 #page-personalOperativo .po-map-full-body #poMapWrap{flex:1;min-height:0;display:flex;flex-direction:column}
 #page-personalOperativo .po-map-full-body .po-map{flex:1;height:auto;min-height:0}
-#page-personalOperativo .po-map-full-body #poMapMaximizar{display:none}
 #page-personalOperativo .po-area-def-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 #page-personalOperativo .po-area-def-form .po-span2{grid-column:span 2}
 #page-personalOperativo .po-area-def-status{margin:10px 0 0;color:var(--po-muted);font-size:12px}
@@ -3414,8 +3410,71 @@ html[data-cctt-scheme="dark"] #page-personalOperativo .po-app-disable-head .po-i
 #page-personalOperativo .po-map .leaflet-tooltip.po-marker-label-presencia{border-color:#92400e}
 #page-personalOperativo .po-map .leaflet-tooltip.po-marker-label-presencia-hace{border-color:#059669}
 #page-personalOperativo .po-map-full-body #poAreaMapWrap{flex:1;min-height:0;display:flex;flex-direction:column}
-#page-personalOperativo .po-map-full-body #poAreaMapMaximizar{display:none}
 @media(max-width:820px){#page-personalOperativo .po-presencia-grid{grid-template-columns:1fr}}
+
+#page-personalOperativo .po-map{height:clamp(460px,68vh,760px)}
+#page-personalOperativo .po-map-stage{position:relative}
+#page-personalOperativo .po-map .leaflet-top.leaflet-left{top:12px;left:12px}
+#page-personalOperativo .po-map .leaflet-control-zoom{margin:0;border:1px solid var(--po-line);border-radius:10px;overflow:hidden;box-shadow:0 4px 16px rgba(0,0,0,.28)}
+#page-personalOperativo .po-map .leaflet-control-zoom a{width:42px;height:42px;line-height:42px;border:0;background:var(--po-surface);color:var(--po-text);font:inherit;font-size:20px;font-weight:700}
+#page-personalOperativo .po-map .leaflet-control-zoom a+a{border-top:1px solid var(--po-line)}
+#page-personalOperativo .po-map .leaflet-control-zoom a:hover{background:var(--po-surface-2);color:var(--po-accent-text)}
+#page-personalOperativo .po-map .leaflet-control-zoom a.leaflet-disabled{background:var(--po-surface-2);color:var(--po-muted)}
+#page-personalOperativo .po-map-overlay{position:absolute;top:12px;right:12px;z-index:800;display:flex;flex-direction:column;align-items:flex-end;gap:8px;pointer-events:none}
+#page-personalOperativo .po-map-overlay-row{display:flex;gap:8px;align-items:center;justify-content:flex-end;pointer-events:auto}
+#page-personalOperativo .po-map-icon-btn{box-sizing:border-box;width:42px;height:42px;min-height:42px;flex:0 0 42px;padding:0;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--po-line);border-radius:10px;background:var(--po-surface);color:var(--po-text);box-shadow:0 4px 16px rgba(0,0,0,.28);cursor:pointer;line-height:0}
+#page-personalOperativo .po-map-icon-btn:hover,#page-personalOperativo .po-map-icon-btn[aria-expanded="true"],#page-personalOperativo .po-map-icon-btn[aria-pressed="true"]{border-color:var(--po-accent);color:var(--po-accent-text)}
+#page-personalOperativo .po-map-icon-btn .po-icon{display:block;width:20px;height:20px;flex:0 0 20px}
+#page-personalOperativo .po-map-icon-btn .po-map-icon-restore{display:none}
+#page-personalOperativo .po-map-icon-btn[aria-pressed="true"] .po-map-icon-max{display:none}
+#page-personalOperativo .po-map-icon-btn[aria-pressed="true"] .po-map-icon-restore{display:block}
+#page-personalOperativo .po-map-layers{box-sizing:border-box;pointer-events:auto;width:min(280px,calc(100vw - 48px));max-height:calc(100vh - 150px);overflow:auto;border:1px solid var(--po-line);border-radius:12px;background:var(--po-surface);color:var(--po-text);box-shadow:0 10px 30px rgba(0,0,0,.32);padding:12px;display:flex;flex-direction:column;gap:10px}
+#page-personalOperativo .po-map-layers[hidden]{display:none!important}
+#page-personalOperativo .po-base-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+#page-personalOperativo .po-base-option{box-sizing:border-box;display:flex;align-items:center;gap:7px;min-height:38px;padding:8px 10px;border:1px solid var(--po-line);border-radius:9px;background:var(--po-surface-2);color:var(--po-text);font:inherit;font-size:13px;font-weight:700;text-align:left;cursor:pointer}
+#page-personalOperativo .po-base-option:hover{border-color:var(--po-accent)}
+#page-personalOperativo .po-base-option[aria-checked="true"]{border-color:var(--po-accent);background:color-mix(in srgb,var(--po-accent) 16%,var(--po-surface));box-shadow:inset 0 0 0 1px var(--po-accent);color:var(--po-text)}
+#page-personalOperativo .po-base-option .po-base-check{display:block;width:16px;height:16px;flex:0 0 16px;opacity:0;color:var(--po-accent-text)}
+#page-personalOperativo .po-base-option[aria-checked="true"] .po-base-check{opacity:1}
+#page-personalOperativo .po-layer-list{display:flex;flex-direction:column;gap:6px;border-top:1px solid var(--po-line);padding-top:10px}
+#page-personalOperativo .po-layer-toggle{display:flex;align-items:center;gap:9px;border:1px solid var(--po-line);border-radius:9px;padding:8px 10px;background:var(--po-surface-2);color:var(--po-text);font-size:13px;font-weight:700;cursor:pointer}
+#page-personalOperativo .po-layer-toggle input{width:18px;height:18px;flex:0 0 18px;margin:0}
+#page-personalOperativo .po-layer-toggle small{margin-left:auto;color:var(--po-muted);font-weight:600}
+#page-personalOperativo .po-map-full-body .po-map-stage{flex:1;min-height:0;display:flex}
+#page-personalOperativo .po-map-full-body .po-map{flex:1;height:auto;min-height:0}
+#page-personalOperativo .po-power-badge{display:inline-block;margin-top:4px;border-radius:999px;padding:2px 8px;font-size:11px;font-weight:800;white-space:nowrap;border:1px solid var(--po-line);background:var(--po-surface-2);color:var(--po-text)}
+#page-personalOperativo .po-power-charging,#page-personalOperativo .po-power-full{background:#065f46;color:#d1fae5;border-color:#065f46}
+#page-personalOperativo .po-power-low{background:#93000a;color:#ffdad6;border-color:#93000a}
+#page-personalOperativo .po-power-warn{background:#92400e;color:#fef3c7;border-color:#92400e}
+#page-personalOperativo .po-help-layout{display:grid;grid-template-columns:minmax(0,7fr) minmax(300px,5fr);gap:14px;align-items:start}
+#page-personalOperativo .po-help-stack{display:flex;flex-direction:column;gap:14px;min-width:0}
+#page-personalOperativo .po-help-assignments{display:flex;flex-direction:column}
+#page-personalOperativo .po-help-assignment{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--po-line);font-size:13px}
+#page-personalOperativo .po-help-assignment:first-child{border-top:0}
+#page-personalOperativo .po-help-assignment small{display:block;color:var(--po-muted);margin-top:2px}
+#page-personalOperativo .po-help-target{border:1px solid var(--po-line);border-radius:10px;background:var(--po-surface);color:var(--po-text);padding:10px;display:flex;flex-direction:column;gap:8px}
+#page-personalOperativo .po-help-target[hidden]{display:none!important}
+#page-personalOperativo .po-help-toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+#page-personalOperativo .po-help-toolbar input[type="search"]{flex:1 1 180px}
+#page-personalOperativo .po-help-count{font-size:12px;font-weight:800;color:var(--po-muted);white-space:nowrap}
+#page-personalOperativo .po-help-devices{max-height:300px;overflow:auto;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+#page-personalOperativo .po-help-groups{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px;max-height:300px;overflow:auto}
+#page-personalOperativo .po-help-group{display:flex;gap:8px;align-items:flex-start;cursor:pointer;font-size:13px;color:var(--po-text);border:1px solid var(--po-line);border-radius:9px;padding:9px;background:var(--po-surface-2)}
+#page-personalOperativo .po-help-group input{width:18px;height:18px;flex:0 0 18px;margin:1px 0 0}
+#page-personalOperativo .po-help-group small{display:block;color:var(--po-muted);font-size:12px}
+#page-personalOperativo .po-group-list{display:flex;flex-direction:column}
+#page-personalOperativo .po-group-item{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--po-line);font-size:13px}
+#page-personalOperativo .po-group-item:first-child{border-top:0}
+#page-personalOperativo .po-group-item small{display:block;color:var(--po-muted);margin-top:2px}
+#page-personalOperativo .po-rules-defaults{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px;margin:10px 0}
+#page-personalOperativo .po-rule-default{display:flex;gap:9px;align-items:flex-start;border:1px solid var(--po-line);border-radius:10px;padding:10px;background:var(--po-surface-2);color:var(--po-text);cursor:pointer;font-size:13px}
+#page-personalOperativo .po-rule-default input{width:19px;height:19px;flex:0 0 19px;margin:1px 0 0}
+#page-personalOperativo .po-rule-default small{display:block;color:var(--po-muted);font-size:11.5px;margin-top:2px;overflow-wrap:anywhere}
+#page-personalOperativo .po-rules-effective{border:1px solid var(--po-line);border-radius:10px;background:var(--po-surface-2);color:var(--po-text);padding:11px 12px;font-size:13px}
+#page-personalOperativo .po-attempts-toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin-bottom:10px}
+#page-personalOperativo .po-attempts-toolbar .field{margin:0;flex:1 1 260px}
+@media(max-width:980px){#page-personalOperativo .po-help-layout{grid-template-columns:1fr}}
+@media(max-width:820px){#page-personalOperativo .po-map{height:58vh;min-height:420px}}
 </style>
 <div class="po-shell">
 <aside class="po-rail" aria-label="CCTT Operaciones">
@@ -3441,11 +3500,12 @@ html[data-cctt-scheme="dark"] #page-personalOperativo .po-app-disable-head .po-i
 <div class="po-side-stack">
 <div class="card po-card"><h3>Alertas SOS activas</h3><div class="po-mini" id="poOverviewSos"><p class="empty">Sin alertas SOS pendientes.</p></div><div class="po-actions"><button type="button" class="btn" data-po-go="sos">Ver historial</button></div></div>
 <div class="card po-card"><h3>Equipos · Ficha rápida</h3><div class="po-mini" id="poOverviewDevices"><p class="empty">Sin equipos registrados.</p></div><div class="po-actions"><button type="button" class="btn" data-po-go="equipos">Administrar todos</button></div></div>
+<div class="card po-card"><h3>Energía de equipos</h3><p class="muted po-map-sub" id="poResumenEnergia">Sin consultar todavía.</p><div class="po-mini" id="poOverviewPower"><p class="empty">Sin datos de batería todavía.</p></div><div class="po-actions"><button type="button" class="btn" data-po-go="equipos">Ver energía en Equipos</button></div></div>
 <div class="card po-card"><h3>Intentos de apertura de apps</h3><div class="po-mini" id="poOverviewAttempts"><p class="empty">Sin intentos registrados.</p></div><div class="po-actions"><button type="button" class="btn" data-po-go="bloqueos">Ver reglas e intentos</button></div></div>
 </div></div>
 </section>
 <section class="po-view" data-po-panel="ubicaciones" aria-label="Ubicaciones" hidden>
-<div class="card po-card"><h3>Mapa de ubicaciones, presencia y SOS</h3><p class="muted po-map-sub">Puerto de Manzanillo · ubicaciones de equipos, alertas SOS pendientes y reportes de presencia. Haz clic en el mapa o pulsa la ubicación de un equipo para elegir dónde se requiere o hace presencia; las áreas se gestionan en su vista aparte.</p>
+<div class="card po-card"><h3>Mapa de ubicaciones, presencia y SOS</h3><p class="muted po-map-sub">Puerto de Manzanillo · GPS de equipos, alertas SOS pendientes y reportes de presencia. Capas y maximizar están dentro del mapa; haz clic en el mapa o pulsa la ubicación de un equipo para elegir dónde se requiere o hace presencia.</p>
 <div class="po-presencia-botones"><button type="button" class="po-presencia-btn" data-po-presencia="pv" title="Reportar presencia de PV en la ubicación elegida" aria-label="Presencia PV: reportar en la ubicación elegida"><svg class="po-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/><path d="m9 12 2 2 4-4"/></svg>Presencia PV</button><button type="button" class="po-presencia-btn" data-po-presencia="gn" title="Reportar presencia de GN en la ubicación elegida" aria-label="Presencia GN: reportar en la ubicación elegida"><svg class="po-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-3-5.4 3 1.1-6L3.2 9.4l6.1-.8z"/></svg>Presencia GN</button><button type="button" class="po-presencia-btn" data-po-presencia="ambulancia" title="Reportar presencia de ambulancia en la ubicación elegida" aria-label="Presencia Ambulancia: reportar en la ubicación elegida"><svg class="po-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/></svg>Presencia Ambulancia</button></div>
 <div class="po-presencia-panel" id="poPresenciaPanel" hidden><h4 id="poPresenciaTitulo">Presencia</h4>
 <div class="po-presencia-opciones"><label class="po-check"><input type="radio" name="poPresenciaEstado" id="poPresenciaSolicitado" value="solicitado" checked> Se requiere</label><label class="po-check"><input type="radio" name="poPresenciaEstado" id="poPresenciaHace" value="presencia"> Hace presencia</label></div>
@@ -3455,8 +3515,20 @@ html[data-cctt-scheme="dark"] #page-personalOperativo .po-app-disable-head .po-i
 <div class="po-actions"><button type="button" class="btn primary" id="poPresenciaEnviar">Enviar reporte</button><button type="button" class="btn" id="poPresenciaCancelar">Cancelar</button></div>
 <p class="muted" id="poPresenciaStatus" role="status" aria-live="polite"></p></div>
 <div id="poMapWrap">
-<div class="po-map-tools"><div class="field"><label for="poMapBase">Mapa base</label><select id="poMapBase"><option value="principal">Principal</option><option value="leaflet">Leaflet</option><option value="osm">OpenStreetMap</option><option value="carto">Carto</option></select></div><button type="button" class="btn" id="poMapMaximizar" aria-haspopup="dialog"><svg class="po-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5"/></svg> Maximizar mapa</button></div>
+<div class="po-map-stage">
 <div class="po-map" id="poMap" role="application" aria-label="Mapa de ubicaciones de equipos, alertas SOS y reportes de presencia. Haz clic para elegir la ubicación de un reporte de presencia."></div>
+<div class="po-map-overlay">
+<div class="po-map-overlay-row"><button type="button" class="po-map-icon-btn" id="poMapCapas" title="Capas" aria-label="Capas" aria-expanded="false" aria-controls="poMapLayers"><svg class="po-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg></button><button type="button" class="po-map-icon-btn" id="poMapMaximizar" title="Maximizar mapa" aria-label="Maximizar mapa" aria-pressed="false" aria-haspopup="dialog"><svg class="po-icon po-map-icon-max" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5"/></svg><svg class="po-icon po-map-icon-restore" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3v5H3M16 3v5h5M8 21v-5H3M16 21v-5h5"/></svg></button></div>
+<div class="po-map-layers" id="poMapLayers" hidden>
+<div class="po-base-options" id="poMapBase" role="radiogroup" aria-label="Tipo de mapa"><button type="button" class="po-base-option" role="radio" aria-checked="true" data-po-base-map="ubicaciones" data-po-base-choice="principal"><svg class="po-icon po-base-check" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Principal</span></button><button type="button" class="po-base-option" role="radio" aria-checked="false" data-po-base-map="ubicaciones" data-po-base-choice="leaflet"><svg class="po-icon po-base-check" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Leaflet</span></button><button type="button" class="po-base-option" role="radio" aria-checked="false" data-po-base-map="ubicaciones" data-po-base-choice="osm"><svg class="po-icon po-base-check" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>OSM</span></button><button type="button" class="po-base-option" role="radio" aria-checked="false" data-po-base-map="ubicaciones" data-po-base-choice="carto"><svg class="po-icon po-base-check" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Carto</span></button></div>
+<div class="po-layer-list" role="group" aria-label="Capas de ubicaciones">
+<label class="po-layer-toggle"><input type="checkbox" data-po-layer="equipos" checked> Equipos GPS <small id="poLayerEquiposCount">0</small></label>
+<label class="po-layer-toggle"><input type="checkbox" data-po-layer="presencia" checked> Presencia <small id="poLayerPresenciaCount">0</small></label>
+<label class="po-layer-toggle"><input type="checkbox" data-po-layer="sos" checked> SOS pendientes <small id="poLayerSosCount">0</small></label>
+</div>
+</div>
+</div>
+</div>
 <p class="muted" id="poMapStatus" role="status">El mapa se dibuja con las ubicaciones recibidas.</p>
 </div>
 <h4>Coordenadas recibidas</h4>
@@ -3464,16 +3536,28 @@ html[data-cctt-scheme="dark"] #page-personalOperativo .po-app-disable-head .po-i
 <div class="card po-card"><h3>Reportes de presencia</h3><p class="muted po-map-sub">«Se requiere» marca la solicitud y «Hace presencia» confirma que ya están en el lugar. Al resolver o cerrar, el marcador sale del mapa.</p><div id="poPresenciaLista"><p class="empty">Sin reportes de presencia todavía.</p></div></div>
 </section>
 <section class="po-view" data-po-panel="areas" aria-label="Áreas" hidden>
-<div class="card po-card"><h3>Mapa de áreas definidas</h3><p class="muted po-map-sub">Solo áreas definidas y pines antiguos de la APK. Haz clic en este mapa para colocar el pin del área que vas a guardar; las ubicaciones de equipos, SOS y presencia están en la vista Ubicaciones.</p>
+<div class="card po-card"><h3>Mapa de áreas definidas</h3><p class="muted po-map-sub">Áreas definidas, GPS de equipos y pines antiguos de la APK. Capas y maximizar están dentro del mapa; haz clic para colocar el pin del área que vas a guardar.</p>
 <div id="poAreaMapWrap">
-<div class="po-map-tools"><div class="field"><label for="poAreaMapBase">Mapa base</label><select id="poAreaMapBase"><option value="principal">Principal</option><option value="leaflet">Leaflet</option><option value="osm">OpenStreetMap</option><option value="carto">Carto</option></select></div><button type="button" class="btn" id="poAreaMapMaximizar" aria-haspopup="dialog"><svg class="po-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5"/></svg> Maximizar mapa</button></div>
-<div class="po-map" id="poAreaMap" role="application" aria-label="Mapa de áreas definidas. Haz clic para colocar el pin de un área."></div>
-<p class="muted" id="poAreaMapStatus" role="status">El mapa de áreas se dibuja con las áreas guardadas.</p>
+<div class="po-map-stage">
+<div class="po-map" id="poAreaMap" role="application" aria-label="Mapa de áreas definidas y ubicación GPS de equipos. Haz clic para colocar el pin de un área."></div>
+<div class="po-map-overlay">
+<div class="po-map-overlay-row"><button type="button" class="po-map-icon-btn" id="poAreaMapCapas" title="Capas" aria-label="Capas" aria-expanded="false" aria-controls="poAreaMapLayers"><svg class="po-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg></button><button type="button" class="po-map-icon-btn" id="poAreaMapMaximizar" title="Maximizar mapa" aria-label="Maximizar mapa" aria-pressed="false" aria-haspopup="dialog"><svg class="po-icon po-map-icon-max" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5"/></svg><svg class="po-icon po-map-icon-restore" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3v5H3M16 3v5h5M8 21v-5H3M16 21v-5h5"/></svg></button></div>
+<div class="po-map-layers" id="poAreaMapLayers" hidden>
+<div class="po-base-options" id="poAreaMapBase" role="radiogroup" aria-label="Tipo de mapa"><button type="button" class="po-base-option" role="radio" aria-checked="true" data-po-base-map="areas" data-po-base-choice="principal"><svg class="po-icon po-base-check" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Principal</span></button><button type="button" class="po-base-option" role="radio" aria-checked="false" data-po-base-map="areas" data-po-base-choice="leaflet"><svg class="po-icon po-base-check" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Leaflet</span></button><button type="button" class="po-base-option" role="radio" aria-checked="false" data-po-base-map="areas" data-po-base-choice="osm"><svg class="po-icon po-base-check" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>OSM</span></button><button type="button" class="po-base-option" role="radio" aria-checked="false" data-po-base-map="areas" data-po-base-choice="carto"><svg class="po-icon po-base-check" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Carto</span></button></div>
+<div class="po-layer-list" role="group" aria-label="Capas de áreas">
+<label class="po-layer-toggle"><input type="checkbox" data-po-area-layer="areas" checked> Áreas definidas <small id="poAreaLayerAreasCount">0</small></label>
+<label class="po-layer-toggle"><input type="checkbox" data-po-area-layer="equipos" checked> Equipos GPS <small id="poAreaLayerEquiposCount">0</small></label>
+<label class="po-layer-toggle"><input type="checkbox" data-po-area-layer="pines" checked> Pines antiguos APK <small id="poAreaLayerPinesCount">0</small></label>
+</div>
+</div>
+</div>
+</div>
+<p class="muted" id="poAreaMapStatus" role="status">El mapa de áreas se dibuja con las áreas guardadas y el GPS de equipos.</p>
 </div></div>
 <div class="card po-card"><h3>Áreas definidas en el sitio</h3><p class="muted po-map-sub">El pin y el radio se definen aquí y se sincronizan a la APK; en el teléfono ya no se crean áreas, solo se ve la ubicación propia, las áreas aplicables y los demás usuarios activos. Haz clic en el mapa de áreas para colocar el pin.</p><div class="po-area-def-form"><label class="po-field po-span2"><span>Nombre del área</span><input id="poAreaDefNombre" maxlength="120" autocomplete="off" placeholder="Ej. Acceso norte"></label><label class="po-field"><span>Latitud</span><input id="poAreaDefLat" inputmode="decimal" autocomplete="off" placeholder="Clic en el mapa"></label><label class="po-field"><span>Longitud</span><input id="poAreaDefLng" inputmode="decimal" autocomplete="off" placeholder="Clic en el mapa"></label><label class="po-field"><span>Radio (metros)</span><input id="poAreaDefRadio" type="number" min="10" max="100000" step="10" value="200"></label><label class="po-field"><span>Alcance</span><select id="poAreaDefAlcance"><option value="all">Todos los equipos</option><option value="device">Solo un equipo</option></select></label><label class="po-field po-span2" id="poAreaDefEquipoWrap" hidden><span>Equipo</span><select id="poAreaDefEquipo"></select></label></div><div class="po-actions" style="margin-top:10px"><button type="button" class="po-btn po-btn-primary" id="poAreaDefGuardar"><svg class="po-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.6-7-11a7 7 0 1 1 14 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg><span id="poAreaDefGuardarTexto">Guardar área</span></button><button type="button" class="po-btn" id="poAreaDefCancelar" hidden>Cancelar edición</button></div><p class="po-area-def-status" id="poAreaDefStatus" role="status" aria-live="polite"></p><h4>Áreas guardadas</h4><div id="poAreaDefLista"><p class="empty">Sin áreas definidas todavía.</p></div></div>
 </section>
 <div class="po-map-full" id="poMapFull" role="dialog" aria-modal="true" aria-label="Mapa en pantalla completa" hidden>
-<div class="po-map-full-head"><h3 id="poMapFullTitulo">Mapa en pantalla completa</h3><button type="button" class="btn" id="poMapCerrar"><svg class="po-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></svg> Cerrar</button></div>
+<div class="po-map-full-head"><h3 id="poMapFullTitulo">Mapa en pantalla completa</h3></div>
 <div class="po-map-full-body" id="poMapFullBody"></div>
 </div>
 <section class="po-view" data-po-panel="equipos" aria-label="Equipos" hidden>
@@ -3543,32 +3627,63 @@ html[data-cctt-scheme="dark"] #page-personalOperativo .po-app-disable-head .po-i
 <div id="poAvisosList"><p class="empty">Sin avisos todavía.</p></div></div>
 </section>
 <section class="po-view" data-po-panel="bloqueos" aria-label="Bloqueos y apps" hidden>
-<div class="card po-card"><h3>Bloqueo de sitios y descargas</h3>
+<div class="card po-card"><h3>Bloqueos por defecto, sitios, apps y descargas</h3>
 <div class="grid g2">
 <div class="field"><label for="poRulesScope">Alcance de la regla</label><select id="poRulesScope"><option value="">Todos los dispositivos</option></select></div>
-<div class="field"><label class="po-check"><input type="checkbox" id="poRulesBlockDownloads"> Evitar descargar otras apps (Play Store, tiendas e instaladores)</label></div>
+<div class="field"><label class="po-check"><input type="checkbox" id="poRulesBlockDownloads"> Evitar descargar otras apps y juegos (Play Store, tiendas e instaladores)</label></div>
 </div>
-<div class="field"><label for="poRulesDomains">Dominios bloqueados (uno por línea, máximo 200)</label><textarea id="poRulesDomains" rows="6" maxlength="20000" autocomplete="off" spellcheck="false" placeholder="facebook.com&#10;youtube.com"></textarea></div>
+<p class="muted po-map-sub">Activa o desactiva cada bloqueo por defecto para este alcance. Spotify, TikTok, Facebook, YouTube, Telegram, Instagram y X/Twitter bloquean app y sitios; pornografía usa una lista de dominios conocidos y juegos se entrega como categoría para que la APK evite juegos y su descarga. WhatsApp, llamadas y galería quedan siempre permitidos.</p>
+<div class="po-rules-defaults" id="poRulesDefaults"></div>
+<div class="grid g2">
+<div class="field"><label for="poRulesDomains">Dominios adicionales bloqueados (uno por línea, máximo 200)</label><textarea id="poRulesDomains" rows="6" maxlength="20000" autocomplete="off" spellcheck="false" placeholder="ejemplo.com"></textarea></div>
+<div class="field"><label for="poRulesPackages">Paquetes adicionales bloqueados (uno por línea, máximo 200)</label><textarea id="poRulesPackages" rows="6" maxlength="20000" autocomplete="off" spellcheck="false" placeholder="com.ejemplo.app"></textarea></div>
+</div>
+<p class="po-rules-effective" id="poRulesEffective">Sin consultar todavía.</p>
 <p class="muted" id="poRulesScopeNote">Regla general para los dispositivos sin regla propia. Un dispositivo con regla propia usa la suya en lugar de la general.</p>
 <div class="row"><button type="button" class="btn primary" id="poRulesSave"><svg class="po-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h11l3 3v15H5zM8 3v5h7V3M8 21v-7h8v7"/></svg> Guardar reglas de bloqueo</button></div>
 <p class="muted" id="poRulesStatus" role="status" aria-live="polite">Al abrir el módulo se cargan las reglas guardadas.</p>
-<p class="muted">Con la protección activa, la APK bloquea estos sitios y, si el interruptor está encendido, la descarga de otras apps; cada intento se registra y aparecerá en «Intentos de apertura de aplicaciones». Sin Device Owner no es un bloqueo total: depende de que la protección de la APK siga activa en el equipo.</p></div>
-<div class="card po-card"><h3>Intentos de apertura de aplicaciones</h3>
+<p class="muted">La lista de pornografía reduce el acceso a sitios conocidos, pero ningún listado cubre todo internet ni dominios nuevos o espejo; añade dominios adicionales cuando aparezcan. Sin Device Owner no es un bloqueo total: depende de que la protección de la APK siga activa en el equipo.</p></div>
+<div class="card po-card"><h3>Intentos de apertura de aplicaciones y sitios</h3>
+<div class="po-attempts-toolbar"><div class="field"><label for="poAttemptsSearch">Buscar intentos</label><input id="poAttemptsSearch" type="search" autocomplete="off" placeholder="Personal, aplicación, paquete o evento"></div><span class="po-help-count" id="poAttemptsCount">0 intento(s)</span></div>
 <div class="table-wrap"><table class="tbl"><thead><tr><th>Fecha</th><th>Personal</th><th>Aplicación</th><th>Paquete</th><th>Evento</th></tr></thead><tbody id="poAttemptsBody"><tr><td colspan="5" class="empty">Sin intentos todavía.</td></tr></tbody></table></div></div>
-<
 </section>
 <section class="po-view" data-po-panel="ayuda" aria-label="Ayuda" hidden>
-<div class="card po-card"><h3>Ayuda · Número predeterminado para la APK</h3>
-<div class="po-help-current" id="poHelpCurrent"><svg class="po-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg><span id="poHelpCurrentTexto">Sin consultar todavía: al abrir el módulo se muestra la configuración actual de ayuda.</span></div>
-<div class="grid g2" style="margin-top:12px">
-<div class="field"><label for="poHelpPhone">Número de ayuda predeterminado</label><input id="poHelpPhone" maxlength="32" inputmode="tel" autocomplete="off" placeholder="Ej. 314 102 4490"></div>
+<div class="po-help-layout">
+<div class="po-help-stack">
+<div class="card po-card"><h3>Ayuda · Asignaciones para la APK</h3>
+<div class="po-help-current" id="poHelpCurrent"><svg class="po-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg><span id="poHelpCurrentTexto">Sin consultar todavía: al abrir el módulo se muestran las asignaciones actuales de ayuda.</span></div>
+<div class="po-help-assignments" id="poHelpAssignments"><p class="empty">Sin asignaciones de ayuda todavía.</p></div>
+<p class="muted">Precedencia al resolver el número de cada equipo: individual, después grupo y al final todos. La APK recibe solo el número ya resuelto para su equipo.</p></div>
+<div class="card po-card"><h3 id="poHelpFormTitulo">Nueva asignación de ayuda</h3>
+<div class="grid g2">
+<div class="field"><label for="poHelpPhone">Número de ayuda</label><input id="poHelpPhone" maxlength="32" inputmode="tel" autocomplete="off" placeholder="Ej. 314 102 4490"></div>
 <div class="field"><label for="poHelpLabel">Etiqueta (máximo 80 caracteres)</label><input id="poHelpLabel" maxlength="80" autocomplete="off" placeholder="Ej. Centro de control"></div>
 </div>
-<div class="field"><label>Alcance</label><div class="po-help-scope"><label class="po-check"><input type="radio" name="poHelpScope" id="poHelpScopeAll" value="all" checked> Todos los equipos</label><label class="po-check"><input type="radio" name="poHelpScope" id="poHelpScopeSelected" value="selected"> Solo equipos seleccionados</label></div></div>
-<div class="po-help-devices" id="poHelpDevices" hidden><p class="empty">Sin equipos vinculados todavía.</p></div>
-<div class="row" style="margin-top:12px"><button type="button" class="btn primary" id="poHelpSave"><svg class="po-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h11l3 3v15H5zM8 3v5h7V3M8 21v-7h8v7"/></svg> Guardar ayuda</button><button type="button" class="btn" id="poHelpClear"><svg class="po-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></svg> Limpiar ayuda</button></div>
-<p class="muted" id="poHelpStatus" role="status" aria-live="polite">Al abrir el módulo se carga la ayuda guardada.</p>
-<p class="muted">El número se entrega a la APK al vincularse y en cada sincronización solo a los equipos dentro del alcance elegido. Dejar el número vacío y guardar (o pulsar «Limpiar ayuda») quita la ayuda de todos los equipos. Los equipos sin contacto por más de 72 horas se marcan como posible desinstalación sin afirmarla: también pueden estar apagados o sin red; revísalos en Equipos y, si corresponde, usa Eliminar en su ficha.</p></div>
+<div class="field"><label>Alcance</label><div class="po-help-scope"><label class="po-check"><input type="radio" name="poHelpScope" id="poHelpScopeAll" value="all" checked> Todos</label><label class="po-check"><input type="radio" name="poHelpScope" id="poHelpScopeGroup" value="group"> Grupos</label><label class="po-check"><input type="radio" name="poHelpScope" id="poHelpScopeSelected" value="selected"> Individuales</label></div></div>
+<div class="po-help-target" id="poHelpGroupsTarget" hidden>
+<div class="po-help-toolbar"><input id="poHelpGroupSearch" type="search" autocomplete="off" placeholder="Buscar grupo" aria-label="Buscar grupo"><span class="po-help-count" id="poHelpGroupsCount">0 grupo(s)</span></div>
+<div class="po-help-groups" id="poHelpGroups"><p class="empty">Sin grupos todavía. Crea el primero en Grupos de equipos.</p></div>
+</div>
+<div class="po-help-target" id="poHelpDevicesTarget" hidden>
+<div class="po-help-toolbar"><input id="poHelpSearch" type="search" autocomplete="off" placeholder="Buscar personal, área o modelo" aria-label="Buscar equipo"><button type="button" class="po-btn po-btn-sm" id="poHelpSelectVisible">Marcar visibles</button><button type="button" class="po-btn po-btn-sm" id="poHelpSelectNone">Quitar selección</button><span class="po-help-count" id="poHelpSelectedCount">0 equipo(s)</span></div>
+<div class="po-help-devices" id="poHelpDevices"><p class="empty">Sin equipos vinculados todavía.</p></div>
+</div>
+<div class="row" style="margin-top:12px"><button type="button" class="btn primary" id="poHelpSave"><svg class="po-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h11l3 3v15H5zM8 3v5h7V3M8 21v-7h8v7"/></svg> <span id="poHelpSaveTexto">Guardar asignación</span></button><button type="button" class="btn" id="poHelpClear"><svg class="po-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></svg> <span id="poHelpClearTexto">Limpiar formulario</span></button></div>
+<p class="muted" id="poHelpStatus" role="status" aria-live="polite">Al abrir el módulo se carga la ayuda guardada.</p></div>
+</div>
+<div class="po-help-stack">
+<div class="card po-card"><h3>Grupos de equipos</h3>
+<p class="muted po-map-sub">Un grupo reúne los equipos que comparten número de ayuda. Puedes crear grupos por turno, área o cualquier cantidad de equipos.</p>
+<div class="field"><label for="poHelpGroupName">Nombre del grupo</label><input id="poHelpGroupName" maxlength="80" autocomplete="off" placeholder="Ej. Turno mañana"></div>
+<div class="po-help-toolbar"><input id="poGroupDeviceSearch" type="search" autocomplete="off" placeholder="Buscar personal, área o modelo" aria-label="Buscar equipo para el grupo"><button type="button" class="po-btn po-btn-sm" id="poGroupSelectVisible">Marcar visibles</button><button type="button" class="po-btn po-btn-sm" id="poGroupSelectNone">Quitar selección</button><span class="po-help-count" id="poGroupSelectedCount">0 equipo(s)</span></div>
+<div class="po-help-devices" id="poGroupDevices" style="margin-top:8px"><p class="empty">Sin equipos vinculados todavía.</p></div>
+<div class="row" style="margin-top:12px"><button type="button" class="btn primary" id="poHelpGroupSave"><svg class="po-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h11l3 3v15H5zM8 3v5h7V3M8 21v-7h8v7"/></svg> <span id="poHelpGroupSaveTexto">Crear grupo</span></button><button type="button" class="btn" id="poHelpGroupCancel" hidden>Cancelar edición</button></div>
+<p class="muted" id="poHelpGroupStatus" role="status" aria-live="polite"></p>
+<h4>Grupos guardados</h4>
+<div class="po-group-list" id="poHelpGroupsList"><p class="empty">Sin grupos todavía.</p></div>
+</div>
+</div>
+</div>
 </section>
 <section class="po-view" data-po-panel="sos" aria-label="Alertas SOS" hidden>
 <div class="card po-card"><h3>Alertas SOS</h3>
@@ -8077,9 +8192,9 @@ body.cctt-authenticated .tbl th{font-size:12px}
 (()=>{
 'use strict';
  
-const modules=[['personalOperativo','CCTT Operaciones'],['analisisPis','Análisis PIS · Citas e ingresos'],['matrizEspacios','Matriz de espacios por cesionario'], ['directorioSitios','Directorio de sitios y áreas'], ['traficoTerrestre','Tráfico terrestre en tiempo real'], ['generadorCorreos','Generador de correos'], ['mensajesPersonajes','Mensajes con personajes'], ['aprendizajeModulos','Aprendizaje de módulos'], ['diagramasMentales','Diagramas y mapas mentales'], ['recordatorioCumpleanos','Recordatorio de cumpleaños'], ['ruletaDecisiones','Ruleta de decisiones'], ['simuladorTransito','Simulador de tránsito'], ['verificacionCitas','Verificación de citas'], ['conteos','Conteos'], ['controlTerminales','Control terminales'], ['fallos','Seguimiento de fallos'], ['documentacion','Documentación'],['bibliotecaOperativa','Biblioteca operativa'],['mapaUbicaciones','Mapa de ubicaciones'], ['mapasCroquis','Mapas y croquis'], ['buquesManzanillo','Buques activos · Manzanillo'], ['climaManzanillo','Clima y alertas · Manzanillo'],['inicio','Inicio'],['perfil','Perfil y logo'],['pis','Bitácoras PIS'],['accidentes','Accidentes CCTT'],['comparador','Comparación terminales'],['reporte','Generador de estatus terminales'],['balance','Balance de citas'], ['cumplimientoCitas','Cumplimiento de citas'],['comunicadosPdf','Registro comunicados'],['mensajes','Generador de textos'], ['avisosRecurrentes','Avisos recurrentes'], ['consignas','Consignas'],['controlCitas','Control citas portuarias'],['turnos','Turnos'],['inc35macro','Generador de incidentes'],['inc35copoma','Generador de Comunicados'],['inc35vial','Reporte de vialidades'], ['editorImagenes','Editor de imágenes'], ['sobrevueloDron','Sobrevuelo de dron'], ['atencionAmbulancia','Atención por ambulancia'],['inc35bolet','Boletinados'],['inc35redes','Reporte de redes sociales'],['inc35pisrep','PIS-REP'], ['autenticadorAutorizado','Autenticador autorizado'], ['diccionarioProcesos','Diccionario de procesos'], ['sesionesSeguridad','Sesiones y seguridad']];
+const modules=[['personalOperativo','CCTT Operaciones'],['analisisPis','Análisis PIS · Citas e ingresos'],['matrizEspacios','Matriz de espacios por cesionario'], ['directorioSitios','Directorio de sitios y áreas'], ['traficoTerrestre','Tráfico terrestre en tiempo real'], ['generadorCorreos','Generador de correos'], ['mensajesPersonajes','Mensajes con personajes'], ['aprendizajeModulos','Aprendizaje de módulos'], ['diagramasMentales','Diagramas y mapas mentales'], ['recordatorioCumpleanos','Recordatorio de cumpleaños'], ['ruletaDecisiones','Ruleta de decisiones'], ['simuladorTransito','Simulador de tránsito'], ['verificacionCitas','Verificación de citas'], ['conteos','Conteos'], ['controlTerminales','Control terminales'], ['fallos','Seguimiento de fallos'], ['documentacion','Documentación'],['bibliotecaOperativa','Biblioteca operativa'],['mapaUbicaciones','Mapa de ubicaciones'], ['mapasCroquis','Mapas y croquis'], ['buquesManzanillo','Buques activos · Manzanillo'], ['climaManzanillo','Clima y alertas · Manzanillo'],['inicio','Inicio'],['perfil','Perfil y logo'],['pis','Bitácoras PIS'],['accidentes','Accidentes CCTT'],['comparador','Comparación terminales'],['reporte','Generador de estatus terminales'],['balance','Balance de citas'], ['cumplimientoCitas','Cumplimiento de citas'],['comunicadosPdf','Registro comunicados'],['mensajes','Generador de textos'], ['avisosRecurrentes','Avisos recurrentes'], ['consignas','Consignas'],['controlCitas','Control citas portuarias'],['turnos','Turnos'],['inc35macro','Generador de incidentes'],['inc35copoma','Generador de Comunicados'],['inc35vial','Reporte de vialidades'], ['editorImagenes','Editor de imágenes'], ['sobrevueloDron','Sobrevuelo de dron'], ['atencionAmbulancia','Atención por ambulancia'],['inc35bolet','Boletinados'],['inc35redes','Reporte de redes sociales'],['inc35pisrep','PIS-REP'], ['autenticadorAutorizado','Autenticador autorizado'], ['diccionarioProcesos','Diccionario de procesos'], ['sesionesSeguridad','Sesiones y seguridad'],['recuerdo','El Recuerdo']];
 const moduleIds=modules.map(m=>m[0]);
-let session=null,admin=false,secret='',permissions=null,adminReady=false;
+let session=null,admin=false,assigner=false,secret='',permissions=null,adminReady=false;
   window.ccttAccessUnlocked=()=>adminReady&&(!!session||!!cloudModules);
 const $=id=>document.getElementById(id);
 const escapeHtml=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -8088,7 +8203,7 @@ const notify=(msg,error=false)=>{const el=$('ccttAdminMsg');if(el){el.textConten
 function hasAccess(id){if(id==='permisosMatriz')return !!window.ccttCurrentNavUser&&matrixManager; if(cloudModules){
  const permission=id==='ccttTotp'?'autenticadorAutorizado':id==='analisisPis'?'balance':id==='personalOperativo'?'sesionesSeguridad':id;
  return cloudModules.has('adminUsuarios')||id==='inicio'||cloudModules.has(id)||cloudModules.has(permission);
-}if(!session)return false; if(id==='traficoTerrestre'&&['creator','creador'].includes(String(session.user?.app_metadata?.role||'').toLowerCase()))return true;if(id==='adminUsuarios')return admin; if(id==='recuerdo')return true; if(id==='ccttTotp')return admin || (Array.isArray(permissions) && permissions.includes('autenticadorAutorizado'));return admin || (Array.isArray(permissions) && (id==='inicio' || permissions.includes(id) || (id==='personalOperativo' && permissions.includes('sesionesSeguridad'))))}
+}if(!session)return false; if(id==='traficoTerrestre'&&['creator','creador'].includes(String(session.user?.app_metadata?.role||'').toLowerCase()))return true;if(id==='adminUsuarios')return assigner; if(id==='recuerdo')return true; if(id==='ccttTotp')return admin || (Array.isArray(permissions) && permissions.includes('autenticadorAutorizado'));return admin || (Array.isArray(permissions) && (id==='inicio' || permissions.includes(id) || ((id==='personalOperativo' && permissions.includes('sesionesSeguridad')) || (id==='analisisPis' && permissions.includes('balance')))))}
  window.ccttCanAccess=id=>hasAccess(id);
 function completeAdminCatalog(){
   
@@ -8143,7 +8258,7 @@ function completeAdminCatalog(){
  $('ccttCountsTerminals').hidden=!hasAccess('controlTerminales');
  document.querySelectorAll('.sidebar [data-page]').forEach(b=>{b.hidden=!canShowEntry(b.dataset.page);b.style.display=canShowEntry(b.dataset.page)?'':'none'});
   document.querySelectorAll('#moduleCards [data-page]').forEach(b=>{b.hidden=!canShowEntry(b.dataset.page);b.style.display=canShowEntry(b.dataset.page)?'':'none'});
- document.querySelectorAll('.page').forEach(p=>{if(p.id==='page-adminUsuarios'){ if(!admin&&!($('page-sesionesSeguridad')?.classList.contains('active')&&hasAccess('sesionesSeguridad'))){p.classList.remove('active');p.style.removeProperty('display')}return;}if(!canShowEntry(p.id.replace(/^page-/,''))){p.classList.remove('active');p.style.display='none'}else p.style.removeProperty('display')});
+ document.querySelectorAll('.page').forEach(p=>{if(p.id==='page-adminUsuarios'){ if(!assigner&&!($('page-sesionesSeguridad')?.classList.contains('active')&&hasAccess('sesionesSeguridad'))){p.classList.remove('active');p.style.removeProperty('display')}return;}if(!canShowEntry(p.id.replace(/^page-/,''))){p.classList.remove('active');p.style.display='none'}else p.style.removeProperty('display')});
   const active=document.querySelector('#page-sesionesSeguridad.active')||document.querySelector('.page.active');if(notifyChange&&(!active||!canShowEntry(active.id.replace('page-','')))){document.querySelector('.sidebar [data-page="inicio"]')?.click()}
  if(notifyChange&&cloudModules&&$('page-inicio')?.classList.contains('active'))window.ccttRenderIconHome?.();
   if(notifyChange)window.dispatchEvent(new CustomEvent('cctt:access-updated'));
@@ -8162,6 +8277,7 @@ window.ccttCharacterScopeInvoke=async(action,data={})=>{if(!admin||!adminReady||
  
 window.ccttVaultAdminInvoke=async(action,data={})=>{if(!admin||!adminReady||!action.startsWith('vault-admin-'))throw Error('Desbloquea Administración de accesos.'); if(document.documentElement.classList.contains('cctt-cloud-home')){if(typeof window.ccttCloudGetToken!=='function')throw Error('Servicio de autenticación no disponible.');const token=await window.ccttCloudGetToken();const r=await fetch('https://cctt-admin.bryanwebhub.workers.dev/',{method:'POST',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify({...data,action,secondaryPassword:secret})});let result=null;try{result=await r.json()}catch(_){}if(!r.ok||result?.error)throw Error(result?.error||'No se pudo completar la operación del autenticador.');return result}const {data:result,error}=await window.ccttSupabaseClient.functions.invoke('cctt-admin',{body:{...data,action,secondaryPassword:secret}});if(error){let detail;try{detail=await error.context?.json()}catch(_){}throw Error(detail?.message||detail?.error||'No se pudo completar la operación del autenticador.')}if(result?.error)throw Error(result.error);return result};
  
+window.ccttCanAssignModules=()=>assigner;window.ccttModuleCatalog=()=>modules.map(([id,label])=>({id,label}));window.ccttAdminInvoke=async(action,data={})=>{if(!assigner||!adminReady)throw Error('Desbloquea Administrar accesos.');return invoke(action,data,secret)};window.ccttAdminReload=()=>loadAdminData();
 window.ccttDirectoryAdminInvoke=async(action,data={})=>{if(!admin||!adminReady||!['directory-users','directory-grants'].includes(action))throw Error('Desbloquea Administrar accesos.');return invoke(action,data,secret)};
 let permissionRevision=0;
 async function refreshPermissions(revision){try{ const result=await Promise.race([invoke('my-access'),new Promise((_,reject)=>setTimeout(()=>reject(new Error('La verificación de permisos tardó demasiado.')),12000))]);if(revision!==permissionRevision)return;permissions=Array.isArray(result.modules)?result.modules:[];applyAccess()}catch(e){if(revision!==permissionRevision)return;permissions=['inicio'];applyAccess();console.warn('Permisos no disponibles:',e.message)}}
@@ -8169,7 +8285,7 @@ function createAdminUI(){if($('page-adminUsuarios'))return;
  const nav=document.createElement('button');nav.type='button';nav.className='navbtn cctt-admin-nav';nav.dataset.page='adminUsuarios';nav.innerHTML='<span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 2h6l1 4 4 1 2 5-3 3v5l-5 2-3-3H6l-4-5 3-3V6zM12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8"/></svg></span><span class="lbl">Administrar accesos</span>'; nav.hidden=true;nav.style.display='none';document.querySelector('.sidebar')?.append(nav);
  const page=document.createElement('section');page.className='page';page.id='page-adminUsuarios';page.innerHTML=`<div class="section-title"><h2>Administración de usuarios y formatos</h2></div><div class="card cctt-admin-card"><h3>Verificación adicional</h3><p class="muted">Esta sección no crea cuentas ni modifica contraseñas de usuarios. Registra cada cuenta desde el sistema de usuarios y pega aquí su identificador para asignar módulos.</p><div class="row"><div class="field" style="flex:1;min-width:250px"><label>Contraseña administrativa adicional</label><input type="password" id="ccttSecondaryPassword" autocomplete="off" placeholder="Contraseña adicional"></div><button type="button" class="btn primary" id="ccttUnlockAdmin">Desbloquear</button><button type="button" class="btn" id="ccttLockAdmin">Bloquear</button></div><p id="ccttAdminMsg" class="cctt-admin-log" role="status"></p><div id="ccttAdminPanel" class="cctt-admin-panel"><div class="section-title"><h2>Asignar módulos a un usuario</h2></div><div class="grid g2"><div class="field"><label>Identificador (UUID) del usuario</label><input id="ccttTargetUser" type="text" spellcheck="false" placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"></div><div class="field"><label>Nombre de referencia (opcional)</label><input id="ccttTargetName" placeholder="Ej. Operador zona norte"></div></div><div class="row" style="margin-top:12px"><button class="btn" id="ccttFindUser">Consultar permisos</button><button class="btn" id="ccttAllModules">Seleccionar todos</button><button class="btn" id="ccttNoModules">Desmarcar todos</button></div><p class="muted" id="boPermissionHelp">Biblioteca operativa y Mapa de ubicaciones se asignan individualmente. Si el servidor rechaza su verificación, actualiza los módulos permitidos en la función administrativa antes de volver a guardar.</p><div class="cctt-permission-grid" id="ccttPermGrid">${modules.filter(m=>m[0]!=='inicio').map(([id,name])=>`<label class="cctt-perm-option"><input type="checkbox" value="${id}"><span>${escapeHtml(name)}</span></label>`).join('')}</div><div class="card" style="margin:12px 0"><h3>Destinatarios permitidos para crear avisos</h3><label class="cctt-perm-option"><input type="checkbox" id="ccttCanCreateAvisos"><span>Autorizar a este usuario a crear avisos</span></label><p class="muted">Configure primero el usuario de arriba. Solo podrá dirigir avisos a los destinatarios seleccionados.</p><div id="ccttReminderScope" class="cctt-permission-grid"></div></div><div class="field" style="margin:12px 0"><label style="display:flex;align-items:center;gap:9px"><input id="ccttManageAllDocuments" type="checkbox"> Permitir editar y eliminar cualquier comunicado compartido</label><span class="muted">El administrador/creador tiene esta facultad automáticamente. Para otros usuarios requiere también acceso a Registro comunicados.</span></div><div class="row"><button class="btn primary" id="ccttSaveUser">Guardar permisos</button><span class="muted">Inicio permanece disponible para todos.</span></div><div class="section-title"><h2>Usuarios configurados</h2></div><div id="ccttUsersList" class="table-wrap"></div><div class="section-title"><h2>Formatos institucionales por módulo</h2></div><p class="muted">Sube un PDF, DOCX o imagen y compártelo con los usuarios que tengan acceso al módulo. El formato estará disponible para los usuarios autorizados.</p><div class="grid g2"><div class="field"><label>Módulo</label><select id="ccttTemplateModule">${modules.filter(m=>m[0]!=='inicio').map(([id,name])=>`<option value="${id}">${escapeHtml(name)}</option>`).join('')}</select></div><div class="field"><label>Nombre del formato</label><input id="ccttTemplateName" placeholder="Ej. Reporte oficial 2026"></div><div class="field"><label>Archivo</label><input id="ccttTemplateFile" type="file" accept=".pdf,.docx,.png,.jpg,.jpeg,.webp"></div></div><div class="row" style="margin-top:12px"><button class="btn primary" id="ccttUploadTemplate">Publicar formato</button></div><div id="ccttTemplatesList" class="table-wrap" style="margin-top:12px"></div></div></div>`;
  document.querySelector('.content')?.append(page);
- nav.addEventListener('click',()=>{if(!admin)return;document.querySelectorAll('.navbtn').forEach(b=>b.classList.remove('active'));nav.classList.add('active');document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));page.classList.add('active');page.style.removeProperty('display');if($('pageTitle'))$('pageTitle').textContent='Administración de accesos';if(adminReady)loadAdminData()});
+ nav.addEventListener('click',()=>{if(!assigner)return;document.querySelectorAll('.navbtn').forEach(b=>b.classList.remove('active'));nav.classList.add('active');document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));page.classList.add('active');page.style.removeProperty('display');if($('pageTitle'))$('pageTitle').textContent='Administración de accesos';if(adminReady)loadAdminData()});
  $('ccttUnlockAdmin').onclick=async()=>{const pwd=$('ccttSecondaryPassword').value;if(!pwd)return notify('Ingresa la contraseña adicional.',true);try{await invoke('unlock',{},pwd);secret=pwd;adminReady=true; window.ccttSecuritySetAdminUnlock?.(pwd);$('ccttSecondaryPassword').value='';$('ccttAdminPanel').classList.add('unlocked'); window.ccttAccessLayout?.refreshLock();notify('Acceso administrativo verificado.');await loadAdminData()}catch(e){notify(e.message,true)}};
  $('ccttLockAdmin').onclick=()=>{secret='';adminReady=false;$('ccttAdminPanel').classList.remove('unlocked'); window.ccttSecuritySetAdminUnlock?.('');window.ccttAccessLayout?.refreshLock();notify('Administración bloqueada.')};
  $('ccttAllModules').onclick=()=>document.querySelectorAll('#ccttPermGrid input').forEach(el=>el.checked=true);
@@ -8186,9 +8302,9 @@ function createAdminUI(){if($('page-adminUsuarios'))return;
   $('ccttSaveUser').disabled=true;
   try{
    const r=await invoke('get-user',{userId},secret);
-   if(!current())return;$('ccttTargetName').value=r.name||'';document.querySelectorAll('#ccttPermGrid input').forEach(el=>el.checked=(r.modules||[]).includes(el.value));document.getElementById('ccttCanCreateAvisos').checked=!!r.canCreateReminders; $('ccttCanEditProcesses').checked=!!r.canEditProcesses;  let docGrant;if(document.documentElement.classList.contains('cctt-cloud-home')){docGrant=await invoke('document-manager-get',{userId},secret);if(!current())return;$('ccttManageAllDocuments').checked=docGrant.enabled===true}else{docGrant=await window.ccttSupabaseClient.rpc('cctt_get_document_manager',{target_user_id:userId});if(!current())return;if(docGrant.error)throw docGrant.error;$('ccttManageAllDocuments').checked=docGrant.data===true;}await window.ccttLoadReminderScope?.(userId,r.reminderTargets||[]);if(current()){$('ccttSaveUser').disabled=false;notify('Permisos cargados.')}}catch(e){if(current())notify(e.message,true)}};
+   if(!current())return;$('ccttTargetName').value=r.name||'';document.querySelectorAll('#ccttPermGrid input').forEach(el=>el.checked=(r.modules||[]).includes(el.value));document.getElementById('ccttCanCreateAvisos').checked=!!r.canCreateReminders; $('ccttCanEditProcesses').checked=!!r.canEditProcesses;  let docGrant;if(document.documentElement.classList.contains('cctt-cloud-home')){docGrant=await invoke('document-manager-get',{userId},secret);if(!current())return;$('ccttManageAllDocuments').checked=docGrant.enabled===true}else{docGrant=await window.ccttSupabaseClient.rpc('cctt_get_document_manager',{target_user_id:userId});if(!current())return;if(docGrant.error)throw docGrant.error;$('ccttManageAllDocuments').checked=docGrant.data===true;}await window.ccttLoadReminderScope?.(userId,r.reminderTargets||[]);if(current()){$('ccttSaveUser').disabled=false;notify('Permisos cargados.');window.dispatchEvent(new CustomEvent('cctt:admin-user-loaded',{detail:{userId,modules:r.modules||[]}}))}}catch(e){if(current())notify(e.message,true)}};
    $('ccttSaveUser').closest('.row').insertAdjacentHTML('beforebegin','<label class="dp-publish" style="display:flex;gap:10px;align-items:center;margin:12px 0;color:var(--cctt-theme-text,var(--text))"><input type="checkbox" id="ccttCanEditProcesses"> Autorizar creación y edición de folios del Diccionario de procesos</label>');
- $('ccttSaveUser').onclick=async()=>{try{const userId=$('ccttTargetUser').value.trim();if(!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(userId))throw Error('Introduce un UUID válido.');const selected=[...document.querySelectorAll('#ccttPermGrid input:checked')].map(x=>x.value); const documentManager=!!$('ccttManageAllDocuments').checked;await invoke('save-user',{userId,name:$('ccttTargetName').value.trim(),modules:selected,canCreateReminders:!!document.getElementById('ccttCanCreateAvisos')?.checked, canEditProcesses:!!$('ccttCanEditProcesses')?.checked,reminderTargets:[...document.querySelectorAll('#ccttReminderScope input:checked')].map(x=>x.value)},secret);  if(document.documentElement.classList.contains('cctt-cloud-home')){await invoke('document-manager-set',{userId,enabled:documentManager},secret)}else{const docGrant=await window.ccttSupabaseClient.rpc('cctt_set_document_manager',{target_user_id:userId,enabled:documentManager});if(docGrant.error)throw docGrant.error;}const check=await invoke('get-user',{userId},secret);const actual=(check.modules||[]).slice().sort();if(JSON.stringify(actual)!==JSON.stringify(selected.slice().sort())){const missing=selected.filter(x=>!actual.includes(x));const excess=actual.filter(x=>!selected.includes(x));throw Error('Permisos sin confirmar en el servidor: '+[...missing.map(x=>'faltante '+(modules.find(m=>m[0]===x)?.[1]||x)),...excess.map(x=>'adicional '+x)].join(', ')+'. Revisa la función administrativa.')}  notify('Permisos guardados y verificados. El usuario debe volver a iniciar sesión para verlos.');await loadAdminData()}catch(e){notify(e.message,true)}};
+ $('ccttSaveUser').onclick=async()=>{try{const userId=$('ccttTargetUser').value.trim();if(!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(userId))throw Error('Introduce un UUID válido.');const selected=[...document.querySelectorAll('#ccttPermGrid input:checked:not([data-no-save])')].map(x=>x.value); const documentManager=!!$('ccttManageAllDocuments').checked;await invoke('save-user',{userId,name:$('ccttTargetName').value.trim(),modules:selected,canCreateReminders:!!document.getElementById('ccttCanCreateAvisos')?.checked, canEditProcesses:!!$('ccttCanEditProcesses')?.checked,reminderTargets:[...document.querySelectorAll('#ccttReminderScope input:checked')].map(x=>x.value)},secret);  if(document.documentElement.classList.contains('cctt-cloud-home')){await invoke('document-manager-set',{userId,enabled:documentManager},secret)}else{const docGrant=await window.ccttSupabaseClient.rpc('cctt_set_document_manager',{target_user_id:userId,enabled:documentManager});if(docGrant.error)throw docGrant.error;}const check=await invoke('get-user',{userId},secret);const actual=(check.modules||[]).slice().sort();if(JSON.stringify(actual)!==JSON.stringify(selected.slice().sort())){const missing=selected.filter(x=>!actual.includes(x));const excess=actual.filter(x=>!selected.includes(x));throw Error('Permisos sin confirmar en el servidor: '+[...missing.map(x=>'faltante '+(modules.find(m=>m[0]===x)?.[1]||x)),...excess.map(x=>'adicional '+x)].join(', ')+'. Revisa la función administrativa.')}  notify('Permisos guardados y verificados. El usuario debe volver a iniciar sesión para verlos.');await loadAdminData()}catch(e){notify(e.message,true)}};
   
  $('ccttSaveUser').closest('.row').insertAdjacentHTML('afterend', `<section class="card cctt-ip-policy" aria-labelledby="ccttIpPolicyHeading"><h3 id="ccttIpPolicyHeading">Redes IP permitidas para el usuario</h3><p class="muted">Selecciona primero el UUID del usuario. Esta configuración se guarda mediante cctt-admin, pero todavía NO bloquea conexiones ni restringe GitHub Pages o Supabase.</p><label class="cctt-ip-toggle"><input type="checkbox" id="ccttIpEnabled"> Habilitar política de redes (configuración pendiente de aplicación)</label><div class="field"><label for="ccttIpNetworks">Direcciones IP o rangos CIDR autorizados, uno por línea (máximo 32)</label><textarea id="ccttIpNetworks" rows="4" spellcheck="false" placeholder="Introduce las IP públicas o rangos reales, uno por línea"></textarea></div><div class="row"><button type="button" class="btn" id="ccttIpLoad">Consultar redes</button><button type="button" class="btn primary" id="ccttIpSave">Guardar redes</button></div><p id="ccttIpMessage" role="status" aria-live="polite">Sin consultar. Los administradores están exentos de restricciones IP.</p></section>`);
  const ccttIpUUID=()=>{const id=$('ccttTargetUser').value.trim();if(!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id))throw Error('Selecciona un UUID válido antes de administrar las redes.');return id};
@@ -8205,7 +8321,7 @@ function createAdminUI(){if($('page-adminUsuarios'))return;
  if(removed){if(!await ccttSiteConfirm('¿Eliminar el registro de permisos de este usuario? No se eliminará su cuenta de autenticación.'))return;try{const id=removed.dataset.removeUserAccess;const sb=window.ccttSupabaseClient; if(document.documentElement.classList.contains('cctt-cloud-home')){const removedAccess=await invoke('delete-user-access',{userId:id},secret);if(removedAccess.deleted!==true)throw Error('No se confirmó la eliminación.')}else{const {data,error}=await sb.rpc('cctt_delete_user_access',{target_user_id:id});if(error)throw error;if(data!==true)throw Error('No se confirmó la eliminación.');} if(document.documentElement.classList.contains('cctt-cloud-home')){await invoke('document-manager-set',{userId:id,enabled:false},secret)}else{const revoke=await window.ccttSupabaseClient.rpc('cctt_set_document_manager',{target_user_id:id,enabled:false});if(revoke.error)throw revoke.error;}notify('Registro de acceso eliminado.');await loadAdminData()}catch(err){notify('Es necesario ejecutar el SQL de administración: '+err.message,true)}return}
  const edit=e.target.closest('[data-edit-user]');if(edit){$('ccttTargetUser').value=edit.dataset.editUser;$('ccttFindUser').click();return}const del=e.target.closest('[data-remove-template]');if(del&&await ccttSiteConfirm('¿Eliminar este formato compartido?')){try{await invoke('delete-template',{id:del.dataset.removeTemplate},secret);await loadAdminData()}catch(err){notify(err.message,true)}}});
 }
-async function loadAdminData(){if(!adminReady)return;try{const [u,t]=await Promise.all([invoke('list-users',{},secret),invoke('list-templates',{},secret)]);window.ccttAdminReferenceUsers=u.users||[]; const reminderScope=[...document.querySelectorAll('#ccttReminderScope input:checked')].map(input=>input.value);window.ccttLoadReminderScope?.($('ccttTargetUser').value.trim(),reminderScope);$('ccttUsersList').innerHTML=`<table class="tbl"><thead><tr><th>Referencia</th><th>UUID</th><th>Módulos</th><th>Acción</th></tr></thead><tbody>${(u.users||[]).map(x=>`<tr><td>${escapeHtml(x.name||'Sin nombre')}</td><td>${escapeHtml(x.user_id)}</td><td>${window.ccttAccessModuleBadges?.(x.modules||[],modules)||'Sin módulos asignados'}</td><td><button class="btn" data-edit-user="${escapeHtml(x.user_id)}">Editar</button> <button class="btn warn" data-disable-user="${escapeHtml(x.user_id)}">Inhabilitar</button> <button class="btn bad" data-remove-user-access="${escapeHtml(x.user_id)}">Eliminar acceso</button></td></tr>`).join('')||'<tr><td colspan="4">Aún no hay usuarios configurados.</td></tr>'}</tbody></table>`;$('ccttTemplatesList').innerHTML=`<table class="tbl"><thead><tr><th>Módulo</th><th>Formato</th><th>Acción</th></tr></thead><tbody>${(t.templates||[]).map(x=>`<tr><td>${escapeHtml(modules.find(m=>m[0]===x.module_id)?.[1]||x.module_id)}</td><td>${escapeHtml(x.name)}</td><td><button class="btn" data-edit-template="${escapeHtml(x.id)}" data-template-name="${escapeHtml(x.name)}" data-template-module="${escapeHtml(x.module_id)}">Editar</button> <button class="btn bad" data-remove-template="${escapeHtml(x.id)}">Eliminar</button></td></tr>`).join('')||'<tr><td colspan="3">No hay formatos publicados.</td></tr>'}</tbody></table>`}catch(e){notify(e.message,true)}}
+async function loadAdminData(){if(!adminReady)return;try{const [u,t]=await Promise.all([invoke('list-users',{},secret),invoke('list-templates',{},secret).catch(()=>({templates:[]}))]);window.ccttAdminReferenceUsers=u.users||[]; const reminderScope=[...document.querySelectorAll('#ccttReminderScope input:checked')].map(input=>input.value);window.ccttLoadReminderScope?.($('ccttTargetUser').value.trim(),reminderScope);$('ccttUsersList').innerHTML=`<table class="tbl"><thead><tr><th>Referencia</th><th>UUID</th><th>Módulos</th><th>Acción</th></tr></thead><tbody>${(u.users||[]).map(x=>`<tr><td>${escapeHtml(x.name||'Sin nombre')}</td><td>${escapeHtml(x.user_id)}</td><td>${window.ccttAccessModuleBadges?.(x.modules||[],modules)||'Sin módulos asignados'}</td><td><button class="btn" data-edit-user="${escapeHtml(x.user_id)}">Editar</button> <button class="btn warn" data-disable-user="${escapeHtml(x.user_id)}">Inhabilitar</button> <button class="btn bad" data-remove-user-access="${escapeHtml(x.user_id)}">Eliminar acceso</button></td></tr>`).join('')||'<tr><td colspan="4">Aún no hay usuarios configurados.</td></tr>'}</tbody></table>`;$('ccttTemplatesList').innerHTML=`<table class="tbl"><thead><tr><th>Módulo</th><th>Formato</th><th>Acción</th></tr></thead><tbody>${(t.templates||[]).map(x=>`<tr><td>${escapeHtml(modules.find(m=>m[0]===x.module_id)?.[1]||x.module_id)}</td><td>${escapeHtml(x.name)}</td><td><button class="btn" data-edit-template="${escapeHtml(x.id)}" data-template-name="${escapeHtml(x.name)}" data-template-module="${escapeHtml(x.module_id)}">Editar</button> <button class="btn bad" data-remove-template="${escapeHtml(x.id)}">Eliminar</button></td></tr>`).join('')||'<tr><td colspan="3">No hay formatos publicados.</td></tr>'}</tbody></table>`}catch(e){notify(e.message,true)}}
 async function showSharedFormats(){
   
  if(!session&&!cloudModules)return;
@@ -8250,7 +8366,7 @@ window.addEventListener('cctt:cloud-account',event=>{
  matrixManager=event.detail.matrixManager===true&&!event.detail.modules.includes('adminUsuarios');
  cloudModules=new Set(event.detail.modules);
   
- admin=cloudModules.has('adminUsuarios');
+ admin=cloudModules.has('adminUsuarios');assigner=admin;document.body.classList.toggle('cctt-can-assign',assigner);
  document.body.classList.toggle('cctt-v16-admin',admin);
  window.ccttCurrentNavUser=event.detail.subject;
  document.documentElement.classList.add('cctt-cloud-home');
@@ -8264,14 +8380,14 @@ window.addEventListener('cctt:cloud-account',event=>{
  document.documentElement.classList.add('cctt-access-ready');
  go(destination);
  applyAccess();
-  
+ void (async()=>{try{const result=await invoke('my-access');if(window.ccttCurrentNavUser!==event.detail.subject||!Array.isArray(result.modules))return;const refreshed=new Set(result.modules);if(cloudModules.has('adminUsuarios'))refreshed.add('adminUsuarios');cloudModules=refreshed;admin=cloudModules.has('adminUsuarios');assigner=admin||result.canAssignModules===true;document.body.classList.toggle('cctt-can-assign',assigner);document.body.classList.toggle('cctt-v16-admin',admin);completeAdminCatalog();applyAccess()}catch{}})();
  void showSharedFormats();
  document.getElementById('ccttLoginGate').classList.remove('show');
  document.getElementById('ccttLoginGate')?.classList.remove('cctt-cloud-checking');
 });
-window.addEventListener('cctt:logout',()=>{cloudModules=null;document.documentElement.classList.remove('cctt-cloud-home');});
-window.addEventListener('cctt:session',async e=>{ const sameUser=!!session?.user?.id&&session.user.id===e.detail.session?.user?.id&&permissions!==null;if(!sameUser){document.documentElement.classList.remove('cctt-access-ready');permissions=null;}session=e.detail.session;admin=session?.user?.app_metadata?.role==='admin';secret='';adminReady=false;createAdminUI();$('ccttAdminPanel')?.classList.remove('unlocked');const nav=document.querySelector('.cctt-admin-nav');if(nav){nav.hidden=!admin;nav.style.display=admin?'':'none'} if(!admin && $('page-adminUsuarios')?.classList.contains('active')&&!$('page-sesionesSeguridad')?.classList.contains('active'))document.querySelector('.sidebar [data-page="inicio"]')?.click();const revision=++permissionRevision;await refreshPermissions(revision);if(revision!==permissionRevision)return; window.ccttCurrentNavUser=session?.user?.id||''; document.documentElement.classList.add('cctt-access-ready');if(window.ccttCurrentNavUser&&!sameUser){try{const last=sessionStorage.getItem('cctt_last_page_'+window.ccttCurrentNavUser);if(last&&hasAccess(last)&&document.getElementById('page-'+last))go(last)}catch(_e){}} applyAccess(); const loginGate=document.getElementById('ccttLoginGate');if(document.documentElement.classList.contains('cctt-login-entering')&&loginGate?.classList.contains('show')){loginGate.classList.add('cctt-login-exit');loginGate.classList.remove('show');setTimeout(()=>{loginGate.classList.remove('cctt-login-exit');document.documentElement.classList.remove('cctt-login-entering')},460)}else{loginGate?.classList.remove('show')}await showSharedFormats()});
-window.addEventListener('cctt:logout',()=>{permissionRevision++;window.ccttCurrentNavUser='';document.documentElement.classList.remove('cctt-access-ready');session=null;admin=false;secret='';adminReady=false;permissions=['inicio'];const nav=document.querySelector('.cctt-admin-nav');if(nav)nav.style.display='none';$('page-adminUsuarios')?.classList.remove('active');$('page-adminUsuarios')?.style.removeProperty('display');$('ccttAdminPanel')?.classList.remove('unlocked')});
+window.addEventListener('cctt:logout',()=>{assigner=false;document.body.classList.remove('cctt-can-assign');cloudModules=null;document.documentElement.classList.remove('cctt-cloud-home');});
+window.addEventListener('cctt:session',async e=>{ const sameUser=!!session?.user?.id&&session.user.id===e.detail.session?.user?.id&&permissions!==null;if(!sameUser){document.documentElement.classList.remove('cctt-access-ready');permissions=null;}session=e.detail.session;admin=session?.user?.app_metadata?.role==='admin';assigner=admin||['creator','creador'].includes(String(session?.user?.app_metadata?.role||'').toLowerCase());document.body.classList.toggle('cctt-can-assign',assigner);secret='';adminReady=false;createAdminUI();$('ccttAdminPanel')?.classList.remove('unlocked');const nav=document.querySelector('.cctt-admin-nav');if(nav){nav.hidden=!assigner;nav.style.display=assigner?'':'none'} if(!admin && $('page-adminUsuarios')?.classList.contains('active')&&!$('page-sesionesSeguridad')?.classList.contains('active'))document.querySelector('.sidebar [data-page="inicio"]')?.click();const revision=++permissionRevision;await refreshPermissions(revision);if(revision!==permissionRevision)return; window.ccttCurrentNavUser=session?.user?.id||''; document.documentElement.classList.add('cctt-access-ready');if(window.ccttCurrentNavUser&&!sameUser){try{const last=sessionStorage.getItem('cctt_last_page_'+window.ccttCurrentNavUser);if(last&&hasAccess(last)&&document.getElementById('page-'+last))go(last)}catch(_e){}} applyAccess(); const loginGate=document.getElementById('ccttLoginGate');if(document.documentElement.classList.contains('cctt-login-entering')&&loginGate?.classList.contains('show')){loginGate.classList.add('cctt-login-exit');loginGate.classList.remove('show');setTimeout(()=>{loginGate.classList.remove('cctt-login-exit');document.documentElement.classList.remove('cctt-login-entering')},460)}else{loginGate?.classList.remove('show')}await showSharedFormats()});
+window.addEventListener('cctt:logout',()=>{permissionRevision++;window.ccttCurrentNavUser='';document.documentElement.classList.remove('cctt-access-ready');session=null;admin=false;assigner=false;document.body.classList.remove('cctt-can-assign');secret='';adminReady=false;permissions=['inicio'];const nav=document.querySelector('.cctt-admin-nav');if(nav)nav.style.display='none';$('page-adminUsuarios')?.classList.remove('active');$('page-adminUsuarios')?.style.removeProperty('display');$('ccttAdminPanel')?.classList.remove('unlocked')});
 function boot(){createAdminUI();const btn=$('repAddRowTop');if(btn)btn.onclick=()=>$('repAddRow')?.click();let catalogPending=false;
 const watcher=new MutationObserver(changes=>{
  if(catalogPending||(!session&&!cloudModules))return;
@@ -14587,7 +14703,7 @@ body.cctt-v16-admin #moduleCards [data-page=sesionesSeguridad]{display:none!impo
 const by=id=>document.getElementById(id),make=(tag,text)=>{const el=document.createElement(tag);if(text)el.textContent=text;return el};
 let page,panel,security,tabs,identity,editor,appearanceHost,current='users',scheduled=false;
 const panes={};
-function admin(){ return document.body.classList.contains('cctt-v16-admin')||(document.documentElement.classList.contains('cctt-cloud-home')&&window.ccttCanAccess?.('adminUsuarios')===true)}
+function admin(){ return window.ccttCanAssignModules?.()===true||document.body.classList.contains('cctt-v16-admin')||(document.documentElement.classList.contains('cctt-cloud-home')&&window.ccttCanAccess?.('adminUsuarios')===true)}
 function button(text,path){const b=make('button');b.type='button';b.className='btn';b.dataset.iconized='1';const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('aria-hidden','true');const p=document.createElementNS(svg.namespaceURI,'path');p.setAttribute('d',path);svg.append(p);b.append(svg,make('span',text));return b}
 function choose(name){
   const unlocked=window.ccttAccessUnlocked?.()===true;
@@ -22633,6 +22749,13 @@ let avisoPreviewSrc = '';
 let devicesDirty = false;
 let rulesDirty = false;
 let helpDirty = false;
+let editingHelpId = null;
+let editingGroupId = null;
+let poHelpSelectedDevices = new Set();
+let poHelpSelectedGroups = new Set();
+let poGroupSelectedDevices = new Set();
+const poMapLayers = { equipos: true, presencia: true, sos: true };
+const poAreaMapLayers = { areas: true, equipos: true, pines: true };
 let selectedDeviceId = null;
 let inspectorDeviceId = null;
 let appDisableDeviceId = null;
@@ -22995,26 +23118,149 @@ function poContactoAntiguedad(device, contacto) {
     : Math.round(contacto.horas * 10) / 10 + ' h sin contacto';
   return base + ' · ' + horas;
 }
-function poHelp(datos) {
-  const help = datos && datos.help && typeof datos.help === 'object' ? datos.help : {};
+function poPower(device) {
+  const power = device && device.power && typeof device.power === 'object' ? device.power : null;
+  if (!power) return null;
+  const level = typeof power.level === 'number' && Number.isFinite(power.level)
+    ? Math.round(power.level) : null;
+  const charging = power.charging === true ? true : (power.charging === false ? false : null);
+  const status = typeof power.status === 'string' ? power.status : '';
+  const plugged = typeof power.plugged === 'string' ? power.plugged : '';
+  const updatedAt = typeof power.updatedAt === 'string' ? power.updatedAt : null;
+  let state = typeof power.state === 'string' ? power.state : 'unknown';
+  if (!['full', 'charging', 'discharging', 'not_charging', 'unknown'].includes(state)) state = 'unknown';
+  if (level === null && charging === null && !status && !updatedAt) return null;
+  return { level, charging, status, plugged, updatedAt, state };
+}
+function poPowerEventosEquipo(device) {
+  const eventos = ((data && data.powerEvents) || [])
+    .filter((item) => device && String(item.deviceId) === String(device.id));
+  const ultimo = (tipo) => eventos.filter((item) => item.type === tipo)
+    .sort((a, b) => String(b.fecha || '').localeCompare(String(a.fecha || '')))[0] || null;
   return {
+    shutdown: (device && device.lastShutdownAttemptAt) ||
+      (ultimo('shutdown_attempt') && ultimo('shutdown_attempt').fecha) || null,
+    boot: (device && device.lastBootAt) ||
+      (ultimo('device_boot') && ultimo('device_boot').fecha) || null,
+    eventos,
+  };
+}
+function poPowerEtiqueta(device) {
+  const power = poPower(device);
+  if (!power) return 'Batería sin datos';
+  const nivel = power.level === null ? 'Batería sin nivel' : 'Batería ' + power.level + '%';
+  if (power.state === 'full') return nivel + ' · completa';
+  if (power.state === 'charging') return nivel + ' · cargando';
+  if (power.state === 'not_charging') return nivel + ' · conectado sin cargar';
+  if (power.state === 'discharging') return nivel + ' · descargando';
+  return nivel;
+}
+function poPowerTexto(device) {
+  const power = poPower(device);
+  const contacto = poContacto(device);
+  const eventos = poPowerEventosEquipo(device);
+  const partes = [];
+  if (power) {
+    partes.push(poPowerEtiqueta(device) +
+      (power.plugged && power.plugged !== 'none' ? ' (' + power.plugged + ')' : '') +
+      (power.updatedAt ? ' · dato ' + poAntiguedad(power.updatedAt) +
+        ' (' + fmtFecha(power.updatedAt) + ')' : ''));
+  } else {
+    partes.push('Batería sin datos: la APK aún no ha enviado nivel de carga.');
+  }
+  if (contacto.estado === 'sin-contacto' || contacto.estado === 'posible-desinstalacion') {
+    partes.push('Sin contacto ' + poContactoAntiguedad(device, contacto) +
+      ': puede estar apagado, sin red o con la app detenida; no se afirma que esté apagado.');
+  }
+  if (eventos.shutdown) {
+    partes.push('Último intento de apagado registrado: ' + fmtFecha(eventos.shutdown) +
+      ' (' + poAntiguedad(eventos.shutdown) + ').');
+  }
+  if (eventos.boot) {
+    partes.push('Último encendido registrado: ' + fmtFecha(eventos.boot) +
+      ' (' + poAntiguedad(eventos.boot) + ').');
+  }
+  return partes.join(' ');
+}
+function poPowerClase(device) {
+  const power = poPower(device);
+  if (!power) return '';
+  if (power.level !== null && power.level <= 15 && power.state !== 'charging' &&
+      power.state !== 'full') return ' po-power-low';
+  if (power.level !== null && power.level <= 30 && power.state !== 'charging' &&
+      power.state !== 'full') return ' po-power-warn';
+  if (power.state === 'charging') return ' po-power-charging';
+  if (power.state === 'full') return ' po-power-full';
+  return '';
+}
+function poHelpAssignments(datos) {
+  const fuente = datos === undefined ? data : datos;
+  if (fuente && Array.isArray(fuente.helpAssignments)) {
+    return fuente.helpAssignments.filter((item) => item && typeof item === 'object');
+  }
+  const help = fuente && fuente.help && typeof fuente.help === 'object' ? fuente.help : null;
+  if (!help || !help.phone) return [];
+  return [{
+    id: help.id || 'default', phone: help.phone, label: help.label || '',
+    scope: ['all', 'group', 'selected'].includes(help.scope) ? help.scope : 'all',
+    deviceIds: Array.isArray(help.deviceIds) ? help.deviceIds : [],
+    groupIds: Array.isArray(help.groupIds) ? help.groupIds : [],
+    updatedAt: help.updatedAt || null,
+  }];
+}
+function poHelpGroups(datos) {
+  const fuente = datos === undefined ? data : datos;
+  const groups = fuente && Array.isArray(fuente.helpGroups) ? fuente.helpGroups : [];
+  return groups.filter((item) => item && typeof item === 'object').map((group) => ({
+    id: group.id, name: group.name || 'Sin nombre',
+    deviceIds: Array.isArray(group.deviceIds) ? group.deviceIds.map(String) : [],
+    deviceCount: typeof group.deviceCount === 'number'
+      ? group.deviceCount : (Array.isArray(group.deviceIds) ? group.deviceIds.length : 0),
+    updatedAt: group.updatedAt || null,
+  }));
+}
+function poHelp(datos) {
+  const assignments = poHelpAssignments(datos);
+  const help = assignments.find((item) => item.scope === 'all' && item.phone) ||
+    assignments[0] || {};
+  return {
+    id: help.id || null,
     phone: typeof help.phone === 'string' ? help.phone : '',
     label: typeof help.label === 'string' ? help.label : '',
-    scope: help.scope === 'selected' ? 'selected' : 'all',
-    deviceIds: Array.isArray(help.deviceIds)
-      ? help.deviceIds.filter((id) => typeof id === 'string') : [],
+    scope: ['all', 'group', 'selected'].includes(help.scope) ? help.scope : 'all',
+    deviceIds: Array.isArray(help.deviceIds) ? help.deviceIds : [],
+    groupIds: Array.isArray(help.groupIds) ? help.groupIds : [],
     updatedAt: typeof help.updatedAt === 'string' ? help.updatedAt : null,
   };
 }
 function poHelpParaEquipo(device, datos) {
-  if (device && device.help && typeof device.help === 'object' && device.help.phone) {
+  if (device && device.help && typeof device.help === 'object' && device.help.phone &&
+      datos === undefined) {
     return device.help;
   }
-  if (device && 'help' in device && device.help === null && datos === undefined) return null;
-  const help = poHelp(datos === undefined ? data : datos);
-  if (!help.phone) return null;
-  if (help.scope === 'selected' && !(device && help.deviceIds.includes(device.id))) return null;
-  return { phone: help.phone, label: help.label, updatedAt: help.updatedAt };
+  if (!device) return null;
+  const assignments = poHelpAssignments(datos);
+  const groups = poHelpGroups(datos);
+  const gruposDelEquipo = new Set(groups
+    .filter((group) => group.deviceIds.includes(String(device.id)))
+    .map((group) => String(group.id)));
+  const prioridad = { selected: 0, group: 1, all: 2 };
+  const aplicables = assignments.filter((help) => {
+    if (!help.phone) return false;
+    if (help.scope === 'selected') {
+      return (help.deviceIds || []).map(String).includes(String(device.id));
+    }
+    if (help.scope === 'group') {
+      return (help.groupIds || []).some((id) => gruposDelEquipo.has(String(id)));
+    }
+    return true;
+  }).sort((a, b) => (prioridad[a.scope] - prioridad[b.scope]) ||
+    String(b.updatedAt || '').localeCompare(String(a.updatedAt || '')));
+  const help = aplicables[0];
+  return help ? {
+    phone: help.phone, label: help.label || '', updatedAt: help.updatedAt || null,
+    scope: help.scope, assignmentId: help.id || null,
+  } : null;
 }
 function poAccesorioValor(select) {
   return select.value === 'si' ? true : (select.value === 'no' ? false : null);
@@ -23339,17 +23585,79 @@ function renderAudienciaOptions() {
   }
   select.value = actual;
 }
+const PO_DEFAULT_BLOCKS = [
+  { key: 'spotify', label: 'Spotify', detalle: 'App y spotify.com' },
+  { key: 'tiktok', label: 'TikTok', detalle: 'App y tiktok.com · social' },
+  { key: 'facebook', label: 'Facebook', detalle: 'App y facebook.com · social' },
+  { key: 'youtube', label: 'YouTube', detalle: 'App y youtube.com · social' },
+  { key: 'telegram', label: 'Telegram', detalle: 'App, telegram.org y t.me · social' },
+  { key: 'instagram', label: 'Instagram', detalle: 'App e instagram.com · social' },
+  { key: 'x', label: 'X / Twitter', detalle: 'App, x.com y twitter.com · social' },
+  { key: 'adult', label: 'Pornografía', detalle: 'Dominios adultos conocidos · adult' },
+  { key: 'games', label: 'Juegos', detalle: 'Categoría games para la APK' },
+  { key: 'downloads', label: 'Descargar apps y juegos', detalle: 'Tiendas e instaladores' },
+];
+function poRuleShape(rule) {
+  const fuente = rule && typeof rule === 'object' ? rule : {};
+  const defaultsState = {};
+  for (const item of PO_DEFAULT_BLOCKS) {
+    defaultsState[item.key] = !(fuente.defaultsState && fuente.defaultsState[item.key] === false);
+  }
+  return {
+    deviceId: fuente.deviceId || null,
+    blockedDomains: Array.isArray(fuente.blockedDomains) ? fuente.blockedDomains : [],
+    blockedPackages: Array.isArray(fuente.blockedPackages) ? fuente.blockedPackages : [],
+    blockedCategories: Array.isArray(fuente.blockedCategories) ? fuente.blockedCategories : [],
+    blockDownloads: fuente.blockDownloads === true || fuente.blockAppDownloads === true,
+    blockAppDownloads: fuente.blockDownloads === true || fuente.blockAppDownloads === true,
+    customBlockedDomains: Array.isArray(fuente.customBlockedDomains)
+      ? fuente.customBlockedDomains
+      : (Array.isArray(fuente.blockedDomains) && !fuente.defaultsState ? fuente.blockedDomains : []),
+    customBlockedPackages: Array.isArray(fuente.customBlockedPackages)
+      ? fuente.customBlockedPackages : [],
+    customBlockedCategories: Array.isArray(fuente.customBlockedCategories)
+      ? fuente.customBlockedCategories : [],
+    defaultsState,
+    updatedAt: fuente.updatedAt || null,
+  };
+}
 function poRules() {
   const rules = (data && data.rules) || {};
-  const general = rules.general && typeof rules.general === 'object' ? rules.general : {};
-  return {
-    general: {
-      blockedDomains: Array.isArray(general.blockedDomains) ? general.blockedDomains : [],
-      blockAppDownloads: general.blockAppDownloads === true,
-      updatedAt: general.updatedAt || null,
-    },
-    byDevice: rules.byDevice && typeof rules.byDevice === 'object' ? rules.byDevice : {},
-  };
+  const byDevice = {};
+  if (rules.byDevice && typeof rules.byDevice === 'object') {
+    for (const [id, rule] of Object.entries(rules.byDevice)) byDevice[id] = poRuleShape(rule);
+  }
+  return { general: poRuleShape(rules.general), byDevice };
+}
+function poRulesDefaultsValor() {
+  const state = {};
+  for (const item of PO_DEFAULT_BLOCKS) {
+    const input = document.querySelector('[data-po-default-block="' + item.key + '"]');
+    state[item.key] = input ? input.checked : true;
+  }
+  state.downloads = $('poRulesBlockDownloads').checked;
+  return state;
+}
+function poRulesResumenEfectivo() {
+  const el = $('poRulesEffective');
+  if (!el) return;
+  const scope = $('poRulesScope').value;
+  const rules = poRules();
+  const efectiva = scope && rules.byDevice[scope] ? rules.byDevice[scope] : rules.general;
+  const defaults = poRulesDefaultsValor();
+  const activos = PO_DEFAULT_BLOCKS.filter((item) => defaults[item.key]).map((item) => item.label);
+  const categorias = [];
+  if (['tiktok', 'facebook', 'youtube', 'telegram', 'instagram', 'x']
+    .some((key) => defaults[key])) categorias.push('social');
+  if (defaults.adult) categorias.push('adult');
+  if (defaults.games) categorias.push('games');
+  el.textContent = 'Bloqueos por defecto activos: ' +
+    (activos.length ? activos.join(', ') : 'ninguno') +
+    '. Categorías para la APK: ' + (categorias.length ? categorias.join(', ') : 'ninguna') +
+    '. Última regla guardada en este alcance: ' + efectiva.blockedPackages.length +
+    ' paquete(s), ' + efectiva.blockedDomains.length + ' dominio(s), descargas ' +
+    (efectiva.blockDownloads ? 'evitadas' : 'permitidas') +
+    '. WhatsApp, llamadas y galería siempre permitidos.';
 }
 function renderRulesOptions() {
   const select = $('poRulesScope');
@@ -23374,138 +23682,408 @@ function renderRulesOptions() {
     rulesDirty = false;
   }
 }
+function renderRulesDefaults(efectiva) {
+  const caja = $('poRulesDefaults');
+  if (!caja) return;
+  const actuales = rulesDirty ? poRulesDefaultsValor() : efectiva.defaultsState;
+  caja.replaceChildren();
+  for (const item of PO_DEFAULT_BLOCKS) {
+    const label = document.createElement('label');
+    label.className = 'po-rule-default';
+    const input = document.createElement('input');
+    input.type = 'checkbox';
+    input.dataset.poDefaultBlock = item.key;
+    input.checked = actuales[item.key] !== false;
+    input.addEventListener('change', () => {
+      rulesDirty = true;
+      if (item.key === 'downloads') $('poRulesBlockDownloads').checked = input.checked;
+      poRulesResumenEfectivo();
+    });
+    const texto = document.createElement('span');
+    const strong = document.createElement('strong');
+    strong.textContent = item.label;
+    const small = document.createElement('small');
+    small.textContent = item.detalle;
+    texto.append(strong, small);
+    label.append(input, texto);
+    caja.append(label);
+  }
+}
 function renderRulesForm() {
   const scope = $('poRulesScope').value;
   const rules = poRules();
   const propia = scope ? rules.byDevice[scope] : null;
   const efectiva = propia || rules.general;
-  $('poRulesDomains').value = (Array.isArray(efectiva.blockedDomains) ? efectiva.blockedDomains : []).join('\n');
-  $('poRulesBlockDownloads').checked = efectiva.blockAppDownloads === true;
+  if (!rulesDirty) {
+    $('poRulesDomains').value = efectiva.customBlockedDomains.join('\n');
+    $('poRulesPackages').value = efectiva.customBlockedPackages.join('\n');
+    $('poRulesBlockDownloads').checked = efectiva.defaultsState.downloads !== false ||
+      efectiva.blockDownloads;
+  }
+  renderRulesDefaults(efectiva);
   const device = scope ? poDispositivo(scope) : null;
   $('poRulesScopeNote').textContent = !scope
-    ? 'Regla general para los dispositivos sin regla propia. Un dispositivo con regla propia usa la suya en lugar de la general.'
+    ? 'Regla general para los dispositivos sin regla propia. Un dispositivo con regla propia usa la suya en lugar de la general, incluidos sus bloqueos por defecto.'
     : propia
       ? 'Regla propia de ' + ((device && device.personnelName) || 'este dispositivo') +
-        ': sustituye a la regla general en este equipo.'
+        ': sustituye a la regla general en este equipo, incluidos sus bloqueos por defecto.'
       : 'Este dispositivo aún no tiene regla propia: se muestra la regla general que se le aplica ahora. Al guardar se creará una regla solo para él.';
+  poRulesResumenEfectivo();
 }
 function renderRules() {
   renderRulesOptions();
-  if (!rulesDirty) renderRulesForm();
+  renderRulesForm();
 }
 $('poRulesScope').addEventListener('change', () => { rulesDirty = false; renderRulesForm(); });
-['poRulesDomains', 'poRulesBlockDownloads'].forEach((id) => {
-  $(id).addEventListener('input', () => { rulesDirty = true; });
-  $(id).addEventListener('change', () => { rulesDirty = true; });
+['poRulesDomains', 'poRulesPackages', 'poRulesBlockDownloads'].forEach((id) => {
+  $(id).addEventListener('input', () => { rulesDirty = true; poRulesResumenEfectivo(); });
+  $(id).addEventListener('change', () => {
+    rulesDirty = true;
+    if (id === 'poRulesBlockDownloads') {
+      const input = document.querySelector('[data-po-default-block="downloads"]');
+      if (input) input.checked = $('poRulesBlockDownloads').checked;
+    }
+    poRulesResumenEfectivo();
+  });
 });
 function poHelpScopeValor() {
   const marcado = document.querySelector('input[name="poHelpScope"]:checked');
-  return marcado && marcado.value === 'selected' ? 'selected' : 'all';
+  return marcado && ['all', 'group', 'selected'].includes(marcado.value) ? marcado.value : 'all';
+}
+function poHelpAlcanceTexto(help) {
+  const devices = (data && data.devices) || [];
+  if (help.scope === 'selected') {
+    const nombres = (help.deviceIds || []).map((id) => {
+      const device = devices.find((d) => String(d.id) === String(id));
+      return device ? (device.personnelName || 'Sin personal') : 'equipo eliminado';
+    });
+    return 'Individual · ' + nombres.length + ' equipo(s)' +
+      (nombres.length ? ': ' + nombres.join(', ') : '');
+  }
+  if (help.scope === 'group') {
+    const groups = poHelpGroups();
+    const elegidos = (help.groupIds || []).map((id) =>
+      groups.find((group) => String(group.id) === String(id))).filter(Boolean);
+    const equipos = new Set(elegidos.flatMap((group) => group.deviceIds));
+    return 'Grupos · ' + elegidos.length + ' grupo(s), ' + equipos.size + ' equipo(s)' +
+      (elegidos.length
+        ? ': ' + elegidos.map((group) => group.name + ' (' + group.deviceCount + ')').join(', ')
+        : '');
+  }
+  return 'Todos · ' + devices.length + ' equipo(s)';
+}
+function poHelpSyncSelecciones() {
+  document.querySelectorAll('#poHelpDevices input[type="checkbox"]').forEach((input) => {
+    if (input.checked) poHelpSelectedDevices.add(String(input.value));
+    else poHelpSelectedDevices.delete(String(input.value));
+  });
+  document.querySelectorAll('#poHelpGroups input[type="checkbox"]').forEach((input) => {
+    if (input.checked) poHelpSelectedGroups.add(String(input.value));
+    else poHelpSelectedGroups.delete(String(input.value));
+  });
+  document.querySelectorAll('#poGroupDevices input[type="checkbox"]').forEach((input) => {
+    if (input.checked) poGroupSelectedDevices.add(String(input.value));
+    else poGroupSelectedDevices.delete(String(input.value));
+  });
+}
+function poHelpDeviceLabel(device, seleccionados, alCambiar) {
+  const contacto = poContacto(device);
+  const label = document.createElement('label');
+  label.className = 'po-help-device';
+  const input = document.createElement('input');
+  input.type = 'checkbox';
+  input.value = device.id;
+  input.checked = seleccionados.has(String(device.id));
+  input.addEventListener('change', alCambiar);
+  const texto = document.createElement('span');
+  texto.textContent = (device.personnelName || 'Sin personal') + ' · ' +
+    (device.deviceName || 'Sin modelo');
+  const small = document.createElement('small');
+  small.textContent = (device.areaName || 'Sin asignar') + ' · ' + contacto.etiqueta +
+    ' · ' + poPowerEtiqueta(device);
+  texto.append(small);
+  label.append(input, texto);
+  return label;
+}
+function poHelpFiltrarEquipos(busqueda) {
+  const q = String(busqueda || '').trim().toLowerCase();
+  return ((data && data.devices) || []).filter((device) => poVinculado(device))
+    .filter((device) => !q || [device.personnelName, device.areaName, device.deviceName]
+      .filter(Boolean).join(' ').toLowerCase().includes(q));
+}
+function renderHelpTargets() {
+  const scope = poHelpScopeValor();
+  $('poHelpGroupsTarget').hidden = scope !== 'group';
+  $('poHelpDevicesTarget').hidden = scope !== 'selected';
+  const cajaEquipos = $('poHelpDevices');
+  cajaEquipos.replaceChildren();
+  const equipos = poHelpFiltrarEquipos($('poHelpSearch').value);
+  if (!equipos.length) {
+    const p = document.createElement('p');
+    p.className = 'empty';
+    p.textContent = ((data && data.devices) || []).some((device) => poVinculado(device))
+      ? 'Sin equipos con esa búsqueda.'
+      : 'Sin equipos vinculados todavía: vincula un equipo para poder seleccionarlo.';
+    cajaEquipos.append(p);
+  }
+  for (const device of equipos) {
+    cajaEquipos.append(poHelpDeviceLabel(device, poHelpSelectedDevices, () => {
+      helpDirty = true;
+      poHelpSyncSelecciones();
+      $('poHelpSelectedCount').textContent = poHelpSelectedDevices.size + ' equipo(s)';
+    }));
+  }
+  $('poHelpSelectedCount').textContent = poHelpSelectedDevices.size + ' equipo(s)';
+  const cajaGrupos = $('poHelpGroups');
+  cajaGrupos.replaceChildren();
+  const q = $('poHelpGroupSearch').value.trim().toLowerCase();
+  const groups = poHelpGroups().filter((group) => !q || group.name.toLowerCase().includes(q));
+  if (!groups.length) {
+    const p = document.createElement('p');
+    p.className = 'empty';
+    p.textContent = poHelpGroups().length
+      ? 'Sin grupos con esa búsqueda.'
+      : 'Sin grupos todavía. Crea el primero en Grupos de equipos.';
+    cajaGrupos.append(p);
+  }
+  for (const group of groups) {
+    const label = document.createElement('label');
+    label.className = 'po-help-group';
+    const input = document.createElement('input');
+    input.type = 'checkbox';
+    input.value = group.id;
+    input.checked = poHelpSelectedGroups.has(String(group.id));
+    input.addEventListener('change', () => {
+      helpDirty = true;
+      poHelpSyncSelecciones();
+      renderHelpTargets();
+    });
+    const texto = document.createElement('span');
+    texto.textContent = group.name;
+    const small = document.createElement('small');
+    const nombres = group.deviceIds.map((id) => {
+      const device = ((data && data.devices) || []).find((d) => String(d.id) === String(id));
+      return device ? (device.personnelName || 'Sin personal') : 'equipo eliminado';
+    });
+    small.textContent = group.deviceCount + ' equipo(s)' +
+      (nombres.length ? ': ' + nombres.join(', ') : '');
+    texto.append(small);
+    label.append(input, texto);
+    cajaGrupos.append(label);
+  }
+  const equiposEnGrupos = new Set(poHelpGroups()
+    .filter((group) => poHelpSelectedGroups.has(String(group.id)))
+    .flatMap((group) => group.deviceIds));
+  $('poHelpGroupsCount').textContent = poHelpSelectedGroups.size + ' grupo(s) · ' +
+    equiposEnGrupos.size + ' equipo(s)';
+}
+function renderHelpGroups() {
+  const caja = $('poGroupDevices');
+  caja.replaceChildren();
+  const equipos = poHelpFiltrarEquipos($('poGroupDeviceSearch').value);
+  if (!equipos.length) {
+    const p = document.createElement('p');
+    p.className = 'empty';
+    p.textContent = ((data && data.devices) || []).some((device) => poVinculado(device))
+      ? 'Sin equipos con esa búsqueda.'
+      : 'Sin equipos vinculados todavía.';
+    caja.append(p);
+  }
+  for (const device of equipos) {
+    caja.append(poHelpDeviceLabel(device, poGroupSelectedDevices, () => {
+      poHelpSyncSelecciones();
+      $('poGroupSelectedCount').textContent = poGroupSelectedDevices.size + ' equipo(s)';
+    }));
+  }
+  $('poGroupSelectedCount').textContent = poGroupSelectedDevices.size + ' equipo(s)';
+  const lista = $('poHelpGroupsList');
+  lista.replaceChildren();
+  const groups = poHelpGroups();
+  if (!groups.length) {
+    const p = document.createElement('p');
+    p.className = 'empty';
+    p.textContent = 'Sin grupos todavía.';
+    lista.append(p);
+    return;
+  }
+  for (const group of groups) {
+    const item = document.createElement('div');
+    item.className = 'po-group-item';
+    const texto = document.createElement('div');
+    const strong = document.createElement('strong');
+    strong.textContent = group.name + ' · ' + group.deviceCount + ' equipo(s)';
+    const small = document.createElement('small');
+    const nombres = group.deviceIds.map((id) => {
+      const device = ((data && data.devices) || []).find((d) => String(d.id) === String(id));
+      return device ? (device.personnelName || 'Sin personal') : 'equipo eliminado';
+    });
+    small.textContent = nombres.length ? nombres.join(', ') : 'Sin equipos';
+    texto.append(strong, small);
+    const acciones = document.createElement('div');
+    acciones.className = 'po-actions';
+    const editar = poBoton('Editar', 'editar', 'po-btn po-btn-sm');
+    editar.addEventListener('click', () => poHelpGroupEditar(group));
+    const eliminar = poBoton('Eliminar', 'eliminar', 'po-btn po-btn-sm po-btn-bad');
+    eliminar.addEventListener('click', () => { void poHelpGroupEliminar(group, eliminar); });
+    acciones.append(editar, eliminar);
+    item.append(texto, acciones);
+    lista.append(item);
+  }
 }
 function renderHelp() {
   const current = $('poHelpCurrentTexto');
   if (!current) return;
-  const help = poHelp(data);
+  const assignments = poHelpAssignments();
+  const groups = poHelpGroups();
   const devices = (data && data.devices) || [];
-  if (!help.phone) {
-    current.textContent = 'Configuración actual: sin número de ayuda. La APK no recibe número predeterminado.' +
-      (help.updatedAt ? ' Última actualización: ' + fmtFecha(help.updatedAt) + '.' : '');
-  } else if (help.scope === 'all') {
-    current.textContent = 'Configuración actual: ' + (help.label ? help.label + ' · ' : '') +
-      help.phone + ' para todos los equipos.' +
-      (help.updatedAt ? ' Actualizada el ' + fmtFecha(help.updatedAt) + '.' : '');
-  } else {
-    const nombres = help.deviceIds.map((id) => {
-      const device = devices.find((d) => String(d.id) === String(id));
-      return device ? (device.personnelName || 'Sin personal') : 'equipo eliminado';
-    });
-    current.textContent = 'Configuración actual: ' + (help.label ? help.label + ' · ' : '') +
-      help.phone + ' solo para ' + help.deviceIds.length + ' equipo(s) seleccionado(s)' +
-      (nombres.length ? ': ' + nombres.join(', ') : '') + '.' +
-      (help.updatedAt ? ' Actualizada el ' + fmtFecha(help.updatedAt) + '.' : '');
-  }
-  const seleccionados = helpDirty
-    ? [...document.querySelectorAll('#poHelpDevices input[type="checkbox"]:checked')]
-        .map((input) => input.value)
-    : help.deviceIds;
-  if (!helpDirty) {
-    $('poHelpPhone').value = help.phone;
-    $('poHelpLabel').value = help.label;
-    $('poHelpScopeAll').checked = help.scope !== 'selected';
-    $('poHelpScopeSelected').checked = help.scope === 'selected';
-  }
-  const caja = $('poHelpDevices');
-  caja.replaceChildren();
-  const vinculados = devices.filter((device) => poVinculado(device));
-  if (!vinculados.length) {
+  const conAyuda = devices.filter((device) => poHelpParaEquipo(device, data)).length;
+  current.textContent = assignments.length
+    ? assignments.length + ' asignación(es) de ayuda · ' + groups.length + ' grupo(s) · ' +
+      conAyuda + ' de ' + devices.length + ' equipo(s) con número resuelto. ' +
+      'Precedencia: individual, grupo, todos.'
+    : 'Configuración actual: sin asignaciones de ayuda. La APK no recibe número predeterminado.';
+  const lista = $('poHelpAssignments');
+  lista.replaceChildren();
+  if (!assignments.length) {
     const p = document.createElement('p');
     p.className = 'empty';
-    p.textContent = 'Sin equipos vinculados todavía: vincula un equipo para poder seleccionarlo.';
-    caja.append(p);
+    p.textContent = 'Sin asignaciones de ayuda todavía. Crea la primera abajo.';
+    lista.append(p);
   }
-  for (const device of vinculados) {
-    const contacto = poContacto(device);
-    const label = document.createElement('label');
-    label.className = 'po-help-device';
-    const input = document.createElement('input');
-    input.type = 'checkbox';
-    input.value = device.id;
-    input.checked = seleccionados.map(String).includes(String(device.id));
-    input.addEventListener('change', () => { helpDirty = true; });
-    const texto = document.createElement('span');
-    texto.textContent = (device.personnelName || 'Sin personal') + ' · ' +
-      (device.deviceName || 'Sin modelo');
+  for (const help of assignments) {
+    const item = document.createElement('div');
+    item.className = 'po-help-assignment';
+    const texto = document.createElement('div');
+    const strong = document.createElement('strong');
+    strong.textContent = (help.label ? help.label + ' · ' : '') + help.phone;
     const small = document.createElement('small');
-    small.textContent = (device.areaName || 'Sin asignar') + ' · ' + contacto.etiqueta +
-      ' (' + poContactoAntiguedad(device, contacto) + ')';
-    texto.append(small);
-    label.append(input, texto);
-    caja.append(label);
+    small.textContent = poHelpAlcanceTexto(help) +
+      (help.updatedAt ? ' · Actualizada el ' + fmtFecha(help.updatedAt) : '');
+    texto.append(strong, small);
+    const acciones = document.createElement('div');
+    acciones.className = 'po-actions';
+    const editar = poBoton('Editar', 'editar', 'po-btn po-btn-sm');
+    editar.addEventListener('click', () => poHelpEditar(help));
+    const eliminar = poBoton('Eliminar', 'eliminar', 'po-btn po-btn-sm po-btn-bad');
+    eliminar.addEventListener('click', () => { void poHelpEliminar(help, eliminar); });
+    acciones.append(editar, eliminar);
+    item.append(texto, acciones);
+    lista.append(item);
   }
-  caja.hidden = poHelpScopeValor() !== 'selected';
+  $('poHelpFormTitulo').textContent = editingHelpId
+    ? 'Editar asignación de ayuda' : 'Nueva asignación de ayuda';
+  $('poHelpSaveTexto').textContent = editingHelpId ? 'Guardar cambios' : 'Guardar asignación';
+  $('poHelpClearTexto').textContent = editingHelpId ? 'Cancelar edición' : 'Limpiar formulario';
+  renderHelpTargets();
+  renderHelpGroups();
 }
-async function poHelpGuardar(limpiar, button) {
-  const phone = limpiar ? '' : $('poHelpPhone').value.trim().replace(/\s+/g, ' ');
-  const label = limpiar ? '' : $('poHelpLabel').value.trim();
-  const scope = limpiar ? 'all' : poHelpScopeValor();
-  const deviceIds = !limpiar && scope === 'selected'
-    ? [...document.querySelectorAll('#poHelpDevices input[type="checkbox"]:checked')]
-        .map((input) => input.value)
-    : [];
-  if (phone) {
-    const digitos = phone.replace(/\D/g, '');
-    if (!/^\+?[0-9\s().-]+$/.test(phone) || digitos.length < 7 || digitos.length > 15) {
-      $('poHelpStatus').textContent =
-        'Número de ayuda inválido: escribe de 7 a 15 dígitos (puede llevar +, espacios, guiones o paréntesis) o déjalo vacío para limpiar la ayuda.';
-      return;
+function poHelpLimpiarForm() {
+  editingHelpId = null;
+  helpDirty = false;
+  poHelpSelectedDevices = new Set();
+  poHelpSelectedGroups = new Set();
+  $('poHelpPhone').value = '';
+  $('poHelpLabel').value = '';
+  $('poHelpScopeAll').checked = true;
+  $('poHelpScopeGroup').checked = false;
+  $('poHelpScopeSelected').checked = false;
+  renderHelp();
+}
+function poHelpEditar(help) {
+  editingHelpId = help.id;
+  helpDirty = false;
+  poHelpSelectedDevices = new Set((help.deviceIds || []).map(String));
+  poHelpSelectedGroups = new Set((help.groupIds || []).map(String));
+  $('poHelpPhone').value = help.phone || '';
+  $('poHelpLabel').value = help.label || '';
+  $('poHelpScopeAll').checked = help.scope === 'all';
+  $('poHelpScopeGroup').checked = help.scope === 'group';
+  $('poHelpScopeSelected').checked = help.scope === 'selected';
+  renderHelp();
+  $('poHelpStatus').textContent = 'Editando la asignación ' +
+    (help.label ? '«' + help.label + '» ' : '') + help.phone + '.';
+  try { $('poHelpPhone').focus(); } catch {}
+}
+async function poHelpEliminar(help, button) {
+  const ok = await poConfirmar('¿Eliminar la asignación de ayuda ' +
+    (help.label ? '«' + help.label + '» ' : '') + help.phone + ' (' +
+    poHelpAlcanceTexto(help) + ')? Los equipos pasarán a la siguiente asignación según precedencia.');
+  if (!ok) return;
+  button.disabled = true;
+  try {
+    const resultado = await api('apk-help-save', {
+      assignmentId: help.id, phone: '', label: '', scope: 'all', deviceIds: [], groupIds: [],
+    });
+    if (data && Array.isArray(resultado.helpAssignments)) data.helpAssignments = resultado.helpAssignments;
+    if (data && Array.isArray(resultado.helpGroups)) data.helpGroups = resultado.helpGroups;
+    if (data) data.help = resultado.help || data.help;
+    if (editingHelpId !== null && String(editingHelpId) === String(help.id)) poHelpLimpiarForm();
+    if (data && Array.isArray(data.devices)) {
+      for (const device of data.devices) delete device.help;
     }
+    renderHelp();
+    renderDevices();
+    const mensaje = 'Asignación de ayuda eliminada: ' + help.phone + '.';
+    $('poHelpStatus').textContent = mensaje;
+    setStatus(mensaje);
+    await load(true, true);
+  } catch (error) {
+    $('poHelpStatus').textContent = 'No se pudo eliminar la asignación: ' + error.message;
+    setStatus(error.message);
+  } finally {
+    button.disabled = false;
   }
-  if (phone && scope === 'selected' && !deviceIds.length) {
+}
+async function poHelpGuardar(button) {
+  poHelpSyncSelecciones();
+  const phone = $('poHelpPhone').value.trim().replace(/\s+/g, ' ');
+  const label = $('poHelpLabel').value.trim();
+  const scope = poHelpScopeValor();
+  const deviceIds = scope === 'selected' ? [...poHelpSelectedDevices] : [];
+  const groupIds = scope === 'group' ? [...poHelpSelectedGroups] : [];
+  if (!phone) {
     $('poHelpStatus').textContent =
-      'Selecciona al menos un equipo vinculado para la ayuda, o cambia el alcance a todos los equipos.';
+      'Escribe el número de ayuda. Para quitar una asignación usa Eliminar en su tarjeta.';
     return;
   }
-  const resumen = !phone
-    ? '¿Limpiar la ayuda? La APK dejará de recibir número predeterminado en todos los equipos en su siguiente sincronización.'
-    : '¿Guardar la ayuda ' + (label ? '«' + label + '» ' : '') + phone + ' para ' +
-      (scope === 'all' ? 'todos los equipos' : deviceIds.length + ' equipo(s) seleccionado(s)') +
-      '? Se entregará al vincularse y en cada sincronización solo dentro de ese alcance.';
+  const digitos = phone.replace(/\D/g, '');
+  if (!/^\+?[0-9\s().-]+$/.test(phone) || digitos.length < 7 || digitos.length > 15) {
+    $('poHelpStatus').textContent =
+      'Número de ayuda inválido: escribe de 7 a 15 dígitos (puede llevar +, espacios, guiones o paréntesis).';
+    return;
+  }
+  if (scope === 'selected' && !deviceIds.length) {
+    $('poHelpStatus').textContent =
+      'Selecciona al menos un equipo vinculado para la ayuda individual.';
+    return;
+  }
+  if (scope === 'group' && !groupIds.length) {
+    $('poHelpStatus').textContent = 'Selecciona al menos un grupo para la ayuda.';
+    return;
+  }
+  const alcance = scope === 'all' ? 'todos los equipos'
+    : scope === 'group' ? groupIds.length + ' grupo(s)'
+      : deviceIds.length + ' equipo(s) individual(es)';
+  const resumen = '¿Guardar la ayuda ' + (label ? '«' + label + '» ' : '') + phone +
+    ' para ' + alcance + '? Precedencia: individual, grupo, todos.';
   if (!(await poConfirmar(resumen))) return;
   button.disabled = true;
   try {
-    const resultado = await api('apk-help-save', { phone, label, scope, deviceIds });
+    const resultado = await api('apk-help-save', {
+      assignmentId: editingHelpId,
+      createAssignment: !editingHelpId,
+      phone, label, scope, deviceIds, groupIds,
+    });
+    if (data && Array.isArray(resultado.helpAssignments)) data.helpAssignments = resultado.helpAssignments;
+    if (data && Array.isArray(resultado.helpGroups)) data.helpGroups = resultado.helpGroups;
     if (data && resultado.help) data.help = resultado.help;
     if (data && Array.isArray(data.devices)) {
       for (const device of data.devices) delete device.help;
     }
-    helpDirty = false;
-    renderHelp();
+    poHelpLimpiarForm();
     renderDevices();
-    const mensaje = !phone
-      ? 'Ayuda limpiada: la APK ya no recibirá número predeterminado.'
-      : 'Ayuda guardada: ' + (label ? label + ' · ' : '') + phone + ' para ' +
-        (scope === 'all' ? 'todos los equipos' : deviceIds.length + ' equipo(s) seleccionado(s)') +
-        '. Se aplica en la siguiente sincronización de la APK.';
+    const mensaje = 'Ayuda guardada: ' + (label ? label + ' · ' : '') + phone +
+      ' para ' + alcance + '. Se aplica en la siguiente sincronización de la APK.';
     $('poHelpStatus').textContent = mensaje;
     setStatus(mensaje);
     await load(true, true);
@@ -23516,37 +24094,170 @@ async function poHelpGuardar(limpiar, button) {
     button.disabled = false;
   }
 }
+function poHelpGroupLimpiarForm() {
+  editingGroupId = null;
+  poGroupSelectedDevices = new Set();
+  $('poHelpGroupName').value = '';
+  $('poHelpGroupSaveTexto').textContent = 'Crear grupo';
+  $('poHelpGroupCancel').hidden = true;
+  renderHelpGroups();
+}
+function poHelpGroupEditar(group) {
+  editingGroupId = group.id;
+  poGroupSelectedDevices = new Set(group.deviceIds.map(String));
+  $('poHelpGroupName').value = group.name || '';
+  $('poHelpGroupSaveTexto').textContent = 'Guardar grupo';
+  $('poHelpGroupCancel').hidden = false;
+  renderHelpGroups();
+  $('poHelpGroupStatus').textContent = 'Editando el grupo «' + group.name + '» (' +
+    group.deviceCount + ' equipo(s)).';
+  try { $('poHelpGroupName').focus(); } catch {}
+}
+async function poHelpGroupGuardar(button) {
+  poHelpSyncSelecciones();
+  const name = $('poHelpGroupName').value.trim();
+  if (!name) {
+    $('poHelpGroupStatus').textContent = 'Escribe el nombre del grupo.';
+    return;
+  }
+  button.disabled = true;
+  try {
+    const resultado = await api('apk-help-group-save', {
+      id: editingGroupId, name, deviceIds: [...poGroupSelectedDevices],
+    });
+    if (data && Array.isArray(resultado.helpGroups)) data.helpGroups = resultado.helpGroups;
+    if (data && Array.isArray(resultado.helpAssignments)) data.helpAssignments = resultado.helpAssignments;
+    if (data && Array.isArray(data.devices)) {
+      for (const device of data.devices) delete device.help;
+    }
+    const conteo = resultado.group ? resultado.group.deviceCount : poGroupSelectedDevices.size;
+    poHelpGroupLimpiarForm();
+    renderHelp();
+    renderDevices();
+    const mensaje = 'Grupo guardado: ' + name + ' · ' + conteo + ' equipo(s).';
+    $('poHelpGroupStatus').textContent = mensaje;
+    setStatus(mensaje);
+    await load(true, true);
+  } catch (error) {
+    $('poHelpGroupStatus').textContent = 'No se pudo guardar el grupo: ' + error.message;
+    setStatus(error.message);
+  } finally {
+    button.disabled = false;
+  }
+}
+async function poHelpGroupEliminar(group, button) {
+  const ok = await poConfirmar('¿Eliminar el grupo «' + group.name + '» (' +
+    group.deviceCount + ' equipo(s))? Las asignaciones de ayuda que solo usen este grupo también se eliminarán.');
+  if (!ok) return;
+  button.disabled = true;
+  try {
+    const resultado = await api('apk-help-group-delete', { id: group.id });
+    if (data && Array.isArray(resultado.helpGroups)) data.helpGroups = resultado.helpGroups;
+    if (data && Array.isArray(resultado.helpAssignments)) data.helpAssignments = resultado.helpAssignments;
+    poHelpSelectedGroups.delete(String(group.id));
+    if (editingGroupId !== null && String(editingGroupId) === String(group.id)) {
+      poHelpGroupLimpiarForm();
+    }
+    if (data && Array.isArray(data.devices)) {
+      for (const device of data.devices) delete device.help;
+    }
+    renderHelp();
+    renderDevices();
+    const mensaje = 'Grupo eliminado: ' + group.name + '.';
+    $('poHelpGroupStatus').textContent = mensaje;
+    setStatus(mensaje);
+    await load(true, true);
+  } catch (error) {
+    $('poHelpGroupStatus').textContent = 'No se pudo eliminar el grupo: ' + error.message;
+    setStatus(error.message);
+  } finally {
+    button.disabled = false;
+  }
+}
 ['poHelpPhone', 'poHelpLabel'].forEach((id) => {
   $(id).addEventListener('input', () => { helpDirty = true; });
 });
-['poHelpScopeAll', 'poHelpScopeSelected'].forEach((id) => {
+['poHelpScopeAll', 'poHelpScopeGroup', 'poHelpScopeSelected'].forEach((id) => {
   $(id).addEventListener('change', () => {
     helpDirty = true;
-    $('poHelpDevices').hidden = poHelpScopeValor() !== 'selected';
+    renderHelpTargets();
   });
 });
-$('poHelpSave').addEventListener('click', () => { void poHelpGuardar(false, $('poHelpSave')); });
-$('poHelpClear').addEventListener('click', () => { void poHelpGuardar(true, $('poHelpClear')); });
+$('poHelpSearch').addEventListener('input', () => {
+  poHelpSyncSelecciones();
+  renderHelpTargets();
+});
+$('poHelpGroupSearch').addEventListener('input', () => {
+  poHelpSyncSelecciones();
+  renderHelpTargets();
+});
+$('poGroupDeviceSearch').addEventListener('input', () => {
+  poHelpSyncSelecciones();
+  renderHelpGroups();
+});
+$('poHelpSelectVisible').addEventListener('click', () => {
+  poHelpSyncSelecciones();
+  for (const device of poHelpFiltrarEquipos($('poHelpSearch').value)) {
+    poHelpSelectedDevices.add(String(device.id));
+  }
+  helpDirty = true;
+  renderHelpTargets();
+});
+$('poHelpSelectNone').addEventListener('click', () => {
+  poHelpSelectedDevices = new Set();
+  helpDirty = true;
+  renderHelpTargets();
+});
+$('poGroupSelectVisible').addEventListener('click', () => {
+  poHelpSyncSelecciones();
+  for (const device of poHelpFiltrarEquipos($('poGroupDeviceSearch').value)) {
+    poGroupSelectedDevices.add(String(device.id));
+  }
+  renderHelpGroups();
+});
+$('poGroupSelectNone').addEventListener('click', () => {
+  poGroupSelectedDevices = new Set();
+  renderHelpGroups();
+});
+$('poHelpSave').addEventListener('click', () => { void poHelpGuardar($('poHelpSave')); });
+$('poHelpClear').addEventListener('click', () => {
+  poHelpLimpiarForm();
+  $('poHelpStatus').textContent = 'Formulario de ayuda listo para una asignación nueva.';
+});
+$('poHelpGroupSave').addEventListener('click', () => {
+  void poHelpGroupGuardar($('poHelpGroupSave'));
+});
+$('poHelpGroupCancel').addEventListener('click', () => {
+  poHelpGroupLimpiarForm();
+  $('poHelpGroupStatus').textContent = 'Edición de grupo cancelada.';
+});
 $('poRulesSave').addEventListener('click', async () => {
   const scope = $('poRulesScope').value;
   const button = $('poRulesSave');
   button.disabled = true;
   try {
+    const defaultsState = poRulesDefaultsValor();
     const resultado = await api('apk-rules-save', {
       deviceId: scope || null,
       blockedDomains: $('poRulesDomains').value,
+      blockedPackages: $('poRulesPackages').value,
+      defaultsState,
+      blockDownloads: $('poRulesBlockDownloads').checked,
       blockAppDownloads: $('poRulesBlockDownloads').checked,
     });
     if (data && resultado.rules) data.rules = resultado.rules;
     rulesDirty = false;
     renderRules();
     const efectiva = resultado.effective || resultado.rule || {};
-    const total = Array.isArray(efectiva.blockedDomains) ? efectiva.blockedDomains.length : 0;
+    const blockRules = resultado.blockRules || efectiva;
     const device = scope ? poDispositivo(scope) : null;
     const mensaje = 'Reglas de bloqueo guardadas para ' +
       (scope ? ((device && device.personnelName) || 'el dispositivo seleccionado') : 'todos los dispositivos') +
-      ': ' + total + ' dominio(s) bloqueado(s) y descargas de otras apps ' +
-      (efectiva.blockAppDownloads ? 'evitadas' : 'permitidas') +
+      ': ' + (Array.isArray(blockRules.blockedPackages) ? blockRules.blockedPackages.length : 0) +
+      ' paquete(s), ' + (Array.isArray(blockRules.blockedDomains) ? blockRules.blockedDomains.length : 0) +
+      ' dominio(s), categorías ' +
+      ((blockRules.blockedCategories || []).join(', ') || 'ninguna') +
+      ' y descargas ' + (blockRules.blockDownloads ? 'evitadas' : 'permitidas') +
       '. Se aplican en la siguiente sincronización de la APK.';
     $('poRulesStatus').textContent = mensaje;
     setStatus(mensaje);
@@ -24221,6 +24932,20 @@ function renderFleetTable() {
     contactoSub.className = 'po-cell-sub';
     contactoSub.textContent = poContactoAntiguedad(device, contacto);
     tdEstado.append(document.createElement('br'), badgeContacto, contactoSub);
+    const badgePower = document.createElement('span');
+    badgePower.className = 'po-power-badge' + poPowerClase(device);
+    badgePower.textContent = poPowerEtiqueta(device);
+    const powerSub = document.createElement('span');
+    powerSub.className = 'po-cell-sub';
+    const eventosPower = poPowerEventosEquipo(device);
+    powerSub.textContent = [
+      poPower(device) && poPower(device).updatedAt
+        ? 'Dato ' + poAntiguedad(poPower(device).updatedAt) : '',
+      eventosPower.shutdown ? 'Intento de apagado ' + poAntiguedad(eventosPower.shutdown) : '',
+      eventosPower.boot ? 'Encendido ' + poAntiguedad(eventosPower.boot) : '',
+    ].filter(Boolean).join(' · ');
+    tdEstado.append(document.createElement('br'), badgePower);
+    if (powerSub.textContent) tdEstado.append(powerSub);
     if (poAppDisabled(device).disabled) {
       const badgeApp = document.createElement('span');
       badgeApp.className = 'po-app-disabled-badge';
@@ -24308,8 +25033,9 @@ function renderInspector() {
       ? '. Sin afirmar desinstalación: puede estar apagado o sin red; si ya no existe, Eliminar sigue disponible abajo.'
       : '') +
     ' Ayuda: ' + (ayudaInsp
-      ? (ayudaInsp.label ? ayudaInsp.label + ' · ' : '') + ayudaInsp.phone
-      : 'sin número para este equipo') + '.';
+      ? (ayudaInsp.label ? ayudaInsp.label + ' · ' : '') + ayudaInsp.phone +
+        (ayudaInsp.scope ? ' (' + ({ selected: 'individual', group: 'grupo', all: 'todos' })[ayudaInsp.scope] + ')' : '')
+      : 'sin número para este equipo') + '. Energía: ' + poPowerTexto(device);
   $('poInspHistorial').textContent = 'SOS ' + (device.sosCount || 0) +
     ' · Int ' + (device.attemptsCount || 0) + ' · Pin ' + (device.pinsCount || 0);
   if (!devicesDirty || String(inspectorDeviceId) !== String(device.id)) {
@@ -24538,15 +25264,25 @@ function renderSos() {
 function renderAttempts() {
   const body = $('poAttemptsBody');
   const attempts = (data && data.attempts) || [];
+  const q = $('poAttemptsSearch') ? $('poAttemptsSearch').value.trim().toLowerCase() : '';
+  const filtrados = attempts.filter((item) => !q ||
+    [item.personnelName, item.areaName, item.deviceName, item.aplicacion, item.paquete, item.evento]
+      .filter(Boolean).join(' ').toLowerCase().includes(q));
+  const conteo = $('poAttemptsCount');
+  if (conteo) {
+    conteo.textContent = filtrados.length + ' de ' + attempts.length + ' intento(s)';
+  }
   if (!attempts.length) { emptyRow(body, 5, 'Sin intentos registrados todavía.'); return; }
+  if (!filtrados.length) { emptyRow(body, 5, 'Sin intentos con esa búsqueda.'); return; }
   body.replaceChildren();
-  for (const item of attempts) {
+  for (const item of filtrados) {
     const tr = document.createElement('tr');
     tr.append(cell(fmtFecha(item.fecha)), cell(item.personnelName),
       cell(item.aplicacion), cell(item.paquete), cell(item.evento));
     body.append(tr);
   }
 }
+if ($('poAttemptsSearch')) $('poAttemptsSearch').addEventListener('input', renderAttempts);
 
 function poAreasDefinidas(datos) {
   const areas = (datos === undefined ? data : datos)?.areas;
@@ -24813,7 +25549,7 @@ function poDefinirAreaDesdeGps(deviceId) {
 function mapPoints() {
   const points = [];
   const devices = (data && data.devices) || [];
-  for (const device of devices) {
+  for (const device of poMapLayers.equipos ? devices : []) {
     if (typeof device.lat === 'number' && typeof device.lng === 'number') {
       const fecha = device.locationFecha || device.lastSeen || null;
       const aplicables = poAreasDefinidas().filter((area) => poAreaAplica(area, device));
@@ -24826,12 +25562,13 @@ function mapPoints() {
       points.push({ tipo: 'Ubicación del equipo', deviceId: device.id, nombre: device.personnelName || 'Sin personal',
         lat: device.lat, lng: device.lng, fecha,
         detalle: (device.areaName ? device.areaName + ' · ' : '') +
+          poPowerEtiqueta(device) + ' · ' +
           'Última ubicación: ' + fmtFecha(fecha) + ' (' + poAntiguedad(fecha) + ')' +
           (dentro.length ? ' · Dentro de: ' + dentro.join(', ') : '') +
           (fuera.length ? ' · Fuera de: ' + fuera.join(', ') : '') });
     }
   }
-  for (const item of poSosPendientes((data && data.sos) || [])) {
+  for (const item of poMapLayers.sos ? poSosPendientes((data && data.sos) || []) : []) {
     if (typeof item.lat === 'number' && typeof item.lng === 'number') {
       points.push({ tipo: 'SOS', nombre: item.personnelName, lat: item.lat, lng: item.lng,
         fecha: item.fecha || null,
@@ -24839,7 +25576,7 @@ function mapPoints() {
           ' (' + poAntiguedad(item.fecha) + ')' });
     }
   }
-  for (const item of poPresenciaActivos()) {
+  for (const item of poMapLayers.presencia ? poPresenciaActivos() : []) {
     if (typeof item.lat === 'number' && typeof item.lng === 'number') {
       points.push({ tipo: PO_PRESENCIA_KIND[item.kind].nombre, presencia: item,
         nombre: poPresenciaQuien(item), lat: item.lat, lng: item.lng,
@@ -24854,22 +25591,61 @@ function mapPoints() {
 function areaMapPoints() {
   const points = [];
   const devices = (data && data.devices) || [];
-  for (const area of poAreasDefinidas()) {
-    points.push({ tipo: 'Área definida', areaId: area.id, nombre: area.name, lat: area.lat, lng: area.lng,
-      radio: area.radius, fecha: area.updatedAt || null,
-      detalle: poAreaAlcanceTexto(area) + ' · Radio ' + area.radius + ' m · ' +
-        poAreaResumenTexto(poAreaResumenDentro(area, devices)) });
+  if (poAreaMapLayers.areas) {
+    for (const area of poAreasDefinidas()) {
+      points.push({ tipo: 'Área definida', areaId: area.id, nombre: area.name, lat: area.lat, lng: area.lng,
+        radio: area.radius, fecha: area.updatedAt || null,
+        detalle: poAreaAlcanceTexto(area) + ' · Radio ' + area.radius + ' m · ' +
+          poAreaResumenTexto(poAreaResumenDentro(area, devices)) });
+    }
   }
-  for (const pin of (data && data.pins) || []) {
-    if (typeof pin.lat === 'number' && typeof pin.lng === 'number') {
-      points.push({ tipo: 'Pin de área (APK)', nombre: pin.nombre, lat: pin.lat, lng: pin.lng, radio: pin.radio,
-        fecha: pin.fecha || null,
-        detalle: (typeof pin.radio === 'number' ? 'Radio ' + pin.radio + ' m' : 'Sin radio registrado') +
-          (pin.personnelName ? ' · ' + pin.personnelName : '') +
-          ' · ' + fmtFecha(pin.fecha) + ' (' + poAntiguedad(pin.fecha) + ')' });
+  if (poAreaMapLayers.equipos) {
+    for (const device of devices) {
+      if (typeof device.lat !== 'number' || typeof device.lng !== 'number') continue;
+      const fecha = device.locationFecha || device.lastSeen || null;
+      const aplicables = poAreasDefinidas().filter((area) => poAreaAplica(area, device));
+      const dentro = aplicables
+        .filter((area) => poAreaEstadoEquipo(area, device).estado === 'dentro')
+        .map((area) => area.name);
+      const fuera = aplicables
+        .filter((area) => poAreaEstadoEquipo(area, device).estado === 'fuera')
+        .map((area) => area.name);
+      points.push({ tipo: 'Ubicación del equipo', deviceId: device.id,
+        nombre: device.personnelName || 'Sin personal', lat: device.lat, lng: device.lng, fecha,
+        detalle: (device.areaName ? device.areaName + ' · ' : '') + poPowerEtiqueta(device) +
+          ' · Última ubicación: ' + fmtFecha(fecha) + ' (' + poAntiguedad(fecha) + ')' +
+          (dentro.length ? ' · Dentro de: ' + dentro.join(', ') : '') +
+          (fuera.length ? ' · Fuera de: ' + fuera.join(', ') : '') });
+    }
+  }
+  if (poAreaMapLayers.pines) {
+    for (const pin of (data && data.pins) || []) {
+      if (typeof pin.lat === 'number' && typeof pin.lng === 'number') {
+        points.push({ tipo: 'Pin de área (APK)', nombre: pin.nombre, lat: pin.lat, lng: pin.lng, radio: pin.radio,
+          fecha: pin.fecha || null,
+          detalle: (typeof pin.radio === 'number' ? 'Radio ' + pin.radio + ' m' : 'Sin radio registrado') +
+            (pin.personnelName ? ' · ' + pin.personnelName : '') +
+            ' · ' + fmtFecha(pin.fecha) + ' (' + poAntiguedad(pin.fecha) + ')' });
+      }
     }
   }
   return points;
+}
+function poMapLayerCounts() {
+  const devices = ((data && data.devices) || [])
+    .filter((device) => typeof device.lat === 'number' && typeof device.lng === 'number').length;
+  const presencia = poPresenciaActivos().length;
+  const sos = poSosPendientes((data && data.sos) || []).length;
+  const areas = poAreasDefinidas().length;
+  const pines = ((data && data.pins) || [])
+    .filter((pin) => typeof pin.lat === 'number' && typeof pin.lng === 'number').length;
+  const poner = (id, valor) => { const el = $(id); if (el) el.textContent = valor; };
+  poner('poLayerEquiposCount', devices);
+  poner('poLayerPresenciaCount', presencia);
+  poner('poLayerSosCount', sos);
+  poner('poAreaLayerAreasCount', areas);
+  poner('poAreaLayerEquiposCount', devices);
+  poner('poAreaLayerPinesCount', pines);
 }
 
 function renderCoords(points) {
@@ -24982,6 +25758,18 @@ async function cartoTilesUrl(style) {
   if (data.ready) return root + '{z}/{x}/{y}.png';
   throw new Error('El mapa base configurado no está disponible.');
 }
+function poBaseChoice(cual) {
+  const grupo = $(cual === 'areas' ? 'poAreaMapBase' : 'poMapBase');
+  const activa = grupo ? grupo.querySelector('[aria-checked="true"]') : null;
+  return activa ? activa.dataset.poBaseChoice : 'principal';
+}
+function poSyncBaseChoice(cual, choice) {
+  const grupo = $(cual === 'areas' ? 'poAreaMapBase' : 'poMapBase');
+  if (!grupo) return;
+  grupo.querySelectorAll('[data-po-base-choice]').forEach((button) => {
+    button.setAttribute('aria-checked', button.dataset.poBaseChoice === choice ? 'true' : 'false');
+  });
+}
 function poMapaDestino(cual) {
   return cual === 'areas'
     ? { mapa: areaMap, capa: areaMarkerLayer, base: areaBaseLayer }
@@ -25014,8 +25802,7 @@ async function setBase(cual) {
   const destino = poMapaDestino(cual);
   if (!destino.mapa || !window.L) return;
   const ticket = cual === 'areas' ? ++areaBaseRequest : ++baseRequest;
-  const select = $(cual === 'areas' ? 'poAreaMapBase' : 'poMapBase');
-  const choice = select ? select.value : 'principal';
+  const choice = poBaseChoice(cual);
   const vigente = () => ticket === (cual === 'areas' ? areaBaseRequest : baseRequest) &&
     !!poMapaDestino(cual).mapa;
   try {
@@ -25080,6 +25867,7 @@ function poMarcadorIcono(point) {
   });
 }
 function renderMap() {
+  poMapLayerCounts();
   const points = mapPoints();
   renderCoords(points);
   if (!window.L || typeof window.L.map !== 'function') {
@@ -25225,6 +26013,7 @@ function renderMap() {
 }
 
 function renderAreaMap() {
+  poMapLayerCounts();
   const points = areaMapPoints();
   const status = $('poAreaMapStatus');
   if (!window.L || typeof window.L.map !== 'function') {
@@ -25253,9 +26042,13 @@ function renderAreaMap() {
     areaMarkerLayer.clearLayers();
     const bounds = [];
     if (status) {
+      const areasVisibles = points.filter((point) => point.tipo === 'Área definida').length;
+      const gpsVisibles = points.filter((point) => point.tipo === 'Ubicación del equipo').length;
       status.textContent = points.length
-        ? points.length + ' punto(s) en el mapa de áreas. Haz clic para colocar el pin de un área.'
-        : 'Sin áreas todavía. El mapa queda centrado en el Puerto de Manzanillo; haz clic para colocar el pin de un área.';
+        ? points.length + ' punto(s) en el mapa de áreas: ' + areasVisibles +
+          ' área(s) definida(s) y ' + gpsVisibles +
+          ' ubicación(es) GPS de equipos. Haz clic para colocar el pin de un área.'
+        : 'Sin puntos con las capas activas. El mapa queda centrado en el Puerto de Manzanillo; haz clic para colocar el pin de un área.';
     }
     for (const point of points) {
       const estilo = poMarcadorEstilo(point);
@@ -25265,6 +26058,16 @@ function renderAreaMap() {
       labelTexto.textContent = etiquetaTexto + ' — ' + point.detalle + ' — ' +
         fmtCoord(point.lat) + ', ' + fmtCoord(point.lng);
       label.append(labelTexto);
+      if (point.tipo === 'Ubicación del equipo' && point.deviceId) {
+        const pinBtn = document.createElement('button');
+        pinBtn.type = 'button';
+        pinBtn.className = 'btn primary';
+        pinBtn.textContent = 'Usar GPS como pin de área';
+        pinBtn.style.display = 'block';
+        pinBtn.style.marginTop = '8px';
+        pinBtn.addEventListener('click', () => poDefinirAreaDesdeGps(point.deviceId));
+        label.append(pinBtn);
+      }
       if (point.tipo === 'Área definida' && point.areaId) {
         const editarBtn = document.createElement('button');
         editarBtn.type = 'button';
@@ -25448,8 +26251,34 @@ async function poEnviarPresencia() {
     button.disabled = false;
   }
 }
-$('poMapBase').addEventListener('change', () => { void setBase(); });
-if ($('poAreaMapBase')) $('poAreaMapBase').addEventListener('change', () => { void setBase('areas'); });
+function poToggleMapLayers(cual) {
+  const panel = $(cual === 'areas' ? 'poAreaMapLayers' : 'poMapLayers');
+  const boton = $(cual === 'areas' ? 'poAreaMapCapas' : 'poMapCapas');
+  if (!panel || !boton) return;
+  panel.hidden = !panel.hidden;
+  boton.setAttribute('aria-expanded', panel.hidden ? 'false' : 'true');
+}
+if ($('poMapCapas')) $('poMapCapas').addEventListener('click', () => poToggleMapLayers('ubicaciones'));
+if ($('poAreaMapCapas')) $('poAreaMapCapas').addEventListener('click', () => poToggleMapLayers('areas'));
+document.querySelectorAll('#page-personalOperativo [data-po-layer]').forEach((input) => {
+  input.addEventListener('change', () => {
+    poMapLayers[input.dataset.poLayer] = input.checked;
+    renderMap();
+  });
+});
+document.querySelectorAll('#page-personalOperativo [data-po-area-layer]').forEach((input) => {
+  input.addEventListener('change', () => {
+    poAreaMapLayers[input.dataset.poAreaLayer] = input.checked;
+    renderAreaMap();
+  });
+});
+document.querySelectorAll('#page-personalOperativo [data-po-base-choice]').forEach((button) => {
+  button.addEventListener('click', () => {
+    const cual = button.dataset.poBaseMap === 'areas' ? 'areas' : 'ubicaciones';
+    poSyncBaseChoice(cual, button.dataset.poBaseChoice);
+    void setBase(cual);
+  });
+});
 document.querySelectorAll('#page-personalOperativo [data-po-presencia]').forEach((button) => {
   button.addEventListener('click', () => poAbrirPresencia(button.dataset.poPresencia));
 });
@@ -25492,6 +26321,7 @@ async function poAbrirMapaFull(cual = 'ubicaciones') {
   $('poMapFullBody').append(wrap);
   full.hidden = false;
   poMapFullAbierto = true;
+  poSyncMapFullButtons();
   if (!poMapaDestino(poMapFullCual).mapa) {
     if (poMapFullCual === 'areas') renderAreaMap(); else renderMap();
   }
@@ -25500,11 +26330,14 @@ async function poAbrirMapaFull(cual = 'ubicaciones') {
     if (typeof full.requestFullscreen === 'function') await full.requestFullscreen();
   } catch {}
   poMapRefrescarTamano();
-  try { $('poMapCerrar').focus(); } catch {}
+  try {
+    $(poMapFullCual === 'areas' ? 'poAreaMapMaximizar' : 'poMapMaximizar').focus();
+  } catch {}
 }
 function poCerrarMapaFull(salirNativo = true) {
   if (!poMapFullAbierto) return;
   poMapFullAbierto = false;
+  poSyncMapFullButtons();
   const wrap = $(poMapFullCual === 'areas' ? 'poAreaMapWrap' : 'poMapWrap');
   const full = $('poMapFull');
   if (poMapWrapMarcador && poMapWrapMarcador.parentNode) {
@@ -25522,11 +26355,25 @@ function poCerrarMapaFull(salirNativo = true) {
     $(poMapFullCual === 'areas' ? 'poAreaMapMaximizar' : 'poMapMaximizar').focus();
   } catch {}
 }
-$('poMapMaximizar').addEventListener('click', () => { void poAbrirMapaFull('ubicaciones'); });
-if ($('poAreaMapMaximizar')) {
-  $('poAreaMapMaximizar').addEventListener('click', () => { void poAbrirMapaFull('areas'); });
+function poSyncMapFullButtons() {
+  [['ubicaciones', 'poMapMaximizar'], ['areas', 'poAreaMapMaximizar']].forEach(([cual, id]) => {
+    const button = $(id);
+    if (!button) return;
+    const activo = poMapFullAbierto && poMapFullCual === cual;
+    const etiqueta = activo ? 'Restaurar mapa' : 'Maximizar mapa';
+    button.setAttribute('aria-pressed', activo ? 'true' : 'false');
+    button.setAttribute('aria-label', etiqueta);
+    button.title = etiqueta;
+  });
 }
-$('poMapCerrar').addEventListener('click', () => poCerrarMapaFull());
+function poToggleMapaFull(cual) {
+  if (poMapFullAbierto && poMapFullCual === cual) { poCerrarMapaFull(); return; }
+  void poAbrirMapaFull(cual);
+}
+$('poMapMaximizar').addEventListener('click', () => poToggleMapaFull('ubicaciones'));
+if ($('poAreaMapMaximizar')) {
+  $('poAreaMapMaximizar').addEventListener('click', () => poToggleMapaFull('areas'));
+}
 document.addEventListener('fullscreenchange', () => {
   if (poMapFullAbierto && !document.fullscreenElement) poCerrarMapaFull(false);
 });
@@ -25536,8 +26383,8 @@ document.addEventListener('keydown', (event) => {
   }
 });
 new MutationObserver(() => {
-  if (map && $('poMapBase').value === 'principal') void setBase();
-  if (areaMap && $('poAreaMapBase') && $('poAreaMapBase').value === 'principal') {
+  if (map && poBaseChoice('ubicaciones') === 'principal') void setBase();
+  if (areaMap && poBaseChoice('areas') === 'principal') {
     void setBase('areas');
   }
 }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-cctt-scheme'] });
@@ -25567,7 +26414,7 @@ async function load(force = false, silent = false) {
     return;
   }
   loading = true;
-  if (!silent) setStatus('Consultando dispositivos, avisos, alertas SOS, intentos, áreas, pines y reportes de presencia…');
+  if (!silent) setStatus('Consultando dispositivos, energía, avisos, alertas SOS, intentos, áreas, grupos de ayuda y reportes de presencia…');
   try {
     data = await api('apk-admin-list');
     await poCargarPresencia();
@@ -25592,7 +26439,8 @@ async function load(force = false, silent = false) {
     setStatus('Datos actualizados: ' + (data.devices || []).length + ' dispositivo(s), ' +
       vigentes + ' aviso(s) vigente(s), ' + pendientes + ' alerta(s) SOS pendiente(s), ' +
       (data.attempts || []).length + ' intento(s), ' + poAreasDefinidas().length +
-      ' área(s) definida(s), ' + (data.pins || []).length + ' pin(es) antiguos de la APK y ' +
+      ' área(s) definida(s), ' + poHelpGroups().length + ' grupo(s) de ayuda, ' +
+      (data.powerEvents || []).length + ' evento(s) de energía y ' +
       poPresenciaActivos().length + ' reporte(s) de presencia activo(s).');
   } catch (error) {
     if (!silent) { loadedOk = false; setStatus(error.message); }
@@ -25922,6 +26770,11 @@ function poXlsxHojas(datos) {
       poContacto(d).horas === null ? '' : Math.round(poContacto(d).horas * 10) / 10,
       poHelpParaEquipo(d, datos)?.label || '',
       poHelpParaEquipo(d, datos)?.phone || '',
+      poPower(d) && poPower(d).level !== null ? poPower(d).level : '',
+      poPowerEtiqueta(d),
+      poFechaExcel(poPower(d)?.updatedAt),
+      poFechaExcel(d.lastShutdownAttemptAt),
+      poFechaExcel(d.lastBootAt),
       typeof d.lat === 'number' ? d.lat : '', typeof d.lng === 'number' ? d.lng : '',
       typeof d.precision === 'number' ? d.precision : '', poFechaExcel(d.locationFecha),
       poFechaExcel(d.bajaAt), d.bajaMotivo || '',
@@ -26044,51 +26897,86 @@ function poXlsxHojas(datos) {
   });
   const reglasDatos = (datos && datos.rules) || {};
   const reglas = [];
-  const filaRegla = (alcance, regla, device) => [
-    alcance,
-    device ? (device.personnelName || '') : '',
-    device ? (device.deviceName || '') : '',
-    (Array.isArray(regla?.blockedDomains) ? regla.blockedDomains : []).join('\n'),
-    Array.isArray(regla?.blockedDomains) ? regla.blockedDomains.length : 0,
-    regla && regla.blockAppDownloads ? 'Sí' : 'No',
-    poFechaExcel(regla?.updatedAt),
-    device ? (device.id || '') : '',
-  ];
-  const ayudaDatos = poHelp(datos);
-  const ayuda = [];
-  if (!ayudaDatos.phone) {
-    ayuda.push(['Sin ayuda configurada', '', '', '', '', poFechaExcel(ayudaDatos.updatedAt), '']);
-  } else if (ayudaDatos.scope === 'all') {
-    ayuda.push(['Todos los equipos', ayudaDatos.label, ayudaDatos.phone, '', '',
-      poFechaExcel(ayudaDatos.updatedAt), '']);
-  } else {
-    for (const deviceId of ayudaDatos.deviceIds) {
-      const device = porId.get(deviceId);
-      ayuda.push(['Equipo seleccionado', ayudaDatos.label, ayudaDatos.phone,
-        device ? (device.personnelName || '') : 'Equipo eliminado',
-        device ? (device.deviceName || '') : '',
-        poFechaExcel(ayudaDatos.updatedAt), deviceId]);
-    }
-    if (!ayudaDatos.deviceIds.length) {
-      ayuda.push(['Equipos seleccionados (ninguno)', ayudaDatos.label, ayudaDatos.phone, '', '',
-        poFechaExcel(ayudaDatos.updatedAt), '']);
-    }
-  }
+  const filaRegla = (alcance, reglaCruda, device) => {
+    const regla = poRuleShape(reglaCruda);
+    return [
+      alcance,
+      device ? (device.personnelName || '') : '',
+      device ? (device.deviceName || '') : '',
+      PO_DEFAULT_BLOCKS.filter((item) => regla.defaultsState[item.key])
+        .map((item) => item.label).join(', '),
+      regla.blockedPackages.join('\n'),
+      regla.blockedPackages.length,
+      regla.blockedDomains.join('\n'),
+      regla.blockedDomains.length,
+      regla.blockedCategories.join(', '),
+      regla.customBlockedDomains.join('\n'),
+      regla.customBlockedPackages.join('\n'),
+      regla.blockDownloads ? 'Sí' : 'No',
+      poFechaExcel(regla.updatedAt),
+      device ? (device.id || '') : '',
+    ];
+  };
   reglas.push(filaRegla('Todos los dispositivos (regla general)', reglasDatos.general || {}, null));
   for (const [deviceId, regla] of Object.entries(reglasDatos.byDevice || {})) {
     reglas.push(filaRegla('Equipo con regla propia', regla, porId.get(deviceId) || { id: deviceId }));
   }
+  const ayuda = [];
+  const assignments = poHelpAssignments(datos);
+  if (!assignments.length) {
+    ayuda.push(['Sin ayuda configurada', '', '', '', 0, '', '']);
+  }
+  for (const help of assignments) {
+    ayuda.push([
+      help.scope === 'selected' ? 'Individual' : help.scope === 'group' ? 'Grupos' : 'Todos',
+      help.label || '', help.phone || '',
+      help.scope === 'selected'
+        ? (help.deviceIds || []).map((id) => porId.get(id)?.personnelName || 'Equipo eliminado').join(', ')
+        : help.scope === 'group'
+          ? (help.groupIds || []).map((id) =>
+              poHelpGroups(datos).find((group) => String(group.id) === String(id))?.name ||
+              'Grupo eliminado').join(', ')
+          : 'Todos los equipos',
+      help.scope === 'selected' ? (help.deviceIds || []).length
+        : help.scope === 'group'
+          ? new Set(poHelpGroups(datos)
+              .filter((group) => (help.groupIds || []).map(String).includes(String(group.id)))
+              .flatMap((group) => group.deviceIds)).size
+          : devices.length,
+      poFechaExcel(help.updatedAt),
+      help.id || '',
+    ]);
+  }
+  for (const group of poHelpGroups(datos)) {
+    ayuda.push([
+      'Grupo de equipos', group.name, '',
+      group.deviceIds.map((id) => porId.get(id)?.personnelName || 'Equipo eliminado').join(', '),
+      group.deviceCount, poFechaExcel(group.updatedAt), group.id || '',
+    ]);
+  }
+  const energia = ((datos && datos.powerEvents) || []).map((item) => [
+    poFechaExcel(item.fecha),
+    item.type === 'shutdown_attempt' ? 'Intento de apagado'
+      : item.type === 'device_boot' ? 'Encendido' : 'Estado de energía',
+    item.personnelName || porId.get(item.deviceId)?.personnelName || '',
+    item.areaName || '', item.deviceName || '',
+    typeof item.level === 'number' ? item.level : '',
+    item.charging === true ? 'Cargando' : item.charging === false ? 'Descargando' : '',
+    item.status || '', item.plugged || '', item.deviceId || '', item.clientId || '',
+  ]);
   return [
     {
       name: 'Equipos', tableName: 'EquiposCCTTOperaciones',
       headers: ['Personal', 'Área', 'Modelo', 'Número de serie', 'Número de teléfono',
         'Cubo cargador', 'Cable', 'Estado', 'Vinculación', 'Última conexión',
         'Estado de contacto', 'Horas sin contacto', 'Ayuda (etiqueta)', 'Ayuda (teléfono)',
+        'Batería (%)', 'Estado de energía', 'Fecha dato energía',
+        'Último intento de apagado', 'Último encendido',
         'Latitud', 'Longitud', 'Precisión ubicación (m)', 'Fecha ubicación',
         'Fecha de baja', 'Motivo de baja', 'Alertas SOS', 'Intentos', 'Pines',
         'Áreas definidas (dentro/fuera)',
         'Fecha de alta', 'Fecha de vinculación', 'Última actualización', 'ID equipo'],
-      widths: [24, 16, 20, 20, 18, 14, 14, 12, 20, 18, 22, 16, 20, 18, 14, 14, 16, 18, 18, 32, 12, 12, 10, 36, 18, 20, 20, 24],
+      widths: [24, 16, 20, 20, 18, 14, 14, 12, 20, 18, 22, 16, 20, 18, 12, 28, 18, 22, 18, 14, 14, 16, 18, 18, 32, 12, 12, 10, 36, 18, 20, 20, 24],
       rows: equipos,
     },
     {
@@ -26138,17 +27026,26 @@ function poXlsxHojas(datos) {
     },
     {
       name: 'Reglas de bloqueo', tableName: 'ReglasDeBloqueo',
-      headers: ['Alcance', 'Personal', 'Modelo', 'Dominios bloqueados', 'Total dominios',
-        'Evitar descargar otras apps', 'Actualizada', 'ID equipo'],
-      widths: [36, 24, 20, 44, 14, 24, 18, 24],
+      headers: ['Alcance', 'Personal', 'Modelo', 'Bloqueos por defecto activos',
+        'Paquetes bloqueados', 'Total paquetes', 'Dominios bloqueados', 'Total dominios',
+        'Categorías', 'Dominios adicionales', 'Paquetes adicionales',
+        'Evitar descargar apps y juegos', 'Actualizada', 'ID equipo'],
+      widths: [36, 24, 20, 44, 44, 14, 44, 14, 22, 36, 36, 24, 18, 24],
       rows: reglas,
     },
     {
       name: 'Ayuda', tableName: 'AyudaAPK',
-      headers: ['Alcance', 'Etiqueta', 'Teléfono de ayuda', 'Personal', 'Modelo',
-        'Actualizada', 'ID equipo'],
-      widths: [32, 24, 20, 24, 20, 18, 24],
+      headers: ['Alcance', 'Etiqueta o grupo', 'Teléfono de ayuda', 'Destino',
+        'Equipos', 'Actualizada', 'ID asignación o grupo'],
+      widths: [24, 28, 20, 52, 12, 18, 28],
       rows: ayuda,
+    },
+    {
+      name: 'Energía', tableName: 'EventosEnergia',
+      headers: ['Fecha', 'Evento', 'Personal', 'Área', 'Modelo', 'Batería (%)',
+        'Carga', 'Estado', 'Conectado a', 'ID equipo', 'ID evento'],
+      widths: [18, 24, 24, 16, 20, 12, 16, 16, 16, 24, 24],
+      rows: energia,
     },
   ];
 }
@@ -26479,12 +27376,12 @@ $('poDescargarXlsx').addEventListener('click', async () => {
 
 const PO_VIEWS = {
   resumen: ['Centro de control operativo', 'CCTT Operaciones · monitoreo de flota APK, alertas SOS y ubicación en tiempo real'],
-  ubicaciones: ['Ubicaciones y presencia', 'Mapa de equipos, alertas SOS y reportes de presencia PV, GN y ambulancia'],
-  areas: ['Áreas definidas', 'Gestión de áreas en su propio mapa, separada de las ubicaciones'],
+  ubicaciones: ['Ubicaciones y presencia', 'Mapa grande con GPS de equipos, SOS y presencia PV, GN y ambulancia'],
+  areas: ['Áreas definidas', 'Mapa grande de áreas con GPS de equipos y capas'],
   equipos: ['Equipos · Ficha técnica', 'Inventario operativo, accesorios entregados, estado y códigos de vinculación'],
   avisos: ['Avisos para la APK', 'Comunicados con buscador y filtros; se elimina a las 48 h'],
-  bloqueos: ['Bloqueo de sitios y descargas', 'Reglas de navegación, restricción de tiendas e historial de intentos'],
-  ayuda: ['Ayuda · Número predeterminado', 'Teléfono de ayuda para todos los equipos o solo los seleccionados'],
+  bloqueos: ['Bloqueos y apps', 'Bloqueos por defecto editables, sitios, paquetes, descargas e intentos'],
+  ayuda: ['Ayuda · Asignaciones y grupos', 'Número por equipo individual, grupo o todos, con precedencia individual, grupo, todos'],
   sos: ['Alertas SOS', 'Pendientes activas, seguimiento, cierre e historial completo'],
 };
 function poSwitchView(view) {
@@ -26603,9 +27500,55 @@ function renderResumen() {
       acciones.append(gpsBtn);
     }
     overviewDevices.append(poMiniItem(device.personnelName || 'Sin personal',
-      [device.deviceName, device.areaName, device.lastSeen ? fmtFecha(device.lastSeen) : 'Sin conexión']
+      [device.deviceName, device.areaName, poPowerEtiqueta(device),
+       device.lastSeen ? fmtFecha(device.lastSeen) : 'Sin conexión']
         .filter(Boolean).join(' · '),
       acciones));
+  }
+  const overviewPower = $('poOverviewPower');
+  if (overviewPower) {
+    overviewPower.replaceChildren();
+    const conPower = devices.filter((device) => poPower(device));
+    const cargando = conPower.filter((device) =>
+      ['charging', 'full'].includes(poPower(device).state)).length;
+    const descargando = conPower.filter((device) =>
+      poPower(device).state === 'discharging').length;
+    const sinContacto = devices.filter((device) =>
+      ['sin-contacto', 'posible-desinstalacion'].includes(poContacto(device).estado)).length;
+    const intentosApagado = devices.filter((device) =>
+      poPowerEventosEquipo(device).shutdown).length;
+    const resumenEnergia = $('poResumenEnergia');
+    if (resumenEnergia) {
+      resumenEnergia.textContent = conPower.length + ' equipo(s) con dato de batería · ' +
+        cargando + ' cargando/completa · ' + descargando + ' descargando · ' +
+        sinContacto + ' sin contacto (pueden estar apagados, sin red o con la app detenida; ' +
+        'no se afirma apagado) · ' + intentosApagado + ' con intento de apagado registrado.';
+    }
+    if (!devices.length) {
+      const p = document.createElement('p');
+      p.className = 'empty';
+      p.textContent = 'Sin equipos registrados.';
+      overviewPower.append(p);
+    }
+    const ordenados = [...devices].sort((a, b) => {
+      const peso = (device) => {
+        const eventos = poPowerEventosEquipo(device);
+        const power = poPower(device);
+        if (eventos.shutdown && Date.now() - Date.parse(eventos.shutdown) < 86400000) return 0;
+        if (power && power.level !== null && power.level <= 15 &&
+            power.state === 'discharging') return 1;
+        if (['sin-contacto', 'posible-desinstalacion'].includes(poContacto(device).estado)) return 2;
+        if (power && power.state === 'charging') return 3;
+        return 4;
+      };
+      return peso(a) - peso(b);
+    });
+    for (const device of ordenados.slice(0, 5)) {
+      overviewPower.append(poMiniItem(
+        (device.personnelName || 'Sin personal') + ' · ' + poPowerEtiqueta(device),
+        poPowerTexto(device),
+        poBadge(poContacto(device).etiqueta)));
+    }
   }
   const overviewAttempts = $('poOverviewAttempts');
   overviewAttempts.replaceChildren();
@@ -26896,6 +27839,413 @@ renderAreaSugerencias();
 poCodigoPintar(false);
 
 updatePreview();
+})();
+</script>
+<style id="ccttAccessCatalogStyles">
+body.cctt-can-assign .cctt-admin-nav{display:flex!important}
+body.cctt-can-assign #page-adminUsuarios.active{display:block!important}
+body.cctt-can-assign:not(.cctt-v16-admin) :is(#ccttAccessTab_vault,#ccttAccessTab_formats,#ccttAccessTab_settings,#ccttAccessPane_vault,#ccttAccessPane_formats,#ccttAccessPane_settings){display:none!important}
+#ccttAccessModuleTools{position:sticky;top:0;z-index:3;display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px;margin:12px 0;border:1px solid var(--cctt-theme-line,var(--line));border-radius:12px;background:var(--cctt-theme-card,var(--card));color:var(--cctt-theme-text,var(--text))}
+#ccttAccessModuleTools label{display:flex;align-items:center;gap:8px;flex:1 1 260px;font-weight:700}
+#ccttAccessModuleTools input[type="search"]{flex:1;min-width:180px;min-height:44px;box-sizing:border-box;padding:10px 12px;border:1px solid var(--cctt-theme-line,var(--line));border-radius:9px;background:var(--cctt-theme-input,var(--card));color:var(--cctt-theme-inputtext,var(--text));font:inherit}
+#ccttAccessModuleTools .btn,#ccttAccessBulkTools .btn,.cctt-access-group-head .btn{display:inline-flex;align-items:center;gap:7px;min-height:44px}
+#ccttAccessModuleTools svg,#ccttAccessBulkTools svg,.cctt-access-group-head svg,.cctt-access-ico svg{width:18px;height:18px;flex:0 0 18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}
+#ccttAccessModuleState{font-weight:800}
+#ccttAccessModuleState[data-dirty="true"]{color:var(--cctt-theme-accent,var(--accent))}
+#page-adminUsuarios #ccttPermGrid.cctt-access-grid{display:block;max-height:54vh;overflow:auto;overscroll-behavior:contain;padding:2px 6px 8px 2px;scrollbar-gutter:stable}
+.cctt-access-group{border:1px solid var(--cctt-theme-line,var(--line));border-radius:12px;margin:0 0 12px;padding:0 10px 10px;background:var(--cctt-theme-card,var(--card));color:var(--cctt-theme-text,var(--text))}
+.cctt-access-group[hidden],.cctt-access-option[hidden]{display:none!important}
+.cctt-access-group-head{position:sticky;top:0;z-index:2;display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 2px;background:var(--cctt-theme-card,var(--card))}
+.cctt-access-group-head h4{margin:0;flex:1 1 220px;font-size:15px}
+.cctt-access-group-count{font-weight:800;color:var(--cctt-theme-muted,var(--muted))}
+.cctt-access-options{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:9px}
+#page-adminUsuarios .cctt-access-option{align-items:flex-start;min-height:58px;box-sizing:border-box;background:var(--cctt-theme-input,var(--card));color:var(--cctt-theme-text,var(--text));border-color:var(--cctt-theme-line,var(--line))}
+#page-adminUsuarios .cctt-access-option:has(input:checked){background:color-mix(in srgb,var(--cctt-theme-accent,var(--accent)) 14%,var(--cctt-theme-card,var(--card)));border-color:var(--cctt-theme-accent,var(--accent))}
+#page-adminUsuarios .cctt-access-option input{margin-top:2px;flex:0 0 auto}
+.cctt-access-ico{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;flex:0 0 30px;border-radius:8px;background:color-mix(in srgb,var(--cctt-theme-accent,var(--accent)) 14%,transparent);color:var(--cctt-theme-accent,var(--accent))}
+.cctt-access-text{display:grid;gap:2px;min-width:0}
+.cctt-access-text small{font-weight:600;color:var(--cctt-theme-muted,var(--muted));overflow-wrap:anywhere}
+.cctt-access-child{margin-left:18px;border-style:dashed!important}
+.cctt-access-locked{opacity:.82;cursor:default}
+#ccttAccessBulkTools{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px;margin:10px 0;border:1px solid var(--cctt-theme-line,var(--line));border-radius:12px;background:var(--cctt-theme-card,var(--card));color:var(--cctt-theme-text,var(--text))}
+#ccttAccessBulkState{font-weight:800;flex:1 1 220px}
+#ccttUsersList .cctt-access-bulk-cell{width:44px;text-align:center;vertical-align:middle}
+#ccttUsersList .cctt-access-bulk-cell input{width:19px;height:19px;accent-color:var(--cctt-theme-accent,var(--accent))}
+.cctt-access-role{display:inline-flex;align-items:center;gap:6px;margin:2px 4px 2px 0;padding:3px 8px;border:1px solid var(--cctt-theme-accent,var(--accent));border-radius:999px;font-size:12px;font-weight:800;color:var(--cctt-theme-text,var(--text));background:color-mix(in srgb,var(--cctt-theme-accent,var(--accent)) 14%,transparent)}
+.cctt-access-role svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+#page-adminUsuarios :is(button,input,select,summary):focus-visible{outline:3px solid var(--cctt-theme-accent,var(--accent));outline-offset:2px}
+@media(max-width:720px){#page-adminUsuarios #ccttPermGrid.cctt-access-grid{max-height:48vh}.cctt-access-child{margin-left:8px}#ccttAccessModuleTools .btn{flex:1 1 150px;justify-content:center}}
+</style>
+<script id="ccttAccessCatalogScript">
+(()=>{
+'use strict';
+const by=id=>document.getElementById(id);
+const make=(tag,text,className)=>{const el=document.createElement(tag);if(text)el.textContent=text;if(className)el.className=className;return el};
+const svgIcon=path=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+path+'"/></svg>';
+const categories={
+personalOperativo:'CCTT Operaciones',
+pis:'Operación portuaria',accidentes:'Operación portuaria',comparador:'Operación portuaria',reporte:'Operación portuaria',balance:'Operación portuaria',analisisPis:'Operación portuaria',cumplimientoCitas:'Operación portuaria',verificacionCitas:'Operación portuaria',controlCitas:'Operación portuaria',matrizEspacios:'Operación portuaria',conteos:'Operación portuaria',controlTerminales:'Operación portuaria',fallos:'Operación portuaria',turnos:'Operación portuaria',consignas:'Operación portuaria',diccionarioProcesos:'Operación portuaria',
+mensajes:'Emisión de información',comunicadosPdf:'Emisión de información',inc35macro:'Emisión de información',inc35copoma:'Emisión de información',inc35vial:'Emisión de información',inc35bolet:'Emisión de información',inc35redes:'Emisión de información',inc35pisrep:'Emisión de información',editorImagenes:'Emisión de información',atencionAmbulancia:'Emisión de información',sobrevueloDron:'Emisión de información',avisosRecurrentes:'Emisión de información',generadorCorreos:'Emisión de información',mensajesPersonajes:'Emisión de información',
+directorioSitios:'Consulta y ubicación',traficoTerrestre:'Consulta y ubicación',bibliotecaOperativa:'Consulta y ubicación',mapaUbicaciones:'Consulta y ubicación',mapasCroquis:'Consulta y ubicación',buquesManzanillo:'Consulta y ubicación',climaManzanillo:'Consulta y ubicación',documentacion:'Consulta y ubicación',
+aprendizajeModulos:'Herramientas',diagramasMentales:'Herramientas',recordatorioCumpleanos:'Herramientas',ruletaDecisiones:'Herramientas',simuladorTransito:'Herramientas',recuerdo:'Herramientas',perfil:'Herramientas',
+sesionesSeguridad:'Administración y seguridad',autenticadorAutorizado:'Administración y seguridad'
+};
+const notes={
+personalOperativo:'Incluye sus vistas. También visible con Sesiones y seguridad por compatibilidad.',
+analisisPis:'También visible con Balance de citas por compatibilidad.',
+conteos:'Carriles. Control terminales se asigna por separado.',
+controlTerminales:'Terminales dentro de Conteos.',
+autenticadorAutorizado:'Habilita la página del autenticador autorizado.',
+recuerdo:'Visible para cuentas con sesión; no requiere asignación.',
+perfil:'Perfil y logo de la cuenta.'
+};
+const alwaysIds=new Set(['inicio','recuerdo']);
+const lockedRows=[
+{id:'inicio',label:'Inicio',note:'Siempre disponible para cuentas con sesión.'},
+{id:'adminUsuarios',label:'Administrar accesos',note:'Rol administrador o creador; no se asigna como módulo.'},
+{id:'permisosMatriz',label:'Gestor de matriz de espacios',note:'Asignación especial existente; no se guarda desde esta lista.'}
+];
+const aliasIds={ccttTotp:'autenticadorAutorizado'};
+let renderedSignature='';
+let baseline=null;
+let rendering=false;
+function catalog(){
+const found=new Map();
+const add=(id,label)=>{
+if(!id||typeof id!=='string')return;
+const clean=aliasIds[id]||id;
+if(!/^[a-z][a-zA-Z0-9]{2,63}$/.test(clean)&&clean!=='inicio')return;
+if(!found.has(clean))found.set(clean,{id:clean,label:String(label||clean).trim()||clean,category:categories[clean]||'Otros módulos'});
+};
+for(const item of window.ccttModuleCatalog?.()||[])add(item.id,item.label);
+for(const nav of document.querySelectorAll('.sidebar .navbtn[data-page]'))add(nav.dataset.page,nav.querySelector('.lbl')?.textContent);
+for(const page of document.querySelectorAll('.page[id^="page-"]'))add(page.id.slice(5),page.querySelector('h2,h1')?.textContent);
+for(const card of document.querySelectorAll('#moduleCards [data-page]'))add(card.dataset.page,card.querySelector('h3,h2')?.textContent);
+for(const row of lockedRows)found.delete(row.id);
+return [...found.values()].sort((a,b)=>a.category.localeCompare(b.category,'es')||a.label.localeCompare(b.label,'es'));
+}
+function poChildren(){
+const rows=[];
+for(const button of document.querySelectorAll('[data-po-view]')){
+const label=button.textContent.replace(/\s+/g,' ').trim().replace(/\s\d+$/,'');
+rows.push({id:'personalOperativo:'+button.dataset.poView,label:label||button.dataset.poView});
+}
+return rows;
+}
+function assignableInputs(){return [...document.querySelectorAll('#ccttPermGrid input[data-assignable="true"]')]}
+function updateState(){
+const inputs=assignableInputs();
+const checked=inputs.filter(input=>input.checked);
+const state=by('ccttAccessModuleState');
+if(state){
+const dirty=baseline!==null&&(checked.length!==baseline.size||checked.some(input=>!baseline.has(input.value)));
+state.dataset.dirty=String(dirty);
+state.textContent=checked.length+' de '+inputs.length+' módulos marcados'+(baseline===null?'':' · '+(dirty?'Cambios sin guardar':'Sin cambios'));
+}
+for(const group of document.querySelectorAll('#ccttPermGrid .cctt-access-group')){
+const groupInputs=[...group.querySelectorAll('input[data-assignable="true"]')];
+const count=group.querySelector('.cctt-access-group-count');
+if(count)count.textContent=groupInputs.filter(input=>input.checked).length+'/'+groupInputs.length;
+}
+const parent=by('ccttPermGrid')?.querySelector('input[value="personalOperativo"]');
+for(const child of document.querySelectorAll('#ccttPermGrid input[data-parent="personalOperativo"]'))child.checked=!!parent?.checked;
+}
+function optionRow(item,checked){
+const label=make('label','','cctt-perm-option cctt-access-option');
+label.dataset.moduleId=item.id;
+label.dataset.search=(item.label+' '+item.id+' '+item.category).toLocaleLowerCase('es-MX');
+const input=make('input');
+input.type='checkbox';
+input.value=item.id;
+input.checked=checked||alwaysIds.has(item.id);
+input.disabled=alwaysIds.has(item.id);
+input.dataset.assignable=alwaysIds.has(item.id)?'false':'true';
+if(alwaysIds.has(item.id))input.dataset.noSave='true';
+const icon=make('span','','cctt-access-ico');
+icon.innerHTML=window.ccttHomeModuleSvg?.(item.id)||svgIcon('M4 4h16v16H4zM8 9h8M8 13h5');
+const text=make('span','','cctt-access-text');
+text.append(make('span',item.label),make('small',item.id+(notes[item.id]?' · '+notes[item.id]:'')));
+label.append(input,icon,text);
+return label;
+}
+function childRow(item){
+const label=make('label','','cctt-perm-option cctt-access-option cctt-access-child cctt-access-locked');
+label.dataset.moduleId=item.id;
+label.dataset.search=('cctt operaciones '+item.label+' '+item.id).toLocaleLowerCase('es-MX');
+const input=make('input');
+input.type='checkbox';
+input.disabled=true;
+input.dataset.noSave='true';
+input.dataset.parent='personalOperativo';
+const icon=make('span','','cctt-access-ico');
+icon.innerHTML=svgIcon('M5 12h14M13 6l6 6-6 6');
+const text=make('span','','cctt-access-text');
+text.append(make('span',item.label),make('small','Vista incluida en CCTT Operaciones'));
+label.append(input,icon,text);
+return label;
+}
+function lockedRow(item){
+const label=make('label','','cctt-perm-option cctt-access-option cctt-access-locked');
+label.dataset.moduleId=item.id;
+label.dataset.search=(item.label+' '+item.id+' administración').toLocaleLowerCase('es-MX');
+const input=make('input');
+input.type='checkbox';
+input.checked=item.id==='inicio';
+input.disabled=true;
+input.dataset.noSave='true';
+const icon=make('span','','cctt-access-ico');
+icon.innerHTML=svgIcon('M6 11h12v10H6zM9 11V7a3 3 0 0 1 6 0v4');
+const text=make('span','','cctt-access-text');
+text.append(make('span',item.label),make('small',item.note));
+label.append(input,icon,text);
+return label;
+}
+function ensureTools(grid){
+let tools=by('ccttAccessModuleTools');
+if(tools)return tools;
+tools=make('div','','');
+tools.id='ccttAccessModuleTools';
+const searchLabel=make('label','Buscar módulo');
+const search=make('input');
+search.id='ccttAccessModuleSearch';
+search.type='search';
+search.placeholder='Nombre, identificador o categoría';
+search.autocomplete='off';
+searchLabel.append(search);
+const visibleAll=make('button','','btn');
+visibleAll.type='button';
+visibleAll.id='ccttAccessVisibleAll';
+visibleAll.innerHTML=svgIcon('M5 13l4 4L19 7')+'<span>Todos visibles</span>';
+const visibleNone=make('button','','btn');
+visibleNone.type='button';
+visibleNone.id='ccttAccessVisibleNone';
+visibleNone.innerHTML=svgIcon('M6 6l12 12M18 6L6 18')+'<span>Ninguno visible</span>';
+const state=make('span','Sin consultar');
+state.id='ccttAccessModuleState';
+state.setAttribute('role','status');
+tools.append(searchLabel,visibleAll,visibleNone,state);
+grid.before(tools);
+search.addEventListener('input',applyFilter);
+visibleAll.onclick=()=>{for(const input of assignableInputs())if(!input.closest('.cctt-access-option').hidden)input.checked=true;updateState()};
+visibleNone.onclick=()=>{for(const input of assignableInputs())if(!input.closest('.cctt-access-option').hidden)input.checked=false;updateState()};
+return tools;
+}
+function applyFilter(){
+const query=(by('ccttAccessModuleSearch')?.value||'').trim().toLocaleLowerCase('es-MX');
+for(const group of document.querySelectorAll('#ccttPermGrid .cctt-access-group')){
+let visible=0;
+for(const option of group.querySelectorAll('.cctt-access-option')){
+option.hidden=!!query&&!option.dataset.search.includes(query);
+if(!option.hidden)visible++;
+}
+group.hidden=visible===0;
+}
+}
+function renderGrid(){
+const grid=by('ccttPermGrid');
+if(!grid||rendering)return;
+const items=catalog();
+const signature=items.map(item=>item.id).join('|')+'#'+poChildren().map(item=>item.id).join('|');
+if(signature===renderedSignature&&grid.querySelector('.cctt-access-group'))return;
+rendering=true;
+try{
+const previous=new Set([...grid.querySelectorAll('input:checked')].map(input=>input.value));
+ensureTools(grid);
+grid.classList.add('cctt-access-grid');
+grid.replaceChildren();
+const groups=new Map();
+for(const item of items){
+if(!groups.has(item.category))groups.set(item.category,[]);
+groups.get(item.category).push(item);
+}
+groups.set('Administración y seguridad',[...(groups.get('Administración y seguridad')||[])]);
+for(const [category,rows] of groups){
+const fieldset=make('fieldset','','cctt-access-group');
+fieldset.dataset.category=category;
+const head=make('div','','cctt-access-group-head');
+head.append(make('h4',category),make('span','','cctt-access-group-count'));
+const all=make('button','','btn');
+all.type='button';
+all.innerHTML=svgIcon('M5 13l4 4L19 7')+'<span>Todos</span>';
+const none=make('button','','btn');
+none.type='button';
+none.innerHTML=svgIcon('M6 6l12 12M18 6L6 18')+'<span>Ninguno</span>';
+all.onclick=()=>{for(const input of fieldset.querySelectorAll('input[data-assignable="true"]'))input.checked=true;updateState()};
+none.onclick=()=>{for(const input of fieldset.querySelectorAll('input[data-assignable="true"]'))input.checked=false;updateState()};
+head.append(all,none);
+const options=make('div','','cctt-access-options');
+for(const item of rows){
+options.append(optionRow(item,previous.has(item.id)));
+if(item.id==='personalOperativo')for(const child of poChildren())options.append(childRow(child));
+}
+if(category==='Administración y seguridad')for(const row of lockedRows)options.append(lockedRow(row));
+fieldset.append(head,options);
+grid.append(fieldset);
+}
+renderedSignature=signature;
+const allButton=by('ccttAllModules');
+const noneButton=by('ccttNoModules');
+if(allButton)allButton.onclick=()=>{for(const input of assignableInputs())input.checked=true;updateState()};
+if(noneButton)noneButton.onclick=()=>{for(const input of assignableInputs())input.checked=false;updateState()};
+applyFilter();
+updateState();
+}finally{rendering=false}
+}
+function referenceUsers(){
+const map=new Map();
+for(const user of window.ccttAdminReferenceUsers||[])if(user.user_id)map.set(user.user_id,user);
+return map;
+}
+function isProtected(user,userId){
+const role=String(user?.role||'').toLocaleLowerCase('es-MX');
+return userId===window.ccttCurrentNavUser||user?.protected===true||['admin','creator','creador'].includes(role)||(Array.isArray(user?.modules)&&user.modules.includes('adminUsuarios'));
+}
+function notice(text){
+const msg=by('ccttAdminMsg');
+if(msg){msg.textContent=text;msg.style.color='#aa1b3e'}
+else window.ccttSiteNotice?.(text);
+}
+function ensureBulkTools(list){
+let tools=by('ccttAccessBulkTools');
+if(tools)return tools;
+tools=make('div','','');
+tools.id='ccttAccessBulkTools';
+const state=make('span','Selecciona usuarios para aplicar módulos en bloque.');
+state.id='ccttAccessBulkState';
+state.setAttribute('role','status');
+const add=make('button','','btn primary');
+add.type='button';
+add.id='ccttAccessBulkAdd';
+add.innerHTML=svgIcon('M12 5v14M5 12h14')+'<span>Añadir marcados</span>';
+const remove=make('button','','btn');
+remove.type='button';
+remove.id='ccttAccessBulkRemove';
+remove.innerHTML=svgIcon('M5 12h14')+'<span>Quitar marcados</span>';
+const clear=make('button','','btn');
+clear.type='button';
+clear.id='ccttAccessBulkClear';
+clear.innerHTML=svgIcon('M6 6l12 12M18 6L6 18')+'<span>Limpiar selección</span>';
+tools.append(state,add,remove,clear);
+list.before(tools);
+clear.onclick=()=>{for(const input of document.querySelectorAll('#ccttUsersList input[data-bulk-user]'))input.checked=false;updateBulkState()};
+add.onclick=()=>bulk('add');
+remove.onclick=()=>bulk('remove');
+return tools;
+}
+function selectedUsers(){
+return [...document.querySelectorAll('#ccttUsersList input[data-bulk-user]:checked')].map(input=>input.value);
+}
+function updateBulkState(){
+const state=by('ccttAccessBulkState');
+if(!state)return;
+const users=selectedUsers().length;
+const modules=assignableInputs().filter(input=>input.checked).length;
+state.textContent=users?users+' usuario(s) seleccionado(s) · '+modules+' módulo(s) marcado(s) en la lista.':'Selecciona usuarios para aplicar módulos en bloque.';
+}
+async function bulk(mode){
+const userIds=selectedUsers();
+const modules=assignableInputs().filter(input=>input.checked).map(input=>input.value);
+if(!userIds.length)return notice('Selecciona al menos un usuario.');
+if(!modules.length)return notice('Marca al menos un módulo asignable.');
+const verb=mode==='add'?'Añadir':'Quitar';
+const question=verb+' '+modules.length+' módulo(s) '+(mode==='add'?'a ':'de ')+userIds.length+' usuario(s), conservando el resto de sus permisos?';
+const confirmed=window.ccttSiteConfirm?await window.ccttSiteConfirm(question):window.confirm(question);
+if(!confirmed)return;
+const state=by('ccttAccessBulkState');
+try{
+if(state)state.textContent='Aplicando cambios en bloque…';
+const result=await window.ccttAdminInvoke('save-users-modules',mode==='add'?{userIds,add:modules,remove:[]}:{userIds,add:[],remove:modules});
+const updated=Array.isArray(result.updated)?result.updated.length:0;
+const avisos=Array.isArray(result.avisos)?result.avisos:[];
+await window.ccttAdminReload?.();
+if(state)state.textContent='Bloque aplicado a '+updated+' usuario(s).'+(avisos.length?' Avisos: '+avisos.map(item=>item.reason).join(' '):'');
+}catch(error){
+notice(error.message||String(error));
+updateBulkState();
+}
+}
+function enhanceUsers(){
+const list=by('ccttUsersList');
+if(!list)return;
+ensureBulkTools(list);
+const table=list.querySelector('table');
+if(!table||table.dataset.accessEnhanced==='true')return;
+table.dataset.accessEnhanced='true';
+const users=referenceUsers();
+const headRow=table.querySelector('thead tr');
+if(headRow){
+const th=make('th','','cctt-access-bulk-cell');
+const all=make('input');
+all.type='checkbox';
+all.setAttribute('aria-label','Seleccionar usuarios visibles');
+all.onchange=()=>{for(const input of table.querySelectorAll('input[data-bulk-user]'))if(!input.closest('tr').hidden)input.checked=all.checked;updateBulkState()};
+th.append(all);
+headRow.prepend(th);
+}
+for(const row of table.querySelectorAll('tbody tr')){
+const edit=row.querySelector('[data-edit-user]');
+const cell=make('td','','cctt-access-bulk-cell');
+if(edit){
+const userId=edit.dataset.editUser;
+const user=users.get(userId);
+const input=make('input');
+input.type='checkbox';
+input.value=userId;
+input.dataset.bulkUser='true';
+input.setAttribute('aria-label','Seleccionar usuario '+(user?.name||userId));
+input.onchange=updateBulkState;
+cell.append(input);
+const protectedUser=isProtected(user,userId);
+const firstCell=row.children[1];
+if(firstCell&&user){
+const role=String(user.role||'').trim();
+const badge=make('span','','cctt-access-role');
+badge.innerHTML=svgIcon('M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z');badge.append(make('span',(role||'Sin rol')+' · '+(Array.isArray(user.modules)?user.modules.length:0)+' módulos'));
+firstCell.append(document.createElement('br'),badge);
+}
+if(protectedUser){
+for(const button of row.querySelectorAll('[data-disable-user],[data-remove-user-access]')){
+button.disabled=true;
+button.title='Cuenta protegida: administrador, creador o cuenta actual.';
+button.setAttribute('aria-disabled','true');
+}
+}
+}
+row.prepend(cell);
+}
+updateBulkState();
+}
+function mount(){
+renderGrid();
+enhanceUsers();
+}
+document.addEventListener('change',event=>{
+if(event.target.closest?.('#ccttPermGrid'))updateState();
+if(event.target.closest?.('#ccttUsersList'))updateBulkState();
+});
+document.addEventListener('click',event=>{
+const button=event.target.closest?.('[data-disable-user],[data-remove-user-access]');
+if(!button)return;
+const userId=button.dataset.disableUser||button.dataset.removeUserAccess;
+if(isProtected(referenceUsers().get(userId),userId)){
+event.preventDefault();
+event.stopImmediatePropagation();
+notice('Cuenta protegida: no se inhabilita ni se elimina el acceso de administrador, creador o de la cuenta actual desde esta lista.');
+}
+},true);
+window.addEventListener('cctt:admin-user-loaded',event=>{
+const modules=Array.isArray(event.detail?.modules)?event.detail.modules:[];
+baseline=new Set(modules.filter(id=>assignableInputs().some(input=>input.value===id)));
+updateState();
+updateBulkState();
+});
+window.addEventListener('cctt:access-updated',mount);
+window.addEventListener('cctt:logout',()=>{baseline=null;renderedSignature='';mount()});
+let scheduled=false;
+const schedule=()=>{if(scheduled)return;scheduled=true;requestAnimationFrame(()=>{scheduled=false;mount()})};
+new MutationObserver(schedule).observe(document.body,{childList:true,subtree:true});
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount,{once:true});
+else mount();
 })();
 </script>
 <script src="borradores.js"></script></body></html>
