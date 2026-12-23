@@ -3258,7 +3258,7 @@ html[data-cctt-scheme="dark"] #page-personalOperativo,html.dark #page-personalOp
 #page-personalOperativo .po-codigo-estado .po-icon{color:var(--po-accent-text)}
 #page-personalOperativo .po-qr{display:flex;flex-direction:column;align-items:center;gap:8px}
 #page-personalOperativo .po-qr[hidden]{display:none!important}
-#page-personalOperativo .po-qr-marco{width:196px;max-width:100%;aspect-ratio:1;box-sizing:border-box;background:#fff;border:1px solid var(--po-line);border-radius:12px;padding:10px}
+#page-personalOperativo .po-qr-marco{width:320px;max-width:100%;aspect-ratio:1;box-sizing:border-box;background:#fff;border:1px solid var(--po-line);border-radius:12px;padding:10px}
 #page-personalOperativo .po-qr-marco svg{width:100%;height:100%;display:block}
 #page-personalOperativo .po-qr-texto{margin:0;font-size:13px;font-weight:800;color:var(--po-text);text-align:center}
 #page-personalOperativo .po-qr-url{display:flex;align-items:center;gap:8px;border:1px solid var(--po-line);border-radius:8px;background:var(--po-surface-2);padding:6px 6px 6px 12px;min-width:0}
@@ -3646,7 +3646,7 @@ html[data-cctt-scheme="dark"] #page-personalOperativo .po-rc-badge-inactiva,html
 <div class="po-code-tiles" id="poInspCodigoTiles" aria-live="polite"></div>
 <div class="po-qr" id="poInspCodigoQr" hidden>
 <div class="po-qr-marco" id="poInspCodigoQrMarco"></div>
-<p class="po-qr-texto">Escanea con CCTT Operaciones</p>
+<p class="po-qr-texto">Escanea con CCTT Operaciones, de frente a 20–30 cm</p>
 </div>
 <div class="po-qr-url"><span class="po-qr-url-label">Sitio de vinculación</span><span class="po-qr-url-valor" id="poInspCodigoUrlValor" aria-label="Sitio de vinculación oculto">••••••••••••••••••••••••</span><button type="button" class="po-qr-ojo" id="poInspCodigoUrlOjo" aria-label="Mostrar sitio de vinculación" aria-pressed="false" title="Mostrar sitio de vinculación"><svg class="po-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
 <div class="po-vigencia"><div class="po-vigencia-head"><span>Vigencia restante</span><span class="po-countdown" id="poInspCodigoCountdown">--:--</span></div><div class="po-vigencia-barra"><div class="po-vigencia-fill" id="poInspCodigoBarra"></div></div></div>
@@ -3815,7 +3815,7 @@ html[data-cctt-scheme="dark"] #page-personalOperativo .po-rc-badge-inactiva,html
 <div class="po-code-tiles" id="poCodigoValor" aria-live="polite"></div>
 <div class="po-qr" id="poCodigoQr" hidden>
 <div class="po-qr-marco" id="poCodigoQrMarco"></div>
-<p class="po-qr-texto">Escanea con CCTT Operaciones</p>
+<p class="po-qr-texto">Escanea con CCTT Operaciones, de frente a 20–30 cm</p>
 </div>
 <div class="po-qr-url"><span class="po-qr-url-label">Sitio de vinculación</span><span class="po-qr-url-valor" id="poCodigoUrlValor" aria-label="Sitio de vinculación oculto">••••••••••••••••••••••••</span><button type="button" class="po-qr-ojo" id="poCodigoUrlOjo" aria-label="Mostrar sitio de vinculación" aria-pressed="false" title="Mostrar sitio de vinculación"><svg class="po-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
 <div class="po-vigencia"><div class="po-vigencia-head"><span>Vigencia restante</span><span class="po-countdown" id="poCodigoCountdown">--:--</span></div><div class="po-vigencia-barra"><div class="po-vigencia-fill" id="poCodigoBarra"></div></div></div>
@@ -24743,7 +24743,7 @@ function poCodigoEstadoHtml(el, tipo, texto) {
   }
   el.textContent = texto;
 }
-const PO_QR_ECC_M = [[10, 1], [16, 1], [26, 1], [18, 2], [24, 2], [16, 4], [18, 4], [22, 4], [22, 5], [26, 5]];
+const PO_QR_ECC_Q = [[13, 1], [22, 1], [18, 2], [26, 2], [18, 4], [24, 4], [18, 6], [22, 4], [20, 8], [24, 8]];
 const PO_QR_RESTO = [0, 7, 7, 7, 7, 7, 0, 0, 0, 0];
 const PO_QR_EXP = new Array(512);
 const PO_QR_LOG = new Array(256);
@@ -24809,8 +24809,8 @@ function poQrDatos(bytes, ver, capacidad) {
   return salida;
 }
 function poQrEntrelazar(datos, ver) {
-  const ecc = PO_QR_ECC_M[ver - 1][0];
-  const bloques = PO_QR_ECC_M[ver - 1][1];
+  const ecc = PO_QR_ECC_Q[ver - 1][0];
+  const bloques = PO_QR_ECC_Q[ver - 1][1];
   const total = Math.floor(poQrModulosCrudos(ver) / 8);
   const corto = Math.floor(total / bloques);
   const largos = total % bloques;
@@ -24897,9 +24897,10 @@ function poQrBase(ver) {
 }
 function poQrFormato(modulos, mascara) {
   const size = modulos.length;
-  let resto = mascara;
+  const datos = (3 << 3) | mascara;
+  let resto = datos;
   for (let i = 0; i < 10; i++) resto = (resto << 1) ^ ((resto >>> 9) * 0x537);
-  const bits = ((mascara << 10) | resto) ^ 0x5412;
+  const bits = ((datos << 10) | resto) ^ 0x5412;
   const bit = (i) => ((bits >>> i) & 1) === 1;
   for (let i = 0; i <= 5; i++) modulos[i][8] = bit(i);
   modulos[7][8] = bit(6);
@@ -24967,7 +24968,7 @@ function poQrMatriz(texto) {
   let datos = null;
   for (let v = 1; v <= 10; v++) {
     const capacidad = Math.floor(poQrModulosCrudos(v) / 8) -
-      PO_QR_ECC_M[v - 1][0] * PO_QR_ECC_M[v - 1][1];
+      PO_QR_ECC_Q[v - 1][0] * PO_QR_ECC_Q[v - 1][1];
     if (4 + (v < 10 ? 8 : 16) + bytes.length * 8 <= capacidad * 8) {
       ver = v;
       datos = poQrDatos(bytes, v, capacidad);
@@ -25060,7 +25061,7 @@ function poCodigoQrPintar(ids, activo) {
     }
     return;
   }
-  const payload = 'CCTT-OPERACIONES|1|' + PO_BACKEND_URL + '|' + activo.code;
+  const payload = 'CCTT-OPERACIONES|2|' + activo.code;
   if (marco.dataset.payload !== payload) {
     marco.innerHTML = poQrSvg(payload);
     marco.dataset.payload = payload;
