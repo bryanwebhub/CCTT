@@ -22855,6 +22855,22 @@ function fmtFecha(value) {
     }).format(date);
   } catch { return date.toLocaleString('es-MX'); }
 }
+function poRegistradoFecha(device) {
+  const valor = device && (device.createdAt || device.created_at);
+  if (!valor) return null;
+  const fecha = new Date(valor);
+  return Number.isNaN(fecha.getTime()) ? null : fecha;
+}
+function poRegistradoTexto(device) {
+  const fecha = poRegistradoFecha(device);
+  if (!fecha) return 'Sin fecha registrada';
+  try {
+    return 'Registrado: ' + new Intl.DateTimeFormat('es-MX', {
+      timeZone: 'America/Mexico_City', day: '2-digit', month: '2-digit', year: 'numeric',
+      hour: '2-digit', minute: '2-digit', hourCycle: 'h23',
+    }).format(fecha).replace(', ', ' ');
+  } catch { return 'Registrado: ' + fecha.toLocaleString('es-MX'); }
+}
 function fmtCoord(value) {
   return typeof value === 'number' && Number.isFinite(value) ? value.toFixed(6) : '—';
 }
@@ -24993,6 +25009,10 @@ function renderFleetTable() {
     }
     const tdEquipo = celda(device.deviceName || 'Sin modelo',
       ficha.serialNumber ? 'Serie: ' + ficha.serialNumber : 'Sin serie');
+    const registradoEquipo = document.createElement('span');
+    registradoEquipo.className = 'po-cell-sub';
+    registradoEquipo.textContent = poRegistradoTexto(device);
+    tdEquipo.append(registradoEquipo);
     const tdAccesorios = celda('Cubo: ' + poAccesorioTexto(ficha.charger),
       'Cable: ' + poAccesorioTexto(ficha.cable));
     tdAccesorios.firstChild.className = 'po-cell-sub';
@@ -25097,6 +25117,7 @@ function renderInspector() {
   badge.className = 'po-estado-badge ' + poEstadoBadgeClase(estado);
   badge.textContent = PO_ESTADO_EQUIPO[estado] || estado;
   $('poInspSub').textContent = (poVinculado(device) ? 'Vinculado' : 'Sin vincular') +
+    ' • ' + poRegistradoTexto(device) +
     ' • Última conexión: ' + (device.lastSeen ? fmtFecha(device.lastSeen) : 'sin conexión') +
     (estado === 'baja'
       ? ' • Baja: ' + fmtFecha(device.bajaAt) + (device.bajaMotivo ? ' · ' + device.bajaMotivo : '')
@@ -26766,11 +26787,12 @@ async function poDarDeAlta(conCodigo, button) {
         vinculado: device.vinculado,
       }, button);
       poAltaBotonesHabilitados(false);
-      mensaje = result
+      mensaje = (result
         ? 'Equipo dado de alta con su ficha y código ligado generado para ' + payload.personnelName +
           '. Al capturarlo en la APK quedará vinculado a esta ficha, sin crear un duplicado.'
         : 'Equipo dado de alta con su ficha: ' + payload.personnelName +
-          '. El código no se pudo generar; usa «Generar otro código» en la tarjeta para la misma ficha.';
+          '. El código no se pudo generar; usa «Generar otro código» en la tarjeta para la misma ficha.') +
+        ' ' + poRegistradoTexto(device) + '.';
       $('poAltaMensaje').textContent = result
         ? 'Ficha creada. Comparte el código con el operador; caduca en 10 minutos.'
         : 'Ficha creada sin código. Genera otro código desde la tarjeta.';
@@ -26778,7 +26800,8 @@ async function poDarDeAlta(conCodigo, button) {
       setStatus(mensaje);
     } else {
       mensaje = 'Equipo dado de alta con su ficha: ' + payload.personnelName +
-        '. Genera su código ligado desde «Código» en su ficha de Equipos cuando vayas a vincularlo.';
+        '. Genera su código ligado desde «Código» en su ficha de Equipos cuando vayas a vincularlo. ' +
+        poRegistradoTexto(device) + '.';
       await load(true, true);
       poCloseAltaDrawer();
       poSwitchView('equipos');
@@ -26867,7 +26890,7 @@ function poXlsxHojas(datos) {
             (resultado.estado === 'sin-ubicacion' ? 'sin ubicación'
               : resultado.estado + ' (' + poFmtDistancia(resultado.distancia) + ')');
         }).join('\n') || 'Sin áreas aplicables',
-      poFechaExcel(d.createdAt), poFechaExcel(d.linkedAt), poFechaExcel(d.updatedAt), d.id || '',
+      poRegistradoFecha(d) || 'Sin fecha registrada', poFechaExcel(d.linkedAt), poFechaExcel(d.updatedAt), d.id || '',
     ];
   });
   const avisos = [];
@@ -27056,8 +27079,8 @@ function poXlsxHojas(datos) {
         'Latitud', 'Longitud', 'Precisión ubicación (m)', 'Fecha ubicación',
         'Fecha de baja', 'Motivo de baja', 'Alertas SOS', 'Intentos', 'Pines',
         'Áreas definidas (dentro/fuera)',
-        'Fecha de alta', 'Fecha de vinculación', 'Última actualización', 'ID equipo'],
-      widths: [24, 16, 20, 20, 18, 14, 14, 12, 20, 18, 22, 16, 20, 18, 12, 28, 18, 22, 18, 14, 14, 16, 18, 18, 32, 12, 12, 10, 36, 18, 20, 20, 24],
+        'Registrado', 'Fecha de vinculación', 'Última actualización', 'ID equipo'],
+      widths: [24, 16, 20, 20, 18, 14, 14, 12, 20, 18, 22, 16, 20, 18, 12, 28, 18, 22, 18, 14, 14, 16, 18, 18, 32, 12, 12, 10, 36, 20, 20, 20, 24],
       rows: equipos,
     },
     {
