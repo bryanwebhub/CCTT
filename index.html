@@ -3256,6 +3256,16 @@ html[data-cctt-scheme="dark"] #page-personalOperativo,html.dark #page-personalOp
 #page-personalOperativo .po-vigencia-fill.po-fill-vinculado{background:#059669}
 #page-personalOperativo .po-codigo-estado{display:flex;align-items:center;gap:8px;margin:0;font-size:12px;color:var(--po-muted)}
 #page-personalOperativo .po-codigo-estado .po-icon{color:var(--po-accent-text)}
+#page-personalOperativo .po-qr{display:flex;flex-direction:column;align-items:center;gap:8px}
+#page-personalOperativo .po-qr[hidden]{display:none!important}
+#page-personalOperativo .po-qr-marco{width:196px;max-width:100%;aspect-ratio:1;box-sizing:border-box;background:#fff;border:1px solid var(--po-line);border-radius:12px;padding:10px}
+#page-personalOperativo .po-qr-marco svg{width:100%;height:100%;display:block}
+#page-personalOperativo .po-qr-texto{margin:0;font-size:13px;font-weight:800;color:var(--po-text);text-align:center}
+#page-personalOperativo .po-qr-url{display:flex;align-items:center;gap:8px;border:1px solid var(--po-line);border-radius:8px;background:var(--po-surface-2);padding:6px 6px 6px 12px;min-width:0}
+#page-personalOperativo .po-qr-url-label{font-size:12px;font-weight:700;color:var(--po-muted);white-space:nowrap}
+#page-personalOperativo .po-qr-url-valor{flex:1;min-width:0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;color:var(--po-text);word-break:break-all}
+#page-personalOperativo .po-qr-ojo{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;flex:0 0 32px;border:1px solid var(--po-line);border-radius:8px;background:var(--po-surface-3);color:var(--po-text);cursor:pointer;padding:0}
+#page-personalOperativo .po-qr-ojo:hover{border-color:var(--po-accent)}
 #page-personalOperativo .po-espera-dot{width:8px;height:8px;border-radius:50%;background:var(--po-accent);flex:0 0 8px;animation:poEspera 1200ms ease-in-out infinite}
 @keyframes poEspera{0%,100%{opacity:1}50%{opacity:.3}}
 #page-personalOperativo .po-codigo-estado.po-estado-ok{color:#047857;font-weight:700}
@@ -3634,6 +3644,11 @@ html[data-cctt-scheme="dark"] #page-personalOperativo .po-rc-badge-inactiva,html
 <div class="po-codigo-top"><span class="po-codigo-badge" id="poInspCodigoBadge">Un solo uso • 10 min</span><button type="button" class="po-link-btn" id="poInspCodigoRegen"><svg class="po-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.4 6M20 4v7h-7"/></svg><span id="poInspCodigoRegenLabel">Regenerar</span></button></div>
 <p class="po-codigo-owner" id="poInspCodigoOwner"></p>
 <div class="po-code-tiles" id="poInspCodigoTiles" aria-live="polite"></div>
+<div class="po-qr" id="poInspCodigoQr" hidden>
+<div class="po-qr-marco" id="poInspCodigoQrMarco"></div>
+<p class="po-qr-texto">Escanea con CCTT Operaciones</p>
+</div>
+<div class="po-qr-url"><span class="po-qr-url-label">Sitio de vinculación</span><span class="po-qr-url-valor" id="poInspCodigoUrlValor" aria-label="Sitio de vinculación oculto">••••••••••••••••••••••••</span><button type="button" class="po-qr-ojo" id="poInspCodigoUrlOjo" aria-label="Mostrar sitio de vinculación" aria-pressed="false" title="Mostrar sitio de vinculación"><svg class="po-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
 <div class="po-vigencia"><div class="po-vigencia-head"><span>Vigencia restante</span><span class="po-countdown" id="poInspCodigoCountdown">--:--</span></div><div class="po-vigencia-barra"><div class="po-vigencia-fill" id="poInspCodigoBarra"></div></div></div>
 <p class="po-codigo-estado" id="poInspCodigoEstado" role="status"></p>
 <button type="button" class="po-btn" id="poInspCodigoCopiar"><svg class="po-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><span id="poInspCodigoCopiarLabel">Copiar código</span></button>
@@ -3798,13 +3813,18 @@ html[data-cctt-scheme="dark"] #page-personalOperativo .po-rc-badge-inactiva,html
 <div class="po-codigo-top"><span class="po-codigo-badge" id="poCodigoBadge">Un solo uso • 10 min</span><button type="button" class="po-link-btn" id="poCodigoRegenerar" hidden><svg class="po-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.4 6M20 4v7h-7"/></svg><span id="poCodigoRegenerarLabel">Regenerar</span></button></div>
 <div><h4>Código para capturar en la APK</h4><p class="po-codigo-owner" id="poCodigoCaduca" style="margin-top:4px">Se genera al dar de alta el equipo con código ligado.</p></div>
 <div class="po-code-tiles" id="poCodigoValor" aria-live="polite"></div>
+<div class="po-qr" id="poCodigoQr" hidden>
+<div class="po-qr-marco" id="poCodigoQrMarco"></div>
+<p class="po-qr-texto">Escanea con CCTT Operaciones</p>
+</div>
+<div class="po-qr-url"><span class="po-qr-url-label">Sitio de vinculación</span><span class="po-qr-url-valor" id="poCodigoUrlValor" aria-label="Sitio de vinculación oculto">••••••••••••••••••••••••</span><button type="button" class="po-qr-ojo" id="poCodigoUrlOjo" aria-label="Mostrar sitio de vinculación" aria-pressed="false" title="Mostrar sitio de vinculación"><svg class="po-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
 <div class="po-vigencia"><div class="po-vigencia-head"><span>Vigencia restante</span><span class="po-countdown" id="poCodigoCountdown">--:--</span></div><div class="po-vigencia-barra"><div class="po-vigencia-fill" id="poCodigoBarra"></div></div></div>
 <p class="po-codigo-estado" id="poCodigoEstado" role="status"></p>
 </div>
 <div class="po-codigo-card-actions">
 <button type="button" class="po-btn" id="poCodigoCopiar" disabled><svg class="po-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><span id="poCodigoCopiarLabel">Copiar código</span></button>
 <button type="button" class="po-btn po-btn-primary" id="poCodigoVerEquipos" hidden>Ver en Equipos</button>
-<div class="po-codigo-info"><svg class="po-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8.2v.2"/></svg><span>El operador ingresa este código desde el ícono de engrane en CCTT Operaciones para vincular su dispositivo.</span></div>
+<div class="po-codigo-info"><svg class="po-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8.2v.2"/></svg><span>El operador escanea el QR o ingresa este código desde el ícono de engrane en CCTT Operaciones para vincular su dispositivo.</span></div>
 </div>
 </aside>
 </div>
@@ -22842,6 +22862,7 @@ let inspectorDeviceId = null;
 let appDisableDeviceId = null;
 let altaDeviceId = null;
 let altaCreada = false;
+const PO_BACKEND_URL = 'https://cctt-apk.bryanwebhub.workers.dev';
 
 function setStatus(text) { const el = $('poStatus'); if (el) el.textContent = text; }
 function fmtFecha(value) {
@@ -23391,7 +23412,7 @@ async function api(action, extra = {}) {
   const token = await window.ccttCloudGetToken();
   let response;
   try {
-    response = await fetch('https://cctt-apk.bryanwebhub.workers.dev/', {
+    response = await fetch(PO_BACKEND_URL + '/', {
       method: 'POST',
       headers: { Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' },
       body: JSON.stringify({ action, ...extra }),
@@ -24722,6 +24743,331 @@ function poCodigoEstadoHtml(el, tipo, texto) {
   }
   el.textContent = texto;
 }
+const PO_QR_ECC_M = [[10, 1], [16, 1], [26, 1], [18, 2], [24, 2], [16, 4], [18, 4], [22, 4], [22, 5], [26, 5]];
+const PO_QR_RESTO = [0, 7, 7, 7, 7, 7, 0, 0, 0, 0];
+const PO_QR_EXP = new Array(512);
+const PO_QR_LOG = new Array(256);
+for (let i = 0, x = 1; i < 255; i++) {
+  PO_QR_EXP[i] = x;
+  PO_QR_LOG[x] = i;
+  x <<= 1;
+  if (x & 0x100) x ^= 0x11d;
+}
+for (let i = 255; i < 512; i++) PO_QR_EXP[i] = PO_QR_EXP[i - 255];
+function poQrMul(a, b) {
+  return a && b ? PO_QR_EXP[PO_QR_LOG[a] + PO_QR_LOG[b]] : 0;
+}
+function poQrDivisor(grado) {
+  const resultado = new Array(grado).fill(0);
+  resultado[grado - 1] = 1;
+  let raiz = 1;
+  for (let i = 0; i < grado; i++) {
+    for (let j = 0; j < resultado.length; j++) {
+      resultado[j] = poQrMul(resultado[j], raiz);
+      if (j + 1 < resultado.length) resultado[j] ^= resultado[j + 1];
+    }
+    raiz = poQrMul(raiz, 2);
+  }
+  return resultado;
+}
+function poQrRestoRs(datos, divisor) {
+  const resultado = new Array(divisor.length).fill(0);
+  for (const byte of datos) {
+    const factor = byte ^ resultado.shift();
+    resultado.push(0);
+    divisor.forEach((coef, i) => { resultado[i] ^= poQrMul(coef, factor); });
+  }
+  return resultado;
+}
+function poQrModulosCrudos(ver) {
+  let resultado = (16 * ver + 128) * ver + 64;
+  if (ver >= 2) {
+    const num = Math.floor(ver / 7) + 2;
+    resultado -= (25 * num - 10) * num - 55;
+    if (ver >= 7) resultado -= 36;
+  }
+  return resultado;
+}
+function poQrDatos(bytes, ver, capacidad) {
+  const bits = [];
+  const poner = (valor, cantidad) => {
+    for (let i = cantidad - 1; i >= 0; i--) bits.push((valor >>> i) & 1);
+  };
+  poner(4, 4);
+  poner(bytes.length, ver < 10 ? 8 : 16);
+  bytes.forEach((byte) => poner(byte, 8));
+  const tope = capacidad * 8;
+  for (let i = 0; i < 4 && bits.length < tope; i++) bits.push(0);
+  while (bits.length % 8) bits.push(0);
+  for (let pad = 0xec; bits.length < tope; pad ^= 0xec ^ 0x11) poner(pad, 8);
+  const salida = [];
+  for (let i = 0; i < bits.length; i += 8) {
+    let valor = 0;
+    for (let j = 0; j < 8; j++) valor = (valor << 1) | bits[i + j];
+    salida.push(valor);
+  }
+  return salida;
+}
+function poQrEntrelazar(datos, ver) {
+  const ecc = PO_QR_ECC_M[ver - 1][0];
+  const bloques = PO_QR_ECC_M[ver - 1][1];
+  const total = Math.floor(poQrModulosCrudos(ver) / 8);
+  const corto = Math.floor(total / bloques);
+  const largos = total % bloques;
+  const divisor = poQrDivisor(ecc);
+  const blDatos = [];
+  const blEcc = [];
+  let k = 0;
+  for (let i = 0; i < bloques; i++) {
+    const len = corto - ecc + (i >= bloques - largos ? 1 : 0);
+    const bloque = datos.slice(k, k + len);
+    k += len;
+    blDatos.push(bloque);
+    blEcc.push(poQrRestoRs(bloque, divisor));
+  }
+  const salida = [];
+  const maxLen = Math.max(...blDatos.map((bloque) => bloque.length));
+  for (let i = 0; i < maxLen; i++) {
+    for (const bloque of blDatos) if (i < bloque.length) salida.push(bloque[i]);
+  }
+  for (let i = 0; i < ecc; i++) {
+    for (const bloque of blEcc) salida.push(bloque[i]);
+  }
+  const bits = [];
+  for (const byte of salida) {
+    for (let i = 7; i >= 0; i--) bits.push((byte >>> i) & 1);
+  }
+  for (let i = 0; i < PO_QR_RESTO[ver - 1]; i++) bits.push(0);
+  return bits;
+}
+function poQrBase(ver) {
+  const size = ver * 4 + 17;
+  const modulos = Array.from({ length: size }, () => new Array(size).fill(null));
+  const poner = (x, y, valor) => {
+    if (x >= 0 && x < size && y >= 0 && y < size) modulos[y][x] = valor;
+  };
+  for (let i = 0; i < size; i++) {
+    poner(6, i, i % 2 === 0);
+    poner(i, 6, i % 2 === 0);
+  }
+  for (const [cx, cy] of [[3, 3], [size - 4, 3], [3, size - 4]]) {
+    for (let dy = -4; dy <= 4; dy++) {
+      for (let dx = -4; dx <= 4; dx++) {
+        const dist = Math.max(Math.abs(dx), Math.abs(dy));
+        poner(cx + dx, cy + dy, dist !== 2 && dist !== 4);
+      }
+    }
+  }
+  if (ver >= 2) {
+    const num = Math.floor(ver / 7) + 2;
+    const paso = Math.ceil((ver * 4 + 4) / (num * 2 - 2)) * 2;
+    const posiciones = [6];
+    for (let i = 0, p = size - 7; i < num - 1; i++, p -= paso) posiciones.splice(1, 0, p);
+    for (const cy of posiciones) {
+      for (const cx of posiciones) {
+        if ((cx === 6 && cy === 6) || (cx === 6 && cy === size - 7) ||
+            (cx === size - 7 && cy === 6)) continue;
+        for (let dy = -2; dy <= 2; dy++) {
+          for (let dx = -2; dx <= 2; dx++) {
+            poner(cx + dx, cy + dy, Math.max(Math.abs(dx), Math.abs(dy)) !== 1);
+          }
+        }
+      }
+    }
+  }
+  for (let i = 0; i <= 5; i++) poner(8, i, false);
+  poner(8, 7, false);
+  poner(8, 8, false);
+  poner(7, 8, false);
+  for (let i = 9; i <= 14; i++) poner(14 - i, 8, false);
+  for (let i = 0; i <= 7; i++) poner(size - 1 - i, 8, false);
+  for (let i = 8; i <= 14; i++) poner(8, size - 15 + i, false);
+  poner(8, size - 8, true);
+  if (ver >= 7) {
+    let resto = ver;
+    for (let i = 0; i < 12; i++) resto = (resto << 1) ^ ((resto >>> 11) * 0x1f25);
+    const bits = (ver << 12) | resto;
+    for (let i = 0; i < 18; i++) {
+      const valor = ((bits >>> i) & 1) === 1;
+      poner(size - 11 + (i % 3), Math.floor(i / 3), valor);
+      poner(Math.floor(i / 3), size - 11 + (i % 3), valor);
+    }
+  }
+  return { size, modulos };
+}
+function poQrFormato(modulos, mascara) {
+  const size = modulos.length;
+  let resto = mascara;
+  for (let i = 0; i < 10; i++) resto = (resto << 1) ^ ((resto >>> 9) * 0x537);
+  const bits = ((mascara << 10) | resto) ^ 0x5412;
+  const bit = (i) => ((bits >>> i) & 1) === 1;
+  for (let i = 0; i <= 5; i++) modulos[i][8] = bit(i);
+  modulos[7][8] = bit(6);
+  modulos[8][8] = bit(7);
+  modulos[8][7] = bit(8);
+  for (let i = 9; i <= 14; i++) modulos[8][14 - i] = bit(i);
+  for (let i = 0; i <= 7; i++) modulos[8][size - 1 - i] = bit(i);
+  for (let i = 8; i <= 14; i++) modulos[size - 15 + i][8] = bit(i);
+  modulos[size - 8][8] = true;
+}
+function poQrMascara(mascara, x, y) {
+  switch (mascara) {
+    case 0: return (x + y) % 2 === 0;
+    case 1: return y % 2 === 0;
+    case 2: return x % 3 === 0;
+    case 3: return (x + y) % 3 === 0;
+    case 4: return (Math.floor(y / 2) + Math.floor(x / 3)) % 2 === 0;
+    case 5: return (x * y) % 2 + (x * y) % 3 === 0;
+    case 6: return ((x * y) % 2 + (x * y) % 3) % 2 === 0;
+    default: return ((x + y) % 2 + (x * y) % 3) % 2 === 0;
+  }
+}
+function poQrPenalizacion(modulos) {
+  const size = modulos.length;
+  let puntos = 0;
+  const lineas = modulos.map((fila) => fila.slice());
+  for (let x = 0; x < size; x++) lineas.push(modulos.map((fila) => fila[x]));
+  for (const linea of lineas) {
+    let color = linea[0];
+    let largo = 1;
+    for (let i = 1; i < size; i++) {
+      if (linea[i] === color) {
+        largo++;
+      } else {
+        if (largo >= 5) puntos += largo - 2;
+        color = linea[i];
+        largo = 1;
+      }
+    }
+    if (largo >= 5) puntos += largo - 2;
+    const ext = [0, 0, 0, 0, ...linea.map((valor) => (valor ? 1 : 0)), 0, 0, 0, 0];
+    for (let i = 0; i + 11 <= ext.length; i++) {
+      const tramo = ext.slice(i, i + 11).join('');
+      if (tramo === '00001011101' || tramo === '10111010000') puntos += 40;
+    }
+  }
+  for (let y = 0; y < size - 1; y++) {
+    for (let x = 0; x < size - 1; x++) {
+      const valor = modulos[y][x];
+      if (valor === modulos[y][x + 1] && valor === modulos[y + 1][x] &&
+          valor === modulos[y + 1][x + 1]) puntos += 3;
+    }
+  }
+  let oscuros = 0;
+  for (const fila of modulos) for (const valor of fila) if (valor) oscuros++;
+  const total = size * size;
+  const k = Math.max(0, Math.ceil(Math.abs(oscuros * 20 - total * 10) / total) - 1);
+  return puntos + k * 10;
+}
+function poQrMatriz(texto) {
+  const bytes = typeof TextEncoder !== 'undefined'
+    ? [...new TextEncoder().encode(texto)]
+    : [...texto].map((letra) => letra.charCodeAt(0) & 0xff);
+  let ver = 0;
+  let datos = null;
+  for (let v = 1; v <= 10; v++) {
+    const capacidad = Math.floor(poQrModulosCrudos(v) / 8) -
+      PO_QR_ECC_M[v - 1][0] * PO_QR_ECC_M[v - 1][1];
+    if (4 + (v < 10 ? 8 : 16) + bytes.length * 8 <= capacidad * 8) {
+      ver = v;
+      datos = poQrDatos(bytes, v, capacidad);
+      break;
+    }
+  }
+  if (!ver) return null;
+  const bits = poQrEntrelazar(datos, ver);
+  let mejor = null;
+  for (let mascara = 0; mascara < 8; mascara++) {
+    const base = poQrBase(ver);
+    const size = base.size;
+    const modulos = base.modulos;
+    let i = 0;
+    for (let derecha = size - 1; derecha >= 1; derecha -= 2) {
+      if (derecha === 6) derecha = 5;
+      for (let vert = 0; vert < size; vert++) {
+        for (let j = 0; j < 2; j++) {
+          const x = derecha - j;
+          const sube = ((derecha + 1) & 2) === 0;
+          const y = sube ? size - 1 - vert : vert;
+          if (modulos[y][x] === null) {
+            let valor = i < bits.length && bits[i] === 1;
+            if (poQrMascara(mascara, x, y)) valor = !valor;
+            modulos[y][x] = valor;
+            i++;
+          }
+        }
+      }
+    }
+    poQrFormato(modulos, mascara);
+    const puntos = poQrPenalizacion(modulos);
+    if (!mejor || puntos < mejor.puntos) mejor = { size, modulos, puntos };
+  }
+  return mejor;
+}
+function poQrSvg(texto) {
+  const qr = poQrMatriz(texto);
+  if (!qr) return '';
+  let d = '';
+  for (let y = 0; y < qr.size; y++) {
+    let x = 0;
+    while (x < qr.size) {
+      if (!qr.modulos[y][x]) {
+        x++;
+        continue;
+      }
+      let largo = 1;
+      while (x + largo < qr.size && qr.modulos[y][x + largo]) largo++;
+      d += 'M' + x + ' ' + y + 'h' + largo + 'v1h-' + largo + 'z';
+      x += largo;
+    }
+  }
+  const total = qr.size + 8;
+  return '<svg viewBox="-4 -4 ' + total + ' ' + total + '" role="img" ' +
+    'aria-label="Código QR de vinculación" shape-rendering="crispEdges">' +
+    '<rect x="-4" y="-4" width="' + total + '" height="' + total + '" fill="#ffffff"/>' +
+    '<path d="' + d + '" fill="#000000"/></svg>';
+}
+const PO_URL_OCULTA = '••••••••••••••••••••••••';
+function poUrlPintar(ids, mostrar) {
+  const valor = $(ids.urlValor);
+  const ojo = $(ids.urlOjo);
+  if (!valor || !ojo) return;
+  valor.textContent = mostrar ? PO_BACKEND_URL : PO_URL_OCULTA;
+  valor.setAttribute('aria-label', mostrar
+    ? 'Sitio de vinculación: ' + PO_BACKEND_URL
+    : 'Sitio de vinculación oculto');
+  ojo.setAttribute('aria-pressed', mostrar ? 'true' : 'false');
+  ojo.setAttribute('aria-label', (mostrar ? 'Ocultar' : 'Mostrar') + ' sitio de vinculación');
+  ojo.title = (mostrar ? 'Ocultar' : 'Mostrar') + ' sitio de vinculación';
+  const svg = ojo.querySelector('svg');
+  if (svg) {
+    svg.innerHTML = '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/>' +
+      '<circle cx="12" cy="12" r="3"/>' + (mostrar ? '<path d="m4 4 16 16"/>' : '');
+  }
+}
+function poCodigoQrPintar(ids, activo) {
+  const caja = $(ids.qr);
+  const marco = $(ids.qrMarco);
+  if (!caja || !marco) return;
+  const visible = !!(activo && activo.estado === 'esperando' && activo.code &&
+    poCodigoRestanteMs() > 0);
+  if (!visible) {
+    if (!caja.hidden || marco.dataset.payload) {
+      caja.hidden = true;
+      marco.innerHTML = '';
+      marco.dataset.payload = '';
+      poUrlPintar(ids, false);
+    }
+    return;
+  }
+  const payload = 'CCTT-OPERACIONES|1|' + PO_BACKEND_URL + '|' + activo.code;
+  if (marco.dataset.payload !== payload) {
+    marco.innerHTML = poQrSvg(payload);
+    marco.dataset.payload = payload;
+    poUrlPintar(ids, false);
+  }
+  caja.hidden = false;
+}
 function poCodigoPintarTarjeta(ids, aplica, animar) {
   const badge = $(ids.badge);
   const regen = $(ids.regen);
@@ -24734,6 +25080,7 @@ function poCodigoPintarTarjeta(ids, aplica, animar) {
   const copiar = $(ids.copiar);
   if (!badge || !tiles) return;
   const activo = aplica ? poCodigoActivo : null;
+  poCodigoQrPintar(ids, activo);
   const ttl = activo && activo.ttlSeconds ? activo.ttlSeconds : 600;
   badge.textContent = 'Un solo uso • ' + Math.round(ttl / 60) + ' min';
   tiles.classList.remove('po-tiles-vencido', 'po-tiles-vinculado');
@@ -24799,6 +25146,8 @@ function poCodigoPintar(animar) {
     badge: 'poCodigoBadge', regen: 'poCodigoRegenerar', regenLabel: 'poCodigoRegenerarLabel',
     owner: 'poCodigoCaduca', tiles: 'poCodigoValor', countdown: 'poCodigoCountdown',
     barra: 'poCodigoBarra', estado: 'poCodigoEstado', copiar: 'poCodigoCopiar',
+    qr: 'poCodigoQr', qrMarco: 'poCodigoQrMarco',
+    urlValor: 'poCodigoUrlValor', urlOjo: 'poCodigoUrlOjo',
     ownerVacio: 'Se genera al dar de alta el equipo con código ligado.',
     estadoVacio: 'Sin código todavía. Da de alta el equipo y genera su código ligado.',
   }, !!(poCodigoActivo && altaDeviceId !== null &&
@@ -24816,6 +25165,8 @@ function poCodigoPintar(animar) {
     badge: 'poInspCodigoBadge', regen: 'poInspCodigoRegen', regenLabel: 'poInspCodigoRegenLabel',
     owner: 'poInspCodigoOwner', tiles: 'poInspCodigoTiles', countdown: 'poInspCodigoCountdown',
     barra: 'poInspCodigoBarra', estado: 'poInspCodigoEstado', copiar: 'poInspCodigoCopiar',
+    qr: 'poInspCodigoQr', qrMarco: 'poInspCodigoQrMarco',
+    urlValor: 'poInspCodigoUrlValor', urlOjo: 'poInspCodigoUrlOjo',
     ownerVacio: '', estadoVacio: '',
   }, enInspector, animar);
 }
@@ -26816,6 +27167,10 @@ async function poDarDeAlta(conCodigo, button) {
 $('poAltaEquipo').addEventListener('click', () => { void poDarDeAlta(false, $('poAltaEquipo')); });
 $('poCodigoGenerar').addEventListener('click', () => { void poDarDeAlta(true, $('poCodigoGenerar')); });
 $('poCodigoCopiar').addEventListener('click', () => { void poCopiarCodigo($('poCodigoCopiarLabel')); });
+$('poCodigoUrlOjo').addEventListener('click', () => {
+  poUrlPintar({ urlValor: 'poCodigoUrlValor', urlOjo: 'poCodigoUrlOjo' },
+    $('poCodigoUrlOjo').getAttribute('aria-pressed') !== 'true');
+});
 $('poCodigoRegenerar').addEventListener('click', async () => {
   if (altaDeviceId === null) return;
   const device = poDeviceById(altaDeviceId) || {
@@ -28097,6 +28452,10 @@ $('poInspCodigoRegen').addEventListener('click', async () => {
 });
 $('poInspCodigoCopiar').addEventListener('click', () => {
   void poCopiarCodigo($('poInspCodigoCopiarLabel'));
+});
+$('poInspCodigoUrlOjo').addEventListener('click', () => {
+  poUrlPintar({ urlValor: 'poInspCodigoUrlValor', urlOjo: 'poInspCodigoUrlOjo' },
+    $('poInspCodigoUrlOjo').getAttribute('aria-pressed') !== 'true');
 });
 function poCerrarBajaModal() {
   $('poBajaModal').hidden = true;
