@@ -3475,11 +3475,52 @@ html[data-cctt-scheme="dark"] #page-personalOperativo .po-app-disable-head .po-i
 #page-personalOperativo .po-attempts-toolbar .field{margin:0;flex:1 1 260px}
 @media(max-width:980px){#page-personalOperativo .po-help-layout{grid-template-columns:1fr}}
 @media(max-width:820px){#page-personalOperativo .po-map{height:58vh;min-height:420px}}
+#page-personalOperativo .po-rc-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+#page-personalOperativo .po-rc-tab{display:inline-flex;align-items:center;gap:7px;min-height:36px;padding:7px 14px;border:1px solid var(--po-line);border-radius:999px;background:transparent;color:var(--po-muted);font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+#page-personalOperativo .po-rc-tab .po-icon{width:16px;height:16px;flex:0 0 16px}
+#page-personalOperativo .po-rc-tab:hover{background:var(--po-accent-soft);color:var(--po-text)}
+#page-personalOperativo .po-rc-tab[aria-selected="true"]{background:var(--po-accent);border-color:var(--po-accent);color:#fff}
+#page-personalOperativo .po-rc-toolbar{display:grid;grid-template-columns:minmax(220px,1fr) minmax(200px,340px);gap:10px;align-items:end;margin-bottom:10px}
+#page-personalOperativo .po-rc-toolbar-reglas{grid-template-columns:minmax(220px,1fr) auto}
+#page-personalOperativo .po-rc-conteo{color:var(--po-muted);font-size:12.5px;font-weight:700;white-space:nowrap;padding-bottom:9px}
+#page-personalOperativo .po-rc-lista{display:flex;flex-direction:column;gap:8px}
+#page-personalOperativo .po-rc-regla,#page-personalOperativo .po-rc-clave{border:1px solid var(--po-line);border-radius:10px;padding:10px 12px;background:var(--po-surface);color:var(--po-text)}
+#page-personalOperativo .po-rc-regla-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#page-personalOperativo .po-rc-regla-head strong{font-size:13.5px;line-height:1.35;flex:1 1 260px}
+#page-personalOperativo .po-rc-badge{border:1px solid currentColor;border-radius:999px;padding:1px 8px;font-size:11.5px;font-weight:800;white-space:nowrap;color:var(--po-muted)}
+#page-personalOperativo .po-rc-badge-completa{color:#047857}
+#page-personalOperativo .po-rc-badge-parcial{color:#b45309}
+#page-personalOperativo .po-rc-badge-activa{color:#047857}
+#page-personalOperativo .po-rc-badge-inactiva{color:#b91c1c}
+html[data-cctt-scheme="dark"] #page-personalOperativo .po-rc-badge-completa,html.dark #page-personalOperativo .po-rc-badge-completa,html[data-cctt-scheme="dark"] #page-personalOperativo .po-rc-badge-activa,html.dark #page-personalOperativo .po-rc-badge-activa{color:#34d399}
+html[data-cctt-scheme="dark"] #page-personalOperativo .po-rc-badge-parcial,html.dark #page-personalOperativo .po-rc-badge-parcial{color:#fbbf24}
+html[data-cctt-scheme="dark"] #page-personalOperativo .po-rc-badge-inactiva,html.dark #page-personalOperativo .po-rc-badge-inactiva{color:#f87171}
+#page-personalOperativo .po-rc-preview{margin:6px 0 0;color:var(--po-muted);font-size:13px;line-height:1.5}
+#page-personalOperativo .po-rc-completa{margin-top:8px;border-top:1px solid var(--po-line);padding-top:8px}
+#page-personalOperativo .po-rc-completa p{margin:0 0 8px;font-size:13.5px;line-height:1.6}
+#page-personalOperativo .po-rc-completa p:last-child{margin-bottom:0}
+#page-personalOperativo .po-rc-ver{display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:5px 11px;border:1px solid var(--po-line);border-radius:8px;background:transparent;color:var(--po-text);font:inherit;font-size:12.5px;font-weight:700;cursor:pointer}
+#page-personalOperativo .po-rc-ver .po-icon{width:15px;height:15px;flex:0 0 15px}
+#page-personalOperativo .po-rc-ver:hover{background:var(--po-accent-soft)}
+#page-personalOperativo .po-rc-form{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;align-items:end}
+#page-personalOperativo .po-rc-form .po-rc-span2{grid-column:span 2}
+#page-personalOperativo .po-rc-form-acciones{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+#page-personalOperativo .po-rc-form-acciones .btn{display:inline-flex;align-items:center;gap:6px;min-height:36px}
+#page-personalOperativo .po-rc-status{margin:10px 0 0;color:var(--po-muted);font-size:13px}
+#page-personalOperativo .po-rc-clave{display:grid;grid-template-columns:minmax(110px,180px) minmax(0,1fr) auto;gap:6px 14px;align-items:center}
+#page-personalOperativo .po-rc-clave-nombre{font-weight:800;font-size:14px;overflow-wrap:anywhere}
+#page-personalOperativo .po-rc-clave-significado{font-size:13.5px;line-height:1.45;overflow-wrap:anywhere}
+#page-personalOperativo .po-rc-clave-meta{grid-column:1/3;color:var(--po-muted);font-size:12px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+#page-personalOperativo .po-rc-clave-acciones{grid-row:1/3;grid-column:3;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+#page-personalOperativo .po-rc-clave-acciones .btn{display:inline-flex;align-items:center;gap:6px;min-height:34px}
+#page-personalOperativo .po-rc-vacio{border:1px dashed var(--po-line);border-radius:10px;padding:16px;text-align:center;color:var(--po-muted);font-size:13.5px}
+#page-personalOperativo .po-rc-tab:focus-visible,#page-personalOperativo .po-rc-ver:focus-visible,#page-personalOperativo .po-rc-form-acciones .btn:focus-visible,#page-personalOperativo .po-rc-clave-acciones .btn:focus-visible{outline:3px solid var(--po-accent);outline-offset:2px}
+@media(max-width:820px){#page-personalOperativo .po-rc-toolbar,#page-personalOperativo .po-rc-toolbar-reglas{grid-template-columns:1fr}#page-personalOperativo .po-rc-conteo{padding-bottom:0}#page-personalOperativo .po-rc-form{grid-template-columns:1fr 1fr}#page-personalOperativo .po-rc-clave{grid-template-columns:1fr}#page-personalOperativo .po-rc-clave-meta{grid-column:1}#page-personalOperativo .po-rc-clave-acciones{grid-row:auto;grid-column:1;justify-content:flex-start}}
 </style>
 <div class="po-shell">
 <aside class="po-rail" aria-label="CCTT Operaciones">
 <div class="po-brand"><div class="po-brand-mark"><svg class="po-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/><circle cx="12" cy="10" r="2.4"/><path d="M8.5 17c1-1.6 2.2-2.4 3.5-2.4s2.5.8 3.5 2.4"/></svg></div><div><strong>CCTT Operaciones</strong><span>Panel APK integrado</span></div></div>
-<nav class="po-nav" aria-label="Vistas de CCTT Operaciones"><button type="button" data-po-view="resumen" aria-current="page"><span><svg class="po-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Centro de control</span></button><button type="button" data-po-view="ubicaciones" aria-current="false"><span><svg class="po-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.6-7-11a7 7 0 1 1 14 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>Ubicaciones</span><span class="po-count" id="poNavUbicaciones">0</span></button><button type="button" data-po-view="areas" aria-current="false"><span><svg class="po-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5" stroke-dasharray="4 3"/><circle cx="12" cy="12" r="1.8"/></svg>Áreas</span><span class="po-count" id="poNavAreas">0</span></button><button type="button" data-po-view="equipos" aria-current="false"><span><svg class="po-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>Equipos</span><span class="po-count" id="poNavEquipos">0</span></button><button type="button" data-po-view="avisos" aria-current="false"><span><svg class="po-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 13-6v15L3 14zM16 8h5v7h-5M5 15l2 7h4l-2-6"/></svg>Avisos APK</span><span class="po-count" id="poNavAvisos">0</span></button><button type="button" data-po-view="bloqueos" aria-current="false"><span><svg class="po-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/><path d="m9 12 2 2 4-4"/></svg>Bloqueos y apps</span></button><button type="button" data-po-view="ayuda" aria-current="false"><span><svg class="po-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>Ayuda</span></button><button type="button" data-po-view="sos" aria-current="false"><span><svg class="po-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2.5 20h19z"/><path d="M12 9v5m0 3.2v.3"/></svg>Alertas SOS</span><span class="po-count po-count-sos" id="poNavSos">0</span></button></nav>
+<nav class="po-nav" aria-label="Vistas de CCTT Operaciones"><button type="button" data-po-view="resumen" aria-current="page"><span><svg class="po-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Centro de control</span></button><button type="button" data-po-view="ubicaciones" aria-current="false"><span><svg class="po-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.6-7-11a7 7 0 1 1 14 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>Ubicaciones</span><span class="po-count" id="poNavUbicaciones">0</span></button><button type="button" data-po-view="areas" aria-current="false"><span><svg class="po-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5" stroke-dasharray="4 3"/><circle cx="12" cy="12" r="1.8"/></svg>Áreas</span><span class="po-count" id="poNavAreas">0</span></button><button type="button" data-po-view="equipos" aria-current="false"><span><svg class="po-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>Equipos</span><span class="po-count" id="poNavEquipos">0</span></button><button type="button" data-po-view="avisos" aria-current="false"><span><svg class="po-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 13-6v15L3 14zM16 8h5v7h-5M5 15l2 7h4l-2-6"/></svg>Avisos APK</span><span class="po-count" id="poNavAvisos">0</span></button><button type="button" data-po-view="bloqueos" aria-current="false"><span><svg class="po-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/><path d="m9 12 2 2 4-4"/></svg>Bloqueos y apps</span></button><button type="button" data-po-view="ayuda" aria-current="false"><span><svg class="po-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>Ayuda</span></button><button type="button" data-po-view="reglasClaves" aria-current="false"><span><svg class="po-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v18H6.5A2.5 2.5 0 0 0 4 22V4.5Z"/><path d="M4 18.5A2.5 2.5 0 0 1 6.5 16H20"/><circle cx="15.5" cy="8.5" r="2.3"/><path d="m17.2 10.2 2.3 2.3M18.6 11.6l1.4-1.4"/></svg>Reglas y claves</span><span class="po-count" id="poNavClaves">0</span></button><button type="button" data-po-view="sos" aria-current="false"><span><svg class="po-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2.5 20h19z"/><path d="M12 9v5m0 3.2v.3"/></svg>Alertas SOS</span><span class="po-count po-count-sos" id="poNavSos">0</span></button></nav>
 <div class="po-rail-foot"><div class="po-live"><span class="po-dot" aria-hidden="true"></span>Telemetría activa</div><span class="po-muted">Puerto de Manzanillo</span><span class="po-muted" id="poLastSync">Última sync: sin consultar</span></div>
 </aside>
 <div class="po-main">
@@ -3690,6 +3731,46 @@ html[data-cctt-scheme="dark"] #page-personalOperativo .po-app-disable-head .po-i
 <p class="muted po-map-sub">Solo las pendientes cuentan como alerta activa en el centro de control, el mapa y los indicadores. Atendidas, pausadas/en seguimiento y cerradas/archivadas quedan en el historial.</p>
 <div class="po-sos-toolbar"><div class="field"><label for="poSosFiltroEstado">Filtrar por estado</label><select id="poSosFiltroEstado"><option value="">Todos los estados</option><option value="pendiente">Pendientes</option><option value="atendido">Atendidas</option><option value="pausado">Pausadas / en seguimiento</option><option value="cerrado">Cerradas / archivadas</option></select></div><span class="po-sos-resumen" id="poSosResumen">Sin alertas todavía.</span></div>
 <div class="table-wrap"><table class="tbl"><thead><tr><th>Fecha</th><th>Personal</th><th>Área</th><th>Coordenadas</th><th>Estado</th><th>Acción</th></tr></thead><tbody id="poSosBody"><tr><td colspan="6" class="empty">Sin alertas todavía.</td></tr></tbody></table></div></div>
+</section>
+<section class="po-view" data-po-panel="reglasClaves" aria-label="Reglas y claves" hidden>
+<div class="card po-card"><h3>Reglas y claves</h3>
+<p class="muted po-map-sub">Reglas de Operación del Puerto de Manzanillo y Puerto Laguna de Cuyutlán transcritas de las páginas proporcionadas, y claves operativas que se sincronizan a los dispositivos activos de la APK.</p>
+<div class="po-rc-tabs" role="tablist" aria-label="Reglas o claves">
+<button type="button" class="po-rc-tab" id="poRcTabReglas" data-po-rc-tab="reglas" role="tab" aria-selected="true"><svg class="po-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v18H6.5A2.5 2.5 0 0 0 4 22V4.5Z"/><path d="M4 18.5A2.5 2.5 0 0 1 6.5 16H20M9 7h7M9 11h4"/></svg>Reglas</button>
+<button type="button" class="po-rc-tab" id="poRcTabClaves" data-po-rc-tab="claves" role="tab" aria-selected="false"><svg class="po-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4.5"/><path d="m11.2 11.8 8.3-8.3M17 6l3 3M14 9l2.5 2.5"/></svg>Claves</button>
+</div>
+<div id="poRcPanelReglas">
+<div class="po-rc-toolbar po-rc-toolbar-reglas">
+<label class="po-field"><span>Buscar en las reglas</span><input id="poRcReglasBuscar" type="search" autocomplete="off" placeholder="Número, título o texto, por ejemplo DEC o vialidades"></label>
+<span class="po-rc-conteo" id="poRcReglasConteo"></span>
+</div>
+<div class="po-rc-lista" id="poRcReglasLista"></div>
+</div>
+<div id="poRcPanelClaves" hidden>
+<div class="po-rc-toolbar">
+<label class="po-field"><span>Buscar clave o significado</span><input id="poRcClavesBuscar" type="search" autocomplete="off" placeholder="Por ejemplo ALFA 1, accidente o fonético"></label>
+<label class="po-field"><span>Categoría</span><select id="poRcClavesCategoria"><option value="">Todas las categorías</option></select></label>
+</div>
+<p class="po-rc-conteo" id="poRcClavesConteo" style="padding-bottom:0"></p>
+<h4 id="poRcFormTitulo">Añadir clave</h4>
+<div class="po-rc-form">
+<label class="po-field po-rc-span2"><span>Categoría</span><input id="poRcCategoria" maxlength="80" autocomplete="off" list="poRcCategorias" placeholder="Categoría de la clave"></label>
+<datalist id="poRcCategorias"></datalist>
+<label class="po-field"><span>Clave</span><input id="poRcClave" maxlength="40" autocomplete="off" placeholder="Clave"></label>
+<label class="po-field"><span>Orden</span><input id="poRcOrden" type="number" min="0" max="100000" step="1" inputmode="numeric" placeholder="Orden"></label>
+<label class="po-field po-rc-span2"><span>Significado</span><input id="poRcSignificado" maxlength="160" autocomplete="off" placeholder="Significado de la clave"></label>
+<label class="po-field"><span>Estado</span><select id="poRcActivo"><option value="1">Activa</option><option value="0">Inactiva</option></select></label>
+</div>
+<div class="po-rc-form-acciones">
+<button type="button" class="btn po-btn-primary" id="poRcGuardar"><svg class="po-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h11l3 3v15H5zM8 3v5h7V3M8 21v-7h8v7"/></svg><span id="poRcGuardarTexto">Añadir clave</span></button>
+<button type="button" class="btn" id="poRcCancelar" hidden><svg class="po-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></svg>Cancelar edición</button>
+<button type="button" class="btn" id="poRcActualizar"><svg class="po-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.5 9a7 7 0 0 1 12-2l2.5 5M4 12l2.5 5a7 7 0 0 0 12-2"/></svg>Actualizar claves</button>
+</div>
+<p class="po-rc-status" id="poRcClavesStatus" aria-live="polite">Abre esta pestaña para consultar las claves guardadas.</p>
+<h4>Claves guardadas</h4>
+<div class="po-rc-lista" id="poRcClavesLista"><p class="po-rc-vacio">Sin consultar todavía.</p></div>
+</div>
+</div>
 </section>
 </div>
 <div class="po-drawer-backdrop" id="poAltaDrawer" hidden><div class="po-alta-panel" role="dialog" aria-modal="true" aria-labelledby="poAltaDrawerTitle">
@@ -27382,6 +27463,7 @@ const PO_VIEWS = {
   avisos: ['Avisos para la APK', 'Comunicados con buscador y filtros; se elimina a las 48 h'],
   bloqueos: ['Bloqueos y apps', 'Bloqueos por defecto editables, sitios, paquetes, descargas e intentos'],
   ayuda: ['Ayuda · Asignaciones y grupos', 'Número por equipo individual, grupo o todos, con precedencia individual, grupo, todos'],
+  reglasClaves: ['Reglas y claves', 'Reglas de operación transcritas y claves operativas sincronizadas a la APK'],
   sos: ['Alertas SOS', 'Pendientes activas, seguimiento, cierre e historial completo'],
 };
 function poSwitchView(view) {
@@ -27394,9 +27476,357 @@ function poSwitchView(view) {
   });
   $('poViewTitle').textContent = PO_VIEWS[view][0];
   $('poViewSubtitle').textContent = PO_VIEWS[view][1];
+  if (view === 'reglasClaves') poRcAlAbrir();
   if (view === 'ubicaciones') { renderMap(); poMapRefrescarTamano('ubicaciones'); }
   if (view === 'areas') { renderAreaMap(); poMapRefrescarTamano('areas'); }
 }
+const PO_REGLAS = [
+["Fragmento previo a la Regla 93 · Página 84", "Fragmento", ["La verificación de las condiciones del embalaje, empaque o contenedor que se reciba será responsabilidad de las terminales, operadoras o maniobristas que las manipulan, por lo que será responsable de que éstas conserven sus características y que corresponda la documentación que las ampara."]],
+["Regla 93.- Información estadística del servicio de almacenamiento.", "Completa", ["Las terminales e instalaciones que cuenten con el servicio de almacenamiento deberán llevar un control estadístico de las mercancías que han sido depositadas en sus áreas de almacenamiento, sus características, estadía, rotación, el tipo de transporte al que se transfirió, y en lo particular, las características y volúmenes de las mercancías peligrosas.", "Es responsabilidad de los cesionarios que cuenten con servicio de almacenamiento enviar a través del sistema PIS la información relativa al índice de ocupación, índice de rotación, volúmenes, tipos de carga y la estadía de las mercancías que se depositan en las áreas de almacenamiento a su cargo, así como información relativa a las transferencias recibidas y enviadas. Esta información deberá ser enviada en un plazo de cinco días posteriores al término del mes."]],
+["Capítulo XI · Regulación de transporte terrestre — Regla 94.- Uso de sistemas.", "Completa", ["El sistema PIS cuenta con el módulo regulador de citas que tiene como principal objetivo coordinar la entrada del autotransporte de carga en función de las capacidades del puerto, de la Aduana Marítima y de la demanda de cada una de las terminales e instalaciones.", "El módulo regulador de citas tiene una vinculación directa con los documentos DEO, DEA y DEC, los cuales son indispensables para ingresar al Recinto Portuario a realizar una maniobra de carga o descarga.", "Para el manejo eficiente de la regulación de las citas, el módulo regulador de citas se debe administrar los siguientes componentes:", "• Las zonas de ingreso de camiones de carga. Zona norte, Zona sur y acceso de Puerta 15.", "• Las garitas de cada zona de ingreso de camiones de carga.", "• La capacidad de ingreso de camiones de carga por hora en cada una de las garitas, en función de las capacidades del puerto, principalmente la capacidad de modulación de la Autoridad Aduanera.", "• Los horarios de operación de las garitas de ingreso en función de los horarios de operación de la Autoridad Aduanera.", "• La definición y determinación para cada una de las operadoras portuarias de porcentajes de aprovechamiento de las capacidades de las garitas de ingreso de camiones de carga.", "La administración del módulo regulador de citas será realizada por el CCTT.", "Las terminales e instalaciones, los agentes aduanales, agentes navieros, empresas transportistas y cualquier otro actor que participe en la gestión de citas, deberá hacer uso del sistema PIS, conforme el flujograma en el ANEXO XVII. FLUJOGRAMA SISTEMA DE CITAS."]],
+["Regla 95.- Obligatoriedad y permanencia del sistema.", "Completa", ["El uso del sistema PIS es de carácter obligatorio y permanente para cualquier solicitud de ingreso de camiones de carga al recinto portuario y los sistemas de las operadoras deberán intercambiar información con el módulo regulador de citas a través de servicios web definidos por el Administrador.", "Los operadores portuarios deberán consultar la disponibilidad de la capacidad de ingreso de camiones de carga al Recinto Portuario en el módulo regulador de citas del sistema PIS a través de servicios web definidos por el Administrador. En caso de no haber disponibilidad en la hora consultada, deberá cambiar la hora propuesta por el solicitante y consultar una vez más el sistema PIS hasta que se acepte el horario de la cita.", "Los agentes aduanales y agentes navieros deberán gestionar citas para realizar sus maniobras de carga o descarga directamente en el sistema de la terminal o instalación portuaria. Las terminales e instalaciones que no cuenten con un sistema de citas deberán usar el sistema PIS junto con sus clientes que requieran ingresar un camión de carga al Recinto Portuario para la gestión de ingresos a través de una cita.", "Una vez realizada la solicitud, la terminal o instalación deberá enviar con previa autorización de la Administración el registro de las citas generadas. Posteriormente los agentes aduanales y agentes navieros deberán ingresar al sistema PIS a realizar la asignación de la empresa transportista que prestará el servicio de transportación o desalojo de carga en la cita correspondiente.", "Las empresas transportistas a través del sistema PIS deberán asignar la unidad(es) y operador(es) que requieran ingresar al Recinto Portuario, vinculando su DEO y DEA correspondiente, respecto a las unidades de autotransporte de carga y operadores que prestarán el servicio de ingreso o desalojo de carga parar generar el DEC, mismo que deberá ser presentado en el acceso del recinto portuario."]],
+["Regla 96.- De la Administración Portuaria.", "Completa", ["La Administración, a través del CCTT será la encargada administrar el módulo regulador de citas del sistema PIS y su interacción con las terminales e instalaciones portuarias, teniendo como funciones específicas las siguientes:", "1. Establecer el proceso de gestión de citas basado en el sistema PIS.", "2. Determinar las herramientas de tecnologías de información (TICs), para el monitoreo y rastreo de las unidades de carga que coadyuven con las actividades relacionadas con el servicio de autotransporte a cesionarios, transportistas, autoridades y dueños de la carga.", "3. Establecer y coordinar las mesas de trabajo referentes a los problemas de movilidad en el Recinto Portuario y las Zonas de Desarrollo Portuario.", "4. De así requerirse, establecer las convocatorias para la colocación de equipos tecnológicos en unidades de autotransporte terrestre.", "Establecer los criterios de acceso de vehículos de carga en función de la capacidad operativa portuaria, en el entendido que las citas serán distribuidas en función de la capacidad de cada terminal y de forma ponderada y equitativa."]],
+["Regla 97.- Regulación para el ingreso de unidades de transporte terrestre.", "Completa", ["Todas las unidades de transporte terrestre para poder prestar sus servicios al interior del Recinto Portuario deberán contar con su registro ante el padrón de transportistas, así mismo, deberán registrar tanto sus unidades de autotransporte de carga como los operadores, a través del sistema PIS.", "El padrón de autotransporte, dependiente del CCTT se encargará de realizar la validación de las empresas, unidades y operadores registrados ante el sistema PIS.", "El control y dosificación de las unidades que ingresan al Recinto Portuario será realizado por el CCTT a través del sistema PIS en coordinación con la Autoridad Aduanera, las terminales e instalaciones.", "Los transportistas deberán realizar la gestión del DEC de manera anticipada de la salida del tractocamión al Recinto Portuario, ya que no existen áreas de estacionamiento temporal en la entrada de mismo, por lo tanto, no se permite la permanencia en la entrada de camiones que no cuenten con su DEC correspondiente. Adicionalmente el autotransporte deberá cumplir con las condiciones físico - mecánicas, y en su caso, con los trámites previos requeridos.", "La Administración determinará el sistema tecnológico de control que considere el más adecuado y eficiente, el cual será obligatorio para poder ingresar y permanecer dentro del Recinto Portuario."]],
+["Regla 98.- Acceso a través del DEC.", "Parcial", ["Se denomina DEC, al registro complementario en el que se especifica en el sistema PIS la o las unidades (autotransporte de carga) y el o los operadores en una cita de"]],
+["Fragmento previo a la Regla 100 · Página 89", "Fragmento", ["El operador de la unidad de transporte no deberá abandonar la unidad, mientras se encuentre en el interior del Recinto Portuario, ni estacionarse en áreas operativas ni en vialidades."]],
+["Regla 100.- Del desalojo de Unidades de transporte terrestre.", "Completa", ["Dentro del Recinto Portuario, una vez cargada la unidad de transporte, deberá trasladarse hacia la ruta fiscal directamente y sin realizar paradas en vialidades, enfilándose para ingresar al mecanismo de selección automatizada de la Aduana, que no podrá abandonar, hasta que la autoridad Aduanera emita la instrucción para salir del puerto.", "Las unidades de transporte que ingresaron al Recinto Portuario para depositar carga, una vez depositada, deberán de abandonarlo inmediatamente, siguiendo las recomendaciones de salida del párrafo anterior, eligiendo la ruta fiscal determinada para salida de vacíos.", "Cuando se trata de unidades con carga sobredimensionada y / o peligrosa, deberán de seguir y respetar lo que indique la autoridad Aduanera en coordinación con la Administración, así como lo dispuesto en la NOM-040-SCT-2-2012 o la que en su momento la reemplace.", "La Aduana, será quien determine los flujos de salida de la carga por los diferentes medios de transporte de acuerdo con lo establecido en la Ley Aduanera y su Reglamento, así como el horario de servicio del sistema de selección automatizado, y la ruta fiscal determinada."]],
+["Regla 101.- Del aseguramiento de carga.", "Parcial", ["Las unidades de transporte deberán estar en condiciones físico – mecánicas óptimas, y contar con los aditamentos de aseguramiento de carga de acuerdo con las características de las mercancías que transportan, o transportarán en el caso de las unidades que ingresen vacías.", "Las unidades de transporte que ingresen a depositar contenedores deberán traer instalados completamente los dispositivos de seguridad (twist locks) asegurados.", "Para las otras cargas, solo se permitirá el uso de bandas o cadenas; dichos elementos deberán estar en buenas condiciones, de la capacidad de la carga que aseguran y contar con todos sus aditamentos (ganchos, matraca, etc.), por lo que no se permitirá el uso de sogas u otros aditamentos de aseguramiento que no cumplan con las medidas de seguridad. La terminal que atienda el servicio destinará los tiempos y lugares donde se podrá asegurar.", "El aseguramiento de la carga se realizará dentro de las instalaciones del Recinto Fiscalizado, y las terminales deberán vigilar que la carga que salga de sus"]],
+["Fragmento previo a la Regla 137 · Página 109", "Fragmento", ["Las credenciales de acceso al Recinto Portuario se denominan DEI y son gestionadas y obtenidas mediante el sistema PIS por empresas que cuenten con un Acuerdo de Servicio. El DEI debe ser presentado en los accesos en formato digital en un celular inteligente o impreso.", "Para el caso de personas que no tienen una actividad laboral en el Recinto Portuario, las empresas con un Acuerdo de Servicio en el sistema PIS podrán tramitar un permiso de ingreso temporal.", "No se permitirá el acceso al Recinto Portuario a aquellas personas que no dispongan de credencial y / o permiso emitido por la Administración, en caso de visitas especiales sólo ingresarán las previamente autorizadas por la Administración.", "Todo vehículo y motocicleta, que ingrese al puerto deberá estar debidamente asegurado y deberá contar con DEV o permiso, de conformidad con lo establecido en el procedimiento para el control de accesos al Recinto Portuario; de igual forma los ocupantes de los vehículos, deberán contar con su correspondiente DEI o permiso para ingresar o para salir del Recinto Portuario."]],
+["Regla 137.- Accesos al Recinto Portuario.", "Completa", ["La Administración en coordinación con la Autoridad Aduanera, determinan los accesos y salidas del Recinto Portuario, buscando que estos garanticen la eficiencia de entrada y salida de unidades vehiculares, del personal y las mercancías.", "Para el ingreso y salida se deberán contar con las autorizaciones correspondientes que determinen la Administración Portuaria y la Autoridad Aduanera."]],
+["Regla 138.- Requisitos para introducir herramientas y equipos.", "Completa", ["En caso de requerir introducir o desalojar materiales e insumos, equipos, herramientas, etc.; se deberá indicar las cantidades y características de estos en la solicitud del permiso a través del sistema PIS para lo que se considerará únicamente lo ahí marcado previo trámite y autorización de la Aduana; para permitir su acceso físico, la Administración siempre solicitará y validará mediante la lectura del QR el permiso, lo que no esté registrado no podrá ser ingresado al Recinto Portuario."]],
+["Regla 139- Seguridad y accesos a las instalaciones y terminales portuarias.", "Parcial", ["Las instalaciones y terminales especializadas establecerán las reglas específicas para el acceso y salida de su personal y vehículos a sus instalaciones, las cuales deberán ser complementarias y congruentes con las presentes reglas y serán responsables de cumplir en lo que les sean aplicables, dentro de los límites considerados en sus correspondientes contratos de cesión parcial de derechos, con"]],
+["Fragmento previo a la Regla 145 · Página 113", "Fragmento", ["así como garantizar la seguridad de la transportación de la carga durante su traslado.", "b) Los camiones que se utilicen para el traslado de contenedores y/o carga general del costado del buque hacia áreas de almacenamiento, así como para transferencia a otras terminales o instalaciones, deberán contar con dispositivos especialmente diseñados para garantizar la segura transportación de estos.", "c) La Administración por sí, o a través de la empresa encargada de la vigilancia del puerto, podrán negar el acceso al Recinto Portuario a los camiones que omitan observar las medidas de seguridad, con el objeto de evitar riesgos o accidentes, hasta en tanto dichas causas persistan.", "d) Para el manejo de cargas peligrosas, es obligación y responsabilidad del transportista, realizar el aseguramiento de las cargas de acuerdo con sus características de embalaje, contar con un extintor vigente y funcional, kit para derrames, herramienta básica y señalamientos para casos de accidentes o fallas mecánicas, con el objeto de garantizar la seguridad de las personas, terminales e instalaciones portuarias. Cuatro (4) bandas por plana será la cantidad mínima aceptada para el transporte de maxi bolsas.", "e) Los operadores de vehículos que carguen o descarguen mercancías de comercio exterior y vehículos particulares, no deben dejar abandonada su unidad durante su permanencia en el Recinto Portuario, de igual forma no deben trincar ni asegurar sus cargamentos fuera del área de carga en que realizó su operación.", "f) En todos los casos que se programe efectuar maniobras para la introducción o desalojo de carga sobredimensionada dentro del Recinto Portuario, se deberá dar aviso al área de operaciones de la Administración y de la Aduana, quienes en su caso harán las indicaciones que correspondan."]],
+["Regla 145.- Maniobras especiales en vialidades.", "Completa", ["Cuando por necesidades operativas se realicen maniobras en áreas de vialidad o se traslade una carga especial sobredimensionada, maquinaria de construcción (pesada) y/o grúas, la empresa responsable deberá colocar la señalización adecuada al vehículo, carros, pilotos y bandereros para la prevención de accidentes; para esta maniobra se deberá solicitar la aprobación de la Administración, quien supervisará el desarrollo de estas.", "Al finalizar las operaciones, los equipos de maniobras utilizados por las empresas deberán ser retirados a sus instalaciones."]],
+["Regla 146.- Restricciones para el estacionamiento de vehículos.", "Completa", ["Dentro del Recinto Portuario no se cuenta con áreas para el estacionamiento de vehículos, por lo que está prohibido estacionarse en las vialidades, áreas de muelles y patios de maniobras. Las terminales deben de asignar, dentro de sus instalaciones, un área para el estacionamiento de vehículos."]],
+["Fragmento previo a la Regla 151 · Página 118", "Fragmento", ["normatividad vial aplicable y con respeto a las instrucciones de la autoridad vial. De no sujetarse a los señalamientos, semaforización e instrucciones o indicaciones de la autoridad vial y / o faltar el respeto a la autoridad vial y a sus auxiliares viales, el camión y el conductor serán acreedores de suspensión de ingreso al Recinto Portuario.", "La suspensión de ingreso al conductor y / o al vehículo, será solicitada por la autoridad vial a la Administración.", "La suspensión en primera vez será por 7 días naturales a partir de recibir el reporte de la autoridad vial. Si es reincidente la suspensión será por 14 días naturales.", "Si el conductor acumula tres incidencias, se le suspenderá por un año contando a partir de su tercera incidencia.", "Los vehículos borrarán su registro de incidencia cada dos años o cuando se compruebe el cambio de propietario."]],
+["Regla 151. Vehículos descompuestos en vialidades de las Zonas de Desarrollo Portuario.", "Completa", ["Los vehículos de carga que presenten descompostura mecánica, eléctrica o de cualquier índole sobre las vialidades de la Zona de Desarrollo Portuario serán acreedores de una suspensión de ingreso al Recinto Portuario por 3 días naturales a partir de que llegue el reporte al Administrador Portuario, dicho reporte podrá ser emitido por la autoridad vial, los auxiliares viales o personal de la Administración; si es reincidente la suspensión será por 6 días naturales."]],
+["Regla 152. Vehículos utilizados para obstruir la circulación en vialidades de las Zonas de Desarrollo Portuario.", "Completa", ["Los operadores y / o los vehículos de carga que se utilicen para obstruir de manera intencional o sin razón aparente una vialidad dentro de las Zonas de Desarrollo Portuario, serán suspendidos para el ingreso al Recinto Portuario de manera indefinida."]],
+["Regla 153. Vehículos estacionados en lugares prohibidos en Zonas de Desarrollo Portuario.", "Completa", ["Los conductores y / o los vehículos de carga, estacionados en lugares prohibidos en Zonas de Desarrollo Portuario, serán sancionados con la suspensión de ingreso al recinto portuario por 7 días a partir de que la autoridad vial, los auxiliares viales o personal de operaciones de esta ASIPONA Manzanillo hagan el reporte; si es reincidente la suspensión será por 14 días naturales."]],
+["Regla 154. Entrega y recepción de documentos en las vialidades o a los costados de las vialidades de las Zonas de Desarrollo Portuario.", "Parcial", []]
+];
+
+let poRcClaves = null;
+let poRcCargando = false;
+let poRcEditandoId = null;
+const poRcReglasAbiertas = new Set();
+function poRcEstado(texto) {
+  const el = $('poRcClavesStatus');
+  if (el) el.textContent = texto;
+}
+function poRcTab(nombre) {
+  const esReglas = nombre !== 'claves';
+  $('poRcPanelReglas').hidden = !esReglas;
+  $('poRcPanelClaves').hidden = esReglas;
+  $('poRcTabReglas').setAttribute('aria-selected', String(esReglas));
+  $('poRcTabClaves').setAttribute('aria-selected', String(!esReglas));
+  if (!esReglas && poRcClaves === null) void poRcCargar(false);
+}
+function poRcAlAbrir() {
+  poRcRenderReglas();
+  if (poRcClaves !== null) poRcRenderClaves();
+}
+function poRcRenderReglas() {
+  const lista = $('poRcReglasLista');
+  if (!lista) return;
+  const texto = poNormalizarTexto($('poRcReglasBuscar').value.trim());
+  const palabras = texto ? texto.split(/\s+/) : [];
+  const visibles = PO_REGLAS.map((regla, indice) => ({ regla, indice })).filter(({ regla }) => {
+    if (!palabras.length) return true;
+    const bolsa = poNormalizarTexto(regla[0] + ' ' + regla[1] + ' ' + regla[2].join(' '));
+    return palabras.every((palabra) => bolsa.includes(palabra));
+  });
+  $('poRcReglasConteo').textContent = visibles.length + ' de ' + PO_REGLAS.length +
+    ' reglas y fragmentos';
+  lista.replaceChildren();
+  if (!visibles.length) {
+    const vacio = document.createElement('p');
+    vacio.className = 'po-rc-vacio';
+    vacio.textContent = 'Sin coincidencias para esa búsqueda en las reglas transcritas.';
+    lista.append(vacio);
+    return;
+  }
+  for (const { regla, indice } of visibles) {
+    const articulo = document.createElement('article');
+    articulo.className = 'po-rc-regla';
+    const cabeza = document.createElement('div');
+    cabeza.className = 'po-rc-regla-head';
+    const titulo = document.createElement('strong');
+    titulo.textContent = regla[0];
+    const badge = document.createElement('span');
+    badge.className = 'po-rc-badge po-rc-badge-' + poNormalizarTexto(regla[1]);
+    badge.textContent = regla[1];
+    const abierta = poRcReglasAbiertas.has(indice);
+    const boton = document.createElement('button');
+    boton.type = 'button';
+    boton.className = 'po-rc-ver';
+    boton.setAttribute('aria-expanded', String(abierta));
+    boton.dataset.poRcIndice = indice;
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('class', 'po-icon');
+    svg.setAttribute('viewBox', '0 0 24 24');
+    svg.setAttribute('aria-hidden', 'true');
+    svg.setAttribute('fill', 'none');
+    svg.setAttribute('stroke', 'currentColor');
+    svg.setAttribute('stroke-width', '1.8');
+    svg.setAttribute('stroke-linecap', 'round');
+    svg.setAttribute('stroke-linejoin', 'round');
+    svg.innerHTML = abierta
+      ? '<path d="m6 15 6-6 6 6"/>'
+      : '<path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6z"/><circle cx="12" cy="12" r="3"/>';
+    boton.append(svg, document.createTextNode(abierta ? 'Ocultar' : 'Ver completa'));
+    boton.addEventListener('click', () => {
+      if (poRcReglasAbiertas.has(indice)) poRcReglasAbiertas.delete(indice);
+      else poRcReglasAbiertas.add(indice);
+      poRcRenderReglas();
+      const siguiente = lista.querySelector('[data-po-rc-indice="' + indice + '"]');
+      if (siguiente) siguiente.focus();
+    });
+    cabeza.append(titulo, badge, boton);
+    articulo.append(cabeza);
+    if (!abierta) {
+      const previa = document.createElement('p');
+      previa.className = 'po-rc-preview';
+      const primerParrafo = regla[2][0] || 'Sin texto visible en las imágenes proporcionadas.';
+      previa.textContent = primerParrafo.length > 190
+        ? primerParrafo.slice(0, 190).trimEnd() + '…' : primerParrafo;
+      articulo.append(previa);
+    } else {
+      const completa = document.createElement('div');
+      completa.className = 'po-rc-completa';
+      if (!regla[2].length) {
+        const p = document.createElement('p');
+        p.textContent = 'Sin texto visible en las imágenes proporcionadas; solo se conserva el título.';
+        completa.append(p);
+      }
+      for (const parrafo of regla[2]) {
+        const p = document.createElement('p');
+        p.textContent = parrafo;
+        completa.append(p);
+      }
+      articulo.append(completa);
+    }
+    lista.append(articulo);
+  }
+}
+function poRcCategorias() {
+  const mapa = new Map();
+  for (const item of poRcClaves || []) {
+    const actual = mapa.get(item.categoria) || { categoria: item.categoria, total: 0, activas: 0 };
+    actual.total += 1;
+    if (item.activo) actual.activas += 1;
+    mapa.set(item.categoria, actual);
+  }
+  return [...mapa.values()];
+}
+function poRcRenderClaves() {
+  const lista = $('poRcClavesLista');
+  if (!lista) return;
+  const claves = poRcClaves || [];
+  const activas = claves.filter((item) => item.activo).length;
+  const nav = $('poNavClaves');
+  if (nav) nav.textContent = activas;
+  const select = $('poRcClavesCategoria');
+  const categoriaActual = select.value;
+  select.replaceChildren();
+  const todas = document.createElement('option');
+  todas.value = '';
+  todas.textContent = 'Todas las categorías (' + claves.length + ')';
+  select.append(todas);
+  const datalist = $('poRcCategorias');
+  datalist.replaceChildren();
+  for (const categoria of poRcCategorias()) {
+    const option = document.createElement('option');
+    option.value = categoria.categoria;
+    option.textContent = categoria.categoria + ' (' + categoria.total + ')';
+    select.append(option);
+    const sugerencia = document.createElement('option');
+    sugerencia.value = categoria.categoria;
+    datalist.append(sugerencia);
+  }
+  select.value = [...select.options].some((option) => option.value === categoriaActual)
+    ? categoriaActual : '';
+  const texto = poNormalizarTexto($('poRcClavesBuscar').value.trim());
+  const palabras = texto ? texto.split(/\s+/) : [];
+  const visibles = claves.filter((item) => {
+    if (select.value && item.categoria !== select.value) return false;
+    if (!palabras.length) return true;
+    const bolsa = poNormalizarTexto([item.categoria, item.clave, item.significado,
+      item.activo ? 'activa' : 'inactiva'].join(' '));
+    return palabras.every((palabra) => bolsa.includes(palabra));
+  });
+  $('poRcClavesConteo').textContent = visibles.length + ' coincidencia(s) · ' + claves.length +
+    ' clave(s) en total · ' + activas + ' activa(s) · ' + (claves.length - activas) +
+    ' inactiva(s) · ' + poRcCategorias().length + ' categoría(s)';
+  lista.replaceChildren();
+  if (!visibles.length) {
+    const vacio = document.createElement('p');
+    vacio.className = 'po-rc-vacio';
+    vacio.textContent = claves.length
+      ? 'Sin coincidencias para esa búsqueda o categoría.'
+      : 'No hay claves guardadas todavía.';
+    lista.append(vacio);
+    return;
+  }
+  for (const item of visibles) {
+    const articulo = document.createElement('article');
+    articulo.className = 'po-rc-clave';
+    const nombre = document.createElement('span');
+    nombre.className = 'po-rc-clave-nombre';
+    nombre.textContent = item.clave;
+    const significado = document.createElement('span');
+    significado.className = 'po-rc-clave-significado';
+    significado.textContent = item.significado;
+    const meta = document.createElement('span');
+    meta.className = 'po-rc-clave-meta';
+    const categoria = document.createElement('span');
+    categoria.textContent = item.categoria + ' · Orden ' + item.orden;
+    const badge = document.createElement('span');
+    badge.className = 'po-rc-badge ' + (item.activo ? 'po-rc-badge-activa' : 'po-rc-badge-inactiva');
+    badge.textContent = item.activo ? 'Activa' : 'Inactiva';
+    meta.append(categoria, badge);
+    const acciones = document.createElement('span');
+    acciones.className = 'po-rc-clave-acciones';
+    const editar = poBoton('Ajustar', 'editar', 'btn');
+    editar.addEventListener('click', () => poRcEditar(item));
+    const eliminar = poBoton('Eliminar', 'eliminar', 'btn');
+    eliminar.addEventListener('click', () => { void poRcEliminar(item, eliminar); });
+    acciones.append(editar, eliminar);
+    articulo.append(nombre, significado, meta, acciones);
+    lista.append(articulo);
+  }
+}
+async function poRcCargar(forzar) {
+  if (poRcCargando || (poRcClaves !== null && !forzar)) return;
+  poRcCargando = true;
+  const boton = $('poRcActualizar');
+  if (boton) boton.disabled = true;
+  poRcEstado('Consultando las claves guardadas…');
+  try {
+    const resultado = await api('apk-claves-list');
+    poRcClaves = Array.isArray(resultado.claves) ? resultado.claves : [];
+    poRcRenderClaves();
+    const activas = poRcClaves.filter((item) => item.activo).length;
+    poRcEstado('Claves actualizadas: ' + poRcClaves.length + ' en total, ' + activas +
+      ' activa(s). Las activas se sincronizan a los dispositivos activos de la APK.');
+  } catch (error) {
+    poRcEstado(error.message);
+    if (poRcClaves === null) {
+      const lista = $('poRcClavesLista');
+      lista.replaceChildren();
+      const vacio = document.createElement('p');
+      vacio.className = 'po-rc-vacio';
+      vacio.textContent = 'No se pudieron consultar las claves. Revisa el mensaje anterior y pulsa «Actualizar claves».';
+      lista.append(vacio);
+    }
+  } finally {
+    poRcCargando = false;
+    if (boton) boton.disabled = false;
+  }
+}
+function poRcLimpiarForm() {
+  poRcEditandoId = null;
+  $('poRcCategoria').value = '';
+  $('poRcClave').value = '';
+  $('poRcSignificado').value = '';
+  $('poRcOrden').value = poRcClaves && poRcClaves.length
+    ? Math.max(...poRcClaves.map((item) => Number(item.orden || 0))) + 1 : 1;
+  $('poRcActivo').value = '1';
+  $('poRcFormTitulo').textContent = 'Añadir clave';
+  $('poRcGuardarTexto').textContent = 'Añadir clave';
+  $('poRcCancelar').hidden = true;
+}
+function poRcEditar(item) {
+  poRcEditandoId = item.id;
+  $('poRcCategoria').value = item.categoria;
+  $('poRcClave').value = item.clave;
+  $('poRcSignificado').value = item.significado;
+  $('poRcOrden').value = item.orden;
+  $('poRcActivo').value = item.activo ? '1' : '0';
+  $('poRcFormTitulo').textContent = 'Ajustar clave: ' + item.clave;
+  $('poRcGuardarTexto').textContent = 'Guardar ajustes';
+  $('poRcCancelar').hidden = false;
+  poRcEstado('Ajustando «' + item.clave + '». Guarda los ajustes o cancela la edición.');
+  try { $('poRcFormTitulo').scrollIntoView({ block: 'center' }); } catch {}
+  $('poRcClave').focus();
+}
+async function poRcGuardarClave() {
+  const categoria = $('poRcCategoria').value.trim().replace(/\s+/g, ' ');
+  const clave = $('poRcClave').value.trim().replace(/\s+/g, ' ');
+  const significado = $('poRcSignificado').value.trim().replace(/\s+/g, ' ');
+  const ordenTexto = $('poRcOrden').value.trim();
+  const orden = ordenTexto === '' ? null : Number(ordenTexto);
+  if (!categoria || categoria.length > 80) {
+    poRcEstado('Escribe la categoría de la clave (máximo 80 caracteres).');
+    return;
+  }
+  if (!clave || clave.length > 40) {
+    poRcEstado('Escribe la clave (máximo 40 caracteres).');
+    return;
+  }
+  if (!significado || significado.length > 160) {
+    poRcEstado('Escribe el significado de la clave (máximo 160 caracteres).');
+    return;
+  }
+  if (orden !== null && (!Number.isInteger(orden) || orden < 0 || orden > 100000)) {
+    poRcEstado('El orden de la clave debe ser un entero entre 0 y 100000.');
+    return;
+  }
+  const boton = $('poRcGuardar');
+  boton.disabled = true;
+  try {
+    const payload = { categoria, clave, significado, activo: $('poRcActivo').value === '1' };
+    if (orden !== null) payload.orden = orden;
+    if (poRcEditandoId) payload.id = poRcEditandoId;
+    const resultado = await api('apk-claves-save', payload);
+    poRcClaves = Array.isArray(resultado.claves) ? resultado.claves : poRcClaves;
+    const editando = !!poRcEditandoId;
+    poRcLimpiarForm();
+    poRcRenderClaves();
+    const mensaje = (editando ? 'Clave ajustada: ' : 'Clave añadida: ') + clave +
+      '. Se sincroniza a los dispositivos activos en su siguiente sincronización.';
+    poRcEstado(mensaje);
+    setStatus(mensaje);
+  } catch (error) {
+    poRcEstado(error.message);
+  } finally {
+    boton.disabled = false;
+  }
+}
+async function poRcEliminar(item, boton) {
+  const ok = await poConfirmar('¿Eliminar la clave «' + item.clave + '» (' + item.significado +
+    ') de ' + item.categoria + '? Dejará de sincronizarse a la APK.');
+  if (!ok) return;
+  if (boton) boton.disabled = true;
+  try {
+    const resultado = await api('apk-claves-delete', { id: item.id });
+    poRcClaves = Array.isArray(resultado.claves) ? resultado.claves : poRcClaves;
+    if (poRcEditandoId === item.id) poRcLimpiarForm();
+    poRcRenderClaves();
+    const mensaje = 'Clave eliminada: ' + item.clave + '.';
+    poRcEstado(mensaje);
+    setStatus(mensaje);
+  } catch (error) {
+    poRcEstado(error.message);
+    if (boton) boton.disabled = false;
+  }
+}
+document.querySelectorAll('#page-personalOperativo [data-po-rc-tab]').forEach((button) => {
+  button.addEventListener('click', () => poRcTab(button.dataset.poRcTab));
+});
+$('poRcReglasBuscar').addEventListener('input', poRcRenderReglas);
+$('poRcClavesBuscar').addEventListener('input', () => {
+  if (poRcClaves !== null) poRcRenderClaves();
+});
+$('poRcClavesCategoria').addEventListener('change', () => {
+  if (poRcClaves !== null) poRcRenderClaves();
+});
+$('poRcGuardar').addEventListener('click', () => { void poRcGuardarClave(); });
+$('poRcCancelar').addEventListener('click', () => {
+  poRcLimpiarForm();
+  poRcEstado('Edición cancelada. El formulario quedó listo para añadir una clave.');
+});
+$('poRcActualizar').addEventListener('click', () => { void poRcCargar(true); });
+
 function poMiniItem(titulo, detalle, extra) {
   const item = document.createElement('div');
   item.className = 'po-mini-item';
