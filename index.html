@@ -3545,7 +3545,10 @@ html[data-cctt-scheme="dark"] #page-personalOperativo .po-rc-badge-inactiva,html
 #page-personalOperativo .po-recovery-device:first-child{border-top:0}
 #page-personalOperativo .po-recovery-device small{display:block;color:var(--po-muted)}
 #page-personalOperativo .po-recovery-locked{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--po-line);border-radius:10px;padding:12px;color:var(--po-text);font-size:13.5px;line-height:1.45}
-#page-personalOperativo .po-recovery-status{margin:10px 0 0;font-size:13px;color:var(--po-text)}
+#page-personalOperativo .po-recovery-status{margin:10px 0 0;font-size:13px;color:var(--po-text);overflow-wrap:anywhere}
+#page-personalOperativo .po-recovery-locked[hidden],#page-personalOperativo #poRecoveryAdmin[hidden]{display:none!important}
+#page-personalOperativo .po-recovery-status[data-error="true"]{border-left:4px solid #c0392b;padding-left:10px;font-weight:700}
+#page-personalOperativo #poRecoveryAdmin :disabled{opacity:.65;cursor:not-allowed}
 @media(max-width:820px){#page-personalOperativo .po-recovery-grid{grid-template-columns:1fr}}
 </style>
 <div class="po-shell">
@@ -3723,7 +3726,7 @@ html[data-cctt-scheme="dark"] #page-personalOperativo .po-rc-badge-inactiva,html
 <div class="card po-card" id="poRecoveryCard">
 <div class="po-recovery-head"><h3>Contraseña secundaria general de la APK</h3><span class="po-recovery-badge po-recovery-badge-off" id="poRecoveryBadge">Sin consultar</span></div>
 <p class="muted po-map-sub">Es una sola contraseña secundaria general para todos los equipos vinculados de CCTT Operaciones, no una por equipo. Solo el rol Administrador de CCTT Operaciones (o el administrador general) puede verla, copiarla, cambiarla o revocarla; Editor y Solo ver no la ven.</p>
-<div class="po-recovery-locked" id="poRecoveryLocked"><svg class="po-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Tu rol actual no permite ver ni cambiar la contraseña secundaria general. Pide a un Administrador de CCTT Operaciones que la asigne o la revise.</span></div>
+<div class="po-recovery-locked" id="poRecoveryLocked" hidden><svg class="po-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span id="poRecoveryLockedTexto">Tu rol actual no permite ver ni cambiar la contraseña secundaria general. Pide a un Administrador de CCTT Operaciones que la asigne o la revise.</span></div>
 <div id="poRecoveryAdmin" hidden>
 <div class="po-recovery-grid">
 <div class="po-recovery-field"><label for="poRecoveryPassword">Contraseña secundaria general (8 a 64 caracteres, sin espacios)</label>
@@ -3738,6 +3741,7 @@ html[data-cctt-scheme="dark"] #page-personalOperativo .po-rc-badge-inactiva,html
 <button type="button" class="btn" id="poRecoveryRevocar"><svg class="po-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg> Revocar</button>
 <button type="button" class="btn" id="poRecoveryActualizar"><svg class="po-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.4 6M20 4v7h-7"/></svg> Actualizar estado</button>
 </div>
+<p class="po-recovery-status" id="poRecoveryStatus" role="status" aria-live="polite"></p>
 <p class="po-recovery-warn">Cada equipo debe sincronizar con señal para recibir la contraseña secundaria nueva o la revocación. Si un equipo pierde señal antes de sincronizar, seguirá con la anterior (o sin contraseña secundaria si nunca la recibió) hasta que vuelva a sincronizar. Al cambiarla, la anterior deja de servir en cada equipo en cuanto ese equipo sincroniza la nueva.</p>
 <h4 id="poRecoveryDevicesTitle">Equipos sincronizados y pendientes</h4>
 <p class="po-recovery-meta" id="poRecoveryCounts">Sin consultar todavía.</p>
@@ -3745,7 +3749,6 @@ html[data-cctt-scheme="dark"] #page-personalOperativo .po-rc-badge-inactiva,html
 <h4>Usos e intentos recientes</h4>
 <div id="poRecoveryEvents"><p class="empty">Sin usos ni intentos registrados.</p></div>
 </div>
-<p class="po-recovery-status" id="poRecoveryStatus" role="status" aria-live="polite"></p>
 </div>
 <div class="card po-card"><h3>Intentos de apertura de aplicaciones y sitios</h3>
 <div class="po-attempts-toolbar"><div class="field"><label for="poAttemptsSearch">Buscar intentos</label><input id="poAttemptsSearch" type="search" autocomplete="off" placeholder="Personal, aplicación, paquete o evento"></div><span class="po-help-count" id="poAttemptsCount">0 intento(s)</span></div>
@@ -8349,18 +8352,25 @@ const $=id=>document.getElementById(id);
 const escapeHtml=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const notify=(msg,error=false)=>{const el=$('ccttAdminMsg');if(el){el.textContent=msg;el.style.color=error?'#aa1b3e':'#205f48'}else ccttSiteNotice(msg)};
  let matrixManager=false,cloudModules=null;
- let operacionesRole='viewer',operacionesAdmin=false;
+ let operacionesRole='viewer',operacionesAdmin=false,operacionesRoleState='pending',operacionesRoleError='';
  const normalizeOperacionesRole=value=>['viewer','editor','admin'].includes(String(value||'').toLowerCase())?String(value).toLowerCase():null;
  const operacionesRoleLabel=value=>({viewer:'Solo ver',editor:'Editor',admin:'Administrador'})[normalizeOperacionesRole(value)]||'Sin rol';
  const operacionesProtectedUser=(user,userId)=>!!user&&(user.protected===true||['admin','creator','creador'].includes(String(user.role||'').toLowerCase())||(Array.isArray(user.modules)&&user.modules.includes('adminUsuarios')));
  const operacionesDefaultRole=user=>operacionesProtectedUser(user,user?.user_id)?'admin':normalizeOperacionesRole(user?.operacionesRole)||(Array.isArray(user?.modules)&&user.modules.includes('personalOperativo')?'editor':null);
- function publishOperacionesRole(value,modules){operacionesRole=operacionesAdmin?'admin':normalizeOperacionesRole(value)||((Array.isArray(modules)&&(modules.includes('personalOperativo')||modules.includes('sesionesSeguridad')))?'editor':'viewer');window.ccttOperacionesRole=operacionesRole;document.documentElement.dataset.ccttOperacionesRole=operacionesRole;window.dispatchEvent(new CustomEvent('cctt:operaciones-role',{detail:{role:operacionesRole}}));return operacionesRole}
+ function publishOperacionesRole(value,modules,state,error){const nextState=state||(normalizeOperacionesRole(value)?'ready':'pending');operacionesRoleState=nextState;operacionesRoleError=nextState==='error'?String(error||'No se pudo verificar el rol.'):'';operacionesRole=nextState!=='ready'?'viewer':operacionesAdmin?'admin':normalizeOperacionesRole(value)||((Array.isArray(modules)&&(modules.includes('personalOperativo')||modules.includes('sesionesSeguridad')))?'editor':'viewer');window.ccttOperacionesRole=operacionesRole;window.ccttOperacionesAdmin=operacionesAdmin;document.documentElement.dataset.ccttOperacionesAdmin=String(operacionesAdmin);window.ccttOperacionesRoleState=operacionesRoleState;window.ccttOperacionesRoleError=operacionesRoleError;document.documentElement.dataset.ccttOperacionesRole=operacionesRole;document.documentElement.dataset.ccttOperacionesRoleState=operacionesRoleState;window.dispatchEvent(new CustomEvent('cctt:operaciones-role',{detail:{role:operacionesRole,state:operacionesRoleState,error:operacionesRoleError}}));return operacionesRole}
+ const operacionesVerifiedCache=new Map();
+ window.ccttRememberVerifiedOperaciones=(userId,role,modules,name)=>{if(!userId)return null;const entry={userId,operacionesRole:normalizeOperacionesRole(role),operacionesRoleStored:normalizeOperacionesRole(role)!==null,modules:Array.isArray(modules)?[...modules]:null,name:name||'',at:Date.now()};operacionesVerifiedCache.set(userId,entry);const refs=Array.isArray(window.ccttAdminReferenceUsers)?window.ccttAdminReferenceUsers:[];const index=refs.findIndex(x=>x.user_id===userId);const base=index>=0?refs[index]:{user_id:userId,name:entry.name,role:'',modules:[]};const merged={...base,name:entry.name||base.name||'',modules:entry.modules?[...entry.modules]:(base.modules||[]),operacionesRole:entry.operacionesRole,operacionesRoleStored:entry.operacionesRoleStored};if(index>=0)refs[index]=merged;else refs.push(merged);window.ccttAdminReferenceUsers=refs;return entry};
+ window.ccttVerifiedOperaciones=userId=>{const entry=operacionesVerifiedCache.get(userId);if(!entry)return null;if(Date.now()-entry.at>90000){operacionesVerifiedCache.delete(userId);return null}return entry};
+ window.ccttForgetVerifiedOperaciones=userId=>{operacionesVerifiedCache.delete(userId)};
+ window.ccttMergeVerifiedOperaciones=users=>{const list=Array.isArray(users)?users.map(user=>{const entry=window.ccttVerifiedOperaciones(user?.user_id);return entry?{...user,name:entry.name||user.name||'',modules:entry.modules?[...entry.modules]:(user.modules||[]),operacionesRole:entry.operacionesRole,operacionesRoleStored:entry.operacionesRoleStored}:user}):[];for(const entry of [...operacionesVerifiedCache.values()]){if(window.ccttVerifiedOperaciones(entry.userId)&&!list.some(user=>user.user_id===entry.userId))list.push({user_id:entry.userId,name:entry.name,role:'',modules:entry.modules?[...entry.modules]:[],operacionesRole:entry.operacionesRole,operacionesRoleStored:entry.operacionesRoleStored})}return list};
+ const operacionesRoleFromResult=(result,userId)=>{const candidates=[];const push=value=>{if(value&&typeof value==='object')candidates.push(value)};push(result);push(result?.user);push(result?.data);push(result?.result);for(const key of ['updated','users']){const rows=Array.isArray(result?.[key])?result[key]:[];const match=rows.find(item=>item&&typeof item==='object'&&[item.user_id,item.userId,item.id].includes(userId));if(match)push(match);else if(rows.length===1)push(rows[0])}for(const candidate of candidates)if(Object.prototype.hasOwnProperty.call(candidate,'operacionesRole'))return{found:true,role:normalizeOperacionesRole(candidate.operacionesRole),raw:candidate.operacionesRole,storedFound:Object.prototype.hasOwnProperty.call(candidate,'operacionesRoleStored'),stored:candidate.operacionesRoleStored};return{found:false,role:null,raw:undefined,storedFound:false,stored:undefined}};
+ const operacionesStoredConfirms=(stored,expected)=>stored===true?expected!==null:stored===false||stored===null?expected===null:typeof stored==='string'?normalizeOperacionesRole(stored)===expected:false;
  window.ccttNormalizeOperacionesRole=normalizeOperacionesRole;
  window.ccttOperacionesRoleLabel=operacionesRoleLabel;
  window.ccttOperacionesProtectedUser=operacionesProtectedUser;
  window.ccttOperacionesDefaultRole=operacionesDefaultRole;
  window.ccttSetOperacionesRole=(value,modules)=>publishOperacionesRole(value,modules);
- window.ccttOperacionesRole='viewer';
+ window.ccttOperacionesRole='viewer';window.ccttOperacionesAdmin=false;document.documentElement.dataset.ccttOperacionesAdmin='false';window.ccttOperacionesRoleState='pending';window.ccttOperacionesRoleError='';document.documentElement.dataset.ccttOperacionesRole='viewer';document.documentElement.dataset.ccttOperacionesRoleState='pending';
 function hasAccess(id){if(id==='expedientes')return false;if(id==='permisosMatriz')return !!window.ccttCurrentNavUser&&matrixManager; if(cloudModules){
  const permission=id==='ccttTotp'?'autenticadorAutorizado':id==='analisisPis'?'balance':id==='personalOperativo'?'sesionesSeguridad':id;
  return cloudModules.has('adminUsuarios')||id==='inicio'||cloudModules.has(id)||cloudModules.has(permission);
@@ -8442,7 +8452,7 @@ window.ccttVaultAdminInvoke=async(action,data={})=>{if(!admin||!adminReady||!act
 window.ccttCanAssignModules=()=>assigner;window.ccttModuleCatalog=()=>modules.map(([id,label])=>({id,label}));window.ccttAdminInvoke=async(action,data={})=>{if(!assigner||!adminReady)throw Error('Desbloquea Administrar accesos.');return invoke(action,data,secret)};window.ccttAdminReload=()=>loadAdminData();
 window.ccttDirectoryAdminInvoke=async(action,data={})=>{if(!admin||!adminReady||!['directory-users','directory-grants'].includes(action))throw Error('Desbloquea Administrar accesos.');return invoke(action,data,secret)};
 let permissionRevision=0;
-async function refreshPermissions(revision){try{ const result=await Promise.race([invoke('my-access'),new Promise((_,reject)=>setTimeout(()=>reject(new Error('La verificación de permisos tardó demasiado.')),12000))]);if(revision!==permissionRevision)return;permissions=Array.isArray(result.modules)?result.modules.filter(id=>id!=='expedientes'):[];window.ccttAccountName=String(result.name||'').trim();if(window.ccttAccountName&&typeof renderProfile==='function')renderProfile();if(['admin','creator','creador'].includes(String(result.role||'').toLowerCase())||permissions.includes('adminUsuarios'))operacionesAdmin=true;publishOperacionesRole(result.operacionesRole,permissions);applyAccess()}catch(e){if(revision!==permissionRevision)return;permissions=['inicio'];applyAccess();console.warn('Permisos no disponibles:',e.message)}}
+async function refreshPermissions(revision){try{const result=await Promise.race([invoke('my-access'),new Promise((_,reject)=>setTimeout(()=>reject(new Error('La verificación de permisos tardó demasiado.')),12000))]);if(revision!==permissionRevision)return;if(!Array.isArray(result.modules))throw new Error('La verificación de permisos no devolvió los módulos.');permissions=result.modules.filter(id=>id!=='expedientes');window.ccttAccountName=String(result.name||'').trim();if(window.ccttAccountName&&typeof renderProfile==='function')renderProfile();operacionesAdmin=['admin','creator','creador'].includes(String(result.role||'').toLowerCase())||permissions.includes('adminUsuarios')||admin||assigner;publishOperacionesRole(result.operacionesRole,permissions,'ready');applyAccess()}catch(e){if(revision!==permissionRevision)return;permissions=['inicio'];operacionesAdmin=false;publishOperacionesRole('viewer',[],'error',e.message);applyAccess();console.warn('Permisos no disponibles:',e.message)}}
 function createAdminUI(){if($('page-adminUsuarios'))return;
  const nav=document.createElement('button');nav.type='button';nav.className='navbtn cctt-admin-nav';nav.dataset.page='adminUsuarios';nav.innerHTML='<span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 2h6l1 4 4 1 2 5-3 3v5l-5 2-3-3H6l-4-5 3-3V6zM12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8"/></svg></span><span class="lbl">Administrar accesos</span>'; nav.hidden=true;nav.style.display='none';document.querySelector('.sidebar')?.append(nav);
  const page=document.createElement('section');page.className='page';page.id='page-adminUsuarios';page.innerHTML=`<div class="section-title"><h2>Administración de usuarios y formatos</h2></div><div class="card cctt-admin-card"><h3>Verificación adicional</h3><p class="muted">Esta sección no crea cuentas ni modifica contraseñas de usuarios. Registra cada cuenta desde el sistema de usuarios y pega aquí su identificador para asignar módulos.</p><div class="row"><div class="field" style="flex:1;min-width:250px"><label>Contraseña administrativa adicional</label><input type="password" id="ccttSecondaryPassword" autocomplete="off" placeholder="Contraseña adicional"></div><button type="button" class="btn primary" id="ccttUnlockAdmin">Desbloquear</button><button type="button" class="btn" id="ccttLockAdmin">Bloquear</button></div><p id="ccttAdminMsg" class="cctt-admin-log" role="status"></p><div id="ccttAdminPanel" class="cctt-admin-panel"><div class="section-title"><h2>Asignar módulos a un usuario</h2></div><div class="grid g2"><div class="field"><label>Identificador (UUID) del usuario</label><input id="ccttTargetUser" type="text" spellcheck="false" placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"></div><div class="field"><label>Nombre de referencia (opcional)</label><input id="ccttTargetName" placeholder="Ej. Operador zona norte"></div></div><div class="row" style="margin-top:12px"><button class="btn" id="ccttFindUser">Consultar permisos</button><button class="btn" id="ccttAllModules">Seleccionar todos</button><button class="btn" id="ccttNoModules">Desmarcar todos</button></div><p class="muted" id="boPermissionHelp">Biblioteca operativa y Mapa de ubicaciones se asignan individualmente. Si el servidor rechaza su verificación, actualiza los módulos permitidos en la función administrativa antes de volver a guardar.</p><div class="cctt-permission-grid" id="ccttPermGrid">${modules.filter(m=>m[0]!=='inicio').map(([id,name])=>`<label class="cctt-perm-option"><input type="checkbox" value="${id}"><span>${escapeHtml(name)}</span></label>`).join('')}</div><div class="card" style="margin:12px 0"><h3>Destinatarios permitidos para crear avisos</h3><label class="cctt-perm-option"><input type="checkbox" id="ccttCanCreateAvisos"><span>Autorizar a este usuario a crear avisos</span></label><p class="muted">Configure primero el usuario de arriba. Solo podrá dirigir avisos a los destinatarios seleccionados.</p><div id="ccttReminderScope" class="cctt-permission-grid"></div></div><div class="field" style="margin:12px 0"><label style="display:flex;align-items:center;gap:9px"><input id="ccttManageAllDocuments" type="checkbox"> Permitir editar y eliminar cualquier comunicado compartido</label><span class="muted">El administrador/creador tiene esta facultad automáticamente. Para otros usuarios requiere también acceso a Registro comunicados.</span></div><div class="row"><button class="btn primary" id="ccttSaveUser">Guardar permisos</button><span class="muted">Inicio permanece disponible para todos.</span></div><div class="section-title"><h2>Usuarios configurados</h2></div><div id="ccttUsersList" class="table-wrap"></div><div class="section-title"><h2>Formatos institucionales por módulo</h2></div><p class="muted">Sube un PDF, DOCX o imagen y compártelo con los usuarios que tengan acceso al módulo. El formato estará disponible para los usuarios autorizados.</p><div class="grid g2"><div class="field"><label>Módulo</label><select id="ccttTemplateModule">${modules.filter(m=>m[0]!=='inicio').map(([id,name])=>`<option value="${id}">${escapeHtml(name)}</option>`).join('')}</select></div><div class="field"><label>Nombre del formato</label><input id="ccttTemplateName" placeholder="Ej. Reporte oficial 2026"></div><div class="field"><label>Archivo</label><input id="ccttTemplateFile" type="file" accept=".pdf,.docx,.png,.jpg,.jpeg,.webp"></div></div><div class="row" style="margin-top:12px"><button class="btn primary" id="ccttUploadTemplate">Publicar formato</button></div><div id="ccttTemplatesList" class="table-wrap" style="margin-top:12px"></div></div></div>`;
@@ -8464,9 +8474,37 @@ function createAdminUI(){if($('page-adminUsuarios'))return;
   $('ccttSaveUser').disabled=true;
   try{
    const r=await invoke('get-user',{userId},secret);
-   if(!current())return;$('ccttTargetName').value=r.name||'';document.querySelectorAll('#ccttPermGrid input').forEach(el=>el.checked=(r.modules||[]).includes(el.value));document.getElementById('ccttCanCreateAvisos').checked=!!r.canCreateReminders; $('ccttCanEditProcesses').checked=!!r.canEditProcesses;  let docGrant;if(document.documentElement.classList.contains('cctt-cloud-home')){docGrant=await invoke('document-manager-get',{userId},secret);if(!current())return;$('ccttManageAllDocuments').checked=docGrant.enabled===true}else{docGrant=await window.ccttSupabaseClient.rpc('cctt_get_document_manager',{target_user_id:userId});if(!current())return;if(docGrant.error)throw docGrant.error;$('ccttManageAllDocuments').checked=docGrant.data===true;}await window.ccttLoadReminderScope?.(userId,r.reminderTargets||[]);if(current()){$('ccttSaveUser').disabled=false;notify('Permisos cargados.');window.ccttOperacionesLoaded={userId,operacionesRole:normalizeOperacionesRole(r.operacionesRole),role:r.role||'',protected:operacionesProtectedUser(r,userId),hadModule:(r.modules||[]).includes('personalOperativo')};window.dispatchEvent(new CustomEvent('cctt:admin-user-loaded',{detail:{userId,modules:r.modules||[],operacionesRole:r.operacionesRole??null,role:r.role||'',protected:window.ccttOperacionesLoaded.protected}}))}}catch(e){if(current())notify(e.message,true)}};
+   if(!current())return;$('ccttTargetName').value=r.name||'';document.querySelectorAll('#ccttPermGrid input').forEach(el=>el.checked=(r.modules||[]).includes(el.value));document.getElementById('ccttCanCreateAvisos').checked=!!r.canCreateReminders; $('ccttCanEditProcesses').checked=!!r.canEditProcesses;  let docGrant;if(document.documentElement.classList.contains('cctt-cloud-home')){docGrant=await invoke('document-manager-get',{userId},secret);if(!current())return;$('ccttManageAllDocuments').checked=docGrant.enabled===true}else{docGrant=await window.ccttSupabaseClient.rpc('cctt_get_document_manager',{target_user_id:userId});if(!current())return;if(docGrant.error)throw docGrant.error;$('ccttManageAllDocuments').checked=docGrant.data===true;}await window.ccttLoadReminderScope?.(userId,r.reminderTargets||[]);if(current()){const verified=window.ccttVerifiedOperaciones(userId);if(verified){r.operacionesRole=verified.operacionesRole;r.operacionesRoleStored=verified.operacionesRoleStored;if(verified.modules){r.modules=[...verified.modules];document.querySelectorAll('#ccttPermGrid input').forEach(el=>el.checked=r.modules.includes(el.value))}}$('ccttSaveUser').disabled=false;notify('Permisos cargados.');window.ccttOperacionesLoaded={userId,operacionesRole:normalizeOperacionesRole(r.operacionesRole),role:r.role||'',protected:operacionesProtectedUser(r,userId),hadModule:(r.modules||[]).includes('personalOperativo'),hasOperacionesRole:Object.prototype.hasOwnProperty.call(r,'operacionesRole'),operacionesRoleStored:r.operacionesRoleStored,hasOperacionesRoleStored:Object.prototype.hasOwnProperty.call(r,'operacionesRoleStored')};window.dispatchEvent(new CustomEvent('cctt:admin-user-loaded',{detail:{userId,modules:r.modules||[],operacionesRole:r.operacionesRole??null,hasOperacionesRole:window.ccttOperacionesLoaded.hasOperacionesRole,operacionesRoleStored:r.operacionesRoleStored,hasOperacionesRoleStored:window.ccttOperacionesLoaded.hasOperacionesRoleStored,role:r.role||'',protected:window.ccttOperacionesLoaded.protected}}))}}catch(e){if(current())notify(e.message,true)}};
    $('ccttSaveUser').closest('.row').insertAdjacentHTML('beforebegin','<label class="dp-publish" style="display:flex;gap:10px;align-items:center;margin:12px 0;color:var(--cctt-theme-text,var(--text))"><input type="checkbox" id="ccttCanEditProcesses"> Autorizar creación y edición de folios del Diccionario de procesos</label>');
- $('ccttSaveUser').onclick=async()=>{try{const userId=$('ccttTargetUser').value.trim();if(!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(userId))throw Error('Introduce un UUID válido.');const selected=[...document.querySelectorAll('#ccttPermGrid input:checked:not([data-no-save])')].map(x=>x.value).filter(id=>id!=='expedientes'); const documentManager=!!$('ccttManageAllDocuments').checked;const loadedOperaciones=window.ccttOperacionesLoaded?.userId===userId?window.ccttOperacionesLoaded:null;const referenceOperaciones=(window.ccttAdminReferenceUsers||[]).find(x=>x.user_id===userId);const protectedOperaciones=!!loadedOperaciones?.protected||operacionesProtectedUser(referenceOperaciones,userId);const operacionesRole=protectedOperaciones?'admin':!selected.includes('personalOperativo')?null:userId===window.ccttCurrentNavUser?normalizeOperacionesRole(window.ccttOperacionesRole)||'viewer':normalizeOperacionesRole($('ccttOperacionesRole')?.value)||normalizeOperacionesRole(loadedOperaciones?.role)||'viewer';await invoke('save-user',{userId,name:$('ccttTargetName').value.trim(),modules:selected,operacionesRole,canCreateReminders:!!document.getElementById('ccttCanCreateAvisos')?.checked, canEditProcesses:!!$('ccttCanEditProcesses')?.checked,reminderTargets:[...document.querySelectorAll('#ccttReminderScope input:checked')].map(x=>x.value)},secret);  if(document.documentElement.classList.contains('cctt-cloud-home')){await invoke('document-manager-set',{userId,enabled:documentManager},secret)}else{const docGrant=await window.ccttSupabaseClient.rpc('cctt_set_document_manager',{target_user_id:userId,enabled:documentManager});if(docGrant.error)throw docGrant.error;}const check=await invoke('get-user',{userId},secret);const actual=(check.modules||[]).slice().sort();if(JSON.stringify(actual)!==JSON.stringify(selected.slice().sort())){const missing=selected.filter(x=>!actual.includes(x));const excess=actual.filter(x=>!selected.includes(x));throw Error('Permisos sin confirmar en el servidor: '+[...missing.map(x=>'faltante '+(modules.find(m=>m[0]===x)?.[1]||x)),...excess.map(x=>'adicional '+x)].join(', ')+'. Revisa la función administrativa.')}const roleConfirmed=Object.prototype.hasOwnProperty.call(check,'operacionesRole');if(roleConfirmed&&(normalizeOperacionesRole(check.operacionesRole)||null)!==operacionesRole)throw Error('Rol de CCTT Operaciones sin confirmar en el servidor: se envió '+(operacionesRole||'sin rol')+' y el servidor devolvió '+(check.operacionesRole||'sin rol')+'.');const verifiedRole=roleConfirmed?normalizeOperacionesRole(check.operacionesRole):operacionesRole;window.ccttOperacionesLoaded={userId,operacionesRole:verifiedRole,role:loadedOperaciones?.role||'',protected:protectedOperaciones,hadModule:selected.includes('personalOperativo')};window.dispatchEvent(new CustomEvent('cctt:admin-user-loaded',{detail:{userId,modules:selected,operacionesRole:verifiedRole,role:loadedOperaciones?.role||'',protected:protectedOperaciones}}));notify('Permisos guardados y verificados'+(selected.includes('personalOperativo')||protectedOperaciones?' · CCTT Operaciones: '+operacionesRoleLabel(verifiedRole):'')+'. El usuario debe volver a iniciar sesión para verlos.'+(roleConfirmed?'':' El servidor aún no confirma el rol de CCTT Operaciones (backend anterior): el rol se envió, pero puede no haberse guardado.'));await loadAdminData()}catch(e){notify(e.message,true)}};
+ $('ccttSaveUser').onclick=async()=>{try{
+  const userId=$('ccttTargetUser').value.trim();
+  if(!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(userId))throw Error('Introduce un UUID válido.');
+  const selected=[...document.querySelectorAll('#ccttPermGrid input:checked:not([data-no-save])')].map(x=>x.value).filter(id=>id!=='expedientes');
+  const documentManager=!!$('ccttManageAllDocuments').checked;
+  const loadedOperaciones=window.ccttOperacionesLoaded?.userId===userId?window.ccttOperacionesLoaded:null;
+  const referenceOperaciones=(window.ccttAdminReferenceUsers||[]).find(x=>x.user_id===userId);
+  const protectedOperaciones=!!loadedOperaciones?.protected||operacionesProtectedUser(referenceOperaciones,userId);
+  const selfOperaciones=userId===window.ccttCurrentNavUser;
+  let operacionesRole;
+  if(protectedOperaciones)operacionesRole='admin';
+  else if(!selected.includes('personalOperativo'))operacionesRole=null;
+  else if(selfOperaciones){operacionesRole=normalizeOperacionesRole(loadedOperaciones?.operacionesRole)||normalizeOperacionesRole(referenceOperaciones?.operacionesRole)||(operacionesRoleState==='ready'?normalizeOperacionesRole(window.ccttOperacionesRole):null);if(!operacionesRole)throw Error('Tu rol en CCTT Operaciones aún se está verificando; espera a que termine la verificación y vuelve a guardar para no bajarlo por error.')}
+  else operacionesRole=normalizeOperacionesRole($('ccttOperacionesRole')?.value)||normalizeOperacionesRole(loadedOperaciones?.operacionesRole)||normalizeOperacionesRole(referenceOperaciones?.operacionesRole)||(loadedOperaciones?.hadModule?'editor':'viewer');
+  const saveResult=await invoke('save-user',{userId,name:$('ccttTargetName').value.trim(),modules:selected,operacionesRole,canCreateReminders:!!document.getElementById('ccttCanCreateAvisos')?.checked,canEditProcesses:!!$('ccttCanEditProcesses')?.checked,reminderTargets:[...document.querySelectorAll('#ccttReminderScope input:checked')].map(x=>x.value)},secret);
+  const saveConfirmation=operacionesRoleFromResult(saveResult,userId);
+  if(!saveConfirmation.found||!saveConfirmation.storedFound||!operacionesStoredConfirms(saveConfirmation.stored,operacionesRole)||saveConfirmation.role!==operacionesRole||(operacionesRole===null&&saveConfirmation.raw!==null))throw Error('Rol de CCTT Operaciones sin confirmar en la respuesta de guardado: se envió '+(operacionesRole?operacionesRoleLabel(operacionesRole):'sin rol')+' y el servidor no confirmó ese rol. Despliega cctt-admin r65 y vuelve a guardar; no se marcó como guardado.');
+  if(document.documentElement.classList.contains('cctt-cloud-home')){await invoke('document-manager-set',{userId,enabled:documentManager},secret)}else{const docGrant=await window.ccttSupabaseClient.rpc('cctt_set_document_manager',{target_user_id:userId,enabled:documentManager});if(docGrant.error)throw docGrant.error;}
+  const check=await invoke('get-user',{userId},secret);
+  const actual=(check.modules||[]).slice().sort();
+  if(JSON.stringify(actual)!==JSON.stringify(selected.slice().sort())){const missing=selected.filter(x=>!actual.includes(x));const excess=actual.filter(x=>!selected.includes(x));throw Error('Permisos sin confirmar en el servidor: '+[...missing.map(x=>'faltante '+(modules.find(m=>m[0]===x)?.[1]||x)),...excess.map(x=>'adicional '+x)].join(', ')+'. Revisa la función administrativa.')}
+  if(!Object.prototype.hasOwnProperty.call(check,'operacionesRole')||!Object.prototype.hasOwnProperty.call(check,'operacionesRoleStored')||!operacionesStoredConfirms(check.operacionesRoleStored,operacionesRole)||(normalizeOperacionesRole(check.operacionesRole)||null)!==operacionesRole||(operacionesRole===null&&check.operacionesRole!==null))throw Error('Rol de CCTT Operaciones sin confirmar al consultar el usuario: se envió '+(operacionesRole?operacionesRoleLabel(operacionesRole):'sin rol')+' y el servidor devolvió '+(check.operacionesRole?operacionesRoleLabel(check.operacionesRole):'sin rol')+'. Despliega cctt-admin r65 y vuelve a guardar; no se marcó como guardado.');
+  const verifiedRole=operacionesRole;
+  window.ccttRememberVerifiedOperaciones(userId,verifiedRole,selected,$('ccttTargetName').value.trim());
+  window.ccttOperacionesLoaded={userId,operacionesRole:verifiedRole,role:loadedOperaciones?.role||referenceOperaciones?.role||'',protected:protectedOperaciones,hadModule:selected.includes('personalOperativo'),hasOperacionesRole:true};
+  window.dispatchEvent(new CustomEvent('cctt:admin-user-loaded',{detail:{userId,modules:selected,operacionesRole:verifiedRole,hasOperacionesRole:true,operacionesRoleStored:verifiedRole!==null,hasOperacionesRoleStored:true,role:window.ccttOperacionesLoaded.role,protected:protectedOperaciones}}));
+  notify('Permisos guardados y verificados'+(verifiedRole?' · CCTT Operaciones: '+operacionesRoleLabel(verifiedRole)+' guardado':' · CCTT Operaciones: sin rol guardado')+'. El usuario debe volver a iniciar sesión para verlos.');
+  await loadAdminData();
+ }catch(e){notify(e.message,true)}};
   
  $('ccttSaveUser').closest('.row').insertAdjacentHTML('afterend', `<section class="card cctt-ip-policy" aria-labelledby="ccttIpPolicyHeading"><h3 id="ccttIpPolicyHeading">Redes IP permitidas para el usuario</h3><p class="muted">Selecciona primero el UUID del usuario. Esta configuración se guarda mediante cctt-admin, pero todavía NO bloquea conexiones ni restringe GitHub Pages o Supabase.</p><label class="cctt-ip-toggle"><input type="checkbox" id="ccttIpEnabled"> Habilitar política de redes (configuración pendiente de aplicación)</label><div class="field"><label for="ccttIpNetworks">Direcciones IP o rangos CIDR autorizados, uno por línea (máximo 32)</label><textarea id="ccttIpNetworks" rows="4" spellcheck="false" placeholder="Introduce las IP públicas o rangos reales, uno por línea"></textarea></div><div class="row"><button type="button" class="btn" id="ccttIpLoad">Consultar redes</button><button type="button" class="btn primary" id="ccttIpSave">Guardar redes</button></div><p id="ccttIpMessage" role="status" aria-live="polite">Sin consultar. Los administradores están exentos de restricciones IP.</p></section>`);
  const ccttIpUUID=()=>{const id=$('ccttTargetUser').value.trim();if(!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id))throw Error('Selecciona un UUID válido antes de administrar las redes.');return id};
@@ -8483,7 +8521,7 @@ function createAdminUI(){if($('page-adminUsuarios'))return;
  if(removed){if(!await ccttSiteConfirm('¿Eliminar el registro de permisos de este usuario? No se eliminará su cuenta de autenticación.'))return;try{const id=removed.dataset.removeUserAccess;const sb=window.ccttSupabaseClient; if(document.documentElement.classList.contains('cctt-cloud-home')){const removedAccess=await invoke('delete-user-access',{userId:id},secret);if(removedAccess.deleted!==true)throw Error('No se confirmó la eliminación.')}else{const {data,error}=await sb.rpc('cctt_delete_user_access',{target_user_id:id});if(error)throw error;if(data!==true)throw Error('No se confirmó la eliminación.');} if(document.documentElement.classList.contains('cctt-cloud-home')){await invoke('document-manager-set',{userId:id,enabled:false},secret)}else{const revoke=await window.ccttSupabaseClient.rpc('cctt_set_document_manager',{target_user_id:id,enabled:false});if(revoke.error)throw revoke.error;}notify('Registro de acceso eliminado.');await loadAdminData()}catch(err){notify('Es necesario ejecutar el SQL de administración: '+err.message,true)}return}
  const edit=e.target.closest('[data-edit-user]');if(edit){$('ccttTargetUser').value=edit.dataset.editUser;$('ccttFindUser').click();return}const del=e.target.closest('[data-remove-template]');if(del&&await ccttSiteConfirm('¿Eliminar este formato compartido?')){try{await invoke('delete-template',{id:del.dataset.removeTemplate},secret);await loadAdminData()}catch(err){notify(err.message,true)}}});
 }
-async function loadAdminData(){if(!adminReady)return;try{const [u,t]=await Promise.all([invoke('list-users',{},secret),invoke('list-templates',{},secret).catch(()=>({templates:[]}))]);window.ccttAdminReferenceUsers=u.users||[]; const reminderScope=[...document.querySelectorAll('#ccttReminderScope input:checked')].map(input=>input.value);window.ccttLoadReminderScope?.($('ccttTargetUser').value.trim(),reminderScope);$('ccttUsersList').innerHTML=`<table class="tbl"><thead><tr><th>Referencia</th><th>UUID</th><th>Módulos</th><th>Acción</th></tr></thead><tbody>${(u.users||[]).map(x=>`<tr><td>${escapeHtml(x.name||'Sin nombre')}</td><td>${escapeHtml(x.user_id)}</td><td>${window.ccttAccessModuleBadges?.(x.modules||[],modules)||'Sin módulos asignados'}</td><td><button class="btn" data-edit-user="${escapeHtml(x.user_id)}">Editar</button> <button class="btn warn" data-disable-user="${escapeHtml(x.user_id)}">Inhabilitar</button> <button class="btn bad" data-remove-user-access="${escapeHtml(x.user_id)}">Eliminar acceso</button></td></tr>`).join('')||'<tr><td colspan="4">Aún no hay usuarios configurados.</td></tr>'}</tbody></table>`;$('ccttTemplatesList').innerHTML=`<table class="tbl"><thead><tr><th>Módulo</th><th>Formato</th><th>Acción</th></tr></thead><tbody>${(t.templates||[]).map(x=>`<tr><td>${escapeHtml(modules.find(m=>m[0]===x.module_id)?.[1]||x.module_id)}</td><td>${escapeHtml(x.name)}</td><td><button class="btn" data-edit-template="${escapeHtml(x.id)}" data-template-name="${escapeHtml(x.name)}" data-template-module="${escapeHtml(x.module_id)}">Editar</button> <button class="btn bad" data-remove-template="${escapeHtml(x.id)}">Eliminar</button></td></tr>`).join('')||'<tr><td colspan="3">No hay formatos publicados.</td></tr>'}</tbody></table>`}catch(e){notify(e.message,true)}}
+async function loadAdminData(){if(!adminReady)return;try{const [u,t]=await Promise.all([invoke('list-users',{},secret),invoke('list-templates',{},secret).catch(()=>({templates:[]}))]);const mergedUsers=window.ccttMergeVerifiedOperaciones(u.users||[]);window.ccttAdminReferenceUsers=mergedUsers; const reminderScope=[...document.querySelectorAll('#ccttReminderScope input:checked')].map(input=>input.value);window.ccttLoadReminderScope?.($('ccttTargetUser').value.trim(),reminderScope);$('ccttUsersList').innerHTML=`<table class="tbl"><thead><tr><th>Referencia</th><th>UUID</th><th>Módulos</th><th>Acción</th></tr></thead><tbody>${mergedUsers.map(x=>`<tr><td>${escapeHtml(x.name||'Sin nombre')}</td><td>${escapeHtml(x.user_id)}</td><td>${window.ccttAccessModuleBadges?.(x.modules||[],modules)||'Sin módulos asignados'}</td><td><button class="btn" data-edit-user="${escapeHtml(x.user_id)}">Editar</button> <button class="btn warn" data-disable-user="${escapeHtml(x.user_id)}">Inhabilitar</button> <button class="btn bad" data-remove-user-access="${escapeHtml(x.user_id)}">Eliminar acceso</button></td></tr>`).join('')||'<tr><td colspan="4">Aún no hay usuarios configurados.</td></tr>'}</tbody></table>`;$('ccttTemplatesList').innerHTML=`<table class="tbl"><thead><tr><th>Módulo</th><th>Formato</th><th>Acción</th></tr></thead><tbody>${(t.templates||[]).map(x=>`<tr><td>${escapeHtml(modules.find(m=>m[0]===x.module_id)?.[1]||x.module_id)}</td><td>${escapeHtml(x.name)}</td><td><button class="btn" data-edit-template="${escapeHtml(x.id)}" data-template-name="${escapeHtml(x.name)}" data-template-module="${escapeHtml(x.module_id)}">Editar</button> <button class="btn bad" data-remove-template="${escapeHtml(x.id)}">Eliminar</button></td></tr>`).join('')||'<tr><td colspan="3">No hay formatos publicados.</td></tr>'}</tbody></table>`}catch(e){notify(e.message,true)}}
 async function showSharedFormats(){
   
  if(!session&&!cloudModules)return;
@@ -8528,7 +8566,7 @@ window.addEventListener('cctt:cloud-account',event=>{
  matrixManager=event.detail.matrixManager===true&&!event.detail.modules.includes('adminUsuarios');
  cloudModules=new Set((event.detail.modules||[]).filter(id=>id!=='expedientes'));
   
- admin=cloudModules.has('adminUsuarios');assigner=admin;operacionesAdmin=admin;publishOperacionesRole(null,[...cloudModules]);document.body.classList.toggle('cctt-can-assign',assigner);
+ admin=cloudModules.has('adminUsuarios');assigner=admin;operacionesAdmin=admin;publishOperacionesRole(null,[...cloudModules],'pending');document.body.classList.toggle('cctt-can-assign',assigner);
  document.body.classList.toggle('cctt-v16-admin',admin);
  window.ccttCurrentNavUser=event.detail.subject;
  document.documentElement.classList.add('cctt-cloud-home');
@@ -8542,14 +8580,14 @@ window.addEventListener('cctt:cloud-account',event=>{
  document.documentElement.classList.add('cctt-access-ready');
  go(destination);
  applyAccess();
- void (async()=>{try{const result=await invoke('my-access');if(window.ccttCurrentNavUser!==event.detail.subject||!Array.isArray(result.modules))return;window.ccttAccountName=String(result.name||'').trim();if(window.ccttAccountName&&typeof renderProfile==='function')renderProfile();const refreshed=new Set(result.modules.filter(id=>id!=='expedientes'));if(cloudModules.has('adminUsuarios'))refreshed.add('adminUsuarios');cloudModules=refreshed;admin=cloudModules.has('adminUsuarios');assigner=admin||result.canAssignModules===true;operacionesAdmin=admin||['admin','creator','creador'].includes(String(result.role||'').toLowerCase());publishOperacionesRole(result.operacionesRole,[...cloudModules]);document.body.classList.toggle('cctt-can-assign',assigner);document.body.classList.toggle('cctt-v16-admin',admin);completeAdminCatalog();applyAccess()}catch{}})();
+ void (async()=>{try{const result=await invoke('my-access');if(window.ccttCurrentNavUser!==event.detail.subject)return;if(!Array.isArray(result.modules))throw new Error('La verificación de permisos no devolvió los módulos.');window.ccttAccountName=String(result.name||'').trim();if(window.ccttAccountName&&typeof renderProfile==='function')renderProfile();const refreshed=new Set(result.modules.filter(id=>id!=='expedientes'));if(cloudModules.has('adminUsuarios'))refreshed.add('adminUsuarios');cloudModules=refreshed;admin=cloudModules.has('adminUsuarios');assigner=admin||result.canAssignModules===true;operacionesAdmin=admin||['admin','creator','creador'].includes(String(result.role||'').toLowerCase());publishOperacionesRole(result.operacionesRole,[...cloudModules],'ready');document.body.classList.toggle('cctt-can-assign',assigner);document.body.classList.toggle('cctt-v16-admin',admin);completeAdminCatalog();applyAccess()}catch(e){if(window.ccttCurrentNavUser!==event.detail.subject)return;operacionesAdmin=false;publishOperacionesRole('viewer',[],'error',e.message||'No se pudo verificar el rol.');applyAccess()}})();
  void showSharedFormats();
  document.getElementById('ccttLoginGate').classList.remove('show');
  document.getElementById('ccttLoginGate')?.classList.remove('cctt-cloud-checking');
 });
-window.addEventListener('cctt:logout',()=>{assigner=false;operacionesAdmin=false;publishOperacionesRole('viewer',[]);document.body.classList.remove('cctt-can-assign');cloudModules=null;document.documentElement.classList.remove('cctt-cloud-home');});
-window.addEventListener('cctt:session',async e=>{ const sameUser=!!session?.user?.id&&session.user.id===e.detail.session?.user?.id&&permissions!==null;if(!sameUser){document.documentElement.classList.remove('cctt-access-ready');permissions=null;}session=e.detail.session;admin=session?.user?.app_metadata?.role==='admin';assigner=admin||['creator','creador'].includes(String(session?.user?.app_metadata?.role||'').toLowerCase());operacionesAdmin=assigner;publishOperacionesRole(null,permissions||[]);document.body.classList.toggle('cctt-can-assign',assigner);secret='';adminReady=false;createAdminUI();$('ccttAdminPanel')?.classList.remove('unlocked');const nav=document.querySelector('.cctt-admin-nav');if(nav){nav.hidden=!assigner;nav.style.display=assigner?'':'none'} if(!admin && $('page-adminUsuarios')?.classList.contains('active')&&!$('page-sesionesSeguridad')?.classList.contains('active'))document.querySelector('.sidebar [data-page="inicio"]')?.click();const revision=++permissionRevision;await refreshPermissions(revision);if(revision!==permissionRevision)return; window.ccttCurrentNavUser=session?.user?.id||''; document.documentElement.classList.add('cctt-access-ready');if(window.ccttCurrentNavUser&&!sameUser){try{const last=sessionStorage.getItem('cctt_last_page_'+window.ccttCurrentNavUser);if(last&&hasAccess(last)&&document.getElementById('page-'+last))go(last)}catch(_e){}} applyAccess(); const loginGate=document.getElementById('ccttLoginGate');if(document.documentElement.classList.contains('cctt-login-entering')&&loginGate?.classList.contains('show')){loginGate.classList.add('cctt-login-exit');loginGate.classList.remove('show');setTimeout(()=>{loginGate.classList.remove('cctt-login-exit');document.documentElement.classList.remove('cctt-login-entering')},460)}else{loginGate?.classList.remove('show')}await showSharedFormats()});
-window.addEventListener('cctt:logout',()=>{permissionRevision++;window.ccttCurrentNavUser='';document.documentElement.classList.remove('cctt-access-ready');session=null;admin=false;assigner=false;operacionesAdmin=false;publishOperacionesRole('viewer',[]);document.body.classList.remove('cctt-can-assign');secret='';adminReady=false;permissions=['inicio'];const nav=document.querySelector('.cctt-admin-nav');if(nav)nav.style.display='none';$('page-adminUsuarios')?.classList.remove('active');$('page-adminUsuarios')?.style.removeProperty('display');$('ccttAdminPanel')?.classList.remove('unlocked')});
+window.addEventListener('cctt:logout',()=>{assigner=false;operacionesAdmin=false;publishOperacionesRole('viewer',[],'ready');document.body.classList.remove('cctt-can-assign');cloudModules=null;document.documentElement.classList.remove('cctt-cloud-home');});
+window.addEventListener('cctt:session',async e=>{ const sameUser=!!session?.user?.id&&session.user.id===e.detail.session?.user?.id&&permissions!==null;if(!sameUser){document.documentElement.classList.remove('cctt-access-ready');permissions=null;}session=e.detail.session;admin=session?.user?.app_metadata?.role==='admin';assigner=admin||['creator','creador'].includes(String(session?.user?.app_metadata?.role||'').toLowerCase());operacionesAdmin=assigner;window.ccttOperacionesAdmin=operacionesAdmin;document.documentElement.dataset.ccttOperacionesAdmin=String(operacionesAdmin);if(!sameUser||operacionesRoleState!=='ready')publishOperacionesRole(null,permissions||[],'pending');document.body.classList.toggle('cctt-can-assign',assigner);secret='';adminReady=false;createAdminUI();$('ccttAdminPanel')?.classList.remove('unlocked');const nav=document.querySelector('.cctt-admin-nav');if(nav){nav.hidden=!assigner;nav.style.display=assigner?'':'none'} if(!admin && $('page-adminUsuarios')?.classList.contains('active')&&!$('page-sesionesSeguridad')?.classList.contains('active'))document.querySelector('.sidebar [data-page="inicio"]')?.click();const revision=++permissionRevision;await refreshPermissions(revision);if(revision!==permissionRevision)return; window.ccttCurrentNavUser=session?.user?.id||''; document.documentElement.classList.add('cctt-access-ready');if(window.ccttCurrentNavUser&&!sameUser){try{const last=sessionStorage.getItem('cctt_last_page_'+window.ccttCurrentNavUser);if(last&&hasAccess(last)&&document.getElementById('page-'+last))go(last)}catch(_e){}} applyAccess(); const loginGate=document.getElementById('ccttLoginGate');if(document.documentElement.classList.contains('cctt-login-entering')&&loginGate?.classList.contains('show')){loginGate.classList.add('cctt-login-exit');loginGate.classList.remove('show');setTimeout(()=>{loginGate.classList.remove('cctt-login-exit');document.documentElement.classList.remove('cctt-login-entering')},460)}else{loginGate?.classList.remove('show')}await showSharedFormats()});
+window.addEventListener('cctt:logout',()=>{permissionRevision++;window.ccttCurrentNavUser='';document.documentElement.classList.remove('cctt-access-ready');session=null;admin=false;assigner=false;operacionesAdmin=false;publishOperacionesRole('viewer',[],'ready');document.body.classList.remove('cctt-can-assign');secret='';adminReady=false;permissions=['inicio'];const nav=document.querySelector('.cctt-admin-nav');if(nav)nav.style.display='none';$('page-adminUsuarios')?.classList.remove('active');$('page-adminUsuarios')?.style.removeProperty('display');$('ccttAdminPanel')?.classList.remove('unlocked')});
 function boot(){createAdminUI();const btn=$('repAddRowTop');if(btn)btn.onclick=()=>$('repAddRow')?.click();let catalogPending=false;
 const watcher=new MutationObserver(changes=>{
  if(catalogPending||(!session&&!cloudModules))return;
@@ -14914,7 +14952,7 @@ function route(id){mount();if(!page)return;
  else{page.classList.remove('cctt-access-security');if(id==='adminUsuarios')choose(current==='security'?'users':current)}
 }
  window.ccttAccessLayout={route,refreshLock:()=>{if(page)choose(current)}};
-function syncIdentity(){if(!identity)return;const id=by('ccttTargetUser')?.value.trim(),name=by('ccttTargetName')?.value.trim();identity.querySelector('summary').textContent=id?'Usuario seleccionado · '+(name||id):'Usuario seleccionado · consultar o cambiar'}
+function syncIdentity(){if(!identity)return;const id=by('ccttTargetUser')?.value.trim(),name=by('ccttTargetName')?.value.trim();identity.querySelector('summary').textContent='Buscar o cambiar usuario'}
  
 function renderUserPicker(){
  const picker=by('ccttAccessUserPicker'), search=by('ccttAccessUserFilter');
@@ -25191,53 +25229,80 @@ function poCodigoPintarTarjeta(ids, aplica, animar) {
     regen.hidden = true;
     return;
   }
-  poCodigoTiles(tiles, activo.code || '', animar);
   const para = 'Para ' + (activo.personal || 'personal operativo') +
     (activo.area ? ' · ' + activo.area : '');
   if (activo.estado === 'vinculado') {
+    activo.code = '';
+    poCodigoTiles(tiles, '', false);
+    badge.textContent = 'Vinculado · sin código';
     tiles.classList.add('po-tiles-vinculado');
     barra.classList.add('po-fill-vinculado');
     barra.style.width = '100%';
     countdown.textContent = 'Vinculado';
-    owner.textContent = para + ' • Código ya utilizado.';
-    poCodigoEstadoHtml(estado, 'ok', 'Equipo vinculado correctamente. Ya no se genera otro código para esta ficha.');
+    owner.textContent = para + ' • Vinculado, sin código visible.';
+    poCodigoEstadoHtml(estado, 'ok', 'Equipo vinculado correctamente. El código usado ya no se muestra; solo un Administrador puede revincular explícitamente desde el inspector.');
     copiar.disabled = true;
     regen.hidden = true;
     return;
   }
   if (activo.estado === 'error') {
+    poCodigoTiles(tiles, '', false);
     barra.style.width = '0%';
     countdown.textContent = '--:--';
     owner.textContent = para + ' • La ficha ya quedó creada.';
     poCodigoEstadoHtml(estado, 'error', activo.error || 'No se pudo generar el código. Genera otro código para la misma ficha.');
     copiar.disabled = true;
-    regen.hidden = false;
+    regen.hidden = !poEsAdmin();
     regenLabel.textContent = 'Generar otro código';
     return;
   }
   const restante = poCodigoRestanteMs();
   if (activo.estado === 'vencido' || restante <= 0) {
+    activo.estado = 'vencido';
+    activo.code = '';
+    poCodigoTiles(tiles, '', false);
+    badge.textContent = 'Código vencido';
     tiles.classList.add('po-tiles-vencido');
     barra.classList.add('po-fill-vencido');
     barra.style.width = '0%';
     countdown.textContent = '00:00';
     owner.textContent = para + ' • Caducó el ' + fmtFecha(activo.expiresAt) + '.';
-    poCodigoEstadoHtml(estado, 'error', 'Código vencido. Genera otro código para la misma ficha; el anterior ya no sirve.');
+    poCodigoEstadoHtml(estado, 'error', 'Código vencido: ya no se muestra ni sirve. Genera otro código para la misma ficha.');
     copiar.disabled = true;
-    regen.hidden = false;
+    regen.hidden = !poEsAdmin();
     regenLabel.textContent = 'Generar otro código';
     return;
   }
+  poCodigoTiles(tiles, activo.code || '', animar);
   owner.textContent = para + ' • Caduca el ' + fmtFecha(activo.expiresAt) + '.';
   countdown.textContent = poFmtCountdown(restante);
   barra.style.width = Math.min(100, Math.max(0, (restante / (ttl * 1000)) * 100)) + '%';
   poCodigoEstadoHtml(estado, 'esperando',
     'Esperando vinculación… se detecta automáticamente cuando la APK se vincule.');
-  copiar.disabled = false;
-  regen.hidden = false;
-  regenLabel.textContent = 'Regenerar';
+  copiar.disabled = !poEsAdmin();
+  regen.hidden = !poEsAdmin();
+  regenLabel.textContent = activo.revincular ? 'Regenerar revinculación' : 'Regenerar';
+}
+function poCodigoMarcarVinculadoSiCorresponde() {
+  if (!poCodigoActivo || poCodigoActivo.estado === 'vinculado' ||
+      poCodigoActivo.estado === 'error') return false;
+  const device = poDeviceById(poCodigoActivo.deviceId);
+  if (!device) return false;
+  const creadoEn = poCodigoActivo.creadoEn || 0;
+  const vinculadoEn = Date.parse(device.linkedAt || '');
+  const vinculado = (!poCodigoActivo.revincular && device.vinculado === true) ||
+    (Number.isFinite(vinculadoEn) && vinculadoEn > creadoEn) ||
+    (!poCodigoActivo.revincular && device.vinculado === undefined && device.lastSeen &&
+      Date.parse(device.lastSeen) > creadoEn);
+  if (!vinculado) return false;
+  poCodigoActivo.estado = 'vinculado';
+  poCodigoActivo.code = '';
+  if (device.personnelName) poCodigoActivo.personal = device.personnelName;
+  if (device.areaName) poCodigoActivo.area = device.areaName;
+  return true;
 }
 function poCodigoPintar(animar) {
+  poCodigoMarcarVinculadoSiCorresponde();
   poCodigoPintarTarjeta({
     badge: 'poCodigoBadge', regen: 'poCodigoRegenerar', regenLabel: 'poCodigoRegenerarLabel',
     owner: 'poCodigoCaduca', tiles: 'poCodigoValor', countdown: 'poCodigoCountdown',
@@ -25273,6 +25338,7 @@ function poCodigoTick() {
   }
   if (poCodigoRestanteMs() <= 0) {
     poCodigoActivo.estado = 'vencido';
+    poCodigoActivo.code = '';
     setStatus('El código de vinculación de ' + (poCodigoActivo.personal || 'personal operativo') +
       ' venció. Genera otro código para la misma ficha si aún necesitas vincularlo.');
     poCodigoPintar(false);
@@ -25291,7 +25357,16 @@ function poEsAdmin() {
     ? normalizar(window.ccttOperacionesRole) ||
       normalizar(document.documentElement.dataset.ccttOperacionesRole)
     : window.ccttOperacionesRole;
-  return rol === 'admin';
+  if (rol === 'admin') return true;
+  try {
+    return window.ccttOperacionesAdmin === true ||
+      document.documentElement.dataset.ccttOperacionesAdmin === 'true' ||
+      !!(document.body && document.body.classList.contains('cctt-v16-admin')) ||
+      (typeof window.ccttCanAccess === 'function' &&
+        window.ccttCanAccess('adminUsuarios') === true);
+  } catch {
+    return false;
+  }
 }
 async function poGenerarCodigo(device, button) {
   if (!device || device.id === null || device.id === undefined) return null;
@@ -25315,13 +25390,14 @@ async function poGenerarCodigo(device, button) {
       expiresAt: Number.isNaN(expiresAt) ? Date.now() + ttlSeconds * 1000 : expiresAt,
       ttlSeconds,
       estado: 'esperando',
+      revincular,
       creadoEn: Date.now(),
       personal: device.personnelName || '',
       area: device.areaName || '',
     };
     poCodigoPintar(true);
     poCodigoArrancarTimer();
-    setStatus('Código ligado generado para ' + (device.personnelName || 'personal operativo') +
+    setStatus((revincular ? 'Código de revinculación generado para ' : 'Código ligado generado para ') + (device.personnelName || 'personal operativo') +
       '. Caduca en ' + Math.round(ttlSeconds / 60) + ' minutos y solo puede usarse una vez; ' +
       'al capturarlo en la APK, el equipo quedará vinculado a esta ficha sin crear un duplicado.');
     return result;
@@ -25349,16 +25425,9 @@ async function poGenerarCodigo(device, button) {
   }
 }
 function poCodigoRevisarVinculo() {
-  if (!poCodigoActivo || poCodigoActivo.estado === 'vinculado' || poCodigoActivo.estado === 'error') return;
+  if (!poCodigoMarcarVinculadoSiCorresponde()) return;
   const device = poDeviceById(poCodigoActivo.deviceId);
   if (!device) return;
-  const vinculado = device.vinculado === true ||
-    (device.vinculado === undefined && device.lastSeen &&
-      Date.parse(device.lastSeen) > (poCodigoActivo.creadoEn || 0));
-  if (!vinculado) return;
-  poCodigoActivo.estado = 'vinculado';
-  if (device.personnelName) poCodigoActivo.personal = device.personnelName;
-  if (device.areaName) poCodigoActivo.area = device.areaName;
   poCodigoPintar(false);
   const mensaje = $('poAltaMensaje');
   if (mensaje && altaDeviceId !== null && String(altaDeviceId) === String(device.id)) {
@@ -25391,9 +25460,9 @@ async function poCopiarCodigo(labelEl) {
       labelEl.textContent = '¡Código copiado!';
       setTimeout(() => { labelEl.textContent = 'Copiar código'; }, 1800);
     }
-    setStatus('Código copiado: ' + code + '.');
+    setStatus('Código copiado.');
   } else {
-    setStatus('Copia el código manualmente: ' + code + '.');
+    setStatus('Copia el código manualmente desde la tarjeta.');
   }
 }
 
@@ -25482,7 +25551,7 @@ function renderFleetTable() {
     badge.textContent = PO_ESTADO_EQUIPO[estado] || estado;
     const vinculo = document.createElement('span');
     vinculo.className = 'po-cell-sub';
-    vinculo.textContent = poVinculado(device) ? 'Vinculado' : 'Pendiente de vincular';
+    vinculo.textContent = poVinculado(device) ? 'Vinculado · sin código' : 'Pendiente de vincular';
     tdEstado.append(badge, vinculo);
     const contacto = poContacto(device);
     const badgeContacto = document.createElement('span');
@@ -25575,7 +25644,7 @@ function renderInspector() {
   badge.hidden = false;
   badge.className = 'po-estado-badge ' + poEstadoBadgeClase(estado);
   badge.textContent = PO_ESTADO_EQUIPO[estado] || estado;
-  $('poInspSub').textContent = (poVinculado(device) ? 'Vinculado' : 'Sin vincular') +
+  $('poInspSub').textContent = (poVinculado(device) ? 'Vinculado · sin código' : 'Sin vincular') +
     ' • ' + poRegistradoTexto(device) +
     ' • Última conexión: ' + (device.lastSeen ? fmtFecha(device.lastSeen) : 'sin conexión') +
     (estado === 'baja'
@@ -25658,20 +25727,63 @@ function renderInspector() {
       'o desinstalarla, sin borrar historial ni token.';
   $('poInspAppDesactivar').hidden = appDisabled.disabled;
   $('poInspAppReactivar').hidden = !appDisabled.disabled;
+  const linkCode = device.linkCode && typeof device.linkCode === 'object' ? device.linkCode : null;
+  if (linkCode && linkCode.status === 'vigente' && linkCode.code && poEsAdmin()) {
+    const expiresAt = Date.parse(linkCode.expiresAt);
+    if (!poCodigoActivo || String(poCodigoActivo.deviceId) !== String(device.id) ||
+        poCodigoActivo.code !== linkCode.code) {
+      poCodigoActivo = {
+        deviceId: device.id,
+        code: String(linkCode.code),
+        expiresAt: Number.isNaN(expiresAt) ? Date.now() + 600000 : expiresAt,
+        ttlSeconds: Number(linkCode.ttlSeconds) > 0 ? Number(linkCode.ttlSeconds) : 600,
+        estado: 'esperando',
+        revincular: device.vinculado === true,
+        creadoEn: Date.parse(linkCode.createdAt) || Date.now(),
+        personal: device.personnelName || '',
+        area: device.areaName || '',
+      };
+      poCodigoArrancarTimer();
+    }
+  } else if (linkCode && linkCode.status === 'expirado' &&
+      (!poCodigoActivo || String(poCodigoActivo.deviceId) !== String(device.id) ||
+       poCodigoActivo.estado !== 'esperando')) {
+    poCodigoActivo = {
+      deviceId: device.id, code: '', expiresAt: Date.parse(linkCode.expiresAt) || 0,
+      ttlSeconds: 600, estado: 'vencido',
+      personal: device.personnelName || '', area: device.areaName || '',
+    };
+  } else if (!linkCode && device.vinculado === true && poCodigoActivo &&
+      String(poCodigoActivo.deviceId) === String(device.id) &&
+      poCodigoActivo.estado === 'esperando' && !poCodigoActivo.revincular) {
+    poCodigoActivo.estado = 'vinculado';
+    poCodigoActivo.code = '';
+  }
   const codigoBtn = $('poInspCodigoBtn');
   const nota = $('poInspCodigoNota');
+  const codigoBtnTexto = [...codigoBtn.childNodes].find((nodo) => nodo.nodeType === 3);
+  if (codigoBtnTexto) {
+    codigoBtnTexto.textContent = device.vinculado === true ? 'Revincular' : 'Código';
+  }
   if (estado === 'baja') {
     codigoBtn.disabled = true;
     nota.textContent = 'Equipo dado de baja: reactívalo para generar un código de vinculación.';
   } else if (device.vinculado === true) {
-    codigoBtn.disabled = true;
-    nota.textContent = 'Ya vinculado: no se genera otro código para esta ficha.';
+    codigoBtn.disabled = !poEsAdmin();
+    nota.textContent = poEsAdmin()
+      ? 'Vinculado · sin código visible. Revincular es explícito: solo un Administrador, con confirmación; el código nuevo invalidará el vínculo anterior al usarse.'
+      : 'Vinculado · sin código visible. Solo un Administrador puede revincular explícitamente.';
   } else {
-    codigoBtn.disabled = false;
-    nota.textContent = poCodigoActivo && String(poCodigoActivo.deviceId) === String(device.id) &&
-      poCodigoActivo.estado === 'esperando'
-      ? 'Hay un código vigente para esta ficha; regenerarlo invalida el anterior sin usar.'
-      : '';
+    codigoBtn.disabled = !poEsAdmin();
+    const activoFicha = poCodigoActivo &&
+      String(poCodigoActivo.deviceId) === String(device.id) ? poCodigoActivo : null;
+    nota.textContent = activoFicha && activoFicha.estado === 'esperando' &&
+        poCodigoRestanteMs() > 0
+      ? 'Hay un código vigente sin usar para esta ficha; regenerarlo invalida el anterior sin usar.'
+      : activoFicha && (activoFicha.estado === 'vencido' ||
+          (activoFicha.estado === 'esperando' && poCodigoRestanteMs() <= 0))
+        ? 'Código vencido: ya no se muestra ni sirve; genera otro código para esta ficha.'
+        : 'Pendiente de vincular: genera un código vigente de un solo uso (10 minutos).';
   }
   poCodigoPintar(false);
 }
@@ -27281,6 +27393,11 @@ $('poCodigoUrlOjo').addEventListener('click', () => {
 });
 $('poCodigoRegenerar').addEventListener('click', async () => {
   if (altaDeviceId === null) return;
+  if (poCodigoActivo && poCodigoActivo.estado === 'vinculado') {
+    setStatus('Equipo vinculado · sin código visible. La revinculación explícita de un Administrador se hace desde el inspector en Equipos.');
+    poCodigoPintar(false);
+    return;
+  }
   const device = poDeviceById(altaDeviceId) || {
     id: altaDeviceId,
     personnelName: $('poCodigoPersonal').value.trim(),
@@ -27952,24 +28069,23 @@ const PO_VIEWS = {
   reglasClaves: ['Reglas y claves', 'Reglas de operación transcritas y claves operativas sincronizadas a la APK'],
   sos: ['Alertas SOS', 'Pendientes activas, seguimiento, cierre e historial completo'],
 };
-function poSwitchView(view) {
-  if (!PO_VIEWS[view]) view = 'resumen';
-  document.querySelectorAll('#page-personalOperativo [data-po-panel]').forEach((panel) => {
-    panel.hidden = panel.dataset.poPanel !== view;
-  });
-  
 let poRecoveryData = null;
 let poRecoveryCargando = false;
 let poRecoverySucio = false;
-function poRecoveryRol() {
-  const valor = window.ccttOperacionesRole ||
-    document.documentElement.dataset.ccttOperacionesRole || 'viewer';
-  return ['viewer', 'editor', 'admin'].includes(String(valor).toLowerCase())
-    ? String(valor).toLowerCase() : 'viewer';
+let poRecoveryOcupado = false;
+let poRecoveryBloqueado = false;
+function poRecoveryEstadoRol() {
+  return String(window.ccttOperacionesRoleState ||
+    document.documentElement.dataset.ccttOperacionesRoleState || 'pending').toLowerCase();
 }
-function poRecoveryEstado(texto) {
+function poRecoveryEsAdmin() {
+  return !poRecoveryBloqueado && poEsAdmin();
+}
+function poRecoveryEstado(texto, esError = false) {
   const el = $('poRecoveryStatus');
-  if (el) el.textContent = texto;
+  if (!el) return;
+  el.textContent = texto;
+  el.dataset.error = esError ? 'true' : 'false';
 }
 function poRecoveryError(valor) {
   if (typeof valor !== 'string' || valor.length < 8 || valor.length > 64) {
@@ -28005,29 +28121,103 @@ function poRecoveryGenerarSegura() {
   }
   return chars.join('');
 }
+function poRecoveryValidar(resultado, esperado = null) {
+  const recovery = resultado && typeof resultado === 'object' ? resultado.recovery : null;
+  if (!recovery || typeof recovery !== 'object' || Array.isArray(recovery)) {
+    throw new Error('el servidor no devolvió el estado de la contraseña secundaria (respuesta vacía o inválida)');
+  }
+  if (typeof recovery.assigned !== 'boolean' ||
+      !Number.isFinite(Number(recovery.version)) || Number(recovery.version) < 0) {
+    throw new Error('el servidor devolvió un estado inválido de la contraseña secundaria (assigned/version)');
+  }
+  const version = Number(recovery.version);
+  if (recovery.assigned && poRecoveryError(recovery.password)) {
+    throw new Error('el servidor devolvió la contraseña secundaria como asignada, versión ' +
+      version + ', pero sin una contraseña válida');
+  }
+  if (!recovery.assigned && recovery.password) {
+    throw new Error('el servidor devolvió la contraseña secundaria como no asignada, versión ' +
+      version + ', pero con contraseña');
+  }
+  if (esperado && esperado.password !== undefined &&
+      (!recovery.assigned || recovery.password !== esperado.password)) {
+    throw new Error('el servidor devolvió ' +
+      (recovery.assigned ? 'una contraseña distinta' : 'Sin asignar') +
+      ', versión ' + version + ', en lugar de la contraseña guardada');
+  }
+  if (esperado && esperado.assigned === false && recovery.assigned) {
+    throw new Error('el servidor devolvió la contraseña secundaria todavía asignada, versión ' +
+      version + ', en lugar de revocada');
+  }
+  if (esperado && Number.isFinite(esperado.versionMinima) &&
+      version < esperado.versionMinima) {
+    throw new Error('el servidor devolvió la versión ' + version +
+      ' y se esperaba al menos la versión ' + esperado.versionMinima);
+  }
+  return { ...recovery, version };
+}
+function poRecoveryControles(admin) {
+  const habilitado = admin && !poRecoveryOcupado;
+  for (const id of ['poRecoveryPassword', 'poRecoveryConfirm', 'poRecoveryVer',
+      'poRecoveryCopiar', 'poRecoveryGenerar', 'poRecoveryGuardar',
+      'poRecoveryActualizar']) {
+    const el = $(id);
+    if (el) el.disabled = !habilitado;
+  }
+  const revocar = $('poRecoveryRevocar');
+  if (revocar) {
+    revocar.disabled = !habilitado || !(poRecoveryData && poRecoveryData.assigned);
+  }
+}
+function poRecoveryLimpiar() {
+  const input = $('poRecoveryPassword');
+  const confirm = $('poRecoveryConfirm');
+  if (input) { input.value = ''; input.type = 'password'; }
+  if (confirm) confirm.value = '';
+  const verTexto = $('poRecoveryVerTexto');
+  if (verTexto) verTexto.textContent = 'Ver';
+  const ver = $('poRecoveryVer');
+  if (ver) ver.setAttribute('aria-pressed', 'false');
+  poRecoveryData = null;
+  poRecoverySucio = false;
+}
 function poRecoveryRender() {
-  const admin = poRecoveryRol() === 'admin';
+  const admin = poRecoveryEsAdmin();
   const bloqueado = $('poRecoveryLocked');
   const panel = $('poRecoveryAdmin');
   const badge = $('poRecoveryBadge');
   if (!bloqueado || !panel || !badge) return;
   bloqueado.hidden = admin;
   panel.hidden = !admin;
+  poRecoveryControles(admin);
   if (!admin) {
+    const pendiente = poRecoveryEstadoRol() === 'pending';
+    const texto = $('poRecoveryLockedTexto');
+    if (texto) {
+      texto.textContent = pendiente
+        ? 'Verificando tu rol: la contraseña secundaria general solo se muestra a un Administrador de CCTT Operaciones o al administrador general.'
+        : 'Tu rol actual no permite ver ni cambiar la contraseña secundaria general. Pide a un Administrador de CCTT Operaciones que la asigne o la revise.';
+    }
+    if (pendiente) {
+      if (!poRecoveryData) {
+        badge.textContent = 'Verificando rol…';
+        badge.className = 'po-recovery-badge po-recovery-badge-off';
+      }
+      return;
+    }
     badge.textContent = 'Solo Administrador';
     badge.className = 'po-recovery-badge po-recovery-badge-off';
-    const input = $('poRecoveryPassword');
-    const confirm = $('poRecoveryConfirm');
-    if (input) { input.value = ''; input.type = 'password'; }
-    if (confirm) confirm.value = '';
-    poRecoveryData = null;
-    poRecoverySucio = false;
+    poRecoveryLimpiar();
+    poRecoveryControles(false);
     return;
   }
   const data = poRecoveryData;
   if (!data) {
     badge.textContent = 'Sin consultar';
     badge.className = 'po-recovery-badge po-recovery-badge-off';
+    $('poRecoveryMeta').textContent = 'Sin consultar todavía.';
+    $('poRecoveryGuardarTexto').textContent = 'Guardar contraseña secundaria';
+    poRecoveryControles(true);
     return;
   }
   const counts = data.counts || { total: 0, synced: 0, pending: 0 };
@@ -28053,10 +28243,12 @@ function poRecoveryRender() {
       'Todavía no se ha asignado') +
     ' · Versión ' + Number(data.version || 0) +
     (data.updatedAt ? ' · Actualizada el ' + fmtFecha(data.updatedAt) : '') +
-    (data.updatedBy ? ' por ' + data.updatedBy : '') + '.';
+    (data.updatedBy ? ' por ' + data.updatedBy : '') + '.' +
+    (data.warning ? ' Aviso: ' + data.warning : '') +
+    (data.assigned && data.verifierReady === false
+      ? ' Aviso: falta el verificador para sincronizar a la APK; vuelve a guardar la contraseña.' : '');
   $('poRecoveryGuardarTexto').textContent = data.assigned
     ? 'Cambiar contraseña secundaria' : 'Guardar contraseña secundaria';
-  $('poRecoveryRevocar').disabled = !data.assigned;
   $('poRecoveryCounts').textContent = counts.total
     ? counts.synced + ' de ' + counts.total + ' equipo(s) vinculado(s) sincronizado(s) · ' +
       counts.pending + ' pendiente(s) de sincronizar con señal.'
@@ -28115,29 +28307,38 @@ function poRecoveryRender() {
     fila.append(texto, fecha);
     eventos.append(fila);
   }
+  poRecoveryControles(true);
+}
+async function poRecoveryConsultar(esperado = null) {
+  return poRecoveryValidar(await api('apk-recovery-get'), esperado);
 }
 async function poRecoveryCargar(forzar = false) {
-  if (poRecoveryRol() !== 'admin') { poRecoveryRender(); return; }
-  if (poRecoveryCargando) return;
-  if (poRecoveryData && !forzar) { poRecoveryRender(); return; }
+  if (!poRecoveryEsAdmin()) { poRecoveryRender(); return null; }
+  if (poRecoveryCargando || poRecoveryOcupado) return null;
+  if (poRecoveryData && !forzar) { poRecoveryRender(); return poRecoveryData; }
   poRecoveryCargando = true;
   poRecoveryEstado('Consultando la contraseña secundaria general…');
   try {
-    const resultado = await api('apk-recovery-get');
-    poRecoveryData = resultado.recovery || null;
-    if (!poRecoverySucio) {
-      $('poRecoveryPassword').value = poRecoveryData && poRecoveryData.password
-        ? poRecoveryData.password : '';
+    const data = await poRecoveryConsultar();
+    poRecoveryData = data;
+    if (!poRecoverySucio || forzar) {
+      $('poRecoveryPassword').value = data.assigned ? data.password : '';
       $('poRecoveryConfirm').value = '';
+      poRecoverySucio = false;
     }
     poRecoveryRender();
-    poRecoveryEstado(poRecoveryData && poRecoveryData.assigned
-      ? 'Contraseña secundaria general asignada, versión ' + poRecoveryData.version + '.'
-      : 'No hay contraseña secundaria general asignada.');
+    poRecoveryEstado(data.assigned
+      ? 'Contraseña secundaria general asignada, versión ' + data.version + '.'
+      : 'No hay contraseña secundaria general asignada, versión ' + data.version + '.');
+    return data;
   } catch (error) {
-    poRecoveryEstado('No se pudo consultar la contraseña secundaria: ' + error.message);
+    poRecoveryRender();
+    poRecoveryEstado('No se pudo consultar la contraseña secundaria: ' + error.message +
+      '. Se conserva lo que ves en los campos; pulsa «Actualizar estado» para reintentar.', true);
+    return null;
   } finally {
     poRecoveryCargando = false;
+    poRecoveryControles(poRecoveryEsAdmin());
   }
 }
 function poRecoveryAlAbrir() {
@@ -28146,6 +28347,7 @@ function poRecoveryAlAbrir() {
 }
 if ($('poRecoveryVer')) {
   $('poRecoveryVer').addEventListener('click', () => {
+    if (!poRecoveryEsAdmin()) return;
     const input = $('poRecoveryPassword');
     const mostrar = input.type === 'password';
     input.type = mostrar ? 'text' : 'password';
@@ -28153,8 +28355,9 @@ if ($('poRecoveryVer')) {
     $('poRecoveryVerTexto').textContent = mostrar ? 'Ocultar' : 'Ver';
   });
   $('poRecoveryCopiar').addEventListener('click', async () => {
+    if (!poRecoveryEsAdmin()) return;
     const valor = $('poRecoveryPassword').value;
-    if (!valor) { poRecoveryEstado('No hay contraseña secundaria para copiar.'); return; }
+    if (!valor) { poRecoveryEstado('No hay contraseña secundaria para copiar.', true); return; }
     try {
       await navigator.clipboard.writeText(valor);
       poRecoveryEstado('Contraseña secundaria copiada.');
@@ -28166,10 +28369,11 @@ if ($('poRecoveryVer')) {
       const ok = document.execCommand && document.execCommand('copy');
       input.type = tipo;
       poRecoveryEstado(ok ? 'Contraseña secundaria copiada.'
-        : 'No se pudo copiar automáticamente; pulsa Ver y cópiala manualmente.');
+        : 'No se pudo copiar automáticamente; pulsa Ver y cópiala manualmente.', !ok);
     }
   });
   $('poRecoveryGenerar').addEventListener('click', () => {
+    if (!poRecoveryEsAdmin()) return;
     const valor = poRecoveryGenerarSegura();
     $('poRecoveryPassword').value = valor;
     $('poRecoveryConfirm').value = valor;
@@ -28183,12 +28387,17 @@ if ($('poRecoveryVer')) {
     $(id).addEventListener('input', () => { poRecoverySucio = true; });
   }
   $('poRecoveryGuardar').addEventListener('click', async () => {
+    if (!poRecoveryEsAdmin()) {
+      poRecoveryRender();
+      return;
+    }
+    if (poRecoveryOcupado) return;
     const valor = $('poRecoveryPassword').value;
     const confirm = $('poRecoveryConfirm').value;
     const error = poRecoveryError(valor);
-    if (error) { poRecoveryEstado(error); return; }
+    if (error) { poRecoveryEstado(error, true); return; }
     if (valor !== confirm) {
-      poRecoveryEstado('La confirmación no coincide con la contraseña secundaria. Repítela igual para guardarla.');
+      poRecoveryEstado('La confirmación no coincide con la contraseña secundaria. Repítela igual para guardarla.', true);
       return;
     }
     const yaAsignada = !!(poRecoveryData && poRecoveryData.assigned);
@@ -28196,54 +28405,86 @@ if ($('poRecoveryVer')) {
       ? '¿Cambiar la contraseña secundaria general de todos los equipos vinculados? La anterior dejará de servir en cada equipo en cuanto sincronice con señal; los equipos sin señal seguirán con la anterior hasta sincronizar.'
       : '¿Asignar esta contraseña secundaria general a todos los equipos vinculados? Cada equipo la recibirá cuando sincronice con señal.');
     if (!confirmado) return;
-    const button = $('poRecoveryGuardar');
-    button.disabled = true;
+    poRecoveryOcupado = true;
+    poRecoveryControles(true);
+    poRecoveryEstado('Guardando y confirmando la contraseña secundaria general…');
     try {
-      const resultado = await api('apk-recovery-save', { password: valor });
-      poRecoveryData = resultado.recovery || null;
+      const guardada = poRecoveryValidar(
+        await api('apk-recovery-save', { password: valor }), { password: valor });
+      const confirmada = await poRecoveryConsultar(
+        { password: valor, versionMinima: guardada.version });
+      poRecoveryData = confirmada;
       poRecoverySucio = false;
+      $('poRecoveryPassword').value = confirmada.password;
       $('poRecoveryConfirm').value = '';
       poRecoveryRender();
-      poRecoveryEstado('Contraseña secundaria general guardada, versión ' +
-        (poRecoveryData ? poRecoveryData.version : '') +
+      poRecoveryEstado('Contraseña secundaria general guardada y confirmada, versión ' +
+        confirmada.version +
         '. Cada equipo debe sincronizar con señal para recibirla; revisa los pendientes en la lista.');
     } catch (error) {
-      poRecoveryEstado('No se pudo guardar la contraseña secundaria: ' + error.message);
+      poRecoverySucio = true;
+      poRecoveryRender();
+      poRecoveryEstado('No se pudo guardar o confirmar la contraseña secundaria: ' +
+        error.message +
+        '. No se marcó como guardada y los campos se conservan para reintentar.', true);
     } finally {
-      button.disabled = false;
+      poRecoveryOcupado = false;
+      poRecoveryControles(poRecoveryEsAdmin());
     }
   });
   $('poRecoveryRevocar').addEventListener('click', async () => {
+    if (!poRecoveryEsAdmin() || poRecoveryOcupado) return;
     const confirmado = await poConfirmar(
       '¿Revocar la contraseña secundaria general de todos los equipos vinculados? Dejará de servir en cada equipo en cuanto sincronice con señal; los equipos sin señal la conservarán hasta sincronizar.');
     if (!confirmado) return;
-    const button = $('poRecoveryRevocar');
-    button.disabled = true;
+    poRecoveryOcupado = true;
+    poRecoveryControles(true);
+    poRecoveryEstado('Revocando y confirmando la contraseña secundaria general…');
     try {
-      const resultado = await api('apk-recovery-revoke');
-      poRecoveryData = resultado.recovery || null;
+      const revocada = poRecoveryValidar(
+        await api('apk-recovery-revoke'), { assigned: false });
+      const confirmada = await poRecoveryConsultar(
+        { assigned: false, versionMinima: revocada.version });
+      poRecoveryData = confirmada;
       poRecoverySucio = false;
       $('poRecoveryPassword').value = '';
       $('poRecoveryConfirm').value = '';
       poRecoveryRender();
-      poRecoveryEstado('Contraseña secundaria general revocada, versión ' +
-        (poRecoveryData ? poRecoveryData.version : '') +
+      poRecoveryEstado('Contraseña secundaria general revocada y confirmada, versión ' +
+        confirmada.version +
         '. Cada equipo debe sincronizar con señal para retirarla; revisa los pendientes en la lista.');
     } catch (error) {
-      poRecoveryEstado('No se pudo revocar la contraseña secundaria: ' + error.message);
-      button.disabled = false;
+      poRecoveryRender();
+      poRecoveryEstado('No se pudo revocar o confirmar la contraseña secundaria: ' +
+        error.message + '. Los campos se conservan.', true);
+    } finally {
+      poRecoveryOcupado = false;
+      poRecoveryControles(poRecoveryEsAdmin());
     }
   });
   $('poRecoveryActualizar').addEventListener('click', () => {
-    poRecoverySucio = false;
     void poRecoveryCargar(true);
   });
-  window.addEventListener('cctt:operaciones-role', () => {
+  const alCambiarRol = () => {
     poRecoveryRender();
-    if (poRecoveryRol() === 'admin') void poRecoveryCargar(false);
+    if (poRecoveryEsAdmin()) void poRecoveryCargar(false);
+  };
+  window.addEventListener('cctt:operaciones-role', alCambiarRol);
+  window.addEventListener('cctt:access-updated', alCambiarRol);
+  window.addEventListener('cctt:session', () => { poRecoveryBloqueado = false; });
+  window.addEventListener('cctt:cloud-account', () => { poRecoveryBloqueado = false; });
+  window.addEventListener('cctt:logout', () => {
+    poRecoveryBloqueado = true;
+    poRecoveryLimpiar();
+    poRecoveryRender();
   });
   poRecoveryRender();
 }
+function poSwitchView(view) {
+  if (!PO_VIEWS[view]) view = 'resumen';
+  document.querySelectorAll('#page-personalOperativo [data-po-panel]').forEach((panel) => {
+    panel.hidden = panel.dataset.poPanel !== view;
+  });
 document.querySelectorAll('#page-personalOperativo [data-po-view]').forEach((button) => {
     button.setAttribute('aria-current', button.dataset.poView === view ? 'page' : 'false');
   });
@@ -29092,6 +29333,9 @@ body.cctt-can-assign:not(.cctt-v16-admin) :is(#ccttAccessTab_vault,#ccttAccessTa
 #ccttOperacionesRoleWrap select,#ccttAccessBulkRoleWrap select{min-height:44px;box-sizing:border-box;padding:9px 11px;border:1px solid var(--cctt-theme-line,var(--line));border-radius:9px;background:var(--cctt-theme-input,var(--card));color:var(--cctt-theme-inputtext,var(--text));font:inherit;font-weight:700}
 #ccttOperacionesRoleWrap select:disabled,#ccttAccessBulkRoleWrap select:disabled{opacity:.65;cursor:not-allowed}
 #ccttOperacionesRoleNote{margin:8px 0 0;color:var(--cctt-theme-muted,var(--muted));font-weight:650}
+.cctt-operaciones-role-state{display:inline-flex;align-items:center;gap:7px;min-height:36px;box-sizing:border-box;margin-top:10px;padding:7px 12px;border:1px solid var(--cctt-theme-accent,var(--accent));border-radius:999px;background:var(--cctt-theme-card,var(--card));color:var(--cctt-theme-text,var(--text));font-size:13px;font-weight:850;line-height:1.25}
+.cctt-operaciones-role-state[data-state="sin-guardar"]{border-style:dashed;background:color-mix(in srgb,var(--cctt-theme-accent,var(--accent)) 16%,var(--cctt-theme-card,var(--card)))}
+.cctt-operaciones-role-state[data-state="guardado"]{background:color-mix(in srgb,var(--cctt-theme-accent,var(--accent)) 10%,var(--cctt-theme-card,var(--card)))}
 #page-adminUsuarios select:focus-visible{outline:3px solid var(--cctt-theme-accent,var(--accent));outline-offset:2px}
 .cctt-access-role{display:inline-flex;align-items:center;gap:6px;margin:2px 4px 2px 0;padding:3px 8px;border:1px solid var(--cctt-theme-accent,var(--accent));border-radius:999px;font-size:12px;font-weight:800;color:var(--cctt-theme-text,var(--text));background:color-mix(in srgb,var(--cctt-theme-accent,var(--accent)) 14%,transparent)}
 .cctt-access-role svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
@@ -29113,7 +29357,7 @@ aprendizajeModulos:'Herramientas',diagramasMentales:'Herramientas',recordatorioC
 sesionesSeguridad:'Administración y seguridad',autenticadorAutorizado:'Administración y seguridad'
 };
 const notes={
-personalOperativo:'Incluye sus vistas y el rol Solo ver, Editor o Administrador que se elige debajo. También visible con Sesiones y seguridad por compatibilidad.',
+personalOperativo:'Incluye sus vistas y el rol Solo ver, Editor o Administrador del selector de arriba. También visible con Sesiones y seguridad por compatibilidad.',
 analisisPis:'También visible con Balance de citas por compatibilidad.',
 conteos:'Carriles. Control terminales se asigna por separado.',
 controlTerminales:'Terminales dentro de Conteos.',
@@ -29132,27 +29376,67 @@ let renderedSignature='';
 let baseline=null;
 let baselineOperacionesRole=null;
 let loadedOperaciones=null;
+let pendingRoleChoice=null;
+let bulkResultText=null;
 const normalizeRole=value=>window.ccttNormalizeOperacionesRole?window.ccttNormalizeOperacionesRole(value):(['viewer','editor','admin'].includes(String(value||'').toLowerCase())?String(value).toLowerCase():null);
 const roleLabel=value=>window.ccttOperacionesRoleLabel?window.ccttOperacionesRoleLabel(value):({viewer:'Solo ver',editor:'Editor',admin:'Administrador'})[normalizeRole(value)]||'Sin rol';
 const roleDescription=value=>({viewer:'Solo ver: consulta ubicaciones, equipos, avisos, SOS, áreas, ayuda, bloqueos y claves; no publica ni guarda cambios.',editor:'Editor: opera avisos, ayuda, áreas, claves, bloqueos, SOS, presencia y fichas de equipos existentes; no da de alta equipos ni genera códigos de vinculación de equipos existentes.',admin:'Administrador: todo lo del Editor y además alta de equipos y códigos de vinculación de equipos existentes.'})[normalizeRole(value)]||'';
 function userOperacionesRole(user,userId){
 const protectedUser=!!user&&(user.protected===true||['admin','creator','creador'].includes(String(user.role||'').toLowerCase())||(Array.isArray(user.modules)&&user.modules.includes('adminUsuarios')));
 if(protectedUser)return{role:'admin',protected:true,hadRole:true,hadModule:Array.isArray(user?.modules)&&user.modules.includes('personalOperativo')};
-const hadRole=!!normalizeRole(user?.operacionesRole);
+const hadRole=user&&Object.prototype.hasOwnProperty.call(user,'operacionesRoleStored')?(user.operacionesRoleStored===true||(typeof user.operacionesRoleStored==='string'&&!!normalizeRole(user.operacionesRoleStored)&&normalizeRole(user.operacionesRoleStored)===normalizeRole(user.operacionesRole))):!!normalizeRole(user?.operacionesRole);
 const hadModule=Array.isArray(user?.modules)&&user.modules.includes('personalOperativo');
 return{role:normalizeRole(user?.operacionesRole)||(hadModule?'editor':null),protected:false,hadRole,hadModule};
+}
+function placeRoleSelector(wrap){
+const fixed=by('ccttAccessFixedBar');
+if(fixed){if(wrap.parentElement!==fixed)fixed.append(wrap);return}
+const editor=by('ccttAccessEditor');
+const selected=editor?.querySelector('.cctt-access-selected');
+const grid=by('ccttPermGrid');
+if(selected){if(wrap.previousElementSibling!==selected)selected.after(wrap)}
+else if(editor){const summary=editor.querySelector(':scope>summary');if(summary){if(wrap.previousElementSibling!==summary)summary.after(wrap)}else if(editor.firstElementChild!==wrap)editor.prepend(wrap)}
+else if(grid&&wrap.nextElementSibling!==grid)grid.before(wrap);
+}
+function setSharedRole(value,source){
+const role=normalizeRole(value);
+if(!role)return null;
+const select=by('ccttOperacionesRole');
+const bulk=by('ccttAccessBulkOperacionesRole');
+const parent=by('ccttPermGrid')?.querySelector('input[value="personalOperativo"]');
+const fixedLoaded=loadedOperaciones?.protected===true||!!(loadedOperaciones?.userId&&loadedOperaciones.userId===window.ccttCurrentNavUser);
+if(source==='individual'&&fixedLoaded)return null;
+if(source==='bulk'&&fixedLoaded){if(bulk)bulk.value=role}
+else{if(select)select.value=role;if(bulk)bulk.value=role}
+if(parent&&!parent.checked)parent.checked=true;
+const targetId=loadedOperaciones?.userId||by('ccttTargetUser')?.value.trim()||'';
+const userIds=source==='bulk'?selectedUsers():(targetId?[targetId]:[]);
+pendingRoleChoice={value:role,userIds:[...new Set(userIds)]};
+return role;
+}
+function roleStateInfo(){
+const parent=by('ccttPermGrid')?.querySelector('input[value="personalOperativo"]');
+const current=currentGridOperacionesRole();
+const historic=!!loadedOperaciones?.hadModule&&!loadedOperaciones?.hadRole&&current==='editor'&&baselineOperacionesRole==='editor';
+let pending=false;
+if(loadedOperaciones)pending=current!==baselineOperacionesRole||historic;
+else pending=!!pendingRoleChoice||!!parent?.checked;
+let text;
+if(!loadedOperaciones&&!pendingRoleChoice)text='Sin usuario seleccionado';
+else if(current)text=roleLabel(current)+(historic?' por defecto histórico':'')+' · '+(pending?'sin guardar':'guardado');
+else text='Sin CCTT Operaciones · '+(pending?'sin guardar':'guardado');
+return{current,pending,historic,text};
 }
 function ensureRoleSelector(){
 const grid=by('ccttPermGrid');
 if(!grid)return null;
 let wrap=by('ccttOperacionesRoleWrap');
-if(wrap)return wrap;
+if(wrap){placeRoleSelector(wrap);return wrap}
 wrap=make('div','','');
 wrap.id='ccttOperacionesRoleWrap';
-wrap.hidden=true;
 const label=make('label','');
 label.htmlFor='ccttOperacionesRole';
-label.innerHTML=svgIcon('M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6zM9 12l2 2 4-4')+'<span>Rol individual en CCTT Operaciones de este usuario</span>';
+label.innerHTML=svgIcon('M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6zM9 12l2 2 4-4')+'<span>Rol en CCTT Operaciones de este usuario</span>';
 const select=make('select');
 select.id='ccttOperacionesRole';
 for(const [value,text] of [['viewer','Solo ver'],['editor','Editor · sin alta ni códigos de equipo'],['admin','Administrador · con alta y códigos de equipo']]){
@@ -29162,12 +29446,15 @@ select.append(option);
 }
 select.value='viewer';
 label.append(select);
+const state=make('span','Sin usuario seleccionado','cctt-operaciones-role-state');
+state.id='ccttOperacionesRoleState';
+state.setAttribute('role','status');
 const note=make('p','','');
 note.id='ccttOperacionesRoleNote';
 note.setAttribute('role','status');
-wrap.append(label,note);
-grid.after(wrap);
-select.addEventListener('change',()=>{syncRoleSelector();updateState();updateBulkState()});
+wrap.append(label,state,note);
+placeRoleSelector(wrap);
+select.addEventListener('change',()=>{setSharedRole(select.value,'individual');updateState();updateBulkState()});
 return wrap;
 }
 function syncRoleSelector(){
@@ -29176,23 +29463,36 @@ if(!wrap)return;
 const parent=by('ccttPermGrid')?.querySelector('input[value="personalOperativo"]');
 const select=by('ccttOperacionesRole');
 const note=by('ccttOperacionesRoleNote');
+const stateEl=by('ccttOperacionesRoleState');
 const protectedLoaded=loadedOperaciones?.protected===true;
-const selfLoaded=loadedOperaciones?.userId&&loadedOperaciones.userId===window.ccttCurrentNavUser;
+const selfLoaded=!!(loadedOperaciones?.userId&&loadedOperaciones.userId===window.ccttCurrentNavUser);
 if(protectedLoaded)select.value='admin';
 else if(selfLoaded)select.value=normalizeRole(window.ccttOperacionesRole)||loadedOperaciones.role||'viewer';
-select.disabled=protectedLoaded||!!selfLoaded;
-wrap.hidden=!(parent?.checked||protectedLoaded);
-if(protectedLoaded)note.textContent='Administrador fijo: cuenta administradora o creadora; este rol no se puede bajar desde Administrar accesos.';
-else if(selfLoaded)note.textContent='Tu propio rol en CCTT Operaciones no se cambia desde tu cuenta; debe ajustarlo un administrador o el creador.';
-else if(loadedOperaciones?.hadModule&&!loadedOperaciones?.hadRole&&select.value==='editor')note.textContent='Sin rol registrado: se muestra Editor por defecto histórico para no quitar la operación que ya tenía, sin alta ni códigos de equipo. Cámbialo a Solo ver o Administrador antes de guardar si corresponde. Este selector individual es el que se guarda con «Guardar»; el selector en bloque de la lista no cambia este rol.';
-else if(loadedOperaciones&&!loadedOperaciones.hadModule&&!loadedOperaciones.hadRole)note.textContent='Nueva asignación: Solo ver por defecto; ahora está elegido '+roleLabel(select.value)+' y al pulsar «Guardar» este usuario quedará como '+roleLabel(select.value)+' en CCTT Operaciones. Si debe dar de alta equipos, elige aquí Administrador antes de guardar. '+roleDescription(select.value)+' El selector en bloque de la lista no cambia este rol individual.';
-else note.textContent='Al pulsar «Guardar», este usuario quedará como '+roleLabel(select.value)+' en CCTT Operaciones. '+roleDescription(select.value)+' El selector en bloque de la lista no cambia este rol individual.';
+select.disabled=protectedLoaded||selfLoaded||!loadedOperaciones;
+wrap.hidden=false;
+const info=roleStateInfo();
+wrap.dataset.roleState=info.pending?'sin-guardar':'guardado';
+wrap.dataset.roleValue=info.current||'';
+if(stateEl){
+if(stateEl.textContent!==info.text)stateEl.textContent=info.text;
+stateEl.dataset.state=info.pending?'sin-guardar':'guardado';
+}
+let text;
+if(protectedLoaded)text='Administrador fijo · guardado: cuenta administradora o creadora; este rol no se puede bajar desde Administrar accesos. El selector en bloque no baja este rol; para otros usuarios en bloque elige su rol en la lista.';
+else if(selfLoaded)text='Tu propio rol en CCTT Operaciones no se cambia desde tu cuenta; debe ajustarlo un administrador o el creador. Estado: '+info.text+'.';
+else if(info.historic)text='Sin rol registrado: Editor por defecto histórico · sin guardar, para no quitar la operación que ya tenía, sin alta ni códigos de equipo. Cámbialo a Solo ver o Administrador antes de guardar si corresponde; al pulsar «Guardar permisos» quedará registrado. El mismo rol se usa con «Añadir marcados».';
+else if(!loadedOperaciones)text=pendingRoleChoice?'Rol elegido en bloque: '+roleLabel(pendingRoleChoice.value)+' · sin guardar. Al abrir o consultar ese usuario, este selector conservará ese rol hasta guardarlo.':'Consulta o abre un usuario para elegir su rol. Al elegir Solo ver, Editor o Administrador se marcará CCTT Operaciones y el mismo rol se usará con «Guardar permisos» y con «Añadir marcados».';
+else if(!parent?.checked&&baselineOperacionesRole)text='CCTT Operaciones no está marcado: al pulsar «Guardar permisos» se retirará el rol actual ('+roleLabel(baselineOperacionesRole)+') · sin guardar. Elige Solo ver, Editor o Administrador para volver a marcarlo automáticamente.';
+else if(!parent?.checked)text='CCTT Operaciones no está marcado. Elige Solo ver, Editor o Administrador y se marcará automáticamente; quedará sin guardar hasta pulsar «Guardar permisos» o «Añadir marcados».';
+else if(loadedOperaciones&&!loadedOperaciones.hadModule&&!loadedOperaciones.hadRole)text='Nueva asignación: '+info.text+'. Al pulsar «Guardar permisos» o «Añadir marcados» este usuario quedará como '+roleLabel(select.value)+' en CCTT Operaciones. '+roleDescription(select.value)+' Ambos selectores están sincronizados.';
+else text=info.text+'. '+roleDescription(select.value)+' Ambos selectores están sincronizados: «Guardar permisos» y «Añadir marcados» usan este mismo rol.';
+if(note.textContent!==text)note.textContent=text;
 }
 function currentGridOperacionesRole(){
 const parent=by('ccttPermGrid')?.querySelector('input[value="personalOperativo"]');
 if(loadedOperaciones?.protected)return'admin';
 if(!parent?.checked)return null;
-return normalizeRole(by('ccttOperacionesRole')?.value)||'editor';
+return normalizeRole(by('ccttOperacionesRole')?.value)||baselineOperacionesRole||'viewer';
 }
 let rendering=false;
 function catalog(){
@@ -29223,24 +29523,21 @@ function assignableInputs(){return [...document.querySelectorAll('#ccttPermGrid 
 function updateState(){
 const inputs=assignableInputs();
 const checked=inputs.filter(input=>input.checked);
+const parent=by('ccttPermGrid')?.querySelector('input[value="personalOperativo"]');
+for(const child of document.querySelectorAll('#ccttPermGrid input[data-parent="personalOperativo"]'))child.checked=!!parent?.checked;
+syncRoleSelector();
+const info=roleStateInfo();
+const dirtyModules=baseline!==null&&(checked.length!==baseline.size||checked.some(input=>!baseline.has(input.value)));
+const dirty=dirtyModules||info.pending;
 const state=by('ccttAccessModuleState');
 if(state){
-const dirty=baseline!==null&&(checked.length!==baseline.size||checked.some(input=>!baseline.has(input.value)));
 state.dataset.dirty=String(dirty);
-state.textContent=checked.length+' de '+inputs.length+' módulos marcados'+(baseline===null?'':' · '+(dirty?'Cambios sin guardar':'Sin cambios'));
+state.textContent=checked.length+' de '+inputs.length+' módulos marcados'+(baseline===null&&!loadedOperaciones?'':' · '+(dirty?'Cambios sin guardar':'Sin cambios'));
 }
 for(const group of document.querySelectorAll('#ccttPermGrid .cctt-access-group')){
 const groupInputs=[...group.querySelectorAll('input[data-assignable="true"]')];
 const count=group.querySelector('.cctt-access-group-count');
 if(count)count.textContent=groupInputs.filter(input=>input.checked).length+'/'+groupInputs.length;
-}
-const parent=by('ccttPermGrid')?.querySelector('input[value="personalOperativo"]');
-for(const child of document.querySelectorAll('#ccttPermGrid input[data-parent="personalOperativo"]'))child.checked=!!parent?.checked;
-syncRoleSelector();
-if(state&&parent?.checked)state.textContent+=' · CCTT Operaciones: '+roleLabel(currentGridOperacionesRole());
-if(state&&baseline!==null&&currentGridOperacionesRole()!==baselineOperacionesRole){
-state.dataset.dirty='true';
-if(!state.textContent.includes('Cambios sin guardar'))state.textContent+=' · Cambios sin guardar';
 }
 }
 function optionRow(item,checked){
@@ -29387,7 +29684,8 @@ updateState();
 }
 function referenceUsers(){
 const map=new Map();
-for(const user of window.ccttAdminReferenceUsers||[])if(user.user_id)map.set(user.user_id,user);
+const rows=window.ccttMergeVerifiedOperaciones?window.ccttMergeVerifiedOperaciones(window.ccttAdminReferenceUsers||[]):(window.ccttAdminReferenceUsers||[]);
+for(const user of rows)if(user.user_id)map.set(user.user_id,user);
 return map;
 }
 function isProtected(user,userId){
@@ -29423,7 +29721,7 @@ const bulkRoleWrap=make('label','','');
 bulkRoleWrap.id='ccttAccessBulkRoleWrap';
 bulkRoleWrap.hidden=true;
 bulkRoleWrap.htmlFor='ccttAccessBulkOperacionesRole';
-bulkRoleWrap.innerHTML=svgIcon('M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6zM9 12l2 2 4-4')+'<span>Rol en bloque al añadir CCTT Operaciones (solo con «Añadir marcados»)</span>';
+bulkRoleWrap.innerHTML=svgIcon('M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6zM9 12l2 2 4-4')+'<span>Rol en bloque e individual en CCTT Operaciones</span>';
 const bulkRole=make('select');
 bulkRole.id='ccttAccessBulkOperacionesRole';
 for(const [value,text] of [['viewer','Solo ver'],['editor','Editor · sin alta ni códigos de equipo'],['admin','Administrador · con alta y códigos de equipo']]){
@@ -29434,7 +29732,7 @@ bulkRole.append(option);
 bulkRole.value='viewer';
 bulkRoleWrap.append(bulkRole);
 tools.append(state,bulkRoleWrap,add,remove,clear);
-bulkRole.addEventListener('change',updateBulkState);
+bulkRole.addEventListener('change',()=>{setSharedRole(bulkRole.value,'bulk');updateState();updateBulkState()});
 list.before(tools);
 clear.onclick=()=>{for(const input of document.querySelectorAll('#ccttUsersList input[data-bulk-user]'))input.checked=false;updateBulkState()};
 add.onclick=()=>bulk('add');
@@ -29452,8 +29750,10 @@ const checked=assignableInputs().filter(input=>input.checked);
 const modules=checked.length;
 const bulkRoleWrap=by('ccttAccessBulkRoleWrap');
 const conOperaciones=checked.some(input=>input.value==='personalOperativo');
-if(bulkRoleWrap)bulkRoleWrap.hidden=!(conOperaciones&&users>0);
-state.textContent=users?users+' usuario(s) seleccionado(s) · '+modules+' módulo(s) marcado(s) en la lista.'+(conOperaciones?' · En bloque, CCTT Operaciones quedará como '+roleLabel(by('ccttAccessBulkOperacionesRole')?.value)+' solo al pulsar «Añadir marcados»; no cambia el rol individual del panel ni se aplica con «Guardar». Al quitar se retira el rol, salvo cuentas protegidas.':''):'Selecciona usuarios para aplicar módulos en bloque. El rol individual de un usuario se elige en su panel y se guarda con «Guardar».';
+if(bulkRoleWrap)bulkRoleWrap.hidden=users===0;
+if(bulkResultText){state.textContent=bulkResultText;return}
+const bulkValue=normalizeRole(by('ccttAccessBulkOperacionesRole')?.value)||normalizeRole(by('ccttOperacionesRole')?.value)||'viewer';
+state.textContent=users?users+' usuario(s) seleccionado(s) · '+modules+' módulo(s) marcado(s) en la lista. · Rol sincronizado: '+roleLabel(bulkValue)+' · sin guardar hasta aplicar. '+(conOperaciones?'Se aplicará con «Añadir marcados» y es el mismo del selector individual para «Guardar permisos».':'Elige el rol para marcar CCTT Operaciones automáticamente; sin marcarlo, «Añadir marcados» no lo añadirá.')+' Al quitar se retira el rol, salvo cuentas protegidas y tu propia cuenta.':'Selecciona usuarios para aplicar módulos en bloque. El selector individual está arriba del panel del usuario seleccionado y se sincroniza con el de bloque.';
 }
 async function bulk(mode){
 const userIds=selectedUsers();
@@ -29462,23 +29762,37 @@ if(!userIds.length)return notice('Selecciona al menos un usuario.');
 if(!modules.length)return notice('Marca al menos un módulo asignable.');
 const verb=mode==='add'?'Añadir':'Quitar';
 const conOperaciones=modules.includes('personalOperativo');
-const bulkRole=conOperaciones?(mode==='add'?normalizeRole(by('ccttAccessBulkOperacionesRole')?.value)||'viewer':null):undefined;
-const question=verb+' '+modules.length+' módulo(s) '+(mode==='add'?'a ':'de ')+userIds.length+' usuario(s), conservando el resto de sus permisos?'+(conOperaciones?(mode==='add'?' CCTT Operaciones quedará como '+roleLabel(bulkRole)+', salvo administrador o creador, que quedan Administrador fijo, y tu propia cuenta, que conserva su rol.':' Se retirará también el rol de CCTT Operaciones, salvo administrador o creador, que quedan Administrador fijo, y tu propia cuenta, que conserva su rol.'):'');
+if(conOperaciones&&userIds.includes(window.ccttCurrentNavUser)&&window.ccttOperacionesRoleState!=='ready')return notice('Tu rol en CCTT Operaciones aún se está verificando; espera a que termine la verificación y vuelve a aplicar para no bajarlo por error.');
+const bulkRole=conOperaciones?(mode==='add'?normalizeRole(by('ccttAccessBulkOperacionesRole')?.value)||normalizeRole(by('ccttOperacionesRole')?.value)||'viewer':null):undefined;
+const question=verb+' '+modules.length+' módulo(s) '+(mode==='add'?'a ':'de ')+userIds.length+' usuario(s), conservando el resto de sus permisos?'+(conOperaciones?(mode==='add'?' CCTT Operaciones quedará como '+roleLabel(bulkRole)+', salvo administrador o creador, que quedan Administrador fijo, y tu propia cuenta, que conserva su rol. Es el mismo rol del selector individual.':' Se retirará también el rol de CCTT Operaciones, salvo administrador o creador, que quedan Administrador fijo, y tu propia cuenta, que conserva su rol.'):'');
 const confirmed=window.ccttSiteConfirm?await window.ccttSiteConfirm(question):window.confirm(question);
 if(!confirmed)return;
 const state=by('ccttAccessBulkState');
+bulkResultText=null;
 try{
 if(state)state.textContent='Aplicando cambios en bloque…';
 let updated=0;
 const avisos=[];
 const rolesVerificados=[];
-const aplicar=async(ids,operacionesRole)=>{
+const aplicar=async(ids,operacionesRole,expectedRole)=>{
 if(!ids.length)return;
 const payload=mode==='add'?{userIds:ids,add:modules,remove:[]}:{userIds:ids,add:[],remove:modules};
 if(operacionesRole!==undefined)payload.operacionesRole=operacionesRole;
 const result=await window.ccttAdminInvoke('save-users-modules',payload);
-updated+=Array.isArray(result.updated)?result.updated.length:0;
-for(const item of Array.isArray(result.updated)?result.updated:[])if(item.operacionesRole)rolesVerificados.push(item.operacionesRole);
+const rows=Array.isArray(result.updated)?result.updated:[];
+updated+=rows.length||ids.length;
+if(conOperaciones){
+for(let index=0;index<ids.length;index++){
+const id=ids[index];
+const item=rows.find(row=>row&&typeof row==='object'&&[row.user_id,row.userId,row.id].includes(id))||(rows.length===ids.length&&rows[index]&&typeof rows[index]==='object'&&![rows[index].user_id,rows[index].userId,rows[index].id].some(Boolean)?rows[index]:null);
+const storedOk=item&&Object.prototype.hasOwnProperty.call(item,'operacionesRoleStored')&&(item.operacionesRoleStored===true?expectedRole!==null:item.operacionesRoleStored===false||item.operacionesRoleStored===null?expectedRole===null:typeof item.operacionesRoleStored==='string'&&normalizeRole(item.operacionesRoleStored)===expectedRole);
+if(!item||!Object.prototype.hasOwnProperty.call(item,'operacionesRole')||!storedOk||normalizeRole(item.operacionesRole)!==expectedRole||(expectedRole===null&&item.operacionesRole!==null))throw Error('Rol de CCTT Operaciones sin confirmar en bloque para '+id+': se esperaba '+(expectedRole?roleLabel(expectedRole):'sin rol')+' y el servidor no lo confirmó. Despliega cctt-admin r65 y vuelve a aplicar; no se marcó como guardado.');
+rolesVerificados.push(expectedRole);
+const reference=referenceUsers().get(id);
+const modulesAfter=mode==='add'?[...new Set([...(reference?.modules||[]),...modules])]:(reference?.modules||[]).filter(moduleId=>!modules.includes(moduleId));
+window.ccttRememberVerifiedOperaciones?.(id,expectedRole,modulesAfter,reference?.name||'');
+}
+}
 if(Array.isArray(result.avisos))avisos.push(...result.avisos);
 };
 if(conOperaciones){
@@ -29486,17 +29800,21 @@ const users=referenceUsers();
 const protectedIds=userIds.filter(id=>userOperacionesRole(users.get(id),id).protected);
 const selfIds=userIds.filter(id=>id===window.ccttCurrentNavUser&&!protectedIds.includes(id));
 const normalIds=userIds.filter(id=>!protectedIds.includes(id)&&!selfIds.includes(id));
-await aplicar(normalIds,bulkRole);
-await aplicar(selfIds,mode==='add'?normalizeRole(window.ccttOperacionesRole)||'viewer':undefined);
-await aplicar(protectedIds,mode==='add'?'admin':undefined);
-}else await aplicar(userIds,undefined);
+const selfRole=normalizeRole(window.ccttOperacionesRole)||'viewer';
+await aplicar(normalIds,bulkRole,bulkRole);
+await aplicar(selfIds,mode==='add'?selfRole:undefined,selfRole);
+await aplicar(protectedIds,mode==='add'?'admin':undefined,'admin');
+}else await aplicar(userIds,undefined,undefined);
 await window.ccttAdminReload?.();
 if(loadedOperaciones?.userId&&userIds.includes(loadedOperaciones.userId)&&by('ccttTargetUser')?.value.trim()===loadedOperaciones.userId)by('ccttFindUser')?.click();
 const rolesUnicos=[...new Set(rolesVerificados)];
-if(state)state.textContent='Bloque aplicado y verificado en '+updated+' usuario(s).'+(conOperaciones&&mode==='add'&&rolesUnicos.length?' CCTT Operaciones: '+rolesUnicos.map(roleLabel).join(', ')+'.':'')+(conOperaciones&&mode==='remove'?' CCTT Operaciones retirado, salvo cuentas protegidas.':'')+(avisos.length?' Avisos: '+avisos.map(item=>item.reason).join(' '):'');
+bulkResultText='Bloque aplicado y verificado en '+updated+' usuario(s).'+(conOperaciones&&mode==='add'&&rolesUnicos.length?' CCTT Operaciones: '+rolesUnicos.map(role=>roleLabel(role)+' guardado').join(', ')+'.':'')+(conOperaciones&&mode==='remove'?' CCTT Operaciones: sin rol guardado, salvo cuentas protegidas y tu propia cuenta.':'')+(avisos.length?' Avisos: '+avisos.map(item=>item.reason).join(' '):'');
+if(state)state.textContent=bulkResultText;
 }catch(error){
+if(conOperaciones)for(const id of userIds)window.ccttForgetVerifiedOperaciones?.(id);
 notice(error.message||String(error));
-updateBulkState();
+bulkResultText=error.message||String(error);
+if(state)state.textContent=bulkResultText;
 }
 }
 function enhanceUsers(){
@@ -29536,7 +29854,7 @@ if(firstCell&&user){
 const role=String(user.role||'').trim();
 const badge=make('span','','cctt-access-role');
 const operaciones=userOperacionesRole(user,userId);
-const operacionesTexto=operaciones.role?' · CCTT Operaciones: '+roleLabel(operaciones.role)+(operaciones.protected?' fijo':!operaciones.hadRole?' por defecto histórico':''):' · Sin CCTT Operaciones';
+const operacionesTexto=operaciones.role?' · CCTT Operaciones: '+roleLabel(operaciones.role)+(operaciones.protected?' fijo':!operaciones.hadRole?' por defecto histórico · sin guardar':' guardado'):' · Sin CCTT Operaciones';
 badge.innerHTML=svgIcon('M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z');badge.append(make('span',(role||'Sin rol')+' · '+(Array.isArray(user.modules)?user.modules.filter(id=>id!=='expedientes').length:0)+' módulos'+operacionesTexto));
 firstCell.append(document.createElement('br'),badge);
 }
@@ -29555,17 +29873,31 @@ updateBulkState();
 function mount(){
 renderGrid();
 enhanceUsers();
+if(by('ccttPermGrid'))syncRoleSelector();
 }
 document.addEventListener('input',event=>{
 if(event.target.id==='ccttTargetUser'&&loadedOperaciones&&event.target.value.trim()!==loadedOperaciones.userId){
 loadedOperaciones=null;
 baselineOperacionesRole=null;
 const select=by('ccttOperacionesRole');
-if(select)select.value='viewer';
+const pendingForTarget=pendingRoleChoice&&pendingRoleChoice.userIds.includes(event.target.value.trim())?pendingRoleChoice.value:null;
+if(select)select.value=pendingForTarget||'viewer';
+if(pendingForTarget){
+const parent=by('ccttPermGrid')?.querySelector('input[value="personalOperativo"]');
+if(parent)parent.checked=true;
+const bulk=by('ccttAccessBulkOperacionesRole');
+if(bulk)bulk.value=pendingForTarget;
+}
 syncRoleSelector();
 }
 });
 document.addEventListener('change',event=>{
+if(event.target.closest?.('#ccttUsersList')||event.target.closest?.('#ccttPermGrid')||event.target.id==='ccttAccessBulkOperacionesRole'||event.target.id==='ccttOperacionesRole')bulkResultText=null;
+if(event.target.closest?.('#ccttPermGrid')&&event.target.value==='personalOperativo'&&!event.target.checked&&pendingRoleChoice){
+const targetId=loadedOperaciones?.userId||by('ccttTargetUser')?.value.trim()||'';
+pendingRoleChoice.userIds=pendingRoleChoice.userIds.filter(id=>id!==targetId);
+if(!pendingRoleChoice.userIds.length)pendingRoleChoice=null;
+}
 if(event.target.closest?.('#ccttPermGrid')||event.target.id==='ccttOperacionesRole')updateState();
 if(event.target.closest?.('#ccttUsersList')||event.target.closest?.('#ccttPermGrid')||event.target.id==='ccttAccessBulkOperacionesRole')updateBulkState();
 });
@@ -29583,17 +29915,33 @@ window.addEventListener('cctt:admin-user-loaded',event=>{
 const modules=Array.isArray(event.detail?.modules)?event.detail.modules:[];
 baseline=new Set(modules.filter(id=>assignableInputs().some(input=>input.value===id)));
 const reference=referenceUsers().get(event.detail?.userId);
-const info=userOperacionesRole({...(reference||{}),modules,operacionesRole:event.detail?.operacionesRole,role:event.detail?.role||reference?.role,protected:event.detail?.protected===true||reference?.protected},event.detail?.userId);
+const effectiveRole=event.detail?.hasOperacionesRole?event.detail?.operacionesRole:(reference?.operacionesRole??event.detail?.operacionesRole);
+const effectiveStored=event.detail?.hasOperacionesRoleStored?event.detail?.operacionesRoleStored:reference?.operacionesRoleStored;
+const info=userOperacionesRole({...(reference||{}),modules,operacionesRole:effectiveRole,operacionesRoleStored:effectiveStored,role:event.detail?.role||reference?.role,protected:event.detail?.protected===true||reference?.protected},event.detail?.userId);
 loadedOperaciones={userId:event.detail?.userId,...info};
 baselineOperacionesRole=info.role;
 ensureRoleSelector();
 const select=by('ccttOperacionesRole');
-if(select)select.value=info.role||'viewer';
+let pendingForUser=pendingRoleChoice&&pendingRoleChoice.userIds.includes(event.detail?.userId)?pendingRoleChoice.value:null;
+if(pendingForUser&&pendingForUser===info.role){
+pendingRoleChoice.userIds=pendingRoleChoice.userIds.filter(id=>id!==event.detail?.userId);
+if(!pendingRoleChoice.userIds.length)pendingRoleChoice=null;
+pendingForUser=null;
+}
+if(select)select.value=pendingForUser||info.role||'viewer';
+if(pendingForUser){
+const parent=by('ccttPermGrid')?.querySelector('input[value="personalOperativo"]');
+if(parent)parent.checked=true;
+}
+if(!info.protected&&event.detail?.userId!==window.ccttCurrentNavUser){
+const bulk=by('ccttAccessBulkOperacionesRole');
+if(bulk&&select)bulk.value=select.value;
+}
 updateState();
 updateBulkState();
 });
 window.addEventListener('cctt:access-updated',mount);
-window.addEventListener('cctt:logout',()=>{baseline=null;baselineOperacionesRole=null;loadedOperaciones=null;renderedSignature='';mount()});
+window.addEventListener('cctt:logout',()=>{baseline=null;baselineOperacionesRole=null;loadedOperaciones=null;pendingRoleChoice=null;bulkResultText=null;renderedSignature='';mount()});
 let scheduled=false;
 const schedule=()=>{if(scheduled)return;scheduled=true;requestAnimationFrame(()=>{scheduled=false;mount()})};
 new MutationObserver(schedule).observe(document.body,{childList:true,subtree:true});
@@ -29605,6 +29953,8 @@ else mount();
 <style id="ccttOperacionesRolesStyles">
 #page-personalOperativo .po-role-badge{display:inline-flex;align-items:center;gap:7px;min-height:36px;box-sizing:border-box;padding:7px 12px;border:1px solid var(--po-accent);border-radius:999px;background:var(--po-surface-2);color:var(--po-text);font-size:12px;font-weight:800;white-space:nowrap}
 #page-personalOperativo .po-role-badge svg{width:17px;height:17px;flex:0 0 17px}
+#page-personalOperativo .po-role-badge[data-state="pending"]{border-style:dashed}
+#page-personalOperativo .po-role-badge[data-state="error"]{border-style:dashed}
 #page-personalOperativo [data-po-role-hidden="true"]{display:none!important}
 #page-personalOperativo input:disabled,#page-personalOperativo select:disabled,#page-personalOperativo textarea:disabled{opacity:.72;cursor:not-allowed}
 </style>
@@ -29614,7 +29964,9 @@ else mount();
 const by=id=>document.getElementById(id);
 const normalize=value=>window.ccttNormalizeOperacionesRole?window.ccttNormalizeOperacionesRole(value):(['viewer','editor','admin'].includes(String(value||'').toLowerCase())?String(value).toLowerCase():null);
 const label=value=>window.ccttOperacionesRoleLabel?window.ccttOperacionesRoleLabel(value):({viewer:'Solo ver',editor:'Editor',admin:'Administrador'})[normalize(value)]||'Solo ver';
-const role=()=>normalize(window.ccttOperacionesRole)||normalize(document.documentElement.dataset.ccttOperacionesRole)||'viewer';
+const roleState=()=>window.ccttOperacionesRoleState||document.documentElement.dataset.ccttOperacionesRoleState||'pending';
+const adminGeneral=()=>{try{return window.ccttOperacionesAdmin===true||document.documentElement.dataset.ccttOperacionesAdmin==='true'||!!document.body?.classList.contains('cctt-v16-admin')||window.ccttCanAccess?.('adminUsuarios')===true}catch{return false}};
+const role=()=>adminGeneral()?'admin':roleState()==='ready'?(normalize(window.ccttOperacionesRole)||normalize(document.documentElement.dataset.ccttOperacionesRole)||'viewer'):'viewer';
 const altaIds=['poOpenAlta','poAltaEquipo','poCodigoGenerar','poCodigoRegenerar','poInspCodigoBtn','poInspCodigoRegen','poInspCodigoCopiar','poInspCodigoUrlOjo'];
 const viewerButtonIds=['poPresenciaEnviar','poPresenciaCancelar','poAreaDefGuardar','poAreaDefCancelar','poInspGuardar','poInspAreaDefinir','poInspGpsArea','poInspPausa','poInspBaja','poInspReactivar','poInspEliminar','poInspAppDesactivar','poInspAppReactivar','poAvisoPublicar','poAvisoCancelar','poAvisoImagenQuitar','poRulesSave','poHelpSave','poHelpClear','poHelpGroupSave','poHelpGroupCancel','poHelpSelectVisible','poHelpSelectNone','poGroupSelectVisible','poGroupSelectNone','poRcGuardar','poRcCancelar','poAreaGuardarSug'];
 const viewerFieldIds=['poPresenciaSolicitado','poPresenciaHace','poPresenciaUbicacion','poPresenciaNota','poAreaDefNombre','poAreaDefLat','poAreaDefLng','poAreaDefRadio','poAreaDefAlcance','poAreaDefEquipo','poInspPersonal','poInspArea','poInspModelo','poInspSerie','poInspTelefono','poInspCubo','poInspCable','poAvisoTitulo','poAvisoTexto','poAvisoImagen','poAvisoImagenArchivo','poAvisoPrioridad','poAvisoAudiencia','poAvisoVigencia','poRulesScope','poRulesBlockDownloads','poRulesDomains','poRulesPackages','poHelpPhone','poHelpLabel','poHelpScopeAll','poHelpScopeGroup','poHelpScopeSelected','poHelpGroupName','poRcCategoria','poRcClave','poRcOrden','poRcSignificado','poRcActivo'];
@@ -29654,14 +30006,19 @@ badge=document.createElement('span');
 badge.id='poRoleBadge';
 badge.className='po-role-badge';
 badge.setAttribute('role','status');
+badge.setAttribute('aria-live','polite');
 host.prepend(badge);
 }
-const texto=current==='admin'?'Administrador · con alta y códigos de equipo':current==='editor'?'Editor · sin alta ni códigos de equipo':'Solo ver · sin cambios';
-if(badge.dataset.role!==current){
+const state=roleState();
+const texto=state==='pending'&&current!=='admin'?'Verificando rol…':state==='error'?'Solo ver · error al verificar el rol':current==='admin'?'Administrador · con alta y códigos de equipo':current==='editor'?'Editor · sin alta ni códigos de equipo':'Solo ver · sin cambios';
+const key=state+':'+current;
+if(badge.dataset.key!==key){
+badge.dataset.key=key;
 badge.dataset.role=current;
+badge.dataset.state=state;
 badge.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/><path d="m9 12 2 2 4-4"/></svg><span></span>';
 badge.querySelector('span').textContent=texto;
-badge.title='Rol en CCTT Operaciones: '+label(current);
+badge.title=state==='pending'?'Verificando el rol en CCTT Operaciones':state==='error'?'No se pudo verificar el rol en CCTT Operaciones; se aplica Solo ver':'Rol en CCTT Operaciones: '+label(current);
 }
 }
 function apply(){
@@ -29671,6 +30028,7 @@ const current=role();
 const canEdit=current==='editor'||current==='admin';
 const canAlta=current==='admin';
 page.dataset.operacionesRole=current;
+page.dataset.operacionesRoleState=roleState();
 ensureBadge(page,current);
 for(const id of altaIds){
 setHidden(by(id),!canAlta);
@@ -29865,6 +30223,34 @@ html[data-cctt-scheme="dark"] #page-adminUsuarios :is(.cctt-access-filter-chip[a
 @media(prefers-reduced-motion:reduce){
 #page-adminUsuarios .cctt-access-filter-chip,#page-adminUsuarios .cctt-access-role-choice{transition:none!important}
 }
+html:has(#page-adminUsuarios.active),body:has(#page-adminUsuarios.active){background-color:var(--cctt-theme-bg,var(--bg))!important;min-height:100dvh}
+body:has(#page-adminUsuarios.active) .main,body:has(#page-adminUsuarios.active) .content{background:transparent!important;min-height:100dvh}
+body:has(#page-adminUsuarios.active) .topbar{background:var(--cctt-theme-card,var(--card))!important;color:var(--cctt-theme-text,var(--text));border-bottom:1px solid var(--cctt-theme-line,var(--line))}
+#page-adminUsuarios{min-height:calc(100dvh - 72px);background:transparent;color:var(--cctt-theme-text,var(--text))}
+#page-adminUsuarios .cctt-admin-card{max-width:none;width:100%;background:var(--cctt-theme-card,var(--card));color:var(--cctt-theme-text,var(--text));border-color:var(--cctt-theme-line,var(--line))}
+#ccttAdminQuickSave{display:none!important}
+#page-adminUsuarios .cctt-access-savebar{display:none!important}
+#page-adminUsuarios .cctt-access-original-save-row{display:none!important}
+#page-adminUsuarios #ccttAccessEditor{position:relative;top:auto;max-height:none;overflow:visible;background:var(--cctt-theme-card,var(--card));color:var(--cctt-theme-text,var(--text));border:1px solid var(--cctt-theme-line,var(--line));border-radius:12px}
+#page-adminUsuarios #ccttAccessEditor>summary{position:static}
+#page-adminUsuarios .cctt-access-fixedbar{position:sticky;top:84px;z-index:9;display:grid;gap:10px;margin:12px 0;padding:12px;border:1px solid var(--cctt-theme-accent,var(--accent));border-radius:14px;background:color-mix(in srgb,var(--cctt-theme-card,var(--card)) 92%,var(--cctt-theme-accent,var(--accent)) 8%);color:var(--cctt-theme-text,var(--text));box-shadow:0 10px 28px #0003}
+#page-adminUsuarios .cctt-access-fixedbar .cctt-access-selected{position:static;margin:0;padding:0;border:0;background:transparent;box-shadow:none}
+#page-adminUsuarios .cctt-access-fixedbar #ccttOperacionesRoleWrap{margin:0;padding:0;border:0;background:transparent}
+#page-adminUsuarios .cctt-access-fixedbar .cctt-access-role-segmented{margin-top:8px}
+#page-adminUsuarios .cctt-access-fixedbar #ccttOperacionesRoleNote{margin-top:6px;font-size:12px;line-height:1.35}
+#page-adminUsuarios .cctt-access-fixed-save{min-height:48px;flex:0 1 196px;justify-content:center;white-space:normal}
+#page-adminUsuarios #ccttAccessModuleTools{position:static!important}
+#page-adminUsuarios #ccttUsersList{max-height:none;overflow:visible}
+html[data-cctt-scheme="dark"] #page-adminUsuarios .cctt-access-fixedbar{background:color-mix(in srgb,var(--cctt-theme-card,var(--card)) 88%,var(--cctt-theme-accent,var(--accent)) 12%);color:var(--cctt-theme-text,var(--text))}
+@media(max-width:1080px){
+#page-adminUsuarios .cctt-access-fixedbar{top:80px}
+#page-adminUsuarios #ccttUsersList{max-height:none}
+}
+@media(max-width:760px){
+#page-adminUsuarios .cctt-access-fixedbar{top:76px;padding:10px}
+#page-adminUsuarios .cctt-access-fixed-save{flex:1 1 170px}
+#page-adminUsuarios #ccttUsersList{max-height:none}
+}
 </style>
 <script id="ccttAccessWorkspaceR62Script">
 (()=>{
@@ -29879,12 +30265,7 @@ let scheduled=false;
 function setText(el,text){if(el&&el.textContent!==text)el.textContent=text}
 function selected(){return{id:by('ccttTargetUser')?.value.trim()||'',name:by('ccttTargetName')?.value.trim()||''}}
 function assignable(){return[...document.querySelectorAll('#ccttPermGrid input[data-assignable="true"]')]}
-function roleText(){
-const parent=document.querySelector('#ccttPermGrid input[value="personalOperativo"]');
-const select=by('ccttOperacionesRole');
-if(!parent?.checked&&!select?.disabled)return'Sin CCTT Operaciones';
-return'CCTT Operaciones: '+(roleLabels[select?.value]||'Solo ver')+(select?.disabled?' fijo':'');
-}
+
 function ensureSelected(editor){
 let bar=editor.querySelector('.cctt-access-selected');
 if(bar)return bar;
@@ -29895,32 +30276,12 @@ avatar.setAttribute('aria-hidden','true');
 const main=make('div','','cctt-access-selected-main');
 main.append(make('strong','Selecciona un usuario'),make('small','Elige Editar en la lista o búscalo arriba.'));
 const badges=make('div','','cctt-access-selected-badges');
-for(const path of['M4 4h16v16H4zM8 9h8M8 13h5','M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6zM9 12l2 2 4-4','M5 13l4 4L19 7']){
+for(const path of['M4 4h16v16H4zM8 9h8M8 13h5','M5 13l4 4L19 7']){
 const badge=make('span','','cctt-access-selected-badge');
 badge.innerHTML=svgIcon(path)+'<span></span>';
 badges.append(badge);
 }
-bar.append(avatar,main,badges);
-const summary=editor.querySelector(':scope>summary');
-if(summary)summary.after(bar);else editor.prepend(bar);
-return bar;
-}
-function ensureSavebar(editor){
-let bar=editor.querySelector('.cctt-access-savebar');
-if(!bar){
-bar=make('div','','cctt-access-savebar');
-bar.setAttribute('aria-label','Guardar permisos del usuario seleccionado');
-const main=make('div','','cctt-access-savebar-main');
-main.append(make('strong','Guardar permisos'),make('small','Selecciona un usuario para guardar.'));
-const users=make('button','','btn cctt-access-savebar-users');
-users.type='button';
-users.innerHTML=svgIcon('M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 3a4 4 0 1 0 0 8 4 4 0 0 0 0-8')+'<span>Ver usuarios</span>';
-users.onclick=()=>{
-const search=by('ccttAccessSearch');
-search?.scrollIntoView?.({behavior:'smooth',block:'center'});
-search?.focus({preventScroll:true});
-};
-const save=make('button','','btn primary cctt-access-savebar-save');
+const save=make('button','','btn primary cctt-access-savebar-save cctt-access-fixed-save');
 save.type='button';
 save.dataset.iconized='1';
 save.innerHTML=svgIcon('M5 3h11l3 3v15H5zM8 3v5h7V3M8 21v-7h8v7')+'<span>Guardar permisos</span>';
@@ -29928,10 +30289,30 @@ save.onclick=()=>{
 const original=by('ccttSaveUser');
 if(original&&!original.disabled)original.click();
 };
-bar.append(main,users,save);
-}
-if(editor.lastElementChild!==bar)editor.append(bar);
+bar.append(avatar,main,badges,save);
+const summary=editor.querySelector(':scope>summary');
+if(summary)summary.after(bar);else editor.prepend(bar);
 return bar;
+}
+function ensureFixedBar(editor){
+let fixed=by('ccttAccessFixedBar');
+if(!fixed){
+fixed=make('div','','cctt-access-fixedbar');
+fixed.id='ccttAccessFixedBar';
+fixed.setAttribute('aria-label','Usuario, rol y guardado de permisos');
+const summary=editor.querySelector(':scope>summary');
+if(summary)summary.after(fixed);else editor.prepend(fixed);
+}
+const selected=editor.querySelector('.cctt-access-selected');
+if(selected&&selected.parentElement!==fixed)fixed.prepend(selected);
+const roleWrap=by('ccttOperacionesRoleWrap');
+if(roleWrap&&roleWrap.parentElement!==fixed)fixed.append(roleWrap);
+for(const old of editor.querySelectorAll('.cctt-access-savebar'))old.remove();
+const originalRow=by('ccttSaveUser')?.closest('.row');
+if(originalRow)originalRow.classList.add('cctt-access-original-save-row');
+const dock=by('ccttAdminQuickSave');
+if(dock)dock.hidden=true;
+return fixed;
 }
 function applyMarked(){
 for(const group of document.querySelectorAll('#ccttPermGrid .cctt-access-group')){
@@ -30089,18 +30470,16 @@ const checked=inputs.filter(input=>input.checked).length;
 const state=by('ccttAccessModuleState');
 const dirty=state?.dataset.dirty==='true';
 const bar=ensureSelected(editor);
+ensureFixedBar(editor);
 const initials=(user.name||user.id).split(/\s+/).filter(Boolean).slice(0,2).map(part=>part[0]).join('').toLocaleUpperCase('es-MX')||'—';
 setText(bar.querySelector('.cctt-access-avatar'),initials);
 setText(bar.querySelector('.cctt-access-selected-main strong'),user.name||user.id||'Selecciona un usuario');
 setText(bar.querySelector('.cctt-access-selected-main small'),user.id?'UUID '+user.id:'Elige Editar en la lista o búscalo arriba.');
-const badgeTexts=[checked+' de '+inputs.length+' módulos',roleText(),dirty?'Cambios sin guardar':user.id?'Sin cambios pendientes':'Sin consultar'];
+const badgeTexts=[checked+' de '+inputs.length+' módulos',dirty?'Cambios sin guardar':user.id?'Sin cambios pendientes':'Sin consultar'];
 bar.querySelectorAll('.cctt-access-selected-badge span').forEach((span,index)=>setText(span,badgeTexts[index]||''));
-const savebar=ensureSavebar(editor);
-setText(savebar.querySelector('.cctt-access-savebar-main strong'),user.id?'Guardar permisos de '+(user.name||user.id):'Guardar permisos');
-setText(savebar.querySelector('.cctt-access-savebar-main small'),state?.textContent||(user.id?'Revisa los módulos marcados y guarda.':'Selecciona un usuario para guardar.'));
 const original=by('ccttSaveUser');
-const save=savebar.querySelector('.cctt-access-savebar-save');
-save.disabled=!user.id||!original||original.disabled;
+const save=bar.querySelector('.cctt-access-fixed-save');
+if(save)save.disabled=!user.id||!original||original.disabled;
 syncRoleSegmented();
 syncChips();
 }
