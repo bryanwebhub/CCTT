@@ -9,7 +9,7 @@ const norm=x=>String(x??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim
 const mondayFriday=s=>/LUN.*VIER/.test(norm(s));
 const dayAliases=['LUN(?:ES)?','MAR(?:TES)?','MIE(?:R(?:COLES)?)?','JUE(?:VES)?','VIE(?:R(?:NES)?)?','SAB(?:ADO)?','DOM(?:INGO)?'];
 function dayGroup(value){
- const text=norm(value);
+ const text=norm(value).replace(/([A-Z])(\d)/g,'$1 $2').replace(/(\d)([A-Z])/g,'$1 $2');
  const range=text.match(new RegExp('\\b('+dayAliases.join('|')+')\\b\\s*(?:A|AL|[-–—])\\s*\\b('+dayAliases.join('|')+')\\b'));
  if(range){
   const from=dayAliases.findIndex(a=>new RegExp('^'+a+'$').test(range[1]));
@@ -45,7 +45,7 @@ function normalizeRows(rows){
  if(!hours.size)throw Error('No se reconocieron los horarios.');
  return out;
 }
-let sourceTotals=null;
+let sourceTotals=null,imageNote='';
 let data=blank(),anchor=[0,0],end=[0,0],revision=0,batch=null,sourceFile=null,sourceName='',book=null,pdf=null;
 const say=t=>q('Status').textContent=t;
 function changed(){scheduleMatrixDraft();revision++;batch=null;q('Send').disabled=true;q('Summary').textContent='';updateSums()}
@@ -120,7 +120,7 @@ function asRows(words){
   
  const lines=[];for(const w of words.sort((a,b)=>a.y-b.y||a.x-b.x)){let line=lines.find(l=>Math.abs(l.y-w.y)<Math.max(3,w.h*.58));if(!line){line={y:w.y,words:[]};lines.push(line)}line.words.push(w)}
  for(const l of lines)l.words.sort((a,b)=>a.x-b.x);
- const idx=lines.findIndex(l=>l.words.filter(w=>operation(w.t)).length>=4);
+ const idx=lines.findIndex(l=>l.words.filter(w=>operation(w.t)).length>=2);
  if(idx<1)throw Error('No se reconocieron los encabezados. Revisa la resolución de la imagen o pega desde Excel.');
  const centers=lines[idx].words.filter(w=>operation(w.t));const heads=lines.slice(0,idx).reverse().find(l=>l.words.some(w=>days.some(d=>norm(w.t).includes(norm(d)))));
  if(!heads)throw Error('No se reconocieron los días.');
@@ -133,13 +133,13 @@ function asRows(words){
  const row=[label,...centers.map((w,i)=>{const left=i?(centers[i-1].x+w.x)/2:edge;const right=i+1<centers.length?(w.x+centers[i+1].x)/2:w.x+(w.x-centers[i-1].x)/2;return l.words.filter(x=>x.x>=left&&x.x<right).map(x=>x.t).join(' ' )})];rows.push(row)}
  return normalizeRows(rows)
 }
-function detectGrid(p,w,h){
+function detectGrid(p,w,h,expected=0){
  const counts=[new Uint32Array(w),new Uint32Array(h)];
  const diff=(a,b)=>Math.max(Math.abs(p[a]-p[b]),Math.abs(p[a+1]-p[b+1]),Math.abs(p[a+2]-p[b+2]))>26;
  for(let y=1;y<h;y++)for(let x=1;x<w;x++){const i=(y*w+x)*4;if(diff(i,i-4))counts[0][x]++;if(diff(i,i-4*w))counts[1][y]++}
  const axes=counts.map((arr,axis)=>{const groups=[];for(let i=0;i<arr.length;i++)if(arr[i]>(axis?w:h)*.32){const last=groups.at(-1);if(last&&i-last[1]<=3)last[1]=i;else groups.push([i,i])}return groups.filter(([a,b])=>b-a<=4).map(([a,b])=>Math.floor((a+b)/2))});
  function sequences(lines,n){const found=[];for(const x of lines)for(const last of lines){const step=(last-x)/n;if(step<12)continue;const seq=[x];for(let i=1;i<n;i++){const target=x+step*i;const point=lines.find(v=>Math.abs(v-target)<=Math.min(2.5,step*.09));if(point===undefined)break;seq.push(point)}if(seq.length===n)found.push([...seq,last])}return found}
- const xs=sequences(axes[0],14)[0]||sequences(axes[0],8)[0]||sequences(axes[0],6)[0];
+ const xs=expected?sequences(axes[0],expected)[0]:sequences(axes[0],14)[0]||sequences(axes[0],8)[0]||sequences(axes[0],6)[0];
  const ys=sequences(axes[1],25).at(-1);
  if(!xs||!ys)return null;return {xs,ys};
 }
@@ -152,9 +152,9 @@ function knownDigits(pixels,w,h){
  for(let j=0;j<16;j++){let bits=0;for(let k=0;k<24;k++){const y=top+Math.floor((j+.5)*height/16),x=left+Math.floor((k+.5)*width/24);bits=bits*2+Number(pixels[(y*w+x)*4]===0)}key+=bits.toString(16).padStart(6,'0')}
  return digitTemplates[key]??null;
 }
-async function gridRead(getWorker,canvas){
+async function gridRead(getWorker,canvas,expected=0,dayIndex=0){
  const ctx=canvas.getContext('2d'),w=canvas.width,h=canvas.height,src=ctx.getImageData(0,0,w,h);
- const found=detectGrid(src.data,w,h);if(!found)return null;
+ const found=detectGrid(src.data,w,h,expected);if(!found)return null;
  const {xs,ys}=found,n=xs.length-1;
  const cells=[];
  for(let r=0;r<25;r++){cells.push([]);
@@ -227,10 +227,16 @@ async function gridRead(getWorker,canvas){
    cell.dc=cell.known!==null?cell.known.replace(/,/g,'').length:counts[index];
   }
  }
- const columns=n===6?[0,1,0,1,0,1,0,1,0,1,2,3,4,5]:n===8?[0,1,0,1,0,1,0,1,2,3,4,5,6,7]:Array.from({length:14},(_,i)=>i);
+ const columns=n===2?Array.from({length:14},(_,i)=>i===dayIndex*2?0:i===dayIndex*2+1?1:-1):n===6?[0,1,0,1,0,1,0,1,0,1,2,3,4,5]:n===8?[0,1,0,1,0,1,0,1,2,3,4,5,6,7]:Array.from({length:14},(_,i)=>i);
  function finish(text){
-  const table=blank();for(let r=0;r<24;r++)columns.forEach((c,i)=>table[r+1][i+1]=text[r][c]);
-  const totals=columns.map(c=>text[24][c].replace(/,/g,''));
+  if(n===7){
+   const table=[['Hora',...days],...Array.from({length:24},(_,r)=>[hour(r),...text[r]])];
+   const totals=text[24].map(v=>v.replace(/,/g,''));
+   const sums=days.map((_,c)=>text.slice(0,24).reduce((sum,row)=>sum+(/^\d+$/.test(row[c])?Number(row[c]):0),0));
+   return {table,totals,sums,metric:'PIS Necesarios'};
+  }
+  const table=blank();for(let r=0;r<24;r++)columns.forEach((c,i)=>{if(c>=0)table[r+1][i+1]=text[r][c]});
+  const totals=columns.map(c=>c<0?'':text[24][c].replace(/,/g,''));
   return {table,totals};
  }
  if(cells.every(row=>row.every(cell=>cell.known!==null)))
@@ -275,7 +281,18 @@ async function gridRead(getWorker,canvas){
  const worker=await getWorker();
  await worker.setParameters({tessedit_pageseg_mode:'6',tessedit_char_whitelist:'0123456789,'});
  const cleanRead=v=>String(v??'').replace(/[.,]/g,'').replace(/^0+(?=\d)/,'');
- const configs=[
+ const configs=expected===7?[
+  {cw:336,ch:138,digitH:64,contrast:1.6,gap:5},
+  {cw:336,ch:138,digitH:64,contrast:1,gap:8},
+  {cw:448,ch:184,digitH:80,contrast:.75,gap:8},
+  {cw:336,ch:138,digitH:48,contrast:2.5,gap:5},
+  {cw:448,ch:184,digitH:96,contrast:.55,gap:12},
+  {cw:224,ch:92,digitH:36,contrast:1,gap:5},
+  {cw:336,ch:138,digitH:32,contrast:1.6,gap:3},
+  {cw:448,ch:184,digitH:96,contrast:1.6,gap:16},
+  {cw:336,ch:138,digitH:64,contrast:.35,gap:5},
+  {cw:336,ch:138,digitH:64,contrast:3.5,gap:8}
+ ]:[
   {cw:448,ch:184,digitH:80,contrast:1.6,gap:0},
   {cw:336,ch:138,digitH:64,contrast:2.5,gap:0},
   {cw:336,ch:138,digitH:64,contrast:1,gap:0},
@@ -493,6 +510,7 @@ async function gridRead(getWorker,canvas){
    }
    return words;
   };
+  const peerLimit=expected===7?110:190;
   const items=[];
   for(let r=0;r<25;r++)for(let c=0;c<n;c++){
    const cell=cells[r][c];
@@ -504,12 +522,12 @@ async function gridRead(getWorker,canvas){
     if(other===item)continue;
     let distance=0;
     for(let i=0;i<12;i++)distance+=pop32(item.sig[i]^other.sig[i]);
-    if(distance<190&&(other.dc===item.dc||distance<130))neighbors.push({other,distance});
+    if(distance<peerLimit&&(other.dc===item.dc||distance<peerLimit*.72)&&(expected!==7||(other.r===24)===(item.r===24)))neighbors.push({other,distance});
    }
    neighbors.sort((a,b)=>a.distance-b.distance);
    const support=new Map();
    for(const {other,distance} of neighbors.slice(0,10)){
-    const weight=(1-distance/190)**2;
+    const weight=(1-distance/peerLimit)**2;
     const entries=cells[other.r][other.c].known!==null
      ?[[cells[other.r][other.c].known.replace(/,/g,''),{votes:passes.length,conf:100*passes.length}]]
      :[...tally(other.r,other.c)].filter(([v])=>Math.abs(v.length-item.dc)<=1);
@@ -519,7 +537,49 @@ async function gridRead(getWorker,canvas){
      support.set(v,(support.get(v)||0)+weight*(t.votes*100+t.conf)/best);
    }
    for(const [v,value] of support)
-    if(value>=.8)peerBonus[item.r][item.c].set(v,Math.min(340,Math.round(value*95)));
+    if(value>=.8)peerBonus[item.r][item.c].set(v,expected===7?Math.min(600,Math.round(value*160)):Math.min(340,Math.round(value*95)));
+  }
+ }
+
+ const glyphBonus=Array.from({length:25},()=>Array.from({length:n},()=>new Map()));
+ if(expected===7){
+  const digitSig=(cell,pos)=>{
+   const words=new Uint32Array(4),x0=Math.floor(pos*cell.bw/cell.dc),x1=Math.max(x0+1,Math.floor((pos+1)*cell.bw/cell.dc));
+   for(let j=0;j<12;j++)for(let i=0;i<10;i++){
+    let sum=0,count=0;
+    const ax0=x0+Math.floor(i*(x1-x0)/10),ax1=Math.max(ax0+1,x0+Math.floor((i+1)*(x1-x0)/10));
+    const ay0=Math.floor(j*cell.bh/12),ay1=Math.max(ay0+1,Math.floor((j+1)*cell.bh/12));
+    for(let y=ay0;y<ay1;y++)for(let x=ax0;x<ax1;x++){sum+=cell.keep[(cell.miny+y)*cell.width+cell.minx+x];count++}
+    if(sum/count>=.3){const bit=j*10+i;words[bit>>5]|=1<<(bit&31)}
+   }
+   return words;
+  };
+  const pop32=x=>{x-=x>>1&0x55555555;x=(x&0x33333333)+(x>>2&0x33333333);return (x+(x>>4)&0x0f0f0f0f)*0x01010101>>24};
+  const instances=[];
+  for(let r=0;r<24;r++)for(let c=0;c<n;c++){
+   const cell=cells[r][c];if(!cell.dc||!cell.keep)continue;
+   for(const [v,t] of tally(r,c)){
+    if(v.length!==cell.dc||t.votes<2)continue;
+    for(let pos=0;pos<cell.dc;pos++)instances.push({r,c,pos,digit:v[pos],weight:t.votes*100+t.conf,sig:digitSig(cell,pos)});
+   }
+  }
+  for(let r=0;r<25;r++)for(let c=0;c<n;c++){
+   const cell=cells[r][c];if(!cell.dc||!cell.keep)continue;
+   let value='',confidence=1;
+   for(let pos=0;pos<cell.dc;pos++){
+    const sig=digitSig(cell,pos),votes=new Map();
+    for(const inst of instances){
+     if(inst.r===r&&inst.c===c)continue;
+     let distance=0;for(let i=0;i<4;i++)distance+=pop32(sig[i]^inst.sig[i]);
+     if(distance>32)continue;
+     votes.set(inst.digit,(votes.get(inst.digit)||0)+inst.weight/((distance+4)*(distance+4)));
+    }
+    const ranked=[...votes.entries()].sort((a,b)=>b[1]-a[1]);
+    if(!ranked.length){value='';break}
+    value+=ranked[0][0];
+    confidence=Math.min(confidence,ranked[0][1]/((ranked[0][1]+(ranked[1]?.[1]||0))||1));
+   }
+   if(value)glyphBonus[r][c].set(value,Math.round(650*confidence));
   }
  }
  const vocabByDc=new Map();
@@ -534,7 +594,7 @@ async function gridRead(getWorker,canvas){
  }
  function voteWinner(r,c){
   const dc=cells[r][c].dc;
-  const list=[...tally(r,c).entries()].map(([v,t])=>({v,...t,score:t.votes*100+t.conf-lengthPenalty(v,dc)+(peerBonus[r][c].get(v)||0)}));
+  const list=[...tally(r,c).entries()].map(([v,t])=>({v,...t,score:t.votes*100+t.conf-lengthPenalty(v,dc)+(peerBonus[r][c].get(v)||0)+(glyphBonus[r][c].get(v)||0)}));
   return list.sort((a,b)=>b.score-a.score||b.votes-a.votes||b.conf-a.conf)[0]?.v??'';
  }
  function candidates(r,c){
@@ -568,8 +628,12 @@ async function gridRead(getWorker,canvas){
    }
   }
   for(const [v,bonus] of peerBonus[r][c]){
-   if(map.has(v))map.set(v,map.get(v)-Math.min(bonus,120));
+   if(map.has(v))map.set(v,map.get(v)-Math.min(bonus,expected===7?300:120));
    else if(bonus>=210)map.set(v,180-bonus);
+  }
+  for(const [v,bonus] of glyphBonus[r][c]){
+   if(map.has(v))map.set(v,map.get(v)-Math.round(bonus*.7));
+   else map.set(v,220-bonus);
   }
   if(!entries.length){
    for(const [v,bonus] of peerBonus[r][c])add(v,260-bonus);
@@ -614,6 +678,7 @@ async function gridRead(getWorker,canvas){
      addGenerated(v.slice(0,i)+v.slice(i+1),base+430);
    }
    for(const [v,bonus] of peerBonus[24][c])addTarget(v,180-bonus);
+   for(const [v,bonus] of glyphBonus[24][c])addTarget(v,220-bonus);
    const totalEvidenceNow=readingEvidence(24,c);
    const totalWeak=!totalEvidenceNow.top||totalEvidenceNow.top.v.length!==totalCell.dc||totalEvidenceNow.top.votes<=1;
    const sumLength=String(body.sum).length;
@@ -698,6 +763,307 @@ async function gridRead(getWorker,canvas){
  return finish(text);
 }
 
+function pisBlocks(canvas){
+ const w=canvas.width,h=canvas.height;
+ if(w<h*3.5||w<700||h<120)return null;
+ const ctx=canvas.getContext('2d'),p=ctx.getImageData(0,0,w,h).data;
+ const counts=[new Uint32Array(w),new Uint32Array(h)];
+ const diff=(a,b)=>Math.max(Math.abs(p[a]-p[b]),Math.abs(p[a+1]-p[b+1]),Math.abs(p[a+2]-p[b+2]))>26;
+ for(let y=1;y<h;y++)for(let x=1;x<w;x++){const i=(y*w+x)*4;if(diff(i,i-4))counts[0][x]++;if(diff(i,i-4*w))counts[1][y]++}
+ const axes=counts.map((arr,axis)=>{
+  const limit=(axis?w:h)*(axis?.72:.82),groups=[];
+  for(let i=0;i<arr.length;i++)if(arr[i]>limit){
+   const last=groups.at(-1);
+   if(last&&i-last[1]<=1)last[1]=i;else groups.push([i,i]);
+  }
+  const lines=groups.filter(([a,b])=>b-a<=4).map(([a,b])=>Math.floor((a+b)/2));
+  const edge=arr.length-1;
+  if(!lines.some(v=>Math.abs(v-edge)<=3))lines.push(edge);
+  if(!lines.some(v=>v<=3))lines.unshift(1);
+  return lines;
+ });
+ const near=(lines,target,tolerance)=>lines.find(v=>Math.abs(v-target)<=tolerance);
+ let best=null;
+ for(const start of axes[0])for(const end of axes[0]){
+  const step=(end-start)/7;
+  if(step<70||step>w/5)continue;
+  const bounds=[],strips=[];let score=0;
+  for(let d=0;d<7;d++){
+   const left=near(axes[0],start+d*step,Math.max(3,step*.03));
+   const right=near(axes[0],start+(d+1)*step,Math.max(3,step*.03));
+   if(left===undefined||right===undefined)break;
+   const templates=[[.14,.27,.42],[.20,.33,.49]];
+   const options=templates.map(ratios=>{
+    const inner=ratios.map(ratio=>near(axes[0],left+(right-left)*ratio,Math.max(3,step*.045)));
+    return inner.some(v=>v===undefined)?null:{inner,error:inner.reduce((sum,v,i)=>sum+Math.abs(v-(left+(right-left)*ratios[i])),0)};
+   }).filter(Boolean).sort((a,b)=>a.error-b.error);
+   if(!options.length)break;
+   const inner=options[0].inner;
+   score+=Math.abs(left-(start+d*step))+options[0].error;
+   bounds.push(left);strips.push([inner[1],inner[2]]);
+   if(d===6)bounds.push(right);
+  }
+  if(strips.length===7&&(!best||score<best.score))best={bounds,strips,score,step};
+ }
+ if(!best)return null;
+ let rows=null;
+ for(const topLine of axes[1].filter(y=>y<h*.25))for(const totalLine of axes[1].filter(y=>y>h*.75)){
+  const dataTop=topLine+1,totalTop=totalLine+1,rowH=(totalTop-dataTop)/24;
+  if(rowH<5||rowH>30)continue;
+  const bottomLine=axes[1].filter(y=>y>totalLine).at(-1);
+  const totalBottom=bottomLine===undefined?h:bottomLine+1,totalH=totalBottom-totalTop;
+  if(totalH<rowH*.65||totalH>rowH*1.9)continue;
+  const shift=[8,16].filter(k=>near(axes[1],dataTop+k*rowH-1,Math.max(2,rowH*.25))!==undefined).length;
+  const score=Math.abs(totalH-rowH)*3-shift*rowH;
+  if(!rows||score<rows.score)rows={dataTop,totalTop,totalBottom,rowH,score,cropped:totalH<rowH*.85};
+ }
+ if(!rows)return null;
+ const pisW=Math.min(...best.strips.map(([a,b])=>b-a));
+ if(pisW<14||pisW>best.step*.3)return null;
+ const cellW=Math.max(112,Math.min(176,Math.round(pisW*4)));
+ const cellH=Math.max(34,Math.min(56,Math.round(rows.rowH*4.5)));
+ const sheet=document.createElement('canvas');sheet.width=cellW*7+4;sheet.height=cellH*25+4;
+ const out=sheet.getContext('2d');out.fillStyle='white';out.fillRect(0,0,sheet.width,sheet.height);
+ for(let d=0;d<7;d++)for(let r=0;r<25;r++){
+  const [left,right]=best.strips[d];
+  const sy=r<24?rows.dataTop+r*rows.rowH:rows.totalTop;
+  const sh=r<24?rows.rowH:rows.totalBottom-rows.totalTop;
+  const croppedTotal=r===24&&rows.cropped;
+  out.drawImage(canvas,left+4,croppedTotal?sy:sy+1,Math.max(1,right-left-7),Math.max(1,croppedTotal?sh:sh-2),d*cellW+8,r*cellH+8,cellW-12,cellH-12);
+ }
+ const pixels=out.getImageData(0,0,sheet.width,sheet.height);
+ for(let i=0;i<pixels.data.length;i+=4){
+  const gray=(pixels.data[i]*3+pixels.data[i+1]*6+pixels.data[i+2])/10;
+  const x=i/4%sheet.width,y=Math.floor(i/4/sheet.width);
+  let value=Math.max(0,Math.min(255,Math.round((gray-180)*255/65)));
+  if(y>=24*cellH+8&&y<25*cellH-4&&x%cellW>=8&&x%cellW<cellW-4)value=Math.max(0,Math.min(255,Math.round((235-gray)*255/145)));
+  pixels.data[i]=pixels.data[i+1]=pixels.data[i+2]=value;pixels.data[i+3]=255;
+ }
+ out.putImageData(pixels,0,0);
+ out.fillStyle='black';
+ for(let d=0;d<=7;d++)out.fillRect(1+d*cellW,0,3,sheet.height);
+ for(let r=0;r<=25;r++)out.fillRect(0,1+r*cellH,sheet.width,3);
+ return sheet;
+}
+async function pisBlocksRead(getWorker,canvas){
+ const sheet=pisBlocks(canvas);
+ if(!sheet)return null;
+ const result=await gridRead(getWorker,sheet,7);
+ return result?.metric==='PIS Necesarios'?result:null;
+}
+async function maniobrasRead(getWorker,canvas){
+ const w=canvas.width,h=canvas.height;
+ if(w<180||h<300)return null;
+ const ctx=canvas.getContext('2d'),p=ctx.getImageData(0,0,w,h).data;
+ if(detectGrid(p,w,h))return null;
+ const counts=[new Uint32Array(w),new Uint32Array(h)];
+ const diff=(a,b)=>Math.max(Math.abs(p[a]-p[b]),Math.abs(p[a+1]-p[b+1]),Math.abs(p[a+2]-p[b+2]))>18;
+ for(let y=1;y<h;y++)for(let x=1;x<w;x++){const i=(y*w+x)*4;if(diff(i,i-4))counts[0][x]++;if(diff(i,i-4*w))counts[1][y]++}
+ const axes=counts.map((arr,axis)=>{
+  const groups=[];
+  for(let i=0;i<arr.length;i++)if(arr[i]>(axis?w:h)*.30){
+   const last=groups.at(-1);
+   if(last&&i-last[1]<=3)last[1]=i;else groups.push([i,i]);
+  }
+  return groups.filter(([a,b])=>b-a<=5).map(([a,b])=>Math.floor((a+b)/2));
+ });
+ const near=(lines,target,tolerance)=>{
+  let best,bestError=Infinity;
+  for(const line of lines){const error=Math.abs(line-target);if(error<=tolerance&&error<bestError){best=line;bestError=error}}
+  return best;
+ };
+ const nearStrong=(lines,target,tolerance,arr,denom)=>{
+  let best,bestError=Infinity;
+  for(const line of lines){
+   const error=Math.abs(line-target);
+   let peak=0;
+   for(let i=Math.max(0,line-2);i<=Math.min(arr.length-1,line+2);i++)peak=Math.max(peak,arr[i]);
+   if(error<=tolerance&&error<bestError&&peak/denom>=.38){best=line;bestError=error}
+  }
+  return best;
+ };
+ const support=(arr,pos,denom)=>{
+  let best=0;
+  for(let i=Math.max(0,pos-2);i<=Math.min(arr.length-1,pos+2);i++)best=Math.max(best,arr[i]);
+  return Math.min(1,best/denom);
+ };
+ let bestRows=null;
+ for(const top of axes[1])for(let step=11;step<=34;step+=.2){
+  const bottom=top+step*25;
+  if(bottom>h||h-bottom>step*2.5)continue;
+  let headerLines=0,lastHeader=-Infinity;
+  for(let y=0;y<top-step*.5;y++)if(support(counts[1],y,w)>=.5&&y-lastHeader>step*.45){headerLines++;lastHeader=y}
+  if(headerLines<3)continue;
+  const ys=[];let error=0,matched=0,lineSupport=0;
+  for(let i=0;i<26;i++){
+   const target=top+step*i,tolerance=Math.max(2.5,step*.30);
+   const line=nearStrong(axes[1],target,tolerance,counts[1],w);
+   if(line===undefined){error+=tolerance;ys.push(Math.round(target))}
+   else{error+=Math.abs(line-target);matched++;ys.push(line)}
+   lineSupport+=support(counts[1],Math.round(target),w);
+  }
+  if(matched<18||lineSupport<13)continue;
+  if(ys.some((y,i)=>i&&(y-ys[i-1]<step*.62||y-ys[i-1]>step*1.45)))continue;
+  const score=error*2+(26-lineSupport)*14+Math.max(0,h-bottom-step)*.5;
+  if(!bestRows||score<bestRows.score)bestRows={ys,score};
+ }
+ if(!bestRows)return null;
+ const ys=bestRows.ys,rowH=(ys[25]-ys[0])/25;
+ const above=axes[1].filter(y=>y<ys[0]-rowH*.45&&support(counts[1],y,w)>=.38);
+ const opTop=above.filter(y=>ys[0]-y>=rowH*.5&&ys[0]-y<=rowH*1.7).at(-1)??Math.round(ys[0]-rowH);
+ const dayTop=above.filter(y=>opTop-y>=rowH*.5&&opTop-y<=rowH*1.7).at(-1)??Math.round(opTop-rowH);
+ const titleTop=above.filter(y=>y<dayTop&&dayTop-y<=rowH*3.2)[0]??Math.max(0,Math.round(dayTop-rowH*1.4));
+ if(dayTop-titleTop<rowH*.7)return null;
+ function colCandidates(n){
+  const out=[];
+  for(const left of axes[0])for(const right of axes[0]){
+   const step=(right-left)/n;
+   if(step<24||step<rowH*1.55||step>rowH*4.2)continue;
+   const xs=[];let error=0;
+   for(let i=0;i<=n;i++){
+    const target=left+step*i,line=nearStrong(axes[0],target,Math.max(2.5,step*.09),counts[0],h);
+    if(line===undefined)break;
+    error+=Math.abs(line-target);xs.push(line);
+   }
+   if(xs.length!==n+1||new Set(xs).size!==n+1)continue;
+   const horaLeft=axes[0].filter(x=>left-x>=step*1.15&&left-x<=step*3.2)[0]
+    ??axes[0].filter(x=>left-x>=step*1.15&&left-x<=step*4).at(-1)
+    ??Math.max(0,Math.round(left-step*1.7));
+   out.push({xs,step,horaLeft,score:error+Math.abs(step-rowH*2.6)*.35});
+  }
+  return out.sort((a,b)=>a.score-b.score);
+ }
+ const cols14=colCandidates(14),cols2=cols14.length?[]:colCandidates(2);
+ const chosen=cols14.length?{n:14,...cols14[0]}:cols2.length?{n:2,...cols2[0]}:null;
+ if(!chosen)return null;
+ const {n,xs,step,horaLeft}=chosen;
+ const worker=await getWorker();
+ const distance=(a,b)=>{
+  const rows=Array.from({length:a.length+1},(_,i)=>[i,...Array(b.length).fill(0)]);
+  for(let j=1;j<=b.length;j++)rows[0][j]=j;
+  for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++)
+   rows[i][j]=Math.min(rows[i-1][j]+1,rows[i][j-1]+1,rows[i-1][j-1]+(a[i-1]===b[j-1]?0:1));
+  return rows[a.length][b.length];
+ };
+ const cleanToken=t=>norm(t).replace(/[^A-Z0-9]/g,'').replace(/0/g,'O').replace(/1/g,'I');
+ const dayNames=['LUNES','MARTES','MIERCOLES','JUEVES','VIERNES','SABADO','DOMINGO'];
+ const dayShort=['LUN','MAR','MIE','JUE','VIE','SAB','DOM'];
+ const dayToken=t=>{
+  for(let i=0;i<7;i++)if(t.startsWith(dayNames[i])||t===dayShort[i])return i;
+  for(let i=0;i<7;i++)if(distance(t,dayNames[i])<=(dayNames[i].length>6?2:1))return i;
+  return -1;
+ };
+ const opToken=t=>{
+  if(t.startsWith('IMP')||distance(t,'IMP')<=1)return 0;
+  if(t.startsWith('EXP')||distance(t,'EXP')<=1)return 1;
+  return -1;
+ };
+ const opW=168,dayW=opW*2,titleW=opW*n;
+ const titleH=Math.max(64,Math.min(168,Math.round(titleW*(dayTop-titleTop)/Math.max(1,xs[n]-horaLeft))));
+ const dayH=68,opH=68;
+ const headerGrays=[];
+ for(let y=titleTop;y<ys[0];y+=3)for(let x=horaLeft;x<xs[n];x+=3){
+  const i=(y*w+x)*4;
+  headerGrays.push((p[i]*3+p[i+1]*6+p[i+2])/10);
+ }
+ headerGrays.sort((a,b)=>a-b);
+ const headerDark=headerGrays[Math.floor(headerGrays.length/2)]<128;
+ let accepted=null;
+ for(const [lo,hi] of [[45,150],[80,190],[20,235]]){
+  const sheet=document.createElement('canvas');
+  sheet.width=titleW;sheet.height=titleH+dayH+opH;
+  const out=sheet.getContext('2d');
+  out.fillStyle=headerDark?'black':'white';out.fillRect(0,0,sheet.width,sheet.height);
+  out.drawImage(canvas,horaLeft+2,titleTop+1,Math.max(1,xs[n]-horaLeft-4),Math.max(1,dayTop-titleTop-2),6,4,titleW-12,titleH-8);
+  for(let d=0;d<n/2;d++)
+   out.drawImage(canvas,xs[d*2]+2,dayTop+1,Math.max(1,xs[d*2+2]-xs[d*2]-4),Math.max(1,opTop-dayTop-2),d*dayW+6,titleH+5,dayW-12,dayH-10);
+  for(let c=0;c<n;c++)
+   out.drawImage(canvas,xs[c]+2,opTop+1,Math.max(1,xs[c+1]-xs[c]-4),Math.max(1,ys[0]-opTop-2),c*opW+6,titleH+dayH+5,opW-12,opH-10);
+  const pixels=out.getImageData(0,0,sheet.width,sheet.height);
+  const grays=[];
+  for(let i=0;i<pixels.data.length;i+=28)grays.push((pixels.data[i]*3+pixels.data[i+1]*6+pixels.data[i+2])/10);
+  grays.sort((a,b)=>a-b);
+  const dark=grays[Math.floor(grays.length/2)]<128;
+  for(let i=0;i<pixels.data.length;i+=4){
+   const gray=(pixels.data[i]*3+pixels.data[i+1]*6+pixels.data[i+2])/10;
+   const value=Math.max(0,Math.min(255,Math.round((gray-lo)*255/(hi-lo))));
+   const shown=dark?255-value:value;
+   pixels.data[i]=pixels.data[i+1]=pixels.data[i+2]=shown;pixels.data[i+3]=255;
+  }
+  out.putImageData(pixels,0,0);
+  await worker.setParameters({tessedit_pageseg_mode:'6',tessedit_char_whitelist:'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789()'});
+  const {data:result}=await worker.recognize(sheet);
+  const titleTokens=[],dayCells=Array.from({length:n/2},()=>[]),opCells=Array.from({length:n},()=>[]);
+  for(const word of result.words){
+   const token=cleanToken(word.text);
+   if(!token)continue;
+   const cx=(word.bbox.x0+word.bbox.x1)/2,cy=(word.bbox.y0+word.bbox.y1)/2;
+   if(cy<titleH)titleTokens.push(token);
+   else if(cy<titleH+dayH)dayCells[Math.max(0,Math.min(n/2-1,Math.floor(cx/dayW)))].push(token);
+   else opCells[Math.max(0,Math.min(n-1,Math.floor(cx/opW)))].push(token);
+  }
+  const titleOk=titleTokens.some(t=>t.includes('SPAC')||distance(t,'ESPACIOS')<=2)&&
+   titleTokens.some(t=>t.includes('PIS')||distance(t,'PIS')<=1||t.includes('MANIO')||distance(t,'MANIOBRAS')<=2);
+  const foundDays=dayCells.map(tokens=>{
+   const hits=tokens.map(dayToken).filter(v=>v>=0);
+   return hits.length?hits[0]:-1;
+  });
+  const foundOps=opCells.map(tokens=>{
+   const hits=tokens.map(opToken).filter(v=>v>=0);
+   return hits.length?hits[0]:-1;
+  });
+  const joinedDays=dayCells.flat().join('');
+  let dayPos=0,mergedDays=0;
+  for(const name of dayNames){
+   const at=joinedDays.indexOf(name,dayPos);
+   if(at<0)break;
+   mergedDays++;dayPos=at+name.length;
+  }
+  if(n===14&&mergedDays===7)for(let d=0;d<7;d++)foundDays[d]=d;
+  const joinedOps=opCells.flat().join('');
+  const opSequence=[...joinedOps.matchAll(/IMP|EXP|MP|XP/g)].map(m=>m[0]==='IMP'||m[0]==='MP'?0:1);
+  if(opSequence.length>=n&&opSequence.slice(0,n).every((v,i)=>v===i%2))
+   for(let c=0;c<n;c++)foundOps[c]=c%2;
+  const daysCorrect=n===14?foundDays.filter((v,i)=>v===i).length:(foundDays[0]>=0?1:0);
+  const opsCorrect=foundOps.filter((v,i)=>v===i%2).length;
+  const perfect=titleOk&&daysCorrect===n/2&&opsCorrect===n;
+  const ok=n===14?(titleOk&&daysCorrect>=6&&opsCorrect>=12)||(daysCorrect===7&&opsCorrect===14)
+   :foundDays[0]>=0&&opsCorrect>=1&&(titleOk||opsCorrect===2);
+  if(ok&&(!accepted||perfect)){
+   accepted={dayIndex:n===2?foundDays[0]:0};
+   if(perfect)break;
+  }
+ }
+ if(!accepted)return null;
+ const samples=[[],[],[]];
+ for(let r=0;r<25;r++)for(let c=0;c<n;c++){
+  const x=Math.min(w-1,xs[c]+4),y=Math.min(h-1,ys[r]+3),i=(y*w+x)*4;
+  samples[0].push(p[i]);samples[1].push(p[i+1]);samples[2].push(p[i+2]);
+ }
+ const fill=samples.map(list=>list.sort((a,b)=>a-b)[Math.floor(list.length/2)]);
+ const cellW=Math.max(96,Math.min(176,Math.round(step*3)));
+ const cellH=Math.max(42,Math.min(64,Math.round(rowH*3)));
+ const sheet=document.createElement('canvas');
+ sheet.width=cellW*n+4;sheet.height=cellH*25+4;
+ const out=sheet.getContext('2d');
+ out.fillStyle='rgb('+fill[0]+','+fill[1]+','+fill[2]+')';
+ out.fillRect(0,0,sheet.width,sheet.height);
+ for(let r=0;r<25;r++)for(let c=0;c<n;c++){
+  const sw=Math.max(1,xs[c+1]-xs[c]-4),sh=Math.max(1,ys[r+1]-ys[r]-2);
+  const scale=Math.min((cellW-18)/sw,(cellH-16)/sh);
+  const dw=Math.round(sw*scale),dh=Math.round(sh*scale);
+  out.drawImage(canvas,xs[c]+2,ys[r]+1,sw,sh,c*cellW+Math.round((cellW-dw)/2),r*cellH+Math.round((cellH-dh)/2),dw,dh);
+ }
+ out.fillStyle=(fill[0]*3+fill[1]*6+fill[2])/10<128?'#c8c8c8':'#202020';
+ for(let c=0;c<=n;c++)out.fillRect(1+c*cellW,0,3,sheet.height);
+ for(let r=0;r<=25;r++)out.fillRect(0,1+r*cellH,sheet.width,3);
+ const result=await gridRead(getWorker,sheet,n,accepted.dayIndex);
+ if(!result)return null;
+ result.note=n===2?'Se importó solo '+days[accepted.dayIndex]+' (IMP/EXP); los demás días quedaron vacíos para completarlos antes de validar.'
+  :'Se importaron Lunes a Domingo (IMP/EXP, 14 columnas).';
+ return result;
+}
+
 function cleanPixels(p,w,h){
   
  const gray=new Uint8Array(w*h),mask=new Uint8Array(w*h);
@@ -720,8 +1086,12 @@ async function cleanImage(image){
 }
 
 async function ocr(image){let worker;async function getWorker(){if(worker)return worker;const T=await lib('Tesseract','https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js');worker=await T.createWorker('eng');return worker}try{const bitmap=image instanceof Blob?await createImageBitmap(image):image;
- const original=document.createElement('canvas');original.width=bitmap.width;original.height=bitmap.height;original.getContext('2d').drawImage(bitmap,0,0);if(image instanceof Blob)bitmap.close();
+ const original=document.createElement('canvas');original.width=bitmap.width;original.height=bitmap.height;const originalCtx=original.getContext('2d');originalCtx.fillStyle='white';originalCtx.fillRect(0,0,original.width,original.height);originalCtx.drawImage(bitmap,0,0);if(image instanceof Blob)bitmap.close();
  q('Original').src=original.toDataURL();q('Original').hidden=false;
+ const pisResult=await pisBlocksRead(getWorker,original);
+ if(pisResult){sourceTotals=pisResult.totals;excelPreview=pisResult;return pisResult.table}
+ const maniobrasResult=await maniobrasRead(getWorker,original);
+ if(maniobrasResult){sourceTotals=maniobrasResult.totals;imageNote=maniobrasResult.note||'';return maniobrasResult.table}
  const gridResult=await gridRead(getWorker,original);
  if(gridResult){sourceTotals=gridResult.totals;return gridResult.table}
  await getWorker();await worker.setParameters({tessedit_pageseg_mode:'6',tessedit_char_whitelist:''});const {data:r}=await worker.recognize(await cleanImage(image));return asRows(r.words.map(w=>({t:w.text,x:(w.bbox.x0+w.bbox.x1)/2,y:(w.bbox.y0+w.bbox.y1)/2,h:w.bbox.y1-w.bbox.y0})))}finally{await worker?.terminate()}}
@@ -967,8 +1337,8 @@ async function read(newFile){if(q('File').disabled)return;const previousTotals=s
  if(newFile){sourceFile=q('File').files[0];if(!sourceFile)return;book=pdf=null;options([]);
  if(/\.xlsx?$/i.test(sourceFile.name)){if(/\.xlsx$/i.test(sourceFile.name)&&window.JSZip){book=await localWorkbook(sourceFile)}else{const X=await lib('XLSX','https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js');book=X.read(await sourceFile.arrayBuffer(),{type:'array'})}options(book.SheetNames.map(n=>[n,n]))}
  else if(/\.pdf$/i.test(sourceFile.name)){if(!window.pdfjsLib)throw Error('El lector PDF no está disponible.');pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';pdf=await pdfjsLib.getDocument({data:await sourceFile.arrayBuffer()}).promise;options(Array.from({length:pdf.numPages},(_,i)=>['Página '+(i+1),i+1]))}}
- excelPreview=null;const result=await extract();if(owner!==window.ccttCurrentNavUser)return;data=result;pisOnly=excelPreview?.metric==='PIS Necesarios';opLabel.hidden=!pisOnly;opSelect.value='';sourceName=sourceFile.name+(pisOnly?' · '+q('Sheet').value:'');q('Totals').value=sourceTotals?formatTotals(sourceTotals):'';anchor=end=[0,0];render();say('Matriz importada. Contrasta los horarios, cantidades y totales con el documento original. · espacios 20261215e');
- if(pisOnly){q('Summary').textContent=days.map((d,i)=>d+' · '+excelPreview.sums[i]).join('\n');say('PIS Necesarios importado. Verifica las cantidades y elige la operación de destino antes de enviar. · espacios 20261215e')}
+ excelPreview=null;imageNote='';const result=await extract();if(owner!==window.ccttCurrentNavUser)return;data=result;pisOnly=excelPreview?.metric==='PIS Necesarios';opLabel.hidden=!pisOnly;opSelect.value='';sourceName=sourceFile.name+(pisOnly&&(book||pdf)?' · '+q('Sheet').value:'');q('Totals').value=sourceTotals?formatTotals(sourceTotals):'';anchor=end=[0,0];render();say('Matriz importada. Contrasta los horarios, cantidades y totales con el documento original.'+(imageNote?' '+imageNote:'')+' · espacios 20261227g');
+ if(pisOnly){q('Summary').textContent=days.map((d,i)=>d+' · '+excelPreview.sums[i]).join('\n');say('PIS Necesarios importado'+(book?' desde la hoja «'+q('Sheet').value+'»':pdf?' desde la página '+q('Sheet').value:'')+'. Verifica las cantidades y elige la operación de destino antes de enviar. · espacios 20261227g')}
  else if(excelPreview){const {sums,totals}=excelPreview; const notes=days.map((d,i)=>d+' · IMPO '+sums[2*i]+' / EXPO '+sums[2*i+1]);const gaps=data.slice(1).flatMap(row=>row.slice(1)).filter(x=>x==='').length;if(gaps)notes.push('Celdas vacías pendientes de revisión: '+gaps+'.');const diff=totals?.flatMap((v,i)=>/^\d+$/.test(v)&&Number(v)!==sums[i]?[header[i+1]+': '+sums[i]+' calculado / '+v+' en Excel']:[])??[];if(diff.length)notes.push('Diferencias con los totales del Excel: '+diff.join('; '));q('Summary').textContent=notes.join('\n');}
  }catch(e){sourceTotals=previousTotals;if(previousImage)q('Original').src=previousImage;q('Original').hidden=previousHidden;say('No se importó el archivo. La hoja anterior se conserva. '+e.message)}finally{q('File').disabled=q('Sheet').disabled=q('Validate').disabled=false;if(owner===window.ccttCurrentNavUser)scheduleMatrixDraft()}}
 q('File').onchange=()=>read(true);q('Sheet').onchange=()=>read(false);
@@ -1050,7 +1420,7 @@ function restoreMatrixDraft(){
  restoring=true;draftOwner=user;
  try{reset();const raw=localStorage.getItem(matrixKey());if(!raw)return;
  const d=JSON.parse(raw);if(!Array.isArray(d.data)||!d.data.length||!d.data.every(r=>Array.isArray(r)&&r.length===d.data[0].length))return;
- data=d.data;sourceName=d.sourceName||'';sourceTotals=d.sourceTotals??null;pisOnly=d.pisOnly===true;opLabel.hidden=!pisOnly;opSelect.value=d.operation||'';q('Terminal').value=d.terminal||'';q('Zone').value=d.zone==='norte'?'norte':'sur';q('Totals').value=d.totalsText||'';if(sourceTotals&&sourceTotals.length===(pisOnly?7:14)&&sourceTotals.every(v=>/^\d+$/.test(v)))q('Totals').value=formatTotals(sourceTotals);render();say('Borrador recuperado'+(sourceName?' · '+sourceName:'')+'. Son datos guardados de una importación anterior; para reprocesar el documento, selecciónalo de nuevo en «Documento». Valida la matriz antes de enviarla. · espacios 20261215e');
+ data=d.data;sourceName=d.sourceName||'';sourceTotals=d.sourceTotals??null;pisOnly=d.pisOnly===true;opLabel.hidden=!pisOnly;opSelect.value=d.operation||'';q('Terminal').value=d.terminal||'';q('Zone').value=d.zone==='norte'?'norte':'sur';q('Totals').value=d.totalsText||'';if(sourceTotals&&sourceTotals.length===(pisOnly?7:14)&&sourceTotals.every(v=>/^\d+$/.test(v)))q('Totals').value=formatTotals(sourceTotals);render();say('Borrador recuperado'+(sourceName?' · '+sourceName:'')+'. Son datos guardados de una importación anterior; para reprocesar el documento, selecciónalo de nuevo en «Documento». Valida la matriz antes de enviarla. · espacios 20261227g');
  }catch{say('No se pudo recuperar el borrador de matriz.')}finally{restoring=false}
 }
 grid.addEventListener('input',e=>{const t=e.target;if(t.isContentEditable&&t.matches('td')){data[t.parentNode.rowIndex][t.cellIndex]=t.textContent;scheduleMatrixDraft();updateSums()}});
