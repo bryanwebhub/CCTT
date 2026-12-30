@@ -8706,7 +8706,7 @@ async function apiCloudEdgeAction(action, values = {}) {
 }
 function status(text,isError=false){if(isError)console.error('[CCTT] No se pudo completar la operación.')}
 function serialize(){return JSON.stringify(state)}
-window.ccttCloudSave=()=>{if(!ready||!currentUser||loading)return;pending=true;setTimeout(flush,600)};
+window.ccttCloudSave=()=>{if(!ready||!currentUser||loading)return;pending=true;clearTimeout(window.ccttCloudSaveTimer);window.ccttCloudSaveTimer=setTimeout(flush,900)};
 window.ccttCloudHistorySync=()=>{lastJSON=serialize();pending=false;retry=0};
 async function flush(){if(window.ccttHistoryBusy||!ready||!pending||writing||!currentUser)return;writing=true;pending=false;const uid=currentUser;let snapshot;
 try{snapshot=serialize();if(snapshot===lastJSON)return;if(isCloudOp()){await opCloud('save',{data:JSON.parse(snapshot)})}else{const {error}=await sb().from('cctt_operator_state').upsert({user_id:uid,data:JSON.parse(snapshot),updated_at:new Date().toISOString()},{onConflict:'user_id'});if(error)throw error;}lastJSON=snapshot;retry=0;status('Cambios guardados correctamente');}
@@ -31261,9 +31261,12 @@ for(const id of ['copText','copHeader','copFooter','copDate','copTime']){const e
 const rich=q('copRichEditor');
 if(rich)rich.addEventListener('input',()=>{const text=q('copText');if(!text)return;const paragraphs=[...rich.querySelectorAll('p')].map(p=>p.textContent.trim()).filter(Boolean);const value=paragraphs.length?paragraphs.join('\n\n'):rich.textContent.trim();if(text.value===value)return;fromRich=true;text.value=value;text.dispatchEvent(new Event('input',{bubbles:true}));fromRich=false});
 const preview=q('copTemplatePreview');
-if(preview&&window.MutationObserver)new MutationObserver(onTemplateStage).observe(preview,{childList:true,subtree:true,attributes:true,attributeFilter:['data-format-type','data-template-id']});
+let stageFrame=0;
+const queueStage=()=>{if(stageFrame)return;stageFrame=requestAnimationFrame(()=>{stageFrame=0;onTemplateStage()})};
+if(preview&&window.MutationObserver)new MutationObserver(queueStage).observe(preview,{childList:true,subtree:true,attributes:true,attributeFilter:['data-format-type','data-template-id']});
 const page=q('page-inc35copoma');
-if(page&&window.MutationObserver)new MutationObserver(()=>{syncFormatVisibility()}).observe(page,{childList:true,subtree:true,attributes:true,attributeFilter:['data-format-type']});
+let formatFrame=0;
+if(page&&window.MutationObserver)new MutationObserver(()=>{if(formatFrame)return;formatFrame=requestAnimationFrame(()=>{formatFrame=0;syncFormatVisibility()})}).observe(page,{childList:true,subtree:true,attributes:true,attributeFilter:['data-format-type']});
 syncButtons();syncFormatVisibility();syncRich();onTemplateStage();
 document.addEventListener('DOMContentLoaded',()=>{syncFormatVisibility();syncRich();onTemplateStage()});
 })();
@@ -31312,21 +31315,21 @@ const stages=[
 let nextStage=0;
 const status=t=>{$('veStatus').textContent=t};
 const esc=s=>String(s??'');
-function setNow(){const d=new Date(),p=n=>String(n).padStart(2,'0');$('veDate').value=d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate());$('veTime').value=p(d.getHours())+':'+p(d.getMinutes());drawAll()}
+function setNow(){const d=new Date(),p=n=>String(n).padStart(2,'0');$('veDate').value=d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate());$('veTime').value=p(d.getHours())+':'+p(d.getMinutes());scheduleDraw(0)}
 function stamp(){const d=$('veDate').value.split('-'),t=$('veTime').value||'00:00';return d.length===3?d[2]+'/'+d[1]+'/'+d[0]+'  '+t+' hrs':t+' hrs'}
 function lines(ctx,text,max){const words=esc(text).split(/\s+/).filter(Boolean);let line='',n=1;for(const w of words){const test=line?line+' '+w:w;if(ctx.measureText(test).width>max&&line){n++;line=w}else line=test}return n}
 function wrap(ctx,text,x,y,max,lh){const words=esc(text).split(/\s+/);let line='';for(const w of words){const test=line?line+' '+w:w;if(ctx.measureText(test).width>max&&line){ctx.fillText(line,x,y);y+=lh;line=w}else line=test}if(line){ctx.fillText(line,x,y);y+=lh}return y}
 function round(ctx,x,y,w,h,r){ctx.beginPath();ctx.roundRect(x,y,w,h,r)}
 function drawPhoto(ctx,img,x,y,w,h){const sc=Math.max(w/img.width,h/img.height),dw=img.width*sc,dh=img.height*sc;ctx.save();ctx.beginPath();ctx.rect(x,y,w,h);ctx.clip();ctx.drawImage(img,x+(w-dw)/2,y+(h-dh)/2,dw,dh);ctx.restore()}
-function draw(stage,canvas,idx){const ctx=canvas.getContext('2d'),W=1080,H=1440;canvas.width=W;canvas.height=H;ctx.fillStyle='#64122d';ctx.fillRect(0,0,W,H);let y=54;if(!idx){if(logo.complete)ctx.drawImage(logo,842,38,180,180);ctx.strokeStyle='#fff';ctx.lineWidth=3;ctx.font='700 34px "Noto Sans",Arial';const pillW=Math.ceil(ctx.measureText(stamp()).width)+56;round(ctx,82,92,pillW,58,29);ctx.stroke();ctx.fillStyle='#fff';ctx.fillText(stamp(),110,132);ctx.font='700 54px Georgia,"Times New Roman",serif';y=wrap(ctx,'INFORME DE VIALIDADES ZONA DE INFLUENCIA PUERTO MANZANILLO',82,232,916,62)}const cardY=idx?82:Math.max(380,y+28);let fs=25,cardH=0;const measure=()=>{ctx.font='800 38px "Noto Sans",Arial';let h=58+lines(ctx,stage.title,856)*44;for(const [label,text] of stage.items){ctx.font='700 '+fs+'px "Noto Sans",Arial';h+=12+lines(ctx,label+':',856)*(fs+7);ctx.font='400 '+fs+'px "Noto Sans",Arial';h+=lines(ctx,text,856)*(fs+7)}return h+34};cardH=measure();while(fs>19&&cardY+cardH+28+300>H-42){fs--;cardH=measure()}ctx.fillStyle='#7a2947';round(ctx,82,cardY,916,cardH,28);ctx.fill();ctx.fillStyle='#fff';ctx.font='800 38px "Noto Sans",Arial';y=wrap(ctx,stage.title,112,cardY+58,856,44);for(const [label,text] of stage.items){ctx.font='700 '+fs+'px "Noto Sans",Arial';y=wrap(ctx,label+':',112,y+12,856,fs+7);ctx.font='400 '+fs+'px "Noto Sans",Arial';y=wrap(ctx,text,112,y,856,fs+7)}const py=cardY+cardH+28,ph=H-py-42,n=stage.photos.length;if(n===1)drawPhoto(ctx,stage.photos[0].img,82,py,916,ph);else if(n===2){drawPhoto(ctx,stage.photos[0].img,82,py,452,ph);drawPhoto(ctx,stage.photos[1].img,546,py,452,ph)}else if(n===3){drawPhoto(ctx,stage.photos[0].img,82,py,452,ph*.58);drawPhoto(ctx,stage.photos[1].img,546,py,452,ph*.58);drawPhoto(ctx,stage.photos[2].img,190,py+ph*.60,700,ph*.40)}else if(n>=4){const w=452,h=(ph-12)/2;drawPhoto(ctx,stage.photos[0].img,82,py,w,h);drawPhoto(ctx,stage.photos[1].img,546,py,w,h);drawPhoto(ctx,stage.photos[2].img,82,py+h+12,w,h);drawPhoto(ctx,stage.photos[3].img,546,py+h+12,w,h)}else{ctx.strokeStyle='#ffffff66';ctx.setLineDash([12,10]);ctx.strokeRect(82,py,916,ph);ctx.setLineDash([]);ctx.fillStyle='#ffffffaa';ctx.font='400 28px "Noto Sans",Arial';ctx.textAlign='center';ctx.fillText('Adjunta hasta 4 fotografías',540,py+ph/2);ctx.textAlign='left'}}
+function draw(stage,canvas,idx){const ctx=canvas.getContext('2d'),W=1080,H=1440;if(canvas.width!==W)canvas.width=W;if(canvas.height!==H)canvas.height=H;ctx.fillStyle='#64122d';ctx.fillRect(0,0,W,H);let y=54;if(!idx){if(logo.complete)ctx.drawImage(logo,842,38,180,180);ctx.strokeStyle='#fff';ctx.lineWidth=3;ctx.font='700 34px "Noto Sans",Arial';const pillW=Math.ceil(ctx.measureText(stamp()).width)+56;round(ctx,82,92,pillW,58,29);ctx.stroke();ctx.fillStyle='#fff';ctx.fillText(stamp(),110,132);ctx.font='700 54px Georgia,"Times New Roman",serif';y=wrap(ctx,'INFORME DE VIALIDADES ZONA DE INFLUENCIA PUERTO MANZANILLO',82,232,916,62)}const cardY=idx?82:Math.max(380,y+28);let fs=25,cardH=0;const measure=()=>{ctx.font='800 38px "Noto Sans",Arial';let h=58+lines(ctx,stage.title,856)*44;for(const [label,text] of stage.items){ctx.font='700 '+fs+'px "Noto Sans",Arial';h+=12+lines(ctx,label+':',856)*(fs+7);ctx.font='400 '+fs+'px "Noto Sans",Arial';h+=lines(ctx,text,856)*(fs+7)}return h+34};cardH=measure();while(fs>19&&cardY+cardH+28+300>H-42){fs--;cardH=measure()}ctx.fillStyle='#7a2947';round(ctx,82,cardY,916,cardH,28);ctx.fill();ctx.fillStyle='#fff';ctx.font='800 38px "Noto Sans",Arial';y=wrap(ctx,stage.title,112,cardY+58,856,44);for(const [label,text] of stage.items){ctx.font='700 '+fs+'px "Noto Sans",Arial';y=wrap(ctx,label+':',112,y+12,856,fs+7);ctx.font='400 '+fs+'px "Noto Sans",Arial';y=wrap(ctx,text,112,y,856,fs+7)}const py=cardY+cardH+28,ph=H-py-42,n=stage.photos.length;if(n===1)drawPhoto(ctx,stage.photos[0].img,82,py,916,ph);else if(n===2){drawPhoto(ctx,stage.photos[0].img,82,py,452,ph);drawPhoto(ctx,stage.photos[1].img,546,py,452,ph)}else if(n===3){drawPhoto(ctx,stage.photos[0].img,82,py,452,ph*.58);drawPhoto(ctx,stage.photos[1].img,546,py,452,ph*.58);drawPhoto(ctx,stage.photos[2].img,190,py+ph*.60,700,ph*.40)}else if(n>=4){const w=452,h=(ph-12)/2;drawPhoto(ctx,stage.photos[0].img,82,py,w,h);drawPhoto(ctx,stage.photos[1].img,546,py,w,h);drawPhoto(ctx,stage.photos[2].img,82,py+h+12,w,h);drawPhoto(ctx,stage.photos[3].img,546,py+h+12,w,h)}else{ctx.strokeStyle='#ffffff66';ctx.setLineDash([12,10]);ctx.strokeRect(82,py,916,ph);ctx.setLineDash([]);ctx.fillStyle='#ffffffaa';ctx.font='400 28px "Noto Sans",Arial';ctx.textAlign='center';ctx.fillText('Adjunta hasta 4 fotografías',540,py+ph/2);ctx.textAlign='left'}}
 function textOf(stage,i){const head=i?'':'*INFORME DE VIALIDADES ZONA DE INFLUENCIA PUERTO MANZANILLO*\n'+stamp()+'\n\n';return head+'*'+stage.title+'*\n'+stage.items.map(([a,b])=>'*'+a+':* '+b).join('\n')}
-function blobOf(i){return new Promise((res,rej)=>document.querySelectorAll('.ve-canvas')[i].toBlob(b=>b?res(b):rej(Error('No se pudo generar la imagen.')),'image/png'))}
+function blobOf(i){flushDraw(i);return new Promise((res,rej)=>document.querySelectorAll('.ve-canvas')[i].toBlob(b=>b?res(b):rej(Error('No se pudo generar la imagen.')),'image/png'))}
 async function copyText(t){await navigator.clipboard.writeText(t);status('Texto copiado. Pégalo en WhatsApp con Ctrl+V.')}
 async function copyImage(i){const blob=await blobOf(i);await navigator.clipboard.write([new ClipboardItem({'image/png':blob})]);status('Imagen de la etapa '+(i+1)+' copiada. Pégala en WhatsApp con Ctrl+V.')}
 async function copyBoth(i){const blob=await blobOf(i);await navigator.clipboard.write([new ClipboardItem({'image/png':blob,'text/plain':new Blob([textOf(stages[i],i)],{type:'text/plain'})})]);status('Imagen y texto de la etapa '+(i+1)+' copiados. Pega en WhatsApp con Ctrl+V.')}
 async function saveImage(i){const blob=await blobOf(i),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='Informe_vialidades_etapa_'+(i+1)+'.png';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);status('Imagen de la etapa '+(i+1)+' guardada.')}
 function waRequest(payload){return new Promise((resolve,reject)=>{const request=crypto.randomUUID(),timer=setTimeout(()=>finish(null,Error('La extensión no respondió. Recarga CCTT y WhatsApp Web.')),30000);function finish(r,e){clearTimeout(timer);window.removeEventListener('message',receive);e?reject(e):resolve(r)}function receive(e){if(e.source!==window||e.origin!==location.origin||e.data?.channel!=='cctt-wa-response'||e.data.request!==request)return;e.data.result?.error?finish(null,Error(e.data.result.error)):finish(e.data.result)}window.addEventListener('message',receive);window.postMessage({...payload,channel:'cctt-wa-request',request},location.origin)})}
-async function sendExtension(auto){try{status(auto?'Preparando envío automático en la extensión…':'Preparando secuencia en la extensión…');const hello=await waRequest({type:'HELLO'});if(!hello.sequence||(auto&&!hello.auto))throw Error('Actualiza la extensión a 0.5.41 y recarga CCTT.');const meta=stages.map((stage,i)=>({title:stage.title,text:textOf(stage,i),count:stage.photos.length}));const begin=await waRequest({type:'BEGIN_SEQUENCE',stages:meta,auto:!!auto});let done=0;const total=meta.reduce((a,b)=>a+b.count,0);for(let i=0;i<4;i++)for(let j=0;j<stages[i].photos.length;j++){const f=stages[i].photos[j].file,data=await new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=rej;r.readAsDataURL(f)});await waRequest({type:'SEQ_FILE',id:begin.id,stage:i,index:j,name:f.name,data});done++;status('Preparadas '+done+' de '+total+' fotografías originales.')}const st=await waRequest({type:'STATUS'});if(!st.ready)throw Error('La secuencia no quedó completa.');status(auto?'Envío automático listo. En WhatsApp Web confirma el chat destino para iniciar; podrás pausar o detener.':'Secuencia lista. En WhatsApp Web sigue la guía CCTT: texto de la etapa, envío, fotos una por una y siguiente etapa.')}catch(e){status(e.message,true)}}
+async function sendExtension(auto){try{flushClassicSync();status(auto?'Preparando envío automático en la extensión…':'Preparando secuencia en la extensión…');const hello=await waRequest({type:'HELLO'});if(!hello.sequence||(auto&&!hello.multiline))throw Error('Actualiza la extensión a 0.5.42 y recarga CCTT.');const meta=stages.map((stage,i)=>({title:stage.title,text:textOf(stage,i),count:stage.photos.length}));const begin=await waRequest({type:'BEGIN_SEQUENCE',stages:meta,auto:!!auto});let done=0;const total=meta.reduce((a,b)=>a+b.count,0);for(let i=0;i<4;i++)for(let j=0;j<stages[i].photos.length;j++){const f=stages[i].photos[j].file,data=await new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=rej;r.readAsDataURL(f)});await waRequest({type:'SEQ_FILE',id:begin.id,stage:i,index:j,name:f.name,data});done++;status('Preparadas '+done+' de '+total+' fotografías originales.')}const st=await waRequest({type:'STATUS'});if(!st.ready)throw Error('La secuencia no quedó completa.');status(auto?'Envío automático listo. En WhatsApp Web confirma el chat destino para iniciar; podrás pausar o detener.':'Secuencia lista. En WhatsApp Web sigue la guía CCTT: texto de la etapa, envío, fotos una por una y siguiente etapa.')}catch(e){status(e.message,true)}}
 
 const CLASSIC=['Jalipa-Puerto','Puerto-Jalipa','Pez Vela Acceso','Pez Vela Salida','Puerta 15 Acceso','Zona Norte-Pez Vela','Pez Vela-Zona Norte','Acceso Zona Norte','Ruta Fiscal Zona Norte','Ruta Fiscal Zona Sur','Primer carril (Zona Sur)','Segundo carril (Zona Norte)','Tercer carril (Zona Norte)','Carretera Colima-Manzanillo','Carretera Manzanillo-Colima'];
 let syncing=false,photoSyncing=false;
@@ -31366,7 +31369,7 @@ async function syncPhotos(){
     }
     const sig=[...stagePhotoKeys()].sort().join(',');
     knownKeys=new Set([...stagePhotoKeys(),...classicPhotos().map(p=>photoKey(p.file))]);
-    if(sig!==syncPhotos.sig){syncPhotos.sig=sig;build()}
+    if(sig!==syncPhotos.sig)schedulePhotoBuild(sig)
   }catch(e){status('Sincronización de fotografías: '+e.message,true)}
   finally{photoSyncing=false}
 }
@@ -31379,7 +31382,7 @@ function stageValue(k){const p=stageItemByClassic[k];return p?stages[p[0]].items
 function setStageValue(k,value){const p=stageItemByClassic[k];if(!p)return;stages[p[0]].items[p[1]][1]=value;const sec=document.querySelectorAll('.ve-stage')[p[0]],box=sec?.querySelectorAll('.ve-item')[p[1]],ta=box?.querySelector('textarea');if(ta&&document.activeElement!==ta&&ta.value!==value)ta.value=value}
 function setClassicValue(k,value){const el=$('vf'+k);if(el&&document.activeElement!==el&&el.value!==value){el.value=value;dispatchSafe(el)}}
 function syncDateToClassic(){if($('veDate').value&&$('vialDate').value!==$('veDate').value){$('vialDate').value=$('veDate').value;dispatchSafe($('vialDate'))}if($('veTime').value&&$('vialTime').value!==$('veTime').value){$('vialTime').value=$('veTime').value;dispatchSafe($('vialTime'))}}
-function syncDateFromClassic(){if($('vialDate').value)$('veDate').value=$('vialDate').value;if($('vialTime').value)$('veTime').value=$('vialTime').value;drawAll()}
+function syncDateFromClassic(){if($('vialDate').value)$('veDate').value=$('vialDate').value;if($('vialTime').value)$('veTime').value=$('vialTime').value;scheduleDraw(0)}
 function mergeSync(preferStages){
   if(!syncOn()||syncing)return;
   syncing=true;
@@ -31391,7 +31394,7 @@ function mergeSync(preferStages){
       setStageValue(k,chosen);
       setClassicValue(k,chosen);
     }
-    drawAll();refreshPreview();
+    scheduleDrawAll();refreshPreview();
   }finally{syncing=false}
 }
 function syncFromClassic(only){
@@ -31401,7 +31404,7 @@ function syncFromClassic(only){
   try{
     if(only==='full'){for(let k=0;k<15;k++)setStageValue(k,$('vf'+k)?.value||'')}
     else setStageValue(only,$('vf'+only)?.value||'');
-    drawAll();
+    if(only==='full')scheduleDrawAll();else scheduleDraw(stageItemByClassic[only][0]);
   }finally{syncing=false}
 }
 function syncToClassic(only){
@@ -31410,12 +31413,51 @@ function syncToClassic(only){
   syncing=true;
   try{setClassicValue(only,stageValue(only));refreshPreview()}finally{syncing=false}
 }
-function build(){const root=$('veStages');root.replaceChildren();stages.forEach((stage,i)=>{const sec=document.createElement('section');sec.className='ve-stage';const ed=document.createElement('div');ed.className='ve-editor';const h=document.createElement('h3');h.textContent='Etapa '+(i+1);ed.append(h);const title=document.createElement('input');title.className='ve-title';title.value=stage.title;title.setAttribute('aria-label','Título etapa '+(i+1));title.oninput=()=>{stage.title=title.value;drawAll()};ed.append(title);stage.items.forEach((item,j)=>{const box=document.createElement('div');box.className='ve-item';const a=document.createElement('input');a.value=item[0];a.setAttribute('aria-label','Zona');const b=document.createElement('textarea');b.value=item[1];b.setAttribute('aria-label','Texto');a.oninput=()=>{item[0]=a.value;drawAll()};b.oninput=()=>{item[1]=b.value;drawAll();syncToClassic(classicIndex[i][j])};box.append(a,b);ed.append(box)});const file=document.createElement('input');file.type='file';file.accept='image/jpeg,image/png,image/webp,image/gif';file.multiple=true;file.setAttribute('aria-label','Adjuntar hasta 4 fotografías etapa '+(i+1));const thumbs=document.createElement('div');thumbs.className='ve-photos';const renderThumbs=()=>{thumbs.replaceChildren();stage.photos.forEach((p,k)=>{const d=document.createElement('div');d.className='ve-thumb';const im=document.createElement('img');im.src=p.url;im.alt='Fotografía '+(k+1);const x=document.createElement('button');x.type='button';x.textContent='×';x.setAttribute('aria-label','Quitar fotografía '+(k+1));x.onclick=()=>{URL.revokeObjectURL(p.url);stage.photos.splice(k,1);renderThumbs();drawAll();void syncPhotos()};d.append(im,x);thumbs.append(d)})};file.onchange=async()=>{const files=[...file.files].slice(0,4-stage.photos.length);for(const f of files){const url=URL.createObjectURL(f),img=new Image();await new Promise((res,rej)=>{img.onload=res;img.onerror=rej;img.src=url});stage.photos.push({file:f,url,img})}if(file.files.length>files.length)status('Cada etapa admite máximo 4 fotografías.');file.value='';renderThumbs();drawAll();void syncPhotos()};ed.append(file,thumbs);const actions=document.createElement('div');actions.className='ve-actions';[['Copiar texto',()=>copyText(textOf(stage,i))],['Copiar imagen',()=>copyImage(i)],['Copiar imagen y texto',()=>copyBoth(i)],['Guardar imagen',()=>saveImage(i)]].forEach(([label,fn])=>{const b=document.createElement('button');b.type='button';b.className='btn';b.textContent=label;b.onclick=()=>fn().catch(e=>status(e.message));actions.append(b)});ed.append(actions);const canvas=document.createElement('canvas');canvas.className='ve-canvas';canvas.setAttribute('aria-label','Vista previa etapa '+(i+1));sec.append(ed,canvas);root.append(sec)});drawAll()}
-function drawAll(){document.querySelectorAll('.ve-canvas').forEach((c,i)=>draw(stages[i],c,i))}
-function setMode(stagesMode){if(syncOn()){mergeSync(!stagesMode);void syncPhotos()}const classic=page.querySelector(':scope > .grid.g2'),photos=$('vrpPanel');if(classic)classic.hidden=stagesMode;if(photos)photos.hidden=stagesMode;$('vePanel').hidden=!stagesMode;$('veModeClassic').classList.toggle('active',!stagesMode);$('veModeStages').classList.toggle('active',stagesMode);if(stagesMode)drawAll()}
-$('veModeClassic').onclick=()=>setMode(false);$('veModeStages').onclick=()=>setMode(true);$('veNow').onclick=()=>{setNow();if(syncOn())syncDateToClassic()};$('veDate').oninput=()=>{drawAll();if(syncOn())syncDateToClassic()};$('veTime').oninput=()=>{drawAll();if(syncOn())syncDateToClassic()};$('veCopyAllText').onclick=()=>copyText(stages.map((stage,i)=>textOf(stage,i)).join('\n\n')).catch(e=>status(e.message));$('veCopyNext').onclick=async()=>{try{await copyBoth(nextStage);nextStage=(nextStage+1)%4;$('veCopyNext').textContent='Copiar siguiente imagen ('+(nextStage+1)+' de 4)'}catch(e){status(e.message)}};$('veSendExtension').onclick=()=>sendExtension(false);$('veSendAuto').onclick=()=>sendExtension(true);logo.onload=drawAll;build();setNow();
+const pendingClassicSync=new Set();
+let classicSyncTimer=0;
+function flushClassicSync(){
+  clearTimeout(classicSyncTimer);classicSyncTimer=0;
+  if(!pendingClassicSync.size)return;
+  const keys=[...pendingClassicSync];pendingClassicSync.clear();
+  keys.forEach(k=>syncToClassic(k));
+}
+function scheduleClassicSync(k){
+  pendingClassicSync.add(k);
+  clearTimeout(classicSyncTimer);
+  classicSyncTimer=setTimeout(()=>{if(window.requestIdleCallback)requestIdleCallback(flushClassicSync,{timeout:700});else flushClassicSync()},320);
+}
+let photoBuildTimer=0;
+function schedulePhotoBuild(sig){
+  clearTimeout(photoBuildTimer);
+  const run=()=>{
+    if(!$('vePanel').hidden&&$('vePanel').contains(document.activeElement)){photoBuildTimer=setTimeout(run,700);return}
+    syncPhotos.sig=sig;build();
+  };
+  run();
+}
+function build(){const root=$('veStages');root.replaceChildren();stages.forEach((stage,i)=>{const sec=document.createElement('section');sec.className='ve-stage';const ed=document.createElement('div');ed.className='ve-editor';const h=document.createElement('h3');h.textContent='Etapa '+(i+1);ed.append(h);const title=document.createElement('input');title.className='ve-title';title.value=stage.title;title.setAttribute('aria-label','Título etapa '+(i+1));title.oninput=()=>{stage.title=title.value;scheduleDraw(i)};ed.append(title);stage.items.forEach((item,j)=>{const box=document.createElement('div');box.className='ve-item';const a=document.createElement('input');a.value=item[0];a.setAttribute('aria-label','Zona');const b=document.createElement('textarea');b.value=item[1];b.setAttribute('aria-label','Texto');a.oninput=()=>{item[0]=a.value;scheduleDraw(i)};b.oninput=()=>{item[1]=b.value;scheduleDraw(i);scheduleClassicSync(classicIndex[i][j])};box.append(a,b);ed.append(box)});const file=document.createElement('input');file.type='file';file.accept='image/jpeg,image/png,image/webp,image/gif';file.multiple=true;file.setAttribute('aria-label','Adjuntar hasta 4 fotografías etapa '+(i+1));const thumbs=document.createElement('div');thumbs.className='ve-photos';const renderThumbs=()=>{thumbs.replaceChildren();stage.photos.forEach((p,k)=>{const d=document.createElement('div');d.className='ve-thumb';const im=document.createElement('img');im.src=p.url;im.alt='Fotografía '+(k+1);const x=document.createElement('button');x.type='button';x.textContent='×';x.setAttribute('aria-label','Quitar fotografía '+(k+1));x.onclick=()=>{URL.revokeObjectURL(p.url);stage.photos.splice(k,1);renderThumbs();scheduleDraw(i);void syncPhotos()};d.append(im,x);thumbs.append(d)})};file.onchange=async()=>{const files=[...file.files].slice(0,4-stage.photos.length);for(const f of files){const url=URL.createObjectURL(f),img=new Image();await new Promise((res,rej)=>{img.onload=res;img.onerror=rej;img.src=url});stage.photos.push({file:f,url,img})}if(file.files.length>files.length)status('Cada etapa admite máximo 4 fotografías.');file.value='';renderThumbs();scheduleDraw(i);void syncPhotos()};ed.append(file,thumbs);const actions=document.createElement('div');actions.className='ve-actions';[['Copiar texto',()=>copyText(textOf(stage,i))],['Copiar imagen',()=>copyImage(i)],['Copiar imagen y texto',()=>copyBoth(i)],['Guardar imagen',()=>saveImage(i)]].forEach(([label,fn])=>{const b=document.createElement('button');b.type='button';b.className='btn';b.textContent=label;b.onclick=()=>fn().catch(e=>status(e.message));actions.append(b)});ed.append(actions);const canvas=document.createElement('canvas');canvas.className='ve-canvas';canvas.setAttribute('aria-label','Vista previa etapa '+(i+1));sec.append(ed,canvas);root.append(sec)});scheduleDrawAll()}
+const dirtyStages=new Set();
+let drawFrame=0;
+function scheduleDraw(i){
+  dirtyStages.add(i);
+  if(drawFrame||$('vePanel').hidden)return;
+  drawFrame=requestAnimationFrame(()=>{drawFrame=0;flushDraw()});
+}
+function scheduleDrawAll(){[0,1,2,3].forEach(scheduleDraw)}
+function flushDraw(only){
+  if(drawFrame){cancelAnimationFrame(drawFrame);drawFrame=0}
+  const list=only===undefined?[...dirtyStages]:[only];
+  list.forEach(i=>{
+    dirtyStages.delete(i);
+    const c=document.querySelectorAll('.ve-canvas')[i];
+    if(c)draw(stages[i],c,i);
+  });
+}
+function drawAll(){scheduleDrawAll();if(!$('vePanel').hidden)flushDraw()}
+function setMode(stagesMode){flushClassicSync();if(syncOn()){mergeSync(!stagesMode);void syncPhotos()}const classic=page.querySelector(':scope > .grid.g2'),photos=$('vrpPanel');if(classic)classic.hidden=stagesMode;if(photos)photos.hidden=stagesMode;$('vePanel').hidden=!stagesMode;$('veModeClassic').classList.toggle('active',!stagesMode);$('veModeStages').classList.toggle('active',stagesMode);if(stagesMode)drawAll()}
+$('veModeClassic').onclick=()=>setMode(false);$('veModeStages').onclick=()=>setMode(true);$('veNow').onclick=()=>{setNow();if(syncOn())syncDateToClassic()};$('veDate').oninput=()=>{scheduleDraw(0);if(syncOn())syncDateToClassic()};$('veTime').oninput=()=>{scheduleDraw(0);if(syncOn())syncDateToClassic()};$('veCopyAllText').onclick=()=>{flushClassicSync();copyText(stages.map((stage,i)=>textOf(stage,i)).join('\n\n')).catch(e=>status(e.message))};$('veCopyNext').onclick=async()=>{try{await copyBoth(nextStage);nextStage=(nextStage+1)%4;$('veCopyNext').textContent='Copiar siguiente imagen ('+(nextStage+1)+' de 4)'}catch(e){status(e.message)}};$('veSendExtension').onclick=()=>sendExtension(false);$('veSendAuto').onclick=()=>sendExtension(true);logo.onload=()=>scheduleDrawAll();build();setNow();
 try{$('veSync').checked=localStorage.getItem('ccttVeSync')!=='0'}catch{}
-$('veSync').onchange=()=>{try{localStorage.setItem('ccttVeSync',$('veSync').checked?'1':'0')}catch{};if($('veSync').checked){mergeSync(!$('vePanel').hidden);void syncPhotos();status('Sincronización entre modos activada. Ambos modos muestran la misma información.')}else status('Sincronización entre modos desactivada. Cada modo conserva lo suyo.')};
+$('veSync').onchange=()=>{try{localStorage.setItem('ccttVeSync',$('veSync').checked?'1':'0')}catch{};if($('veSync').checked){mergeSync(!$('vePanel').hidden);void syncPhotos();status('Sincronización entre modos activada. Ambos modos muestran la misma información.')}else{pendingClassicSync.clear();clearTimeout(classicSyncTimer);status('Sincronización entre modos desactivada. Cada modo conserva lo suyo.')}};
 page.addEventListener('input',e=>{
   if(!syncOn()||syncing)return;
   if(e.target.id==='vialDate'||e.target.id==='vialTime')syncDateFromClassic();
@@ -31431,7 +31473,7 @@ if(syncOn())mergeSync(false);
 const vialFieldsBox=$('vialFields');
 if(vialFieldsBox&&window.MutationObserver)new MutationObserver(()=>{const f=$('vf0');if(syncOn()&&f&&!f.dataset.veMerged&&!syncing){f.dataset.veMerged='1';mergeSync(false)}}).observe(vialFieldsBox,{childList:true});
 $('vrpFiles')?.addEventListener('change',()=>setTimeout(()=>void syncPhotos(),900));
-setInterval(()=>{if(syncOn()&&!document.hidden)void syncPhotos()},4000);
+setInterval(()=>{if(syncOn()&&!document.hidden&&page.classList.contains('active'))void syncPhotos()},4000);
 })();
 </script>
 <script id="balFilterScript">
@@ -31458,5 +31500,55 @@ async function downloadCurrent(){buildTerms();const data=currentData();if(!data.
 function wire(){if(!$('balFilterCard')||$('balFilterCard').dataset.wired)return;$('balFilterCard').dataset.wired='1';for(const id of ['balFilterScenario','balFilterDay','balFilterKind','balFilterZone','balFilterFrom','balFilterTo','balFilterView'])$(id).onchange=render;$('balFilterAll').onchange=e=>{document.querySelectorAll('#balFilterTermList input[data-bal-filter-term]').forEach(b=>{b.checked=e.target.checked;if(e.target.checked)unchecked.delete(b.dataset.balFilterTerm);else unchecked.add(b.dataset.balFilterTerm)});render()};$('balFilterTerms').addEventListener('change',e=>{const b=e.target.closest('input[data-bal-filter-term]');if(!b)return;if(b.checked)unchecked.delete(b.dataset.balFilterTerm);else unchecked.add(b.dataset.balFilterTerm);syncAll();render()});$('balFilterTogether').onclick=downloadTogether;$('balFilterSeparate').onclick=downloadSeparate;$('balFilterCurrent').onclick=downloadCurrent;render()}
 window.balFilterRender=()=>{wire();render()};
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',wire);else wire();
+})();
+</script><script id="ccttTypingPerformance">
+(()=>{
+'use strict';
+if(window.ccttTypingPerformance)return;
+window.ccttTypingPerformance=true;
+function coalesce(fn){
+  let frame=0,busy=false,queued=false,args=null,waiters=[];
+  const settle=()=>{const list=waiters;waiters=[];list.forEach(resolve=>resolve())};
+  const run=async()=>{
+    frame=0;
+    if(busy){queued=true;return}
+    busy=true;
+    try{
+      do{
+        queued=false;
+        const current=args;args=null;
+        try{await fn(...(current||[]))}catch(e){console.warn(e)}
+      }while(queued);
+    }finally{
+      busy=false;
+      settle();
+    }
+  };
+  const wrapped=(...next)=>{
+    args=next;
+    const promise=new Promise(resolve=>waiters.push(resolve));
+    if(busy)queued=true;
+    else if(!frame)frame=requestAnimationFrame(run);
+    return promise;
+  };
+  wrapped.flush=()=>{
+    if(frame){cancelAnimationFrame(frame);frame=0;void run()}
+    else if(busy)queued=true;
+    if(!busy&&!frame)return Promise.resolve();
+    return new Promise(resolve=>waiters.push(resolve));
+  };
+  return wrapped;
+}
+const names=['renderVial','renderI35','renderBol','renderSocial','updateReportPreview','balGridRenderTotals'];
+for(const name of names){
+  if(typeof window[name]==='function')window[name]=coalesce(window[name].bind(window));
+}
+window.ccttFlushTypingPreviews=()=>Promise.all(names.map(name=>window[name]?.flush?.()).filter(Boolean));
+document.addEventListener('click',event=>{
+  if(!event.target.closest?.('#repPrint'))return;
+  event.preventDefault();
+  event.stopImmediatePropagation();
+  Promise.resolve(window.updateReportPreview?.flush?.()).then(()=>window.print());
+},true);
 })();
 </script></body></html>
