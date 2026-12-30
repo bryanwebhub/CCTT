@@ -140,7 +140,14 @@ function detectGrid(p,w,h,expected=0){
  const axes=counts.map((arr,axis)=>{const groups=[];for(let i=0;i<arr.length;i++)if(arr[i]>(axis?w:h)*.32){const last=groups.at(-1);if(last&&i-last[1]<=3)last[1]=i;else groups.push([i,i])}return groups.filter(([a,b])=>b-a<=4).map(([a,b])=>Math.floor((a+b)/2))});
  function sequences(lines,n){const found=[];for(const x of lines)for(const last of lines){const step=(last-x)/n;if(step<12)continue;const seq=[x];for(let i=1;i<n;i++){const target=x+step*i;const point=lines.find(v=>Math.abs(v-target)<=Math.min(2.5,step*.09));if(point===undefined)break;seq.push(point)}if(seq.length===n)found.push([...seq,last])}return found}
  const xs=expected?sequences(axes[0],expected)[0]:sequences(axes[0],14)[0]||sequences(axes[0],8)[0]||sequences(axes[0],6)[0];
- const ys=sequences(axes[1],25).at(-1);
+ const ySeqs=sequences(axes[1],25);
+ for(const start of axes[1])for(const last of axes[1]){
+  const step=(last-start)/24;if(step<12)continue;
+  const end=last+step;if(end<h-step*.65||end>h+step*.6)continue;
+  const seq=[start];for(let i=1;i<24;i++){const target=start+step*i;const point=axes[1].find(v=>Math.abs(v-target)<=Math.min(2.5,step*.09));if(point===undefined)break;seq.push(point)}
+  if(seq.length===24)ySeqs.push([...seq,last,Math.min(h-1,Math.round(end))]);
+ }
+ const ys=ySeqs.sort((a,b)=>a[0]-b[0]).at(-1);
  if(!xs||!ys)return null;return {xs,ys};
 }
  
@@ -1337,8 +1344,8 @@ async function read(newFile){if(q('File').disabled)return;const previousTotals=s
  if(newFile){sourceFile=q('File').files[0];if(!sourceFile)return;book=pdf=null;options([]);
  if(/\.xlsx?$/i.test(sourceFile.name)){if(/\.xlsx$/i.test(sourceFile.name)&&window.JSZip){book=await localWorkbook(sourceFile)}else{const X=await lib('XLSX','https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js');book=X.read(await sourceFile.arrayBuffer(),{type:'array'})}options(book.SheetNames.map(n=>[n,n]))}
  else if(/\.pdf$/i.test(sourceFile.name)){if(!window.pdfjsLib)throw Error('El lector PDF no está disponible.');pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';pdf=await pdfjsLib.getDocument({data:await sourceFile.arrayBuffer()}).promise;options(Array.from({length:pdf.numPages},(_,i)=>['Página '+(i+1),i+1]))}}
- excelPreview=null;imageNote='';const result=await extract();if(owner!==window.ccttCurrentNavUser)return;data=result;pisOnly=excelPreview?.metric==='PIS Necesarios';opLabel.hidden=!pisOnly;opSelect.value='';sourceName=sourceFile.name+(pisOnly&&(book||pdf)?' · '+q('Sheet').value:'');q('Totals').value=sourceTotals?formatTotals(sourceTotals):'';anchor=end=[0,0];render();say('Matriz importada. Contrasta los horarios, cantidades y totales con el documento original.'+(imageNote?' '+imageNote:'')+' · espacios 20261227g');
- if(pisOnly){q('Summary').textContent=days.map((d,i)=>d+' · '+excelPreview.sums[i]).join('\n');say('PIS Necesarios importado'+(book?' desde la hoja «'+q('Sheet').value+'»':pdf?' desde la página '+q('Sheet').value:'')+'. Verifica las cantidades y elige la operación de destino antes de enviar. · espacios 20261227g')}
+ excelPreview=null;imageNote='';const result=await extract();if(owner!==window.ccttCurrentNavUser)return;data=result;pisOnly=excelPreview?.metric==='PIS Necesarios';opLabel.hidden=!pisOnly;opSelect.value='';sourceName=sourceFile.name+(pisOnly&&(book||pdf)?' · '+q('Sheet').value:'');q('Totals').value=sourceTotals?formatTotals(sourceTotals):'';anchor=end=[0,0];render();say('Matriz importada. Contrasta los horarios, cantidades y totales con el documento original.'+(imageNote?' '+imageNote:'')+' · espacios 20261230h');
+ if(pisOnly){q('Summary').textContent=days.map((d,i)=>d+' · '+excelPreview.sums[i]).join('\n');say('PIS Necesarios importado'+(book?' desde la hoja «'+q('Sheet').value+'»':pdf?' desde la página '+q('Sheet').value:'')+'. Verifica las cantidades y elige la operación de destino antes de enviar. · espacios 20261230h')}
  else if(excelPreview){const {sums,totals}=excelPreview; const notes=days.map((d,i)=>d+' · IMPO '+sums[2*i]+' / EXPO '+sums[2*i+1]);const gaps=data.slice(1).flatMap(row=>row.slice(1)).filter(x=>x==='').length;if(gaps)notes.push('Celdas vacías pendientes de revisión: '+gaps+'.');const diff=totals?.flatMap((v,i)=>/^\d+$/.test(v)&&Number(v)!==sums[i]?[header[i+1]+': '+sums[i]+' calculado / '+v+' en Excel']:[])??[];if(diff.length)notes.push('Diferencias con los totales del Excel: '+diff.join('; '));q('Summary').textContent=notes.join('\n');}
  }catch(e){sourceTotals=previousTotals;if(previousImage)q('Original').src=previousImage;q('Original').hidden=previousHidden;say('No se importó el archivo. La hoja anterior se conserva. '+e.message)}finally{q('File').disabled=q('Sheet').disabled=q('Validate').disabled=false;if(owner===window.ccttCurrentNavUser)scheduleMatrixDraft()}}
 q('File').onchange=()=>read(true);q('Sheet').onchange=()=>read(false);
@@ -1420,7 +1427,7 @@ function restoreMatrixDraft(){
  restoring=true;draftOwner=user;
  try{reset();const raw=localStorage.getItem(matrixKey());if(!raw)return;
  const d=JSON.parse(raw);if(!Array.isArray(d.data)||!d.data.length||!d.data.every(r=>Array.isArray(r)&&r.length===d.data[0].length))return;
- data=d.data;sourceName=d.sourceName||'';sourceTotals=d.sourceTotals??null;pisOnly=d.pisOnly===true;opLabel.hidden=!pisOnly;opSelect.value=d.operation||'';q('Terminal').value=d.terminal||'';q('Zone').value=d.zone==='norte'?'norte':'sur';q('Totals').value=d.totalsText||'';if(sourceTotals&&sourceTotals.length===(pisOnly?7:14)&&sourceTotals.every(v=>/^\d+$/.test(v)))q('Totals').value=formatTotals(sourceTotals);render();say('Borrador recuperado'+(sourceName?' · '+sourceName:'')+'. Son datos guardados de una importación anterior; para reprocesar el documento, selecciónalo de nuevo en «Documento». Valida la matriz antes de enviarla. · espacios 20261227g');
+ data=d.data;sourceName=d.sourceName||'';sourceTotals=d.sourceTotals??null;pisOnly=d.pisOnly===true;opLabel.hidden=!pisOnly;opSelect.value=d.operation||'';q('Terminal').value=d.terminal||'';q('Zone').value=d.zone==='norte'?'norte':'sur';q('Totals').value=d.totalsText||'';if(sourceTotals&&sourceTotals.length===(pisOnly?7:14)&&sourceTotals.every(v=>/^\d+$/.test(v)))q('Totals').value=formatTotals(sourceTotals);render();say('Borrador recuperado'+(sourceName?' · '+sourceName:'')+'. Son datos guardados de una importación anterior; para reprocesar el documento, selecciónalo de nuevo en «Documento». Valida la matriz antes de enviarla. · espacios 20261230h');
  }catch{say('No se pudo recuperar el borrador de matriz.')}finally{restoring=false}
 }
 grid.addEventListener('input',e=>{const t=e.target;if(t.isContentEditable&&t.matches('td')){data[t.parentNode.rowIndex][t.cellIndex]=t.textContent;scheduleMatrixDraft();updateSums()}});
