@@ -3993,15 +3993,15 @@ html[data-cctt-scheme="dark"] #page-personalOperativo .po-rc-badge-inactiva,html
    <div class="cctt-clima-hero-feels" id="ccttClimaHeroFeels">Sensación térmica: no disponible</div>
    <div class="cctt-clima-hero-updated" id="ccttClimaHeroUpdated">Última actualización: sin datos</div>
   </div>
-  <div class="cctt-clima-alert-light" aria-label="Estado de avisos oficiales: sin verificar"><div class="cctt-clima-eyebrow">ESTADO DE ALERTA OFICIAL</div><div class="cctt-clima-lights" aria-hidden="true"><i></i><i></i><i></i></div><strong>Sin verificar</strong><p>La ausencia de datos verificados no significa ausencia de peligro.</p></div>
+  <div class="cctt-clima-alert-light" id="ccttClimaAlertLight" aria-label="Estado de avisos oficiales: sin verificar"><div class="cctt-clima-eyebrow">ESTADO DE ALERTA OFICIAL</div><div class="cctt-clima-lights" aria-hidden="true"><i></i><i></i><i></i></div><strong>Sin verificar</strong><p>La ausencia de datos verificados no significa ausencia de peligro.</p></div>
  </div>
  <div class="card cctt-clima-panel">
   <h2>Alertas oficiales — consulta prioritaria</h2>
   <p id="ccttClimaAlert" class="cctt-clima-alert" role="status" aria-live="polite">Aviso vigente no verificado automáticamente. Consulta la fuente oficial antes de tomar decisiones.</p>
   <div class="row"><a class="btn primary" target="_blank" rel="noopener noreferrer" href="https://smn.conagua.gob.mx/tools/GUI/PortalLaravel/public/WebAviso#situacion-actual">Situación actual y avisos — SMN/CONAGUA</a><a class="btn" target="_blank" rel="noopener noreferrer" href="https://www.nhc.noaa.gov/?epac">Ciclones del Pacífico — NHC/NOAA</a><a class="btn" target="_blank" rel="noopener noreferrer" href="https://www.gob.mx/proteccioncivil">Protección Civil</a></div>
-  <p class="muted">Nombre, categoría y hora de emisión del ciclón: no disponibles sin un aviso oficial estructurado verificado. No se infiere que exista o no una alerta.</p>
+  <p class="muted">Nombre, categoría y hora de emisión del ciclón: se muestran cuando la respuesta oficial del NHC los publica. No se infiere que exista o no una alerta.</p><div class="row"><button type="button" class="btn" id="ccttAlertasReload">Actualizar avisos</button></div><p id="ccttAlertasStatus" role="status" aria-live="polite">Espejo oficial SMN/NHC pendiente de consulta.</p><div id="ccttSMNMirror" class="cctt-official-mirror"></div><div id="ccttNHCMirror" class="cctt-official-mirror"></div>
  </div>
- <div class="card cctt-clima-panel"><div class="row"><h2>Condiciones y pronóstico de Manzanillo</h2><button type="button" class="btn" id="ccttClimaReload">Actualizar</button><label><input type="checkbox" id="ccttClimaAuto" checked> Autoactualizar cada 15 minutos</label></div><p id="ccttClimaStatus" role="status" aria-live="polite">Consulta pendiente.</p><p class="muted" id="ccttClimaUpdated">Última actualización: sin datos</p><div class="cctt-clima-values" id="ccttClimaCurrent"></div><div id="ccttClimaDays" class="cctt-clima-days"></div><p class="muted">Pronóstico orientativo, no sustituye los avisos oficiales. Fuente: <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a>. Valores en hora local de Manzanillo.</p></div>
+ <div class="card cctt-clima-panel"><div class="row"><h2>Condiciones y pronóstico de Manzanillo</h2><button type="button" class="btn" id="ccttClimaReload">Actualizar</button><label><input type="checkbox" id="ccttClimaAuto" checked> Autoactualizar cada 15 minutos</label></div><p id="ccttClimaStatus" role="status" aria-live="polite">Consulta pendiente.</p><p class="muted" id="ccttClimaUpdated">Última actualización: sin datos</p><div class="cctt-clima-values" id="ccttClimaCurrent"></div><h3>Próximas 12 horas</h3><div id="ccttClimaHours" class="cctt-clima-hours"></div><h3>Pronóstico diario</h3><div id="ccttClimaDays" class="cctt-clima-days"></div><p class="muted">Pronóstico orientativo, no sustituye los avisos oficiales. Fuente: <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a>. Valores en hora local de Manzanillo.</p></div>
  
 
 
@@ -12219,77 +12219,152 @@ try{const u=new URL(location.href);if(u.searchParams.has('cctt_version')||u.sear
 })();
 </script>
 
-<script id="ccttClimaManzanilloScript">(()=>{'use strict';
- const $=id=>document.getElementById(id), root=$('page-climaManzanillo');if(!root)return;
- const KEY='cctt_clima_manzanillo_respaldo_v1';let lastRequest=0;
- const value=(v,suffix='')=>Number.isFinite(Number(v))?Number(v).toLocaleString('es-MX',{maximumFractionDigits:1})+suffix:'No disponible';
- function item(label,v){const d=document.createElement('div'),t=document.createElement('small'),b=document.createElement('strong');t.textContent=label;b.textContent=v;d.append(t,b);return d}
-  
- function render(data,stale){const now=$('ccttClimaCurrent'),days=$('ccttClimaDays');now.replaceChildren();days.replaceChildren();const c=data?.current||{},daily=data?.daily||{};
- const measurements=[['Temperatura',value(c.temperature_2m,' °C')],['Sensación térmica',value(c.apparent_temperature,' °C')],['Humedad',value(c.relative_humidity_2m,' %')],['Viento',value(c.wind_speed_10m,' km/h')],['Rachas',value(c.wind_gusts_10m,' km/h')],['Lluvia actual',value(c.precipitation,' mm')]];
- measurements.forEach(([k,v])=>{const el=item(k,v);if(k==='Humedad'&&Number.isFinite(Number(c.relative_humidity_2m))){const meter=document.createElement('div'),fill=document.createElement('i');meter.className='cctt-clima-meter';meter.setAttribute('role','meter');meter.setAttribute('aria-label','Humedad relativa');meter.setAttribute('aria-valuemin','0');meter.setAttribute('aria-valuemax','100');meter.setAttribute('aria-valuenow',String(Math.max(0,Math.min(100,Number(c.relative_humidity_2m)))));meter.style.setProperty('--meter',Math.max(0,Math.min(100,Number(c.relative_humidity_2m)))+'%');meter.append(fill);el.append(meter)}now.append(el)});
- const sunIcon=()=>{const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('class','cctt-clima-day-symbol');svg.setAttribute('aria-hidden','true');svg.setAttribute('fill','none');svg.setAttribute('stroke','currentColor');svg.setAttribute('stroke-width','1.8');const circle=document.createElementNS('http://www.w3.org/2000/svg','circle');circle.setAttribute('cx','12');circle.setAttribute('cy','12');circle.setAttribute('r','4');const path=document.createElementNS('http://www.w3.org/2000/svg','path');path.setAttribute('d','M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4');svg.append(circle,path);return svg};
- (daily.time||[]).slice(0,5).forEach((day,i)=>{const box=document.createElement('div');const date=document.createElement('div');date.className='cctt-clima-day-date';const parsed=/^\d{4}-\d{2}-\d{2}$/.test(String(day))?new Date(String(day)+'T12:00:00'):null;date.textContent=parsed&&!Number.isNaN(parsed.getTime())?new Intl.DateTimeFormat('es-MX',{weekday:'short',day:'numeric',timeZone:'America/Mexico_City'}).format(parsed):String(day);const percent=daily.precipitation_probability_max?.[i];box.append(date,sunIcon(),item('Fecha',String(day)),item('Probabilidad máx. de lluvia',value(percent,' %')),item('Lluvia acumulada diaria',value(daily.precipitation_sum?.[i],' mm')));if(Number.isFinite(Number(percent))){const meter=document.createElement('div'),fill=document.createElement('i');meter.className='cctt-clima-meter';meter.style.setProperty('--meter',Math.max(0,Math.min(100,Number(percent)))+'%');meter.setAttribute('role','meter');meter.setAttribute('aria-label','Probabilidad máxima de lluvia');meter.setAttribute('aria-valuemin','0');meter.setAttribute('aria-valuemax','100');meter.setAttribute('aria-valuenow',String(Math.max(0,Math.min(100,Number(percent)))));meter.append(fill);box.append(meter);if(Number(percent)>=70)box.classList.add('cctt-clima-rain-higher')}days.append(box)});
- $('ccttClimaUpdated').textContent='Última actualización de origen: '+String(c.time||'no disponible')+(stale?' · RESPALDO: puede estar desactualizado':'');
- $('ccttClimaHeroTemp').textContent=value(c.temperature_2m,' °C');$('ccttClimaHeroFeels').textContent='Sensación térmica: '+value(c.apparent_temperature,' °C');$('ccttClimaHeroUpdated').textContent=$('ccttClimaUpdated').textContent;
+<style id="ccttClimaR101Styles">#page-climaManzanillo .cctt-clima-hours{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:14px 0}#page-climaManzanillo .cctt-clima-hours>div{border:1px solid var(--wx-line);background:var(--wx-surface-alt);border-radius:14px;padding:13px;color:var(--wx-text);display:grid;gap:7px}#page-climaManzanillo .cctt-clima-hours small{font-size:11px;text-transform:uppercase;letter-spacing:.055em;font-weight:750;color:var(--wx-muted)}#page-climaManzanillo .cctt-clima-hours strong{font-size:17px;color:var(--wx-text)}#page-climaManzanillo .cctt-official-mirror{border:1px solid var(--wx-line);background:var(--wx-surface-alt);border-radius:14px;padding:16px;margin:12px 0;color:var(--wx-text)}#page-climaManzanillo .cctt-official-mirror p{color:var(--wx-text)!important}#page-climaManzanillo .cctt-smn-mirror-img{display:block;max-width:100%;height:auto;border-radius:10px;margin:12px 0}</style><script id="ccttClimaManzanilloScript">(()=>{'use strict';
+const $=id=>document.getElementById(id),root=$('page-climaManzanillo');if(!root)return;
+const KEY='cctt_clima_manzanillo_respaldo_v2';
+const URL_OM='https://api.open-meteo.com/v1/forecast?latitude=19.070&longitude=-104.294&current=temperature_2m,apparent_temperature,relative_humidity_2m,wind_speed_10m,wind_direction_10m,wind_gusts_10m,precipitation,weather_code&hourly=temperature_2m,apparent_temperature,precipitation_probability,precipitation,wind_speed_10m,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min,apparent_temperature_max,precipitation_probability_max,precipitation_sum,wind_speed_10m_max,wind_gusts_10m_max,sunrise,sunset&timezone=America%2FMexico_City&forecast_days=7';
+let lastRequest=0,running=false;
+const num=v=>Number.isFinite(Number(v))?Number(v):null;
+const value=(v,suffix='')=>num(v)===null?'No disponible':num(v).toLocaleString('es-MX',{maximumFractionDigits:1})+suffix;
+const codes={0:'Despejado',1:'Mayormente despejado',2:'Parcialmente nublado',3:'Nublado',45:'Niebla',48:'Niebla con escarcha',51:'Llovizna ligera',53:'Llovizna',55:'Llovizna densa',56:'Llovizna helada',57:'Llovizna helada densa',61:'Lluvia ligera',63:'Lluvia',65:'Lluvia fuerte',66:'Lluvia helada',67:'Lluvia helada fuerte',71:'Nieve ligera',73:'Nieve',75:'Nieve fuerte',77:'Granos de nieve',80:'Chubascos ligeros',81:'Chubascos',82:'Chubascos violentos',85:'Chubascos de nieve',86:'Chubascos de nieve fuertes',95:'Tormenta eléctrica',96:'Tormenta con granizo',99:'Tormenta con granizo fuerte'};
+const condition=c=>codes[Number(c)]||'Condición no clasificada';
+const compass=d=>num(d)===null?'':' '+['N','NE','E','SE','S','SO','O','NO'][Math.round(((num(d)%360)+360)%360/45)%8];
+function item(label,v){const d=document.createElement('div'),t=document.createElement('small'),b=document.createElement('strong');t.textContent=label;b.textContent=v;d.append(t,b);return d}
+function meter(label,pct){const m=document.createElement('div'),f=document.createElement('i');m.className='cctt-clima-meter';m.setAttribute('role','meter');m.setAttribute('aria-label',label);m.setAttribute('aria-valuemin','0');m.setAttribute('aria-valuemax','100');m.setAttribute('aria-valuenow',String(Math.max(0,Math.min(100,num(pct)||0))));m.style.setProperty('--meter',Math.max(0,Math.min(100,num(pct)||0))+'%');m.append(f);return m}
+const ageText=at=>{const ms=Date.now()-Number(at);if(!Number.isFinite(ms)||ms<0)return 'antigüedad desconocida';const min=Math.floor(ms/60000);if(min<1)return 'hace menos de 1 min';if(min<60)return 'hace '+min+' min';const h=Math.floor(min/60);return h<24?'hace '+h+' h '+(min%60)+' min':'hace '+Math.floor(h/24)+' días'};
+function render(data,meta){
+ const now=$('ccttClimaCurrent'),days=$('ccttClimaDays'),hours=$('ccttClimaHours');if(!now||!days)return;
+ const c=data?.current||{},daily=data?.daily||{},hourly=data?.hourly||{};
+ now.replaceChildren();days.replaceChildren();if(hours)hours.replaceChildren();
+ const measurements=[['Condición',condition(c.weather_code)],['Temperatura',value(c.temperature_2m,' °C')],['Sensación térmica',value(c.apparent_temperature,' °C')],['Humedad',value(c.relative_humidity_2m,' %')],['Viento',value(c.wind_speed_10m,' km/h')+compass(c.wind_direction_10m)],['Rachas',value(c.wind_gusts_10m,' km/h')],['Lluvia actual',value(c.precipitation,' mm')]];
+ measurements.forEach(([k,v])=>{const el=item(k,v);if(k==='Humedad'&&num(c.relative_humidity_2m)!==null)el.append(meter('Humedad relativa',c.relative_humidity_2m));now.append(el)});
+ if(hours&&Array.isArray(hourly.time)){
+  const start=Math.max(0,hourly.time.findIndex(t=>String(t)>=String(c.time||'')));
+  hourly.time.slice(start,start+12).forEach((t,j)=>{const i=start+j;const box=item(String(t).slice(11,16)+' h',value(hourly.temperature_2m?.[i],' °C'));box.append(item('Sensación',value(hourly.apparent_temperature?.[i],' °C')),item('Lluvia',value(hourly.precipitation_probability?.[i],' %')),item('Viento',value(hourly.wind_speed_10m?.[i],' km/h')));hours.append(box)});
  }
-  
- const reload=$('ccttClimaReload');if(reload){const icon=document.createElementNS('http://www.w3.org/2000/svg','svg');icon.setAttribute('viewBox','0 0 24 24');icon.setAttribute('fill','none');icon.setAttribute('stroke','currentColor');icon.setAttribute('stroke-width','2');icon.setAttribute('aria-hidden','true');const path=document.createElementNS('http://www.w3.org/2000/svg','path');path.setAttribute('d','M20 7v5h-5M4 17v-5h5M5.8 9a7 7 0 0 1 12-2L20 12M4 12l2.2 5a7 7 0 0 0 12-2');icon.append(path);reload.prepend(icon)}
-  
- const OPEN_METEO='https://api.open-meteo.com/v1/forecast?latitude=19.07&longitude=-104.30&current=temperature_2m,apparent_temperature,relative_humidity_2m,wind_speed_10m,wind_gusts_10m,precipitation&daily=precipitation_probability_max,precipitation_sum&timezone=America%2FMexico_City&forecast_days=5';
- let requestRunning=false;
- const validWeather=w=>w&&typeof w==='object'&&w.current&&typeof w.current==='object'&&Number.isFinite(Number(w.current.temperature_2m))&&w.daily&&Array.isArray(w.daily.time)&&w.daily.time.length>0;
- async function openMeteoFallback(){
-  const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),10000);
-  try{
-   const response=await fetch(OPEN_METEO,{method:'GET',mode:'cors',cache:'no-store',signal:controller.signal});
-   if(!response.ok)throw Error('Open-Meteo HTTP '+response.status);
-   const data=await response.json();
-   if(data?.error||!validWeather(data))throw Error(data?.reason||'Respuesta meteorológica incompleta de Open-Meteo');
-   return data;
-  }finally{clearTimeout(timeout)}
+ (daily.time||[]).slice(0,7).forEach((day,i)=>{
+  const box=document.createElement('div');const date=document.createElement('div');date.className='cctt-clima-day-date';
+  const parsed=/^\d{4}-\d{2}-\d{2}$/.test(String(day))?new Date(String(day)+'T12:00:00'):null;
+  date.textContent=parsed&&!Number.isNaN(parsed.getTime())?new Intl.DateTimeFormat('es-MX',{weekday:'short',day:'numeric',month:'short',timeZone:'America/Mexico_City'}).format(parsed):String(day);
+  box.append(date,item('Condición',condition(daily.weather_code?.[i])),item('Máx. / Mín.',value(daily.temperature_2m_max?.[i],' °C')+' / '+value(daily.temperature_2m_min?.[i],' °C')),item('Sensación máx.',value(daily.apparent_temperature_max?.[i],' °C')),item('Probabilidad máx. de lluvia',value(daily.precipitation_probability_max?.[i],' %')),item('Lluvia acumulada',value(daily.precipitation_sum?.[i],' mm')),item('Viento máx.',value(daily.wind_speed_10m_max?.[i],' km/h')),item('Rachas máx.',value(daily.wind_gusts_10m_max?.[i],' km/h')));
+  const pct=daily.precipitation_probability_max?.[i];
+  if(num(pct)!==null){box.append(meter('Probabilidad máxima de lluvia',pct));if(num(pct)>=70)box.classList.add('cctt-clima-rain-higher')}
+  days.append(box);
+ });
+ const origin=String(c.time||'').replace('T',' ');
+ const label=(meta?.stale?'RESPALDO GUARDADO · ':'')+'Última actualización de origen: '+(origin||'no disponible')+' h (hora local de Manzanillo)'+(meta?.savedAt?' · lectura guardada '+ageText(meta.savedAt):'');
+ $('ccttClimaUpdated').textContent=label;
+ $('ccttClimaHeroTemp').textContent=value(c.temperature_2m,' °C');
+ $('ccttClimaHeroFeels').textContent='Sensación térmica: '+value(c.apparent_temperature,' °C')+' · '+condition(c.weather_code);
+ $('ccttClimaHeroUpdated').textContent=label;
+}
+const valid=w=>w&&typeof w==='object'&&w.current&&num(w.current.temperature_2m)!==null&&num(w.current.apparent_temperature)!==null&&w.daily&&Array.isArray(w.daily.time)&&w.daily.time.length>0;
+function readCache(){try{const c=JSON.parse(localStorage.getItem(KEY)||'null');return valid(c?.weather)?c:null}catch(_){return null}}
+async function fetchWeather(){
+ const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),12000);
+ try{
+  const response=await fetch(URL_OM,{method:'GET',mode:'cors',cache:'no-store',signal:controller.signal});
+  if(!response.ok)throw Error('Open-Meteo HTTP '+response.status);
+  const data=await response.json();
+  if(data?.error||!valid(data))throw Error(data?.reason||'Respuesta incompleta de Open-Meteo');
+  return data;
+ }finally{clearTimeout(timeout)}
+}
+async function refresh(force=false){
+ if(running)return;
+ const now=Date.now();if(!force&&now-lastRequest<60000)return;
+ lastRequest=now;running=true;
+ const status=$('ccttClimaStatus'),reload=$('ccttClimaReload');
+ if(reload)reload.setAttribute('aria-busy','true');
+ if(status)status.textContent='Consultando Open-Meteo para Manzanillo…';
+ try{
+  const weather=await fetchWeather();
+  const savedAt=Date.now();
+  render(weather,{savedAt});
+  try{localStorage.setItem(KEY,JSON.stringify({weather,savedAt}))}catch(_){}
+  if(status)status.textContent='Pronóstico actualizado desde Open-Meteo. Los avisos oficiales se consultan en el panel SMN/NHC.';
+ }catch(error){
+  const cached=readCache();
+  if(cached){render(cached.weather,{stale:true,savedAt:cached.savedAt});if(status)status.textContent='No se pudo actualizar ('+String(error?.message||error)+'). Se muestra la última lectura guardada, '+ageText(cached.savedAt)+'; no es dato en vivo. Pulsa Actualizar para reintentar.'}
+  else if(status)status.textContent='No se pudo obtener el pronóstico ('+String(error?.message||error)+'). Comprueba la conexión y pulsa Actualizar para reintentar.';
+ }finally{running=false;if(reload)reload.setAttribute('aria-busy','false')}
+}
+const cached=readCache();if(cached)render(cached.weather,{stale:true,savedAt:cached.savedAt});
+$('ccttClimaReload')?.addEventListener('click',()=>refresh(true));
+if(typeof window.ccttWhenPageActive==='function')window.ccttWhenPageActive('climaManzanillo',()=>refresh(),false);
+document.addEventListener('click',e=>{if(e.target.closest?.('[data-page="climaManzanillo"]')){let tries=0;const waitActive=()=>{if(root.classList.contains('active'))refresh();else if(++tries<40)setTimeout(waitActive,100)};setTimeout(waitActive,50)}},true);
+setInterval(()=>{if($('ccttClimaAuto')?.checked&&!document.hidden&&root.classList.contains('active'))refresh(true)},900000);
+if(root.classList.contains('active'))refresh();
+window.ccttClimaRefresh=refresh;
+})();
+</script>
+
+<script id="ccttAlertasOficiales">
+(()=>{'use strict';
+const $=id=>document.getElementById(id),root=$('page-climaManzanillo');if(!root)return;
+const BASE='https://cctt-clima-manzanillo.bryanwebhub.workers.dev';
+const KEY='cctt_alertas_oficiales_v1';let running=false,lastRequest=0;
+const node=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=String(text);if(cls)n.className=cls;return n};
+const stamp=v=>{const d=new Date(v);return Number.isNaN(+d)?'hora no verificable':d.toLocaleString('es-MX',{timeZone:'America/Mexico_City'})+' h (Manzanillo)'};
+const ageText=at=>{const ms=Date.now()-Number(at);if(!Number.isFinite(ms)||ms<0)return 'antigüedad desconocida';const min=Math.floor(ms/60000);if(min<1)return 'hace menos de 1 min';if(min<60)return 'hace '+min+' min';const h=Math.floor(min/60);return h<24?'hace '+h+' h':'hace '+Math.floor(h/24)+' días'};
+function render(data,meta){
+ const smnBox=$('ccttSMNMirror'),nhcBox=$('ccttNHCMirror'),alert=$('ccttClimaAlert'),light=$('ccttClimaAlertLight');
+ if(smnBox){
+  smnBox.replaceChildren();
+  const smn=data?.smn;
+  if(smn?.ok){
+   smnBox.append(node('strong','SMN/CONAGUA · '+(smn.title||'Aviso oficial')));
+   if(smn.text)smnBox.append(node('p',smn.text));
+   if(smn.image){const img=document.createElement('img');img.src=smn.image;img.alt=smn.imageAlt||'Imagen oficial del aviso SMN';img.loading='lazy';img.className='cctt-smn-mirror-img';smnBox.append(img)}
+   smnBox.append(node('p','Espejo consultado: '+stamp(smn.fetchedAt)+(meta?.stale?' · COPIA GUARDADA '+ageText(meta.savedAt):'')+'. La página oficial no permite incrustarse (X-Frame-Options), por eso se muestra su contenido público replicado.','muted'));
+  }else smnBox.append(node('p','SMN/CONAGUA: espejo no disponible en este momento. Usa el enlace oficial superior; no se infiere que exista o no un aviso.'));
  }
-  
- async function refresh(force=false){
-  if(!root.classList.contains('active')||requestRunning)return;
-  const now=Date.now();if(!force&&now-lastRequest<60000)return;
-  lastRequest=now;requestRunning=true;$('ccttClimaStatus').textContent='Consultando pronóstico…';
-  try{
-   let weather=null,stale=false,source='supabase',primaryError=null;
-   try{
-    const sb=window.ccttSupabaseClient;
-    if(!sb?.functions)throw Error('No hay cliente Supabase disponible');
-    const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),10000);
-    try{
-     const {data,error}=await sb.functions.invoke('cctt-clima-manzanillo',{body:{action:'forecast'},signal:controller.signal});
-     if(error||!data?.ok||!validWeather(data.weather))throw Error(data?.error||error?.message||'Sin datos meteorológicos válidos');
-     weather=data.weather;stale=!!data.stale;
-    }finally{clearTimeout(timeout)}
-   }catch(err){primaryError=err;}
-   if(!weather){
-    try{weather=await openMeteoFallback();source='open-meteo';}
-    catch(fallbackError){
-     let cached=null;try{cached=JSON.parse(localStorage.getItem(KEY)||'null')}catch(_){}
-     if(validWeather(cached?.weather)){
-      render(cached.weather,true);
-      const date=Number.isFinite(Number(cached.savedAt))?new Date(cached.savedAt).toLocaleString('es-MX'):'fecha desconocida';
-      $('ccttClimaStatus').textContent='No se pudo actualizar; se muestra respaldo local ('+date+').';
-     }else{
-      $('ccttClimaStatus').textContent='Datos meteorológicos no disponibles: fallaron Supabase y Open-Meteo. Comprueba la conexión e intenta Actualizar.';
-     }
-     console.warn('CCTT clima, Supabase:',primaryError?.message||primaryError,'Open-Meteo:',fallbackError?.message||fallbackError);
-     return;
-    }
-   }
-   render(weather,stale);
-   $('ccttClimaStatus').textContent=source==='open-meteo'?'Pronóstico actualizado directamente desde Open-Meteo (respaldo de Supabase). Consulta los avisos oficiales por separado.':stale?'Fuente temporalmente no disponible. Se muestra último dato conservado por el servidor.':'Pronóstico disponible; consulta los avisos oficiales por separado.';
-   try{localStorage.setItem(KEY,JSON.stringify({weather,savedAt:Date.now()}))}catch(_){}
-  }finally{requestRunning=false;}
+ if(nhcBox){
+  nhcBox.replaceChildren();
+  const nhc=data?.nhc;
+  if(nhc?.ok){
+   const storms=Array.isArray(nhc.pacificStorms)?nhc.pacificStorms:[];
+   nhcBox.append(node('strong','NHC Pacífico oriental · consulta '+stamp(nhc.fetchedAt)+(meta?.stale?' · COPIA GUARDADA '+ageText(meta.savedAt):'')));
+   if(storms.length)storms.forEach(s=>{const d=node('div');d.append(node('strong',String(s.name||'Ciclón')+' · '+String(s.classification||'Sin clasificación')),node('p','Centro: '+String(s.latitude||'--')+' / '+String(s.longitude||'--')+' · Última publicación: '+stamp(s.lastUpdate)));if(s.advisoryUrl){const a=node('a','Aviso NHC');a.href=s.advisoryUrl;a.target='_blank';a.rel='noopener noreferrer';d.append(a)}nhcBox.append(d)});
+   else nhcBox.append(node('p','La última respuesta del NHC no lista ciclones activos del Pacífico oriental. Esto no significa ausencia de peligro; confirma en SMN/NHC.'));
+   if(nhc.outlook)nhcBox.append(node('p',nhc.outlook));
+  }else nhcBox.append(node('p','NHC: consulta no disponible en este momento. Usa el enlace oficial superior; no se infiere que exista o no un ciclón.'));
  }
-  
- const climateStatus=$('ccttClimaStatus');if(climateStatus&&reload){const observer=new MutationObserver(()=>{reload.setAttribute('aria-busy',climateStatus.textContent.includes('Consultando pronóstico')?'true':'false')});observer.observe(climateStatus,{childList:true,characterData:true,subtree:true})}
- $('ccttClimaReload')?.addEventListener('click',()=>refresh(true));document.addEventListener('click',e=>{if(e.target.closest?.('[data-page="climaManzanillo"]'))setTimeout(()=>refresh(),50)},true);setInterval(()=>{if($('ccttClimaAuto')?.checked&&!document.hidden&&root.classList.contains('active'))refresh(true)},900000);if(root.classList.contains('active'))refresh();
-})();</script>
+ const smnOk=data?.smn?.ok,nhcOk=data?.nhc?.ok,storms=data?.nhc?.pacificStorms?.length||0;
+ if(alert)alert.textContent=smnOk||nhcOk?(storms?'Hay ciclón(es) del Pacífico en la respuesta oficial del NHC. Revisa el aviso SMN/NHC antes de decidir.':'Avisos oficiales consultados '+(meta?.stale?'(copia guardada '+ageText(meta.savedAt)+') ':'')+'· SMN '+(smnOk?'disponible':'sin espejo')+' · NHC '+(nhcOk?'disponible':'sin respuesta')+'. Confirma siempre en la fuente oficial.'):'Aviso vigente no verificado automáticamente. Consulta la fuente oficial antes de tomar decisiones.';
+ if(light){const strong=light.querySelector('strong');if(strong)strong.textContent=storms?'Ciclón en aviso NHC':(smnOk&&nhcOk?'Fuentes consultadas':(smnOk||nhcOk?'Consulta parcial':'Sin verificar'));light.setAttribute('aria-label','Estado de avisos oficiales: '+(strong?strong.textContent:'sin verificar'))}
+}
+function readCache(){try{const c=JSON.parse(localStorage.getItem(KEY)||'null');return c?.data?c:null}catch(_){return null}}
+async function getJson(path){
+ const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),12000);
+ try{const r=await fetch(BASE+path,{method:'GET',mode:'cors',cache:'no-store',signal:controller.signal});if(!r.ok)throw Error('HTTP '+r.status);return await r.json()}finally{clearTimeout(timeout)}
+}
+async function refresh(force=false){
+ if(running)return;const now=Date.now();if(!force&&now-lastRequest<60000)return;
+ lastRequest=now;running=true;
+ const status=$('ccttAlertasStatus');if(status)status.textContent='Consultando espejo oficial SMN/NHC…';
+ try{
+  const [smn,nhc]=await Promise.allSettled([getJson('/smn'),getJson('/nhc')]);
+  const data={smn:smn.status==='fulfilled'?smn.value:{ok:false},nhc:nhc.status==='fulfilled'?nhc.value:{ok:false}};
+  if(!data.smn.ok&&!data.nhc.ok)throw Error('espejo SMN/NHC sin respuesta');
+  const savedAt=Date.now();render(data,{savedAt});
+  try{localStorage.setItem(KEY,JSON.stringify({data,savedAt}))}catch(_){}
+  if(status)status.textContent='Avisos oficiales actualizados desde el espejo SMN/NHC.';
+ }catch(error){
+  const cached=readCache();
+  if(cached){render(cached.data,{stale:true,savedAt:cached.savedAt});if(status)status.textContent='No se pudo actualizar el espejo ('+String(error?.message||error)+'). Se muestra copia guardada '+ageText(cached.savedAt)+'. Si el Worker cctt-clima-manzanillo aún no está desplegado, despliega el r101 y pulsa Actualizar avisos.'}
+  else{if(status)status.textContent='Espejo SMN/NHC no disponible ('+String(error?.message||error)+'). Despliega el Worker cctt-clima-manzanillo r101 o usa los enlaces oficiales; pulsa Actualizar avisos para reintentar.';render(null,{})}
+ }finally{running=false}
+}
+const cached=readCache();if(cached)render(cached.data,{stale:true,savedAt:cached.savedAt});
+$('ccttAlertasReload')?.addEventListener('click',()=>refresh(true));
+if(typeof window.ccttWhenPageActive==='function')window.ccttWhenPageActive('climaManzanillo',()=>refresh(),false);
+document.addEventListener('click',e=>{if(e.target.closest?.('[data-page="climaManzanillo"]')){let tries=0;const waitActive=()=>{if(root.classList.contains('active'))refresh();else if(++tries<40)setTimeout(waitActive,100)};setTimeout(waitActive,50)}},true);
+if(root.classList.contains('active'))refresh();
+window.ccttAlertasRefresh=refresh;
+})();
+</script>
+
 
 
 <script id="ccttNHCClient"> 
