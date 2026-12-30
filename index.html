@@ -9737,7 +9737,7 @@ function fitBlock(state,k,target,forceFit){const node=state.nodes[k];if(!node)re
  function sortTemplates(list){return list.sort((a,b)=>{const rank=item=>/normal/i.test(templateName(item))?0:/empresa/i.test(templateName(item))?1:/\bcrt\b/i.test(templateName(item))?2:3;return rank(a)-rank(b)||templateName(a).localeCompare(templateName(b),'es',{numeric:true,sensitivity:'base'})})}
  function saveMetadataCache(){try{const all=[...items];if(qrItem)all.push(qrItem);localStorage.setItem(metadataCacheKey,JSON.stringify(all.map(item=>({id:item.id,module_id:'inc35copoma',name:item.name,format_type:item.format_type||'auto'}))))}catch(e){}}
  function renderCachedMetadata(){try{const all=JSON.parse(localStorage.getItem(metadataCacheKey)||'[]');if(!Array.isArray(all)||!all.length)return false;const copomaItems=all.filter(x=>x&&x.id&&x.name);qrItem=copomaItems.find(isQrTemplate)||null;items=sortTemplates(copomaItems.filter(x=>!isQrTemplate(x)));if(!items.length)return false;renderChoices();return true}catch(e){return false}}
- async function load(provided){markEntered();if(!visible())return;if(refreshPending){if(!Array.isArray(provided))return refreshPending;await refreshPending;if(!visible())return}const hadCachedList=!Array.isArray(provided)&&!items.length&&renderCachedMetadata();const _loadBox=q('copTemplatePreview');if(_loadBox&&!_loadBox.querySelector('.cctt-v35-stage,.cctt-v25-stage,.cop-exact-stage'))status('Preparando formato…');const epoch=loadEpoch;const task=(async()=>{let all=provided;if(!Array.isArray(all)){if(metadataReady&&items.length&&q('copTemplatePreview')?.querySelector('.cctt-v35-stage')){if(Date.now()-typesAt>60000){typesAt=Date.now();void refreshTemplateTypes()}return}const cli=window.ccttSupabaseClient;if(!cli){setTimeout(()=>{if(visible()&&!metadataReady)void load()},900);return}const {data,error}=await cli.functions.invoke('cctt-admin',{body:{action:'visible-templates'}});if(error||data?.error)throw error||Error(data.error);all=data?.templates||[]}if(epoch!==loadEpoch||!visible())return;const copomaItems=all.filter(x=>x.module_id==='inc35copoma');qrItem=copomaItems.find(isQrTemplate)||null;if(qrItem&&imageCache.has(qrItem.id+'|'+qrItem.url))qrSource=imageCache.get(qrItem.id+'|'+qrItem.url);else if(!qrItem)qrSource=null;items=sortTemplates(copomaItems.filter(x=>!isQrTemplate(x)));metadataReady=true;loadedAt=Date.now();lastPaintKey='';saveMetadataCache();if(!items.length){active=null;currentKey='';renderChoices();status('No hay formatos institucionales publicados.');return}renderChoices();const wanted=pendingSelectId||active;await select(items.some(x=>String(x.id)===String(wanted))?wanted:items[0].id);preloadTemplates()})().catch(e=>{if(epoch===loadEpoch&&!hadCachedList)status('No se pudieron consultar los formatos. '+(e.message||''))}).finally(()=>{if(refreshPending===task)refreshPending=null});refreshPending=task;return task}
+ async function load(provided){markEntered();if(!visible())return;if(refreshPending){if(!Array.isArray(provided))return refreshPending;await refreshPending;if(!visible())return}const hadCachedList=!Array.isArray(provided)&&!items.length&&renderCachedMetadata();const _loadBox=q('copTemplatePreview');if(_loadBox&&!_loadBox.querySelector('.cctt-v35-stage,.cctt-v25-stage,.cop-exact-stage'))status('Preparando formato…');const epoch=loadEpoch;const task=(async()=>{let all=provided;if(!Array.isArray(all)){if(metadataReady&&items.length&&!(window.ccttTemplatesInvalidatedAt>loadedAt)&&q('copTemplatePreview')?.querySelector('.cctt-v35-stage')){if(Date.now()-typesAt>60000){typesAt=Date.now();void refreshTemplateTypes()}return}const cli=window.ccttSupabaseClient;if(!cli){setTimeout(()=>{if(visible()&&!metadataReady)void load()},900);return}const {data,error}=await cli.functions.invoke('cctt-admin',{body:{action:'visible-templates'}});if(error||data?.error)throw error||Error(data.error);all=data?.templates||[]}if(epoch!==loadEpoch||!visible())return;const copomaItems=all.filter(x=>x.module_id==='inc35copoma');qrItem=copomaItems.find(isQrTemplate)||null;if(qrItem&&imageCache.has(qrItem.id+'|'+qrItem.url))qrSource=imageCache.get(qrItem.id+'|'+qrItem.url);else if(!qrItem)qrSource=null;items=sortTemplates(copomaItems.filter(x=>!isQrTemplate(x)));metadataReady=true;loadedAt=Date.now();lastPaintKey='';saveMetadataCache();if(!items.length){active=null;currentKey='';renderChoices();status('No hay formatos institucionales publicados.');return}renderChoices();const wanted=pendingSelectId||active;await select(items.some(x=>String(x.id)===String(wanted))?wanted:items[0].id);preloadTemplates()})().catch(e=>{if(epoch===loadEpoch&&!hadCachedList)status('No se pudieron consultar los formatos. '+(e.message||''))}).finally(()=>{if(refreshPending===task)refreshPending=null});refreshPending=task;return task}
  window.ccttComunicadosLoad=load;
  window.addEventListener('cctt:session',e=>{const next=e.detail?.session?.user?.id||'';if(next!==sessionId){const previous=sessionId;sessionId=next;enteredAt=0;window.ccttCopEnteredAt=0;pendingSelectId=null;metadataReady=false;try{const owner=localStorage.getItem('ccttCopTemplatesOwner');if(previous||(owner&&owner!==next))clearPersistent();if(next)localStorage.setItem('ccttCopTemplatesOwner',next)}catch(e){if(previous)clearPersistent()}loadEpoch++;seq++;preloadEpoch++;loadingId=null;refreshPending=null;loadedAt=0;currentKey='';active=null;items=[];qrItem=null;qrSource=null;for(const v of imageCache.values())if(v.url.startsWith('blob:'))URL.revokeObjectURL(v.url);imageCache.clear();pendingImages.clear();lastPaintKey='';q('copTemplatePreview')?.replaceChildren();renderChoices();if(visible())void load();}});
  window.addEventListener('cctt:access-updated',()=>{if(visible())void load();else if(window.ccttCanAccess?.('inc35copoma')!==true){loadEpoch++;seq++;preloadEpoch++;loadingId=null;enteredAt=0;window.ccttCopEnteredAt=0;pendingSelectId=null;metadataReady=false;clearPersistent();loadedAt=0;currentKey='';items=[];active=null;qrItem=null;qrSource=null;q('copTemplatePreview')?.replaceChildren();renderChoices();}});
@@ -31634,4 +31634,160 @@ document.addEventListener('click',event=>{
 #page-inc35vial .ve-canvas{contain:layout paint}
 #page-inc35vial #vialPreview{contain:layout paint}
 #page-inc35copoma .cctt-v35-stage{contain:layout paint}
-</style></body></html>
+</style><script id="ccttFormatosPreviewReplaceScript">
+(function(){
+if(window.ccttFormatosPreviewReplace===true)return;
+window.ccttFormatosPreviewReplace=true;
+var busy=false;
+function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function status(msg,isError){
+ var list=document.getElementById('ccttTemplatesList');if(!list)return;
+ var box=document.getElementById('ccttFormatosEstado');
+ if(!box){box=document.createElement('p');box.id='ccttFormatosEstado';box.setAttribute('role','status');box.style.cssText='margin:10px 0;font-weight:600';list.parentNode.insertBefore(box,list)}
+ box.textContent=msg||'';box.style.color=isError?'#ff8a8a':'';
+}
+function invoke(action,data){
+ if(typeof window.ccttAdminInvoke!=='function')return Promise.reject(new Error('Desbloquea Administrar accesos para ver o reemplazar formatos.'));
+ return window.ccttAdminInvoke(action,data||{});
+}
+function confirmAction(msg){
+ if(typeof window.ccttSiteConfirm==='function')return window.ccttSiteConfirm(msg);
+ return Promise.resolve(window.confirm(msg));
+}
+function enhance(){
+ var list=document.getElementById('ccttTemplatesList');if(!list)return;
+ list.querySelectorAll('[data-edit-template]').forEach(function(edit){
+  var cell=edit.parentNode;if(!cell||cell.querySelector('[data-preview-template]'))return;
+  var id=edit.getAttribute('data-edit-template'),name=edit.getAttribute('data-template-name')||'Formato';
+  var preview=document.createElement('button');preview.type='button';preview.className='btn';preview.textContent='Vista previa';
+  preview.setAttribute('data-preview-template',id);preview.setAttribute('data-template-name',name);
+  var replace=document.createElement('button');replace.type='button';replace.className='btn';replace.textContent='Reemplazar archivo';
+  replace.setAttribute('data-replace-template',id);replace.setAttribute('data-template-name',name);
+  replace.setAttribute('data-template-module',edit.getAttribute('data-template-module')||'');
+  replace.setAttribute('data-template-format-type',edit.getAttribute('data-template-format-type')||'auto');
+  cell.insertBefore(document.createTextNode(' '),edit);
+  cell.insertBefore(preview,edit);
+  cell.insertBefore(document.createTextNode(' '),edit);
+  cell.insertBefore(replace,edit);
+  cell.insertBefore(document.createTextNode(' '),edit);
+ });
+}
+var enhanceTimer=0;
+function scheduleEnhance(){clearTimeout(enhanceTimer);enhanceTimer=setTimeout(enhance,60)}
+function watch(){
+ var list=document.getElementById('ccttTemplatesList');
+ if(list&&!list.dataset.ccttPreviewWatch){list.dataset.ccttPreviewWatch='1';new MutationObserver(scheduleEnhance).observe(list,{childList:true,subtree:true})}
+ enhance();
+}
+function base64ToBlob(base64,type){
+ var raw=atob(base64),bytes=new Uint8Array(raw.length);
+ for(var i=0;i<raw.length;i++)bytes[i]=raw.charCodeAt(i);
+ return new Blob([bytes],{type:type||'application/octet-stream'});
+}
+function closeModal(){
+ var old=document.getElementById('ccttFormatoPreviewOverlay');
+ if(old){if(old._url)URL.revokeObjectURL(old._url);old.remove()}
+}
+async function preview(id,name){
+ if(busy)return;busy=true;closeModal();
+ var overlay=document.createElement('div');overlay.id='ccttFormatoPreviewOverlay';
+ overlay.style.cssText='position:fixed;inset:0;z-index:9999;background:rgba(4,10,20,.72);display:flex;align-items:center;justify-content:center;padding:18px;box-sizing:border-box';
+ overlay.innerHTML='<div role="dialog" aria-modal="true" aria-label="Vista previa del formato" style="background:var(--card,#16233a);color:inherit;width:min(980px,96vw);max-height:92vh;overflow:auto;border-radius:14px;padding:16px;box-sizing:border-box">'
+  +'<div style="display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap"><h3 style="margin:0">Vista previa · '+esc(name)+'</h3>'
+  +'<span><a class="btn" id="ccttFormatoPreviewDownload" style="display:none;margin-right:8px">Descargar</a>'
+  +'<button type="button" class="btn" id="ccttFormatoPreviewClose">Cerrar</button></span></div>'
+  +'<p id="ccttFormatoPreviewStatus" role="status" style="font-weight:600">Cargando vista previa…</p>'
+  +'<div id="ccttFormatoPreviewBody" style="min-height:240px"></div></div>';
+ document.body.appendChild(overlay);
+ overlay.querySelector('#ccttFormatoPreviewClose').onclick=closeModal;
+ overlay.addEventListener('click',function(e){if(e.target===overlay)closeModal()});
+ var body=overlay.querySelector('#ccttFormatoPreviewBody'),st=overlay.querySelector('#ccttFormatoPreviewStatus'),dl=overlay.querySelector('#ccttFormatoPreviewDownload');
+ try{
+  var data=await invoke('template-file',{id:id});
+  var blob=base64ToBlob(data.base64,data.contentType),url=URL.createObjectURL(blob);overlay._url=url;
+  var ext=String(data.filename||'').split('.').pop().toLowerCase(),type=String(data.contentType||'');
+  dl.href=url;dl.download=data.name||data.filename||'formato';dl.style.display='';
+  st.textContent=(data.name||name)+' · '+(ext?ext.toUpperCase():'archivo')+(data.size?' · '+Math.max(1,Math.round(data.size/1024))+' KB':'');
+  if(type.indexOf('image/')===0||['png','jpg','jpeg','webp'].indexOf(ext)>=0){
+   body.innerHTML='<img alt="Vista previa del formato" style="display:block;max-width:100%;max-height:72vh;margin:auto;background:#fff">';
+   body.querySelector('img').src=url;
+  }else if(type==='application/pdf'||ext==='pdf'){
+   body.innerHTML='<iframe title="Vista previa PDF" style="width:100%;height:72vh;border:0;background:#fff"></iframe>';
+   body.querySelector('iframe').src=url;
+  }else if(ext==='docx'||type.indexOf('wordprocessingml')>=0){
+   body.style.background='#fff';body.style.color='#111';body.style.padding='12px';
+   if(window.docx&&typeof window.docx.renderAsync==='function'){await window.docx.renderAsync(blob,body)}
+   else if(window.mammoth&&typeof window.mammoth.convertToHtml==='function'){
+    var out=await window.mammoth.convertToHtml({arrayBuffer:await blob.arrayBuffer()});body.innerHTML=out.value||'<p>Documento sin texto visible.</p>';
+   }else{body.innerHTML='<p>Este documento de Office no se puede previsualizar en este navegador. Usa Descargar para abrirlo.</p>'}
+  }else{
+   body.innerHTML='<p>Este tipo de archivo no tiene vista previa en el navegador. Usa Descargar para abrirlo.</p>';
+  }
+ }catch(err){
+  st.textContent='No se pudo cargar la vista previa: '+(err&&err.message?err.message:err);
+  body.innerHTML='<button type="button" class="btn" id="ccttFormatoPreviewRetry">Reintentar</button>';
+  body.querySelector('#ccttFormatoPreviewRetry').onclick=function(){busy=false;preview(id,name)};
+ }
+ busy=false;
+}
+function readBase64(file){
+ return new Promise(function(resolve,reject){
+  var reader=new FileReader();
+  reader.onload=function(){resolve(String(reader.result).split(',')[1]||'')};
+  reader.onerror=function(){reject(new Error('No se pudo leer el archivo seleccionado.'))};
+  reader.readAsDataURL(file);
+ });
+}
+async function invalidate(id){
+ window.ccttTemplatesInvalidatedAt=Date.now();
+ try{localStorage.removeItem('ccttCopTemplatesMetaV1')}catch(e){}
+ try{
+  if(window.caches){
+   var cache=await caches.open('cctt-comunicados-plantillas-v1');
+   await cache.delete('https://cctt-cache.invalid/plantilla/'+encodeURIComponent(String(id)));
+  }
+ }catch(e){}
+ try{
+  var data=await invoke('visible-templates',{});
+  if(typeof window.ccttComunicadosLoad==='function')await window.ccttComunicadosLoad(data.templates||[]);
+ }catch(e){}
+}
+async function replaceFile(btn,file){
+ var id=btn.getAttribute('data-replace-template'),name=btn.getAttribute('data-template-name')||'Formato';
+ var ext=String(file.name||'').split('.').pop().toLowerCase();
+ if(['pdf','docx','png','jpg','jpeg','webp'].indexOf(ext)<0){status('Formato no permitido. Usa PDF, DOCX, PNG, JPG o WEBP. El archivo anterior se conserva.',true);return}
+ if(file.size>4*1024*1024){status('El archivo supera 4 MB. El archivo anterior se conserva.',true);return}
+ var ok=await confirmAction('¿Reemplazar el archivo de «'+name+'» por «'+file.name+'»? Se conserva el mismo nombre, módulo y tipo; no se crea un duplicado.');
+ if(!ok){status('Reemplazo cancelado. El archivo anterior se conserva.');return}
+ if(busy)return;busy=true;
+ document.querySelectorAll('[data-replace-template],[data-preview-template]').forEach(function(b){b.disabled=true});
+ status('Subiendo reemplazo de «'+name+'»…');
+ try{
+  var base64=await readBase64(file);
+  var result=await invoke('update-template',{id:id,moduleId:btn.getAttribute('data-template-module'),name:name,formatType:btn.getAttribute('data-template-format-type')||'auto',filename:file.name,contentType:file.type,base64:base64});
+  await invalidate(id);
+  if(typeof window.ccttAdminReload==='function')await window.ccttAdminReload();
+  status('Archivo de «'+(result.name||name)+'» reemplazado. Conserva el mismo nombre, módulo y tipo.');
+ }catch(err){
+  status('No se pudo reemplazar «'+name+'»: '+(err&&err.message?err.message:err)+' El archivo anterior se conserva.',true);
+ }
+ document.querySelectorAll('[data-replace-template],[data-preview-template]').forEach(function(b){b.disabled=false});
+ busy=false;scheduleEnhance();
+}
+document.addEventListener('click',function(e){
+ var pv=e.target.closest?e.target.closest('[data-preview-template]'):null;
+ if(pv){preview(pv.getAttribute('data-preview-template'),pv.getAttribute('data-template-name'));return}
+ var rp=e.target.closest?e.target.closest('[data-replace-template]'):null;
+ if(rp){
+  var input=document.createElement('input');input.type='file';input.accept='.pdf,.docx,.png,.jpg,.jpeg,.webp';input.style.display='none';
+  document.body.appendChild(input);
+  input.onchange=function(){var file=input.files&&input.files[0];input.remove();if(file)replaceFile(rp,file)};
+  input.click();
+ }
+});
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',watch);else watch();
+setInterval(watch,4000);
+})();
+
+</script>
+</body></html>
