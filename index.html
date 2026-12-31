@@ -3999,7 +3999,7 @@ html[data-cctt-scheme="dark"] #page-personalOperativo .po-rc-badge-inactiva,html
   <h2>Alertas oficiales — consulta prioritaria</h2>
   <p id="ccttClimaAlert" class="cctt-clima-alert" role="status" aria-live="polite">Aviso vigente no verificado automáticamente. Consulta la fuente oficial antes de tomar decisiones.</p>
   <div class="row"><a class="btn primary" target="_blank" rel="noopener noreferrer" href="https://smn.conagua.gob.mx/tools/GUI/PortalLaravel/public/WebAviso#situacion-actual">Situación actual y avisos — SMN/CONAGUA</a><a class="btn" target="_blank" rel="noopener noreferrer" href="https://www.nhc.noaa.gov/?epac">Ciclones del Pacífico — NHC/NOAA</a><a class="btn" target="_blank" rel="noopener noreferrer" href="https://www.gob.mx/proteccioncivil">Protección Civil</a></div>
-  <p class="muted">Nombre, categoría y hora de emisión del ciclón: se muestran cuando la respuesta oficial del NHC los publica. No se infiere que exista o no una alerta.</p><div class="row"><button type="button" class="btn" id="ccttAlertasReload">Actualizar avisos</button></div><p id="ccttAlertasStatus" role="status" aria-live="polite">Espejo oficial SMN/NHC pendiente de consulta.</p><div id="ccttSMNMirror" class="cctt-official-mirror"></div><div id="ccttNHCMirror" class="cctt-official-mirror"></div>
+  <p class="muted">Nombre, categoría y hora de emisión del ciclón: se muestran cuando la respuesta oficial del NHC los publica. No se infiere que exista o no una alerta.</p><div class="row"><button type="button" class="btn" id="ccttAlertasReload">Actualizar avisos</button></div><p id="ccttAlertasStatus" role="status" aria-live="polite">Espejo oficial SMN/NHC pendiente de consulta.</p><div id="ccttSMNMirror" class="cctt-official-mirror"></div><div id="ccttNHCMirror" class="cctt-official-mirror"></div><div id="ccttSSNMirror" class="cctt-official-mirror"></div>
  </div>
  <div class="card cctt-clima-panel"><div class="row"><h2>Condiciones y pronóstico de Manzanillo</h2><button type="button" class="btn" id="ccttClimaReload">Actualizar</button><label><input type="checkbox" id="ccttClimaAuto" checked> Autoactualizar cada 15 minutos</label></div><p id="ccttClimaStatus" role="status" aria-live="polite">Consulta pendiente.</p><p class="muted" id="ccttClimaUpdated">Última actualización: sin datos</p><div class="cctt-clima-values" id="ccttClimaCurrent"></div><h3>Próximas 12 horas</h3><div id="ccttClimaHours" class="cctt-clima-hours"></div><h3>Pronóstico diario</h3><div id="ccttClimaDays" class="cctt-clima-days"></div><p class="muted">Pronóstico orientativo, no sustituye los avisos oficiales. Fuente: <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a>. Valores en hora local de Manzanillo.</p></div>
  
@@ -12219,7 +12219,7 @@ try{const u=new URL(location.href);if(u.searchParams.has('cctt_version')||u.sear
 })();
 </script>
 
-<style id="ccttClimaR101Styles">#page-climaManzanillo .cctt-clima-hours{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:14px 0}#page-climaManzanillo .cctt-clima-hours>div{border:1px solid var(--wx-line);background:var(--wx-surface-alt);border-radius:14px;padding:13px;color:var(--wx-text);display:grid;gap:7px}#page-climaManzanillo .cctt-clima-hours small{font-size:11px;text-transform:uppercase;letter-spacing:.055em;font-weight:750;color:var(--wx-muted)}#page-climaManzanillo .cctt-clima-hours strong{font-size:17px;color:var(--wx-text)}#page-climaManzanillo .cctt-official-mirror{border:1px solid var(--wx-line);background:var(--wx-surface-alt);border-radius:14px;padding:16px;margin:12px 0;color:var(--wx-text)}#page-climaManzanillo .cctt-official-mirror p{color:var(--wx-text)!important}#page-climaManzanillo .cctt-smn-mirror-img{display:block;max-width:100%;height:auto;border-radius:10px;margin:12px 0}</style><script id="ccttClimaManzanilloScript">(()=>{'use strict';
+<style id="ccttClimaR101Styles">#page-climaManzanillo .cctt-clima-hours{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:14px 0}#page-climaManzanillo .cctt-clima-hours>div{border:1px solid var(--wx-line);background:var(--wx-surface-alt);border-radius:14px;padding:13px;color:var(--wx-text);display:grid;gap:7px}#page-climaManzanillo .cctt-clima-hours small{font-size:11px;text-transform:uppercase;letter-spacing:.055em;font-weight:750;color:var(--wx-muted)}#page-climaManzanillo .cctt-clima-hours strong{font-size:17px;color:var(--wx-text)}#page-climaManzanillo .cctt-official-mirror{border:1px solid var(--wx-line);background:var(--wx-surface-alt);border-radius:14px;padding:16px;margin:12px 0;color:var(--wx-text)}#page-climaManzanillo .cctt-official-mirror p{color:var(--wx-text)!important}#page-climaManzanillo .cctt-smn-mirror-img{display:block;max-width:100%;height:auto;border-radius:10px;margin:12px 0}</style><style id="ccttClimaR102Styles">#page-climaManzanillo .cctt-clima-alert-summary{position:sticky;top:84px;z-index:6;display:block;padding:14px 16px;border:1px solid var(--wx-line);border-radius:14px;background:var(--wx-surface-alt);color:var(--wx-text)!important;font-weight:800;line-height:1.45;box-shadow:0 8px 24px rgba(0,0,0,.18)}#page-climaManzanillo .cctt-smn-mirror-figure{margin:14px auto;text-align:center}#page-climaManzanillo .cctt-smn-mirror-button{display:block;margin:0 auto;padding:0;border:0;background:transparent;cursor:zoom-in;max-width:100%}#page-climaManzanillo .cctt-smn-mirror-img{display:block;width:auto;max-width:100%;height:auto;max-height:440px;object-fit:contain;margin:0 auto;border-radius:10px;background:#fff}#page-climaManzanillo .cctt-smn-mirror-figure figcaption{margin-top:8px}#page-climaManzanillo .cctt-smn-image-modal{position:fixed;inset:0;z-index:1000;background:rgba(3,10,20,.92);padding:64px 18px 18px;overflow:auto;text-align:center}#page-climaManzanillo .cctt-smn-image-modal[hidden]{display:none}#page-climaManzanillo .cctt-smn-image-close{position:fixed;top:14px;right:18px;z-index:1001}#page-climaManzanillo .cctt-smn-image-full{display:block;width:auto;max-width:100%;height:auto;max-height:calc(100vh - 96px);object-fit:contain;margin:0 auto;background:#fff}#page-climaManzanillo .cctt-sismos-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin:10px 0 14px}#page-climaManzanillo .cctt-sismo-card{border:1px solid var(--wx-line);border-radius:12px;padding:12px;background:var(--wx-surface)}#page-climaManzanillo .cctt-sismo-card p{margin:6px 0 0}@media (max-width:700px){#page-climaManzanillo .cctt-clima-alert-summary{top:76px}#page-climaManzanillo .cctt-smn-mirror-img{max-height:360px}}</style><script id="ccttClimaManzanilloScript">(()=>{'use strict';
 const $=id=>document.getElementById(id),root=$('page-climaManzanillo');if(!root)return;
 const KEY='cctt_clima_manzanillo_respaldo_v2';
 const URL_OM='https://api.open-meteo.com/v1/forecast?latitude=19.070&longitude=-104.294&current=temperature_2m,apparent_temperature,relative_humidity_2m,wind_speed_10m,wind_direction_10m,wind_gusts_10m,precipitation,weather_code&hourly=temperature_2m,apparent_temperature,precipitation_probability,precipitation,wind_speed_10m,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min,apparent_temperature_max,precipitation_probability_max,precipitation_sum,wind_speed_10m_max,wind_gusts_10m_max,sunrise,sunset&timezone=America%2FMexico_City&forecast_days=7';
@@ -12303,19 +12303,38 @@ window.ccttClimaRefresh=refresh;
 (()=>{'use strict';
 const $=id=>document.getElementById(id),root=$('page-climaManzanillo');if(!root)return;
 const BASE='https://cctt-clima-manzanillo.bryanwebhub.workers.dev';
-const KEY='cctt_alertas_oficiales_v1';let running=false,lastRequest=0;
+const KEY='cctt_alertas_oficiales_v2';let running=false,lastRequest=0;
 const node=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=String(text);if(cls)n.className=cls;return n};
 const stamp=v=>{const d=new Date(v);return Number.isNaN(+d)?'hora no verificable':d.toLocaleString('es-MX',{timeZone:'America/Mexico_City'})+' h (Manzanillo)'};
 const ageText=at=>{const ms=Date.now()-Number(at);if(!Number.isFinite(ms)||ms<0)return 'antigüedad desconocida';const min=Math.floor(ms/60000);if(min<1)return 'hace menos de 1 min';if(min<60)return 'hace '+min+' min';const h=Math.floor(min/60);return h<24?'hace '+h+' h':'hace '+Math.floor(h/24)+' días'};
+const cleanOutlook=value=>String(value||'').replace(/\s*\$\$[\s\S]*$/,'').replace(/\]\]>/g,'').replace(/\s+/g,' ').trim();
+function openSMNImage(src,alt){
+ let modal=$('ccttSMNImageModal');
+ if(!modal){
+  modal=node('div',undefined,'cctt-smn-image-modal');modal.id='ccttSMNImageModal';modal.hidden=true;modal.setAttribute('role','dialog');modal.setAttribute('aria-modal','true');modal.setAttribute('aria-label','Imagen oficial SMN ampliada');
+  const close=node('button','Cerrar','btn cctt-smn-image-close');close.type='button';close.addEventListener('click',()=>{modal.hidden=true});
+  const img=document.createElement('img');img.className='cctt-smn-image-full';
+  modal.append(close,img);modal.addEventListener('click',e=>{if(e.target===modal)modal.hidden=true});root.append(modal);
+ }
+ const img=modal.querySelector('img');img.src=src;img.alt=alt||'Imagen oficial del aviso SMN';modal.hidden=false;modal.querySelector('button')?.focus();
+}
 function render(data,meta){
- const smnBox=$('ccttSMNMirror'),nhcBox=$('ccttNHCMirror'),alert=$('ccttClimaAlert'),light=$('ccttClimaAlertLight');
+ const smnBox=$('ccttSMNMirror'),nhcBox=$('ccttNHCMirror'),ssnBox=$('ccttSSNMirror'),alert=$('ccttClimaAlert'),light=$('ccttClimaAlertLight');
  if(smnBox){
   smnBox.replaceChildren();
   const smn=data?.smn;
   if(smn?.ok){
    smnBox.append(node('strong','SMN/CONAGUA · '+(smn.title||'Aviso oficial')));
    if(smn.text)smnBox.append(node('p',smn.text));
-   if(smn.image){const img=document.createElement('img');img.src=smn.image;img.alt=smn.imageAlt||'Imagen oficial del aviso SMN';img.loading='lazy';img.className='cctt-smn-mirror-img';smnBox.append(img)}
+   if(smn.image){
+    const figure=node('figure',undefined,'cctt-smn-mirror-figure');
+    const button=node('button',undefined,'cctt-smn-mirror-button');button.type='button';button.setAttribute('aria-label','Ampliar imagen oficial SMN');
+    const img=document.createElement('img');img.src=smn.image;img.alt=smn.imageAlt||'Imagen oficial del aviso SMN';img.loading='lazy';img.decoding='async';img.className='cctt-smn-mirror-img';
+    button.append(img);button.addEventListener('click',()=>openSMNImage(smn.image,img.alt));
+    const caption=node('figcaption','Imagen oficial completa. Pulsa para ampliar.','muted');
+    figure.append(button,caption);smnBox.append(figure);
+   }
+   const official=node('a','Abrir aviso oficial SMN/CONAGUA','btn');official.href=smn.officialUrl||'https://smn.conagua.gob.mx/es/pronosticos/avisos/aviso-de-ciclon-tropical-en-el-oceano-pacifico';official.target='_blank';official.rel='noopener noreferrer';smnBox.append(official);
    smnBox.append(node('p','Espejo consultado: '+stamp(smn.fetchedAt)+(meta?.stale?' · COPIA GUARDADA '+ageText(meta.savedAt):'')+'. La página oficial no permite incrustarse (X-Frame-Options), por eso se muestra su contenido público replicado.','muted'));
   }else smnBox.append(node('p','SMN/CONAGUA: espejo no disponible en este momento. Usa el enlace oficial superior; no se infiere que exista o no un aviso.'));
  }
@@ -12327,11 +12346,40 @@ function render(data,meta){
    nhcBox.append(node('strong','NHC Pacífico oriental · consulta '+stamp(nhc.fetchedAt)+(meta?.stale?' · COPIA GUARDADA '+ageText(meta.savedAt):'')));
    if(storms.length)storms.forEach(s=>{const d=node('div');d.append(node('strong',String(s.name||'Ciclón')+' · '+String(s.classification||'Sin clasificación')),node('p','Centro: '+String(s.latitude||'--')+' / '+String(s.longitude||'--')+' · Última publicación: '+stamp(s.lastUpdate)));if(s.advisoryUrl){const a=node('a','Aviso NHC');a.href=s.advisoryUrl;a.target='_blank';a.rel='noopener noreferrer';d.append(a)}nhcBox.append(d)});
    else nhcBox.append(node('p','La última respuesta del NHC no lista ciclones activos del Pacífico oriental. Esto no significa ausencia de peligro; confirma en SMN/NHC.'));
-   if(nhc.outlook)nhcBox.append(node('p',nhc.outlook));
+   const outlook=cleanOutlook(nhc.outlook);if(outlook)nhcBox.append(node('p',outlook));
   }else nhcBox.append(node('p','NHC: consulta no disponible en este momento. Usa el enlace oficial superior; no se infiere que exista o no un ciclón.'));
  }
+ if(ssnBox){
+  ssnBox.replaceChildren();
+  const ssn=data?.sismos;
+  ssnBox.append(node('strong','Sismos recientes · SSN/UNAM'));
+  if(ssn?.ok){
+   ssnBox.append(node('p','Consulta: '+stamp(ssn.fetchedAt)+(meta?.stale?' · COPIA GUARDADA '+ageText(meta.savedAt):'')+'. Distancia calculada al Puerto de Manzanillo.','muted'));
+   const groups=[['Cerca de Manzanillo/Colima (hasta 300 km)',Array.isArray(ssn.nearby)?ssn.nearby:[]],['Relevantes en México (magnitud 4.5 o mayor)',Array.isArray(ssn.relevant)?ssn.relevant:[]]];
+   groups.forEach(([title,events])=>{
+    ssnBox.append(node('h3',title));
+    if(!events.length){ssnBox.append(node('p',title.startsWith('Cerca')?'SSN no lista sismos recientes a 300 km o menos de Manzanillo en su tabla actual. Esto no significa ausencia de riesgo.':'SSN no lista sismos recientes de magnitud 4.5 o mayor en su tabla actual.'));return}
+    const list=node('div',undefined,'cctt-sismos-list');
+    events.forEach(event=>{
+     const card=node('article',undefined,'cctt-sismo-card');
+     const when=String(event.occurredAtLocal||'').replace('T',' ');
+     card.append(node('strong','Magnitud '+Number(event.magnitude).toFixed(1)+' · '+String(event.epicenter||'Epicentro no disponible')),node('p',when+' h local · '+String(event.distanceKm)+' km de Manzanillo · profundidad '+String(event.depthKm)+' km'));
+     list.append(card);
+    });
+    ssnBox.append(list);
+   });
+   const official=node('a','Abrir últimos sismos SSN','btn');official.href=ssn.officialUrl||'https://www.ssn.unam.mx/sismicidad/ultimos/';official.target='_blank';official.rel='noopener noreferrer';ssnBox.append(official);
+  }else{
+   ssnBox.append(node('p','Sismos SSN no disponibles en este momento. No se infiere que no haya sismos recientes; consulta la fuente oficial.'));
+   const official=node('a','Abrir últimos sismos SSN','btn');official.href='https://www.ssn.unam.mx/sismicidad/ultimos/';official.target='_blank';official.rel='noopener noreferrer';ssnBox.append(official);
+  }
+ }
  const smnOk=data?.smn?.ok,nhcOk=data?.nhc?.ok,storms=data?.nhc?.pacificStorms?.length||0;
- if(alert)alert.textContent=smnOk||nhcOk?(storms?'Hay ciclón(es) del Pacífico en la respuesta oficial del NHC. Revisa el aviso SMN/NHC antes de decidir.':'Avisos oficiales consultados '+(meta?.stale?'(copia guardada '+ageText(meta.savedAt)+') ':'')+'· SMN '+(smnOk?'disponible':'sin espejo')+' · NHC '+(nhcOk?'disponible':'sin respuesta')+'. Confirma siempre en la fuente oficial.'):'Aviso vigente no verificado automáticamente. Consulta la fuente oficial antes de tomar decisiones.';
+ if(alert){
+  alert.classList.add('cctt-clima-alert-summary');
+  alert.dataset.state=smnOk&&nhcOk?'consultadas':(smnOk||nhcOk?'parcial':'sin-verificar');
+  alert.textContent=storms?'Hay ciclón(es) del Pacífico en la respuesta oficial del NHC. Revisa el aviso SMN/NHC antes de decidir.':(smnOk&&nhcOk?'Avisos oficiales consultados · SMN disponible · NHC disponible. Confirma siempre en la fuente oficial.'+(meta?.stale?' Copia guardada '+ageText(meta.savedAt)+'.':''):(smnOk||nhcOk?'Consulta parcial de avisos oficiales · SMN '+(smnOk?'disponible':'sin espejo')+' · NHC '+(nhcOk?'disponible':'sin respuesta')+'. Confirma siempre en la fuente oficial.':'Aviso vigente no verificado automáticamente. Consulta la fuente oficial antes de tomar decisiones.'));
+ }
  if(light){const strong=light.querySelector('strong');if(strong)strong.textContent=storms?'Ciclón en aviso NHC':(smnOk&&nhcOk?'Fuentes consultadas':(smnOk||nhcOk?'Consulta parcial':'Sin verificar'));light.setAttribute('aria-label','Estado de avisos oficiales: '+(strong?strong.textContent:'sin verificar'))}
 }
 function readCache(){try{const c=JSON.parse(localStorage.getItem(KEY)||'null');return c?.data?c:null}catch(_){return null}}
@@ -12342,18 +12390,18 @@ async function getJson(path){
 async function refresh(force=false){
  if(running)return;const now=Date.now();if(!force&&now-lastRequest<60000)return;
  lastRequest=now;running=true;
- const status=$('ccttAlertasStatus');if(status)status.textContent='Consultando espejo oficial SMN/NHC…';
+ const status=$('ccttAlertasStatus');if(status)status.textContent='Consultando espejo oficial SMN/NHC/SSN…';
  try{
-  const [smn,nhc]=await Promise.allSettled([getJson('/smn'),getJson('/nhc')]);
-  const data={smn:smn.status==='fulfilled'?smn.value:{ok:false},nhc:nhc.status==='fulfilled'?nhc.value:{ok:false}};
-  if(!data.smn.ok&&!data.nhc.ok)throw Error('espejo SMN/NHC sin respuesta');
+  const [smn,nhc,sismos]=await Promise.allSettled([getJson('/smn'),getJson('/nhc'),getJson('/sismos')]);
+  const data={smn:smn.status==='fulfilled'?smn.value:{ok:false},nhc:nhc.status==='fulfilled'?nhc.value:{ok:false},sismos:sismos.status==='fulfilled'?sismos.value:{ok:false}};
+  if(!data.smn.ok&&!data.nhc.ok&&!data.sismos.ok)throw Error('espejo SMN/NHC/SSN/SSN sin respuesta');
   const savedAt=Date.now();render(data,{savedAt});
   try{localStorage.setItem(KEY,JSON.stringify({data,savedAt}))}catch(_){}
-  if(status)status.textContent='Avisos oficiales actualizados desde el espejo SMN/NHC.';
+  if(status)status.textContent='Avisos oficiales actualizados desde el espejo SMN/NHC/SSN.';
  }catch(error){
   const cached=readCache();
-  if(cached){render(cached.data,{stale:true,savedAt:cached.savedAt});if(status)status.textContent='No se pudo actualizar el espejo ('+String(error?.message||error)+'). Se muestra copia guardada '+ageText(cached.savedAt)+'. Si el Worker cctt-clima-manzanillo aún no está desplegado, despliega el r101 y pulsa Actualizar avisos.'}
-  else{if(status)status.textContent='Espejo SMN/NHC no disponible ('+String(error?.message||error)+'). Despliega el Worker cctt-clima-manzanillo r101 o usa los enlaces oficiales; pulsa Actualizar avisos para reintentar.';render(null,{})}
+  if(cached){render(cached.data,{stale:true,savedAt:cached.savedAt});if(status)status.textContent='No se pudo actualizar el espejo ('+String(error?.message||error)+'). Se muestra copia guardada '+ageText(cached.savedAt)+'. Si el Worker cctt-clima-manzanillo aún no está desplegado, despliega el r102 y pulsa Actualizar avisos.'}
+  else{if(status)status.textContent='Espejo SMN/NHC no disponible ('+String(error?.message||error)+'). Despliega el Worker cctt-clima-manzanillo r102 o usa los enlaces oficiales; pulsa Actualizar avisos para reintentar.';render(null,{})}
  }finally{running=false}
 }
 const cached=readCache();if(cached)render(cached.data,{stale:true,savedAt:cached.savedAt});
